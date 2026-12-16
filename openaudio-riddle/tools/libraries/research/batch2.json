@@ -1,0 +1,1936 @@
+[
+ {
+  "catalog_id": 2311,
+  "vendor": "Arturia",
+  "product": "Piano V3",
+  "category": "Piano",
+  "host": "standalone plug-in (VST/AU/AAX) and Analog Lab",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Ctrl Sustain On/Off",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Pedals",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/piano-v/manual/piano-v_Manual_3_0_0_EN.pdf",
+    "quote": "Reserved MIDI CC numbers ... Ctrl Sustain On/Off (CC #64) (manual p.31)"
+   },
+   {
+    "name": "Ctrl Sostenuto On/Off",
+    "message": "cc",
+    "number": 66,
+    "role": "sostenuto",
+    "group": "Pedals",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/piano-v/manual/piano-v_Manual_3_0_0_EN.pdf",
+    "quote": "Ctrl Sostenuto On/Off (CC #66) (reserved, cannot be reassigned)"
+   },
+   {
+    "name": "Ctrl Soft Pedal On/Off",
+    "message": "cc",
+    "number": 67,
+    "role": "soft",
+    "group": "Pedals",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/piano-v/manual/piano-v_Manual_3_0_0_EN.pdf",
+    "quote": "Ctrl Soft Pedal On/Off (CC# 67) (reserved)"
+   },
+   {
+    "name": "PitchBend",
+    "message": "pitchbend",
+    "number": null,
+    "role": "pitch-bend",
+    "group": "Expression",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/piano-v/manual/piano-v_Manual_3_0_0_EN.pdf",
+    "quote": "Reserved ... PitchBend"
+   },
+   {
+    "name": "Reverb (Room Dry/Wet)",
+    "message": "cc",
+    "number": 91,
+    "role": "reverb",
+    "group": "Effects",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Frans Absil table (Dec 2021), Piano column: CC91 'Room DW'"
+   },
+   {
+    "name": "Brightness",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "Quick Edit",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Timbre",
+    "message": "learn",
+    "number": null,
+    "role": "timbre",
+    "group": "Quick Edit",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Dynamics",
+    "message": "learn",
+    "number": null,
+    "role": "dynamics",
+    "group": "Quick Edit",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Stereo Width",
+    "message": "learn",
+    "number": null,
+    "role": "stereo-width",
+    "group": "Quick Edit",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Volume",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Quick Edit",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Hammer Hardness",
+    "message": "learn",
+    "number": null,
+    "role": "hammer",
+    "group": "Model",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Lid position",
+    "message": "learn",
+    "number": null,
+    "role": "lid",
+    "group": "Model",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Sustain Pedal noise",
+    "message": "learn",
+    "number": null,
+    "role": "pedal-noise",
+    "group": "Noises",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro: Brightness",
+    "message": "learn",
+    "number": null,
+    "role": "macro1",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro: Timbre",
+    "message": "learn",
+    "number": null,
+    "role": "macro2",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro: Time",
+    "message": "learn",
+    "number": null,
+    "role": "macro3",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro: Movement",
+    "message": "learn",
+    "number": null,
+    "role": "macro4",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "tone",
+    "timbre",
+    "dynamics",
+    "stereo-width",
+    "reverb",
+    "hammer",
+    "lid",
+    "pedal-noise"
+   ],
+   "faders": [
+    "volume",
+    "macro1",
+    "macro2",
+    "macro3",
+    "macro4"
+   ],
+   "buttons": [
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://www.arturia.com/api/download/products/piano-v/manual/piano-v_Manual_3_0_0_EN.pdf — Piano V3 manual 3.0.0 (EN): §3.4.2 MIDI tab, 'Reserved MIDI CC numbers' list (PitchBend, CC64, CC66, CC67, CC123); §3.4.3 Macro default names; §5.2 Quick Edit controls (Brightness, Timbre, Dynamics, Stereo Width, Reverb, Volume)",
+   "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf — Frans Absil, 'Arturia V Collection default MIDI CC mapping' (Dec 2021): Piano column lists CC67 'Sost ped' and CC91 'Room DW'",
+   "https://forum.arturia.com/t/sustain-pedal-does-not-work-in-piano-v3-when-it-works-well-in-analog-lab-v-or-with-other-instruments/1044 — Arturia forum 2023: default MIDI config of Piano V3 has 'midi CH 1 midi CC#64 is assigned to the Sustain'"
+  ],
+  "notes": "Pedal CCs 64/66/67 are reserved in Piano V3 (cannot be reassigned). Conflict: Absil's 2021 table (Piano V2 era) lists CC67 as 'Sost ped', but the Piano V3 manual says CC66 = sostenuto and CC67 = soft; the manual wins. The CC91 reverb assignment comes only from Absil's table of the 'Generic MIDI Controller' default config (V2 era), so it is not confirmed for V3. The forum reports the default sustain assignment sits on MIDI channel 1. All other parameters are reached with MIDI Learn (Side panel > MIDI tab > Learn) or the 4 Macros. Parameter names are from the V3 manual."
+ },
+ {
+  "catalog_id": 2312,
+  "vendor": "XLN Audio",
+  "product": "Addictive Keys",
+  "category": "Piano",
+  "host": "standalone plug-in (VST/AU/AAX)",
+  "kind": "learn",
+  "parameters": [
+   {
+    "name": "Sustain pedal",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Pedals",
+    "evidence": "unverified",
+    "source": "https://support.xlnaudio.com/hc/en-us/articles/16593707709085-Interface-overview-Edit-page-Instrument-settings",
+    "quote": "XLN support: the Pedals section controls how AK responds to MIDI pedal messages (no CC number given)"
+   },
+   {
+    "name": "Soft pedal (Una Corda) / Softness",
+    "message": "cc",
+    "number": 67,
+    "role": "soft",
+    "group": "Pedals",
+    "evidence": "unverified",
+    "source": "https://assets.xlnaudio.com/documents/addictive-keys-manual.pdf",
+    "quote": "Manual p.11: 'Softness: Adjusts the instrument softness when the soft pedal (Una Corda) is pressed.' (no CC number given)"
+   },
+   {
+    "name": "X-Mod source (mod wheel / aftertouch / CC)",
+    "message": "learn",
+    "number": null,
+    "role": "mod-wheel-target",
+    "group": "Modulation",
+    "evidence": "learn",
+    "source": "https://assets.xlnaudio.com/documents/addictive-keys-manual.pdf",
+    "quote": "Manual p.28: 'Choose from modulation wheel, aftertouch or a MIDI CC value' ... [Learn] button"
+   },
+   {
+    "name": "Pedal Noise",
+    "message": "learn",
+    "number": null,
+    "role": "pedal-noise",
+    "group": "Pedals",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Sustain Body",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "Pedals",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Sustain Noise",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Pedals",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Vibrato Depth",
+    "message": "learn",
+    "number": null,
+    "role": "vibrato",
+    "group": "Pitch",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Filter Cutoff",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Filter Resonance",
+    "message": "learn",
+    "number": null,
+    "role": "resonance",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Volume Envelope Release",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Volume",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Vel > Vol",
+    "message": "learn",
+    "number": null,
+    "role": "dynamics",
+    "group": "Volume",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Instrument Ch 1 volume",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "FX Send 1",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "FX Send 2",
+    "message": "learn",
+    "number": null,
+    "role": "delay",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Master volume",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "mod-wheel-target",
+    "vibrato",
+    "cutoff",
+    "resonance",
+    "release",
+    "dynamics",
+    "pedal-noise",
+    "sustain"
+   ],
+   "faders": [
+    "mic-mix",
+    "reverb",
+    "delay",
+    "volume"
+   ],
+   "buttons": []
+  },
+  "sources": [
+   "https://assets.xlnaudio.com/documents/addictive-keys-manual.pdf — Addictive Keys Reference Manual: Pedals (Softness, Pedal Noise, Sustain Body, Sustain Noise), Pitch/Filter/Volume sections, X-Mod source (mod wheel/aftertouch/CC + Learn), Automation list (channel volumes, FX sends 1-2, master filter, X-Mod)",
+   "https://support.xlnaudio.com/hc/en-us/articles/16593707709085-Interface-overview-Edit-page-Instrument-settings — XLN support 'Edit page Instrument settings' (Cloudflare-blocked for fetching; seen via search snippet): Pedals section 'controls how AK responds to MIDI Pedal messages'"
+  ],
+  "notes": "No vendor document found that states CC numbers. AK clearly responds to a sustain pedal and a soft (una corda) pedal, but the CC numbers 64/67 are only the MIDI convention here: unverified. The X-Mod source (mod wheel, aftertouch or a learned CC) drives the small X-mod knobs (e.g. Vibrato Depth, Filter Cutoff); the factory default source is not documented. Pedal controls exist only for some instruments ('This option is not available for all instruments'). Mixer channel names depend on the instrument's microphones."
+ },
+ {
+  "catalog_id": 2313,
+  "vendor": "Toontrack",
+  "product": "EZkeys 2",
+  "category": "Piano",
+  "host": "standalone plug-in (VST/AU/AAX)",
+  "kind": "learn",
+  "parameters": [
+   {
+    "name": "Sustain pedal",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Pedals",
+    "evidence": "unverified",
+    "source": "https://www.toontrack.com/forums/topic/midi-note-to-trigger-sustain-pedal/",
+    "quote": "Search snippet of a Toontrack technical advisor reply: 'The Sustain Pedal is controlled using Control Change number 64 (CC64).' (reply is login-gated; thread is EZkeys-line)"
+   },
+   {
+    "name": "Sostenuto pedal",
+    "message": "cc",
+    "number": 66,
+    "role": "sostenuto",
+    "group": "Pedals",
+    "evidence": "unverified",
+    "source": "https://www.soundonsound.com/reviews/toontrack-ezkeys-2",
+    "quote": "SOS: Grid Editor has lanes for 'the use of the sustain, soft and sostenuto pedals' (no CC number given)"
+   },
+   {
+    "name": "Soft pedal (una corda)",
+    "message": "cc",
+    "number": 67,
+    "role": "soft",
+    "group": "Pedals",
+    "evidence": "unverified",
+    "source": "https://toontrack.com/release-notes/release-notes-ezkeys-2",
+    "quote": "Release notes 2.0.4: 'The pedal editor popup menu now has CC numbers to the right of each option.' (numbers not listed)"
+   },
+   {
+    "name": "Hammer noise",
+    "message": "learn",
+    "number": null,
+    "role": "hammer",
+    "group": "Noise",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Pedal noise",
+    "message": "learn",
+    "number": null,
+    "role": "pedal-noise",
+    "group": "Noise",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Tone (see-saw tone control)",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "Tone",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Reverb",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Effects",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Hammers mic",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mics",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Overhead mic",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mics",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Ambience mic",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mics",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Volume",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Output",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "tone",
+    "reverb",
+    "hammer",
+    "pedal-noise"
+   ],
+   "faders": [
+    "mic-mix",
+    "mic-mix",
+    "mic-mix",
+    "volume"
+   ],
+   "buttons": []
+  },
+  "sources": [
+   "https://toontrack.com/release-notes/release-notes-ezkeys-2 — EZkeys 2 release notes: MIDI Learn exists ('Controls controlled by MIDI Learn...', 'MIDI Learn GUI has been redesigned'), pedal editor shows CC numbers, Program Change/Bank Select preset switching",
+   "https://www.soundonsound.com/reviews/toontrack-ezkeys-2 — Sound On Sound review: sustain, una corda and sostenuto pedals sampled; Effects panel with EQ, compression, reverb, noise",
+   "https://www.musicradar.com/reviews/toontrack-ezkeys-2-review — MusicRadar review: three pots on the Keys page blend Hammers, Overhead and Ambience mics; 'basic see-saw tone control'; reverb; hammer and pedal noise control",
+   "https://www.toontrack.com/forums/topic/midi-note-to-trigger-sustain-pedal/ — Toontrack forum (login-gated replies)"
+  ],
+  "notes": "The online EZkeys 2 manual is login-gated (toontrack.com/manual/ezkeys-2/), so no CC table could be read. Pedal CCs are the MIDI convention, not confirmed from a readable Toontrack document: all unverified. The instrument controls are per-preset macro knobs (a Toontrack advisor reply seen in search: Hammer and Pedal Noise in every preset, but control names differ per preset, e.g. 'Detail' in Raw Tweaks); assign them with MIDI Learn. Expansion (EKX) instruments have their own controls; String Machine EKX has an expression control (release notes 2.1.5). Presets can also be switched with Program Change/Bank Select."
+ },
+ {
+  "catalog_id": 2314,
+  "vendor": "XLN Audio",
+  "product": "Addictive Keys: Studio Grand",
+  "category": "Piano",
+  "host": "standalone plug-in (VST/AU/AAX) — the Addictive Keys engine",
+  "kind": "learn",
+  "parameters": [
+   {
+    "name": "Sustain pedal",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Pedals",
+    "evidence": "unverified",
+    "source": "https://support.xlnaudio.com/hc/en-us/articles/16593707709085-Interface-overview-Edit-page-Instrument-settings",
+    "quote": "XLN support: the Pedals section controls how AK responds to MIDI pedal messages (no CC number given)"
+   },
+   {
+    "name": "Soft pedal (Una Corda) / Softness",
+    "message": "cc",
+    "number": 67,
+    "role": "soft",
+    "group": "Pedals",
+    "evidence": "unverified",
+    "source": "https://assets.xlnaudio.com/documents/addictive-keys-manual.pdf",
+    "quote": "Manual p.11: 'Softness: Adjusts the instrument softness when the soft pedal (Una Corda) is pressed.' (no CC number given)"
+   },
+   {
+    "name": "X-Mod source (mod wheel / aftertouch / CC)",
+    "message": "learn",
+    "number": null,
+    "role": "mod-wheel-target",
+    "group": "Modulation",
+    "evidence": "learn",
+    "source": "https://assets.xlnaudio.com/documents/addictive-keys-manual.pdf",
+    "quote": "Manual p.28: 'Choose from modulation wheel, aftertouch or a MIDI CC value' ... [Learn] button"
+   },
+   {
+    "name": "Pedal Noise",
+    "message": "learn",
+    "number": null,
+    "role": "pedal-noise",
+    "group": "Pedals",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Sustain Body",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "Pedals",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Sustain Noise",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Pedals",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Vibrato Depth",
+    "message": "learn",
+    "number": null,
+    "role": "vibrato",
+    "group": "Pitch",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Filter Cutoff",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Filter Resonance",
+    "message": "learn",
+    "number": null,
+    "role": "resonance",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Volume Envelope Release",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Volume",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Vel > Vol",
+    "message": "learn",
+    "number": null,
+    "role": "dynamics",
+    "group": "Volume",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Instrument Ch 1 volume",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "FX Send 1",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "FX Send 2",
+    "message": "learn",
+    "number": null,
+    "role": "delay",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Master volume",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "mod-wheel-target",
+    "vibrato",
+    "cutoff",
+    "resonance",
+    "release",
+    "dynamics",
+    "pedal-noise",
+    "sustain"
+   ],
+   "faders": [
+    "mic-mix",
+    "reverb",
+    "delay",
+    "volume"
+   ],
+   "buttons": []
+  },
+  "sources": [
+   "https://assets.xlnaudio.com/documents/addictive-keys-manual.pdf — Addictive Keys Reference Manual (Studio Grand runs in the Addictive Keys engine): Pedals section, X-Mod source, Automation list",
+   "https://support.xlnaudio.com/hc/en-us/articles/16593707709085-Interface-overview-Edit-page-Instrument-settings — XLN support: Pedals section controls response to MIDI pedal messages"
+  ],
+  "notes": "'Studio Grand' is the Addictive Keys instrument (a Steinway Model D); the engine, MIDI handling and parameter names are those of Addictive Keys, so this entry repeats catalog 2312. No CC numbers are documented: the 64 (sustain) and 67 (soft) entries are unverified convention. The Studio Grand mixer channels are its microphone sets; names vary by mic preset."
+ },
+ {
+  "catalog_id": 2315,
+  "vendor": "UVI / VI Labs",
+  "product": "Ravenscroft 275",
+  "category": "Piano",
+  "host": "UVI Workstation / UVI Player 3 or Falcon",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Una Corda (soft pedal)",
+    "message": "cc",
+    "number": 67,
+    "role": "soft",
+    "group": "Pedals",
+    "evidence": "manual",
+    "source": "https://www.vilabsaudio.com/Ravenscroft-By-VI-Labs",
+    "quote": "'The default for soft pedal is 67.'"
+   },
+   {
+    "name": "Sustain pedal (half-pedal)",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Pedals",
+    "evidence": "unverified",
+    "source": "https://www.vilabsaudio.com/Ravenscroft-By-VI-Labs",
+    "quote": "'All three grand piano pedals are supported ... plus Half-pedal samples for the sustain pedal' (CC number not stated)"
+   },
+   {
+    "name": "Sostenuto",
+    "message": "cc",
+    "number": 66,
+    "role": "sostenuto",
+    "group": "Pedals",
+    "evidence": "unverified",
+    "source": "https://www.vilabsaudio.com/Ravenscroft-By-VI-Labs",
+    "quote": "'Full Sostenuto and sampled Una Corda can be used with the center and left pedals.' (CC number not stated)"
+   },
+   {
+    "name": "Muted Strikes",
+    "message": "learn",
+    "number": null,
+    "role": "articulation",
+    "group": "Pedals",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Timbre Shift",
+    "message": "learn",
+    "number": null,
+    "role": "timbre",
+    "group": "Tone",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Tone",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "Tone",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Dynamics",
+    "message": "learn",
+    "number": null,
+    "role": "dynamics",
+    "group": "Response",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Pedal Noise",
+    "message": "learn",
+    "number": null,
+    "role": "pedal-noise",
+    "group": "Noise",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Key Noise",
+    "message": "learn",
+    "number": null,
+    "role": "hammer",
+    "group": "Noise",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Release Volume",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Release",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Sympathetic Resonance",
+    "message": "learn",
+    "number": null,
+    "role": "resonance",
+    "group": "Resonance",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Stereo Width",
+    "message": "learn",
+    "number": null,
+    "role": "stereo-width",
+    "group": "Output",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Reverb",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Effects",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Close mic",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mics",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Player mic",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mics",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Side mic",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mics",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Room mic",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mics",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "timbre",
+    "tone",
+    "dynamics",
+    "pedal-noise",
+    "hammer",
+    "release",
+    "resonance",
+    "stereo-width"
+   ],
+   "faders": [
+    "mic-mix",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix",
+    "reverb"
+   ],
+   "buttons": [
+    "articulation"
+   ]
+  },
+  "sources": [
+   "https://www.vilabsaudio.com/Ravenscroft-By-VI-Labs — VI Labs product page: 'The default for soft pedal is 67'; 'Custom CC assignment is possible for all three pedals plus Muted Strikes and half-pedal range'; control names (Timbre Shift, Tone, Stereo Width, Reverb, mics CLOSE/PLAYER/SIDE/ROOM, Pedal Noise, Key Noise, Release Volume, Sympathetic Resonance, Dynamics, Muted Strikes); host UVI Player/Falcon"
+  ],
+  "notes": "Only the soft-pedal default (CC67) is stated by the vendor. The sustain and sostenuto pedals are supported, with their CC assignable in the pedal settings, but their default numbers (64/66 by convention) were not found in a readable vendor document: unverified. Muted Strikes has no default and is assigned to any CC (the vendor suggests the mod wheel, i.e. 'Set the value to 1'). The vendor offers no PDF manual (installation guide only). The uvi.net desktop product page now redirects to the iOS app; the iOS app is a different product. The other knobs are reached with UVI Workstation/Falcon MIDI Learn (right-click on a control)."
+ },
+ {
+  "catalog_id": 2316,
+  "vendor": "Modartt",
+  "product": "Pianoteq — Steinway Model D / Model B instrument packs",
+  "category": "Piano",
+  "host": "standalone plug-in (VST3/AU/AAX), Pianoteq engine",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Sustain Pedal",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Pedals",
+    "evidence": "community",
+    "source": "https://forum.modartt.com/viewtopic.php?id=7615",
+    "quote": "smcclue (2020): 'The MIDI message for the sustain pedal says PEDAL 4 - Controller 64.'"
+   },
+   {
+    "name": "Soft Pedal (una corda)",
+    "message": "cc",
+    "number": 67,
+    "role": "soft",
+    "group": "Pedals",
+    "evidence": "community",
+    "source": "https://forum.modartt.com/viewtopic.php?id=7615",
+    "quote": "smcclue (2020): soft pedal 'on Controller 67 (Pedal 1)'"
+   },
+   {
+    "name": "Sostenuto Pedal",
+    "message": "cc",
+    "number": 66,
+    "role": "sostenuto",
+    "group": "Pedals",
+    "evidence": "community",
+    "source": "https://forum.modartt.com/viewtopic.php?id=3051",
+    "quote": "custral (2013): 'Pianoteq sets itself up with Sustain : 64cc yes, Sostenuto : 66cc yes.'"
+   },
+   {
+    "name": "Harmonic Pedal",
+    "message": "cc",
+    "number": 69,
+    "role": "sustain",
+    "group": "Pedals",
+    "evidence": "unverified",
+    "source": "https://forum.modartt.com/viewtopic.php?id=7615",
+    "quote": "Stephen_Doonan (2020): 'you can configure Pianoteq's MIDI mapping for Controllers 64, 66, 67 and 69.' (not stated as a default)"
+   },
+   {
+    "name": "Pitch Bend",
+    "message": "pitchbend",
+    "number": null,
+    "role": "pitch-bend",
+    "group": "Expression",
+    "evidence": "manual",
+    "source": "https://www.modartt.com/user_manual?product=pianoteq&lang=en",
+    "quote": "§2.7: 'Unassign all controllers except pedals and Pitch Bend by choosing Current MIDI Mapping: Minimalistic'"
+   },
+   {
+    "name": "Volume",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Master",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Dynamics",
+    "message": "learn",
+    "number": null,
+    "role": "dynamics",
+    "group": "Master",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Hammer hardness",
+    "message": "learn",
+    "number": null,
+    "role": "hammer",
+    "group": "Voicing",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Hammer noise",
+    "message": "learn",
+    "number": null,
+    "role": "hammer",
+    "group": "Voicing",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Hammer tone",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "Voicing",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Soft pedal (smoothing)",
+    "message": "learn",
+    "number": null,
+    "role": "soft",
+    "group": "Voicing",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Sympathetic resonance",
+    "message": "learn",
+    "number": null,
+    "role": "resonance",
+    "group": "Design",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Lid position",
+    "message": "learn",
+    "number": null,
+    "role": "lid",
+    "group": "Mics & Mix",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Stereo width",
+    "message": "learn",
+    "number": null,
+    "role": "stereo-width",
+    "group": "Mics & Mix",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Reverb",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Effects",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Condition",
+    "message": "learn",
+    "number": null,
+    "role": "timbre",
+    "group": "Main",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "dynamics",
+    "hammer",
+    "tone",
+    "resonance",
+    "lid",
+    "stereo-width",
+    "reverb",
+    "timbre"
+   ],
+   "faders": [
+    "volume"
+   ],
+   "buttons": [
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://www.modartt.com/user_manual?product=pianoteq&lang=en — Pianoteq 9 user manual: §2.7 MIDI mapping (Minimalistic keeps pedals + Pitch Bend), §3.5.6 assigning a parameter to a MIDI controller (right-click > MIDI > Assign MIDI Control; CCs 6, 38, 96-101, 120-127, 32-63 not assignable), §7 Voicing (Hammer hardness, Hammer noise, Hammer tone, Soft pedal), §10 Volume/Dynamics, §11 Pedals, §12 Mics & Mix (Lid position, Stereo width)",
+   "https://forum.modartt.com/viewtopic.php?id=7615 — Modartt forum 2020: the MIDI display shows sustain = Controller 64 (Pedal 4), soft = Controller 67 (Pedal 1), sostenuto = Controller 66",
+   "https://forum.modartt.com/viewtopic.php?id=3051 — Modartt forum 2013: 'Pianoteq sets itself up with Sustain : 64cc ..., Sostenuto : 66cc'"
+  ],
+  "notes": "The Pianoteq manual does not print the factory CC table; the pedal CCs come from user reports of the Options > MIDI page (community). CC69 harmonic pedal is unverified. The Steinway Model D / Model B packs share the Pianoteq engine; Model D extends to 105 notes. Each of the 4 on-screen pedals can be re-typed (sustain, soft, sostenuto, harmonic, rattle...). CC7 is not mapped in the factory mapping (forum id=5554: 'by factory default pianoteq is not set to recongnize control 7'). 'Condition' is a main-panel control in recent versions; check the name in the installed version."
+ },
+ {
+  "catalog_id": 2317,
+  "vendor": "Arturia",
+  "product": "Wurli V3",
+  "category": "Electric Piano",
+  "host": "standalone plug-in (VST/AU/AAX) and Analog Lab",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Sustain pedal",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Pedals",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/wurli-v/manual/wurli-v_Manual_3_0_0_EN.pdf",
+    "quote": "§6.3.2.4: 'Modulation Wheel is almost always MIDI CC 1, Master Volume is CC 7, and Sustain Pedal is CC 64.' §4.2.2: dampers fall back 'when keys or a sustain pedal are released'"
+   },
+   {
+    "name": "Pitch Bend",
+    "message": "pitchbend",
+    "number": null,
+    "role": "pitch-bend",
+    "group": "Expression",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/wurli-v/manual/wurli-v_Manual_3_0_0_EN.pdf",
+    "quote": "§6.3.2.6 Reserved: 'Pitch Bend'"
+   },
+   {
+    "name": "Aftertouch (Channel Pressure)",
+    "message": "aftertouch",
+    "number": null,
+    "role": "aftertouch",
+    "group": "Expression",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/wurli-v/manual/wurli-v_Manual_3_0_0_EN.pdf",
+    "quote": "§6.3.2.6 Reserved: 'Aftertouch (Channel Pressure)' (target not stated)"
+   },
+   {
+    "name": "Volume",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Main",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), Wurli column: CC7 'Vol'"
+   },
+   {
+    "name": "Vibrato (tremolo depth)",
+    "message": "cc",
+    "number": 77,
+    "role": "tremolo-depth",
+    "group": "Main",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, Wurli column: CC77 'Vibrato'"
+   },
+   {
+    "name": "Vibrato Speed",
+    "message": "cc",
+    "number": 76,
+    "role": "tremolo-rate",
+    "group": "Output",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, Wurli column: CC76 'Vib rate'"
+   },
+   {
+    "name": "Hammer Hardness",
+    "message": "cc",
+    "number": 19,
+    "role": "hammer",
+    "group": "Instrument",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, Wurli column: CC19 'Hammer hardness'"
+   },
+   {
+    "name": "Pickup Distance",
+    "message": "cc",
+    "number": 74,
+    "role": "drive",
+    "group": "Mechanics",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, Wurli column: CC74 'Pickup distance'"
+   },
+   {
+    "name": "Pickup Alignment",
+    "message": "cc",
+    "number": 71,
+    "role": "tone",
+    "group": "Mechanics",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, Wurli column: CC71 'Pickup axis'"
+   },
+   {
+    "name": "Delay pedal Dry/Wet",
+    "message": "cc",
+    "number": 91,
+    "role": "delay",
+    "group": "Effects",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, Wurli column: CC91 'Del ped DW'"
+   },
+   {
+    "name": "Chorus pedal Dry/Wet",
+    "message": "cc",
+    "number": 93,
+    "role": "chorus",
+    "group": "Effects",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, Wurli column: CC93 'Cho ped DW'"
+   },
+   {
+    "name": "Hammer Noise",
+    "message": "learn",
+    "number": null,
+    "role": "hammer",
+    "group": "Acoustics",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Damper Noise",
+    "message": "learn",
+    "number": null,
+    "role": "pedal-noise",
+    "group": "Acoustics",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Tonebar Resonance",
+    "message": "learn",
+    "number": null,
+    "role": "resonance",
+    "group": "Acoustics",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Dynamics",
+    "message": "learn",
+    "number": null,
+    "role": "dynamics",
+    "group": "Mechanics",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Stereo Width",
+    "message": "learn",
+    "number": null,
+    "role": "stereo-width",
+    "group": "Output",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Age",
+    "message": "learn",
+    "number": null,
+    "role": "timbre",
+    "group": "Instrument",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "tremolo-rate",
+    "hammer",
+    "drive",
+    "tone",
+    "resonance",
+    "dynamics",
+    "stereo-width",
+    "pedal-noise"
+   ],
+   "faders": [
+    "volume",
+    "tremolo-depth",
+    "delay",
+    "chorus"
+   ],
+   "buttons": [
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://www.arturia.com/api/download/products/wurli-v/manual/wurli-v_Manual_3_0_0_EN.pdf — Wurli V3 manual 3.0.0 (Dec 2023): §6.3.2.6 reserved messages (Pitch Bend, Aftertouch, CC123); §6.3.2.4 CC conventions (CC1, CC7, CC64); §6.3.2.2 'Default' MIDI config with predetermined assignments; parameter names §3.2, §4.2",
+   "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf — Frans Absil default CC table (Dec 2021, Wurli V2 era): Wurli column CC7 Vol, 16 Sus per noise, 17 Impedance, 18 Key rel noise, 19 Hammer hardness, 71 Pickup axis, 72-85 EQ bands, 74 Pickup distance, 76 Vib rate, 77 Vibrato, 91 Del ped DW, 93 Cho ped DW"
+  ],
+  "notes": "The V3 manual says the 'Default' MIDI configuration has predetermined assignments but shows them only in a screenshot; the per-CC defaults come from Absil's December 2021 table (Wurli V2) and may differ in V3 (V3 reworked the panel, e.g. it now has Age/Tonebar Resonance), so treat them as community evidence. Absil also lists EQ bands on CC72 (500 Hz), 73 (63 Hz), 75 (125 Hz), 79 (250 Hz), 80 (1 kHz), 81 (2 kHz), 82 (4 kHz), 83 (8 kHz) and 85 (16 kHz), plus CC16 sustain pedal noise, CC17 impedance and CC18 key-release noise. The 'Vibrato' knob is a tremolo (amplitude). Aftertouch is reserved, but the manual does not say what it controls. The CC64 entry rests on the manual's convention sentence plus its description of sustain-pedal damper behaviour."
+ },
+ {
+  "catalog_id": 2318,
+  "vendor": "Arturia",
+  "product": "Stage-73 V2",
+  "category": "Electric Piano",
+  "host": "standalone plug-in (VST/AU/AAX) and Analog Lab",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Sustain pedal",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Pedals",
+    "evidence": "community",
+    "source": "https://forum.arturia.com/t/sustain-pedal-does-not-work-in-piano-v3-when-it-works-well-in-analog-lab-v-or-with-other-instruments/1044",
+    "quote": "PierreL (2023): 'If I use the Stage 73 instrument, everything works fine with the Sustain pedal.'"
+   },
+   {
+    "name": "Pitch Bend",
+    "message": "pitchbend",
+    "number": null,
+    "role": "pitch-bend",
+    "group": "Expression",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/stage-73-v/manual/Stage-73-V2_Manual_2_0_EN.pdf",
+    "quote": "'Pitch Bend is a reserved MIDI controller that cannot be assigned to other controls.'"
+   },
+   {
+    "name": "Volume",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Main",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil (Dec 2021), Stage-73 column: CC7 'Vol'"
+   },
+   {
+    "name": "Dynamics",
+    "message": "cc",
+    "number": 16,
+    "role": "dynamics",
+    "group": "Advanced",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, Stage-73 column: CC16 'Dynamics'"
+   },
+   {
+    "name": "Damper Duration",
+    "message": "cc",
+    "number": 17,
+    "role": "release",
+    "group": "Advanced",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, Stage-73 column: CC17 'Damper dist'"
+   },
+   {
+    "name": "Hammer Noise",
+    "message": "cc",
+    "number": 18,
+    "role": "hammer",
+    "group": "Advanced",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, Stage-73 column: CC18 'Hammer noise'"
+   },
+   {
+    "name": "Hammer Hardness",
+    "message": "cc",
+    "number": 19,
+    "role": "hammer",
+    "group": "Advanced",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, Stage-73 column: CC19 'Hammer hardn'"
+   },
+   {
+    "name": "Pickup Alignment",
+    "message": "cc",
+    "number": 71,
+    "role": "tone",
+    "group": "Advanced",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, Stage-73 column: CC71 'Pickup alignm'"
+   },
+   {
+    "name": "Treble (Suitcase)",
+    "message": "cc",
+    "number": 72,
+    "role": "tone",
+    "group": "Amp",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, Stage-73 column: CC72 'Amp treble'"
+   },
+   {
+    "name": "Power amp On/Off",
+    "message": "cc",
+    "number": 73,
+    "role": "amp-on",
+    "group": "Amp",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, Stage-73 column: CC73 'Amp On/Off'"
+   },
+   {
+    "name": "Pickup Distance",
+    "message": "cc",
+    "number": 74,
+    "role": "drive",
+    "group": "Advanced",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, Stage-73 column: CC74 'Pickup dist'"
+   },
+   {
+    "name": "Bass (Suitcase)",
+    "message": "cc",
+    "number": 75,
+    "role": "tone",
+    "group": "Amp",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, Stage-73 column: CC75 'Amp bass'"
+   },
+   {
+    "name": "Vibrato Intensity",
+    "message": "cc",
+    "number": 80,
+    "role": "tremolo-depth",
+    "group": "Amp",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, Stage-73 column: CC80 'Amp intens'"
+   },
+   {
+    "name": "Vibrato Speed",
+    "message": "cc",
+    "number": 81,
+    "role": "tremolo-rate",
+    "group": "Amp",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, Stage-73 column: CC81 'Amp speed'"
+   },
+   {
+    "name": "Delay Dry/Wet",
+    "message": "cc",
+    "number": 91,
+    "role": "delay",
+    "group": "Effects",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, Stage-73 column: CC91 'Del DW'"
+   },
+   {
+    "name": "Chorus Dry/Wet",
+    "message": "cc",
+    "number": 93,
+    "role": "chorus",
+    "group": "Effects",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, Stage-73 column: CC93 'Cho DW'"
+   },
+   {
+    "name": "Tone ('73) / Bass Boost ('74)",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "Stage",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "tremolo-rate",
+    "tremolo-depth",
+    "hammer",
+    "drive",
+    "tone",
+    "release",
+    "dynamics",
+    "delay"
+   ],
+   "faders": [
+    "volume",
+    "chorus"
+   ],
+   "buttons": [
+    "amp-on",
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://www.arturia.com/api/download/products/stage-73-v/manual/Stage-73-V2_Manual_2_0_EN.pdf — Stage-73 V2 manual 2.0 (2020): Pitch Bend reserved; MIDI Learn and controller configs (§3.4); front panel (Volume, Treble/Bass, Vibrato Intensity/Speed, Tone/Bass Boost) and Advanced panel names (§4)",
+   "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf — Frans Absil default CC table (Dec 2021), Stage-73 column",
+   "https://forum.arturia.com/t/sustain-pedal-does-not-work-in-piano-v3-when-it-works-well-in-analog-lab-v-or-with-other-instruments/1044 — Arturia forum 2023: sustain pedal works in Stage-73 V2 (on all channels when the MIDI channel is set to ALL)"
+  ],
+  "notes": "The manual documents no CC defaults; all CC numbers except pitch bend come from Absil's December 2021 table of the default (Generic) MIDI config. Absil also lists CC79 'Amp middle' and CC83 'Amp bright' (parameters not named in the V2 manual's front-panel chapter). Absil's 'Damper dist' is mapped here to the manual's 'Damper Duration', which the manual describes as the distance of the dampers from the tines. CC64 sustain is confirmed only by user reports (number from the MIDI convention). 'Vibrato' on the Suitcase is a stereo tremolo. Role 'amp-on' is new."
+ },
+ {
+  "catalog_id": 2319,
+  "vendor": "Scarbee (distributed via Native Instruments Native Access)",
+  "product": "Scarbee Classic EP-88s",
+  "category": "Electric Piano",
+  "host": "Kontakt / Kontakt Player",
+  "kind": "learn",
+  "parameters": [
+   {
+    "name": "Sustain pedal",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Pedals",
+    "evidence": "unverified",
+    "source": "https://www.dropbox.com/s/lvq5iice7ivp0ed/Scarbee_CEP-88s_Manual_English.zip?dl=0",
+    "quote": "Manual §4.2.3-4.2.6: Pedal Down/Up/Fast/Key FX respond to 'the sustain pedal' (CC number not stated)"
+   },
+   {
+    "name": "Kontakt instrument volume",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Kontakt",
+    "evidence": "unverified",
+    "source": "https://support.native-instruments.com/support/solutions/articles/69000879764-kontakt-s-volume-resets-when-i-press-play-in-my-daw",
+    "quote": "NI support: Kontakt 'can be configured to respond to these standardized commands' (CC7/CC10) via 'Accept Standard Controllers for Volume and Pan' (default not stated)"
+   },
+   {
+    "name": "Kontakt instrument pan",
+    "message": "cc",
+    "number": 10,
+    "role": "pan",
+    "group": "Kontakt",
+    "evidence": "unverified",
+    "source": "https://support.native-instruments.com/support/solutions/articles/69000879764-kontakt-s-volume-resets-when-i-press-play-in-my-daw",
+    "quote": "Same Kontakt option; default state not documented"
+   },
+   {
+    "name": "Vibrato Intensity",
+    "message": "learn",
+    "number": null,
+    "role": "tremolo-depth",
+    "group": "Main",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Vibrato Speed",
+    "message": "learn",
+    "number": null,
+    "role": "tremolo-rate",
+    "group": "Main",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Stereo Spread",
+    "message": "learn",
+    "number": null,
+    "role": "stereo-width",
+    "group": "Main",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Keyboard Amp Bass",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "Main",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Keyboard Amp Treble",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "Main",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Passive Tone Control Bass",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "Main",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "88 Key Model Timbre",
+    "message": "learn",
+    "number": null,
+    "role": "timbre",
+    "group": "Main",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Latency (Pre-attack)",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Main",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Instrument Noise Level",
+    "message": "learn",
+    "number": null,
+    "role": "pedal-noise",
+    "group": "Settings",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Pedal Down FX Level",
+    "message": "learn",
+    "number": null,
+    "role": "pedal-noise",
+    "group": "Settings",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Note Off Delay",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Settings",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Wah Position",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "FX",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Chorus",
+    "message": "learn",
+    "number": null,
+    "role": "chorus",
+    "group": "FX",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Reverb",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "FX",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "tremolo-rate",
+    "tremolo-depth",
+    "stereo-width",
+    "tone",
+    "timbre",
+    "attack",
+    "release",
+    "pedal-noise"
+   ],
+   "faders": [
+    "volume",
+    "chorus",
+    "reverb",
+    "cutoff"
+   ],
+   "buttons": []
+  },
+  "sources": [
+   "https://www.dropbox.com/s/lvq5iice7ivp0ed/Scarbee_CEP-88s_Manual_English.zip?dl=0 — Scarbee Classic EP-88s User Manual (2016, English, link from the NI community accepted answer): Main page (Key Action, Pre-attack Latency, Stretch Tuning), Settings page (Instrument Noise, Note Off Delay, Pedal Down/Up/Fast/Key FX, Bass Key Pitch Drift), Main page effects (Vibrato Intensity/Speed, Stereo Spread, Keyboard Amp Bass/Treble, Passive Tone Control, 88 Key Model Timbre, High End Cable), FX page (Zone EQ, Ext Amp, Wah, Compressor, Overdrive, Chorus, ...)",
+   "https://community.native-instruments.com/discussion/50641/how-to-use-scarbee-classic-ep-88s — NI community thread linking the manual",
+   "https://support.native-instruments.com/support/solutions/articles/69000879764-kontakt-s-volume-resets-when-i-press-play-in-my-daw — NI support: Kontakt's 'Accept Standard Controllers for Volume and Pan' option (CC7/CC10)"
+  ],
+  "notes": "The catalog lists Native Instruments as vendor; the manual is © Scarbee 2016 and the instrument runs in Kontakt (Player). The manual documents no MIDI CC assignments, no mod-wheel function and no MIDI Learn table. All knobs are assigned with Kontakt's own MIDI Learn (right-click a knob > Learn MIDI CC# Automation). Sustain-pedal handling is documented (pedal up/down sample layers), but CC64 is the convention, not stated. Kontakt's CC7/CC10 response depends on the per-instrument 'Accept standard controllers for Volume and Pan' option; NI's article does not say whether it is on by default (one user claims off)."
+ },
+ {
+  "catalog_id": 2320,
+  "vendor": "Applied Acoustics Systems",
+  "product": "Lounge Lizard EP-4",
+  "category": "Electric Piano",
+  "host": "standalone plug-in (VST/AU/AAX)",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Damper (sustain pedal)",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Pedals",
+    "evidence": "manual",
+    "source": "https://www.applied-acoustics.com/lounge-lizard-ep-4/manual/",
+    "quote": "'the Damper module responds to the sustain pedal signal via the Damper MIDI Control Change message (CC # 64)'"
+   },
+   {
+    "name": "Modulation wheel -> Tremolo Depth",
+    "message": "cc",
+    "number": 1,
+    "role": "tremolo-depth",
+    "group": "Tremolo",
+    "evidence": "manual",
+    "source": "https://www.applied-acoustics.com/lounge-lizard-ep-4/manual/",
+    "quote": "'Lounge Lizard EP responds to MIDI modulation (MIDI controller number 1)'; 'The modulation wheel is linked to the Depth parameter of the Tremolo module.'"
+   },
+   {
+    "name": "Pitch bend",
+    "message": "pitchbend",
+    "number": null,
+    "role": "pitch-bend",
+    "group": "Expression",
+    "evidence": "manual",
+    "source": "https://www.applied-acoustics.com/lounge-lizard-ep-4/manual/",
+    "quote": "'automatically connected to the pitch wheel signal ... 2 semi-tones up or down by default'"
+   },
+   {
+    "name": "Program change",
+    "message": "program",
+    "number": null,
+    "role": "preset-next",
+    "group": "Programs",
+    "evidence": "manual",
+    "source": "https://www.applied-acoustics.com/lounge-lizard-ep-4/manual/",
+    "quote": "'Lounge Lizard EP responds to MIDI program changes.' Bank: CC0 MSB = 0, CC32 LSB = bank number"
+   },
+   {
+    "name": "Hammer Stiffness",
+    "message": "learn",
+    "number": null,
+    "role": "hammer",
+    "group": "Hammer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Hammer Noise",
+    "message": "learn",
+    "number": null,
+    "role": "hammer",
+    "group": "Hammer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Hammer Force",
+    "message": "learn",
+    "number": null,
+    "role": "dynamics",
+    "group": "Hammer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Tine",
+    "message": "learn",
+    "number": null,
+    "role": "timbre",
+    "group": "Fork",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Tine Color",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "Fork",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Pickup Symmetry",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "Pickup",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Pickup Distance",
+    "message": "learn",
+    "number": null,
+    "role": "drive",
+    "group": "Pickup",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Damper Amount",
+    "message": "learn",
+    "number": null,
+    "role": "pedal-noise",
+    "group": "Damper",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Tremolo Rate",
+    "message": "learn",
+    "number": null,
+    "role": "tremolo-rate",
+    "group": "Tremolo",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Multi-Effects mix",
+    "message": "learn",
+    "number": null,
+    "role": "fx-mix",
+    "group": "Effects",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Reverb mix",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Effects",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Volume",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Output",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "hammer",
+    "dynamics",
+    "timbre",
+    "tone",
+    "drive",
+    "pedal-noise",
+    "tremolo-rate",
+    "fx-mix"
+   ],
+   "faders": [
+    "volume",
+    "tremolo-depth",
+    "reverb"
+   ],
+   "buttons": [
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://www.applied-acoustics.com/lounge-lizard-ep-4/manual/ — AAS Lounge Lizard EP-4 online manual: §5.2.4 Damper responds to CC#64; §7.2.7 'responds to MIDI modulation (MIDI controller number 1)'; Play view: mod wheel linked to Tremolo Depth; §7.2.6 pitch bend ±2 default; §7.2.4-7.2.5 Program/Bank changes (CC0/CC32); §7.2.2 MIDI Learn / MIDI Forget; §7.2.3 default MIDI map; module parameter names (Hammer Stiffness/Noise/Force, Fork Tine/Color, Pickup Symmetry/Distance, Damper Amount/Tone/Att-Rel, Tremolo)"
+  ],
+  "notes": "Fixed messages are all from the vendor manual. Everything else is assigned with right-click > MIDI Learn, and the set of links can be saved as the default MIDI map (MIDI window > Save Current as Default). Effect-section control names (Multi-Effects mix, Reverb mix) are paraphrased: the manual lists the modules (EQ, Compressor, Multi-Effects with Delay/Distortion/Chorus/Flanger/Phaser/Wah/Auto Wah/Notch, Reverb) without exact knob labels in the parts read. Program changes and bank changes can be disabled in the MIDI window."
+ }
+]

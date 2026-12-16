@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>library</key>
+	<dict>
+		<key>name</key>
+		<string>MMC Transport</string>
+		<key>short name</key>
+		<string>MMC</string>
+		<key>description</key>
+		<string>MIDI Association DAW</string>
+		<key>unique id</key>
+		<integer>20003</integer>
+		<key>priority</key>
+		<integer>400</integer>
+		<key>editors</key>
+		<array>
+			<dict>
+				<key>name</key>
+				<string>MIDI Association default toggle</string>
+				<key>values</key>
+				<array>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 1</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>msb:0-7</string>
+					</dict>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 2</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>lsb:0-7</string>
+					</dict>
+				</array>
+			</dict>
+		</array>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>MIDICC</key>
+				<integer>149</integer>
+				<key>name</key>
+				<string>Rewind</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=149 channel=127 lsb=5</string>
+				<key>Button</key>
+				<string>MIDI Association default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>149</integer>
+				<key>name</key>
+				<string>Fast Forward</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=149 channel=127 lsb=4</string>
+				<key>Button</key>
+				<string>MIDI Association default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>149</integer>
+				<key>name</key>
+				<string>Stop</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=149 channel=127 lsb=1</string>
+				<key>Button</key>
+				<string>MIDI Association default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>149</integer>
+				<key>name</key>
+				<string>Play</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=149 channel=127 lsb=2</string>
+				<key>Button</key>
+				<string>MIDI Association default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>149</integer>
+				<key>name</key>
+				<string>Record</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=149 channel=127 lsb=6</string>
+				<key>Button</key>
+				<string>MIDI Association default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>149</integer>
+				<key>name</key>
+				<string>Pause</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=149 channel=127 lsb=9</string>
+				<key>Button</key>
+				<string>MIDI Association default toggle</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>library</key>
+	<dict>
+		<key>name</key>
+		<string>Synchron Brass</string>
+		<key>short name</key>
+		<string>Synchron Brass</string>
+		<key>description</key>
+		<string>Vienna Symphonic Library Brass (Synchron Player)</string>
+		<key>unique id</key>
+		<integer>21088</integer>
+		<key>priority</key>
+		<integer>450</integer>
+		<key>editors</key>
+		<array>
+			<dict>
+				<key>name</key>
+				<string>Vienna Symphonic Library default toggle</string>
+				<key>values</key>
+				<array>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 1</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>msb:0-7</string>
+					</dict>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 2</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>lsb:0-7</string>
+					</dict>
+				</array>
+			</dict>
+		</array>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>MIDICC</key>
+				<integer>1</integer>
+				<key>name</key>
+				<string>Vel.XF (velocity crossfade, Perform tab)</string>
+				<key>desc</key>
+				<string>manual: Synchron Player manual, Perform Tab &gt; 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '1 Vel.XF Crossfades between dynamic layers of long articulations', default 80</string>
+				<key>control</key>
+				<string>midicc=1 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>7</integer>
+				<key>name</key>
+				<string>Master Volume</string>
+				<key>desc</key>
+				<string>manual: Synchron Player manual, Perform Tab &gt; 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '7 Master Volume Sets the input volume for the instrument'</string>
+				<key>control</key>
+				<string>midicc=7 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>8</integer>
+				<key>name</key>
+				<string>Timbre Adjust</string>
+				<key>desc</key>
+				<string>manual: Synchron Player manual, Perform Tab &gt; 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '8 Timbre Adjust Softens the timbre of the instrument', default 127</string>
+				<key>control</key>
+				<string>midicc=8 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>11</integer>
+				<key>name</key>
+				<string>Expression</string>
+				<key>desc</key>
+				<string>manual: Synchron Player manual, Perform Tab &gt; 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '11 Expression Automates volume for more nuanced dynamic adjustments', default 12</string>
+				<key>control</key>
+				<string>midicc=11 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>22</integer>
+				<key>name</key>
+				<string>Attack</string>
+				<key>desc</key>
+				<string>manual: Synchron Player manual, Perform Tab &gt; 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '22 Attack Affects the attack sound of each played articulation', default 0</string>
+				<key>control</key>
+				<string>midicc=22 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>23</integer>
+				<key>name</key>
+				<string>Release</string>
+				<key>desc</key>
+				<string>manual: Synchron Player manual, Perform Tab &gt; 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '23 Release Affects the release sound of each played articulation', default 64</string>
+				<key>control</key>
+				<string>midicc=23 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>24</integer>
+				<key>name</key>
+				<string>Filter (low-pass)</string>
+				<key>desc</key>
+				<string>manual: Synchron Player manual, Perform Tab &gt; 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '24 Filter Applies a low pass filter when decreasing the value', default 127</string>
+				<key>control</key>
+				<string>midicc=24 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>25</integer>
+				<key>name</key>
+				<string>Humanize Delay Scale</string>
+				<key>desc</key>
+				<string>manual: Synchron Player manual, Perform Tab &gt; 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '25 Humanize Delay Scale Adds timing imperfections'</string>
+				<key>control</key>
+				<string>midicc=25 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>26</integer>
+				<key>name</key>
+				<string>Humanize Tuning</string>
+				<key>desc</key>
+				<string>manual: Synchron Player manual, Perform Tab &gt; 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '26 Humanize Tuning Adds pitch imperfections'</string>
+				<key>control</key>
+				<string>midicc=26 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>27</integer>
+				<key>name</key>
+				<string>Humanize Amount</string>
+				<key>desc</key>
+				<string>manual: Synchron Player manual, Perform Tab &gt; 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '27 Humanize Amount Introduces human imperfections (Tuning&amp;Delay)', default 127</string>
+				<key>control</key>
+				<string>midicc=27 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>30</integer>
+				<key>name</key>
+				<string>Dynamic Compr.</string>
+				<key>desc</key>
+				<string>manual: Synchron Player manual, Perform Tab &gt; 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '30 Dynamic Compr. Compresses the dynamic range of the instrument', default 127</string>
+				<key>control</key>
+				<string>midicc=30 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>31</integer>
+				<key>name</key>
+				<string>Dynamic Range</string>
+				<key>desc</key>
+				<string>manual: Synchron Player manual, Perform Tab &gt; 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '31 Dynamic Range Compresses/Expands the dynamic range of the instrument', defaul</string>
+				<key>control</key>
+				<string>midicc=31 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>33</integer>
+				<key>name</key>
+				<string>Legato Blur</string>
+				<key>desc</key>
+				<string>manual: Synchron Player manual, Perform Tab &gt; 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '33 Legato Blur Blurs the legato transitions (when overlapping!)'</string>
+				<key>control</key>
+				<string>midicc=33 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>34</integer>
+				<key>name</key>
+				<string>Stretch Factor</string>
+				<key>desc</key>
+				<string>manual: Synchron Player manual, Perform Tab &gt; 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '34 Stretch Factor Automates the amount of time-stretching if enabled', default 6</string>
+				<key>control</key>
+				<string>midicc=34 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>144</integer>
+				<key>name</key>
+				<string>Pitch bend</string>
+				<key>desc</key>
+				<string>manual: Synchron Player manual, Perform Tab: 'Pitch Bend Range: Sets the master pitch bend range in half-tone steps.'</string>
+				<key>control</key>
+				<string>midicc=144</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>1</integer>
+				<key>name</key>
+				<string>Vel.XF in VelXF / VelXF sus presets (Precision)</string>
+				<key>desc</key>
+				<string>manual: Synchron Brass page, Preset types: '"VelXF sus" ... velocity crossfading is activated for long notes and can be controlled with MIDI controller CC1, the modwheel ... In the second, all articulations have velocity crossfading activat</string>
+				<key>control</key>
+				<string>midicc=1 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>20</integer>
+				<key>name</key>
+				<string>Vibrato crossfading (Dim.Ctrl/C)</string>
+				<key>desc</key>
+				<string>manual: Synchron Brass: 'Vibrato crossfading: Dim.Ctrl/C (MIDI CC20)'</string>
+				<key>control</key>
+				<string>midicc=20 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>3</integer>
+				<key>name</key>
+				<string>Marcato intensity (Velocity presets, Dim.Ctrl/A)</string>
+				<key>desc</key>
+				<string>manual: Synchron Brass: 'Marcato intensity: Dim.Ctrl/A – VelXF sus and VelXF Preset: keystroke velocity; Velocity Preset: MIDI CC3'</string>
+				<key>control</key>
+				<string>midicc=3 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>4</integer>
+				<key>name</key>
+				<string>Cluster XF (low brass clusters, Dim.Ctrl/B)</string>
+				<key>desc</key>
+				<string>manual: Synchron Brass, Reg. XF Clusters: 'Cluster XF: Dim.Ctrl/B (CC4)'</string>
+				<key>control</key>
+				<string>midicc=4 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Articulation keyswitches</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>1</integer>
+				<key>name</key>
+				<string>Flow: Dynamics fader (mod wheel or keystroke velocity per articulation)</string>
+				<key>desc</key>
+				<string>manual: Synchron Brass product/manual page, Flow Presets: 'The Dynamics fader under the instrument is set to the modwheel (MIDI CC1) or keystroke velocity by default ... You could also set it to a breath controller (MIDI CC2)'</string>
+				<key>control</key>
+				<string>midicc=1 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>27</integer>
+				<key>name</key>
+				<string>Flow: Humanization</string>
+				<key>desc</key>
+				<string>manual: Synchron Brass product/manual page, Flow Presets: 'Humanization (MIDI CC27) lets you determine the percentage of not being exactly on time'</string>
+				<key>control</key>
+				<string>midicc=27 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>8</integer>
+				<key>name</key>
+				<string>Flow: Timbre</string>
+				<key>desc</key>
+				<string>manual: Synchron Brass product/manual page, Flow Presets: 'Timbre (MIDI CC8) affects the tone of the instrument, making it sound brighter or darker.'</string>
+				<key>control</key>
+				<string>midicc=8 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>101</integer>
+				<key>name</key>
+				<string>Flow: Switch-Type (short notes: keyswitch or modwheel)</string>
+				<key>desc</key>
+				<string>manual: Synchron Brass product/manual page, Flow Presets: 'Short notes allow you to choose Switch-Type (MIDI CC101)'</string>
+				<key>control</key>
+				<string>midicc=101 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>3</integer>
+				<key>name</key>
+				<string>Flow: Legato on/off</string>
+				<key>desc</key>
+				<string>manual: Synchron Brass product/manual page, Flow Presets: 'The Legato option of long notes and trills can be switched on and off with MIDI CC3.'</string>
+				<key>control</key>
+				<string>midicc=3 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>20</integer>
+				<key>name</key>
+				<string>Flow: Vibrato (soft-switch)</string>
+				<key>desc</key>
+				<string>manual: Synchron Brass product/manual page, Flow Presets: 'Some instruments feature a Vibrato fader knob assigned to MIDI CC20'</string>
+				<key>control</key>
+				<string>midicc=20 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>4</integer>
+				<key>name</key>
+				<string>Flow: Release option</string>
+				<key>desc</key>
+				<string>manual: Synchron Brass product/manual page, Flow Presets: 'Release offers different release options ... with the help of MIDI CC4.'</string>
+				<key>control</key>
+				<string>midicc=4 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>61</integer>
+				<key>name</key>
+				<string>Flow: Mic Balance (intimate vs ambient)</string>
+				<key>desc</key>
+				<string>manual: Synchron Brass product/manual page, Flow Presets: 'Mic Balance (MIDI CC61) adjusts the relation between intimate and ambient microphoning.'</string>
+				<key>control</key>
+				<string>midicc=61 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>5</integer>
+				<key>name</key>
+				<string>Flow: FX/Reverb</string>
+				<key>desc</key>
+				<string>manual: Synchron Brass product/manual page, Flow Presets: 'FX/Reverb (MIDI CC5) sets the amount of reverb'</string>
+				<key>control</key>
+				<string>midicc=5 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>63</integer>
+				<key>name</key>
+				<string>Flow: Output Volume</string>
+				<key>desc</key>
+				<string>manual: Synchron Brass product/manual page, Flow Presets: 'Output Volume (MIDI CC63) takes care of how much of what you do comes out of the Synchron Player.'</string>
+				<key>control</key>
+				<string>midicc=63 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Mic: Close</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Mic: Mid Layer</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Mic: Main/Room (Decca Tree)</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Vienna Symphonic Library default toggle</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

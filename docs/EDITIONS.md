@@ -16,6 +16,8 @@ Written 2026-10-21 (R129). Packages **0.3.0** are the first to come in two editi
 
 ¹ Does not work on macOS 26 Tahoe.
 
+**Companion apps.** **OpenAudio Riddle** (the Ozonic keyboard editor, 0.7.1) has no edition split: one app, built on the 10.13 machine with its Swift runtime bundled, runs on macOS 10.13 to 15 (Intel), and needs no kernel extension. **OpenAudio Glue** keeps its two images (`-classic` / `-modern`); Glue 1.0.2 (0.7.1) only changes the app icon and the installer checks, and works with driver 0.5.1 (the Glue tap, `OAGlueTapVersion` 1, is still there). The **Ozonic** module of driver 0.5.0 is in both editions and has not been run on either (no unit yet).
+
 The audio driver, the helper and the panel are **the same source code** in both editions. What differs is how the driver is compiled, how macOS loads it, and what has been tried on each.
 
 ## What is different in the Modern edition

@@ -45,6 +45,15 @@ final class PanBar: NSView {
     }
     override func mouseDragged(with e: NSEvent) { if isEnabled { set(e) } }
     override func mouseUp(with e: NSEvent) { if isEnabled { onCommit?() } }
+    private var scroll = ScrollSteps()
+    override func scrollWheel(with e: NSEvent) {
+        guard isEnabled else { return }
+        let s = scroll.take(e), n = s.right + s.up                         // right or up = towards the right
+        let v = max(-255, min(255, value + n * 5))
+        let changed = v != value
+        if changed { value = v; onChange?(v) }
+        if scroll.commit(e, changed: changed) { onCommit?() }
+    }
 }
 
 /// One source strip: name, jack, IN, fader with its meter(s), value, pan (inputs), mute.
@@ -259,6 +268,7 @@ final class AdvancedMonitorView: FlippedView, AdvancedView {
         ctx = c; self.store = store
         super.init(frame: .zero)
         scroll.drawsBackground = false
+        scroll.verticalScrollElasticity = .none; scroll.horizontalScrollElasticity = .none   // no rubber band: the wheel is for the controls
         scroll.hasHorizontalScroller = false            // no scroll bar (user, 2026-10-27): the strips fit the width (placeStrips)
         scroll.hasVerticalScroller = false
         scroll.documentView = strips

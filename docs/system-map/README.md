@@ -31,6 +31,7 @@ Provenance is non-negotiable. Every value, register write, DCL shape, buffer siz
 | `A4-helper/` | `_extracted/helper/` — LaunchDaemon + status app, firmware upload protocol, bootloader detection | done 2026-10-09 (H1–H10 landed; see `A4-helper/README.md`) |
 | `A5-firmware.md` | `_extracted/firmware/fw1814.bcd` — BCD section layout, upload chunking, verification | done 2026-10-09 (full header + both CRCs verified; BridgeCo attribute namespace enumerated) |
 | `A6-prefpane.md` | `_extracted/prefpane/` — clock source UI, device selection, panel-launch IPC | done 2026-10-09 (trampoline-only; launches panel via `[NSWorkspace launchAppWithBundleIdentifier:]`; no IPC/IOKit/FireWire) |
+| `A7-enigma/` | Enigma 1.2.2 (M-Audio keyboard librarian, `_vendor/Enigma-1.2.2`, private) — device discovery, identity handshake, SysEx envelope, definition plists; the spec for the modern Enigma (Ozonic) | **opened 2026-12-14** (E1 protocol decoded, R147; download sequence and simulated-keyboard check open) |
 
 **Part A complete 2026-10-09.** All 6 components decoded; corrections to A4-H4/H9/H10 propagated. Next: Part B — the only hardware-input step (B5 live DTrace against the SL Mac Pro at 192.168.100.17) is the gate for Part C sync/comm paths.
 

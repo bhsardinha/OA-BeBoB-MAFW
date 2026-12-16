@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>riddle</key>
+	<dict>
+		<key>vendor</key>
+		<string>EastWest</string>
+		<key>category</key>
+		<string>Orchestral</string>
+		<key>provenance</key>
+		<string>learn</string>
+		<key>sources</key>
+		<array>
+			<string>Hollywood Orchestra Opus: defaults vary per patch (not confirmed): learn</string>
+		</array>
+		<key>layout</key>
+		<dict>
+			<key>faders</key>
+			<array>
+				<string>dynamics</string>
+				<string>expression</string>
+				<string>vibrato</string>
+				<string>glide</string>
+			</array>
+		</dict>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>role</key>
+				<string>dynamics</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>expression</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>vibrato</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>glide</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

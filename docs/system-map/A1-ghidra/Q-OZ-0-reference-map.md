@@ -1,0 +1,58 @@
+# Q-OZ-0 — Ozonic reference map, desk pass 1 (2026-12-14)
+
+> **Update (2026-12-14, R149) — §6 desk items closed from the v1.11.2 kext (the only spec):**
+> 1. **Channel maps:** `SetIOFormat` (asm `0x43dc-0x4423`) loads `[+0x320]` / `[+0x328]` / `[+0x330]` from the channel table's `+0x18` / `+0x20` / `+0x28`. Input: `ConvertInputSampleData @0x4624` with a map calls `ConvertSampleFramesFromInput @0x27bb6` → wire slot k → host `map[k]` (MIDI quadlet skipped). Output: `FWEngine2::ClipPCMOutput @0x11d72` → `RemapSampleFramesForOutput @0x27aa6` → host k → wire `map[k]` (24-bit clip, AM824 label 0x40), copy list `+0x28` = 0 (none). With `{0,2,1,3}` the wire order is **1, 3, 2, 4 in both directions**. Decompiles: `ghidra-exports/decomp/oz-channel-map-2026-12-14.txt`. The clone base already has both (`FWSamples.h:69-75`, `FWBaseEngine.cpp:269-275`, `FWEngine2.cpp:51`).
+> 2. **Function blocks:** the "types" are the base level kinds (Q-AP0-avc-mixer §2): **kind 3 `SetSWReturnLevel`** → feature FB 1 (ch 1-2) / FB 2 (ch 3-4); **kind 6 `SetInputChannelFeature`** (level sel 2, balance/pan sel 3) → feature FB 3 (in 1-2) / FB 4 (in 3-4); every other kind refused (no outputs, phones, aux). Frame `00 08 B8 81 <fb> 10 02 <ch 1/2> <sel> 02 <v hi> <v lo>`.
+> 3. **Route table:** entry = `{srcKind u32, srcPair u32, dstMixer u32, fb u8 @0xc, plug u8 @0xd}` (`FetchRoutingEntry` copies bytes 0xc/0xd; same layout as the Audiophile's `0x2f7a0`). Ozonic: processing FB = destination mixer (1 = out 1/2, 2 = out 3/4); plug 0 = SW return 1/2, 1 = SW return 3/4, 2 = input 1/2, 3 = input 3/4 → `AVCMixerConnectPair(on, fb, plug, 1, 1)`; `nDst` = 2.
+> 4. **Factory reset** = generic `FWSettingsLevels::ResetToFactorySettings` (all 0 dB, unmuted, unsoloed, **linked** — R104; pans −255/+255; `MAInputRoutingV2` 0; `MASWReturnRoutingV2[p] = 1<<p`; direct monitoring 1) then the Ozonic override: input channels 1-2 `link` (`+0x18`) = 0, `MAInputPan2[0..1]` = 0, `MAInputRoutingV2 = [1,1]` (key strings `0x2f292` / `0x2f010` / `0x2f27e`). **Equals the manual's defaults table (p.14) item for item.**
+> 5. **MIDI:** port n = AM824 MIDI data block n (clone `FWDCLProgram.cpp` `ProcessCompoundMIDIInputForPacket` / `ScheduleMidiPacket`, as the reference): "Keyboard" = block 0, "External" = block 1; the clone already handles several ports.
+> 6. **Meters:** `ReadHSCIData` → `UpdatePeakMeters` writes packet quadlets 0-11 (16-bit, byte-swapped) to slots 0-11; no host SW-return copy (unlike the 410) → slots 0-3 inputs, 4-7 SW returns as received by the device (`GetFirstSWReturnPeakMeterIndex` 4; snd-bebob labels only as decoding aid), 8-11 outputs.
+> 7. **Hidden keys (DEC-13):** `MADirectMonitoringActive` — any write sets 1, unmutes every input and resends their levels (clone `FWSettings.cpp:186`, mirrors the reference); also backs the CoreAudio 'pass' (Thru) master mute. `MAEnableAggregateEngine` is "unsupported" in the reference (Q-MAMAP row 37) — not a feature. No other hidden key.
+> Still open: flash vs bootloader start (hardware only).
+
+Bundle `_extracted/` v1.11.2 kext (x86_64 slice `_extracted/kext/M-AudioFireWireBeBoB.x86_64-slice`; `__TEXT` vmaddr 0 = file offset 0, `__DATA` vmaddr 0x30000 = file offset 0x30000, so every address below is also a file offset). Sources: decompiles `ghidra-exports/decomp/FWOzonicDevice__*.c` (24 files, Ghidra 12.1.4 headless, `scripts/decomp_by_name.sh 'com_m_audio_FWOzonicDevice::' oz0`, 2026-12-14; plus the two exported 2026-10-15), raw assembly `otool-exports/mafw.asm`, tables read from the slice with a `lea`-displacement decoder (session scratch, method: `target = insn + 7 + disp32`). **No hardware**: no Ozonic exists on any rig; nothing here is live. Panel side: `A2-panel/PNOZ-control-key-map.md`. Manual: `docs/ozonic-manual-reference.md`. Enigma (keyboard side): `A7-enigma/`.
+
+## 1. Identity and attach
+* Class `com_m_audio_FWOzonicDevice : FWRev2AudioDevice` (ctor `0x17160` calls `FWRev2AudioDevice::FWRev2AudioDevice(…, &gMetaClass)`; vtable `0x3e0b0`). 35 entries in `functions.tsv` (24 methods once ctors/dtors/metaclass are removed) — the smallest model class.
+* Plist personality `com_m_audio_FWOzonicDevice`: provider `com_m_audio_FWMetaNub`, `FireWire Product Name "Ozonic"`, no `Model_ID` (Q-AP0 §1.3). `kDeviceSpecs` row 5: `Ozonic` / `Ozonic Bootloader` (Q-AP0 §1).
+* Model ID `0x0000000a` — **not from `_extracted/`** (the kext matches by product name): snd-bebob `bebob.c:453-454`, FFADO `bebob_avdevice.cpp:184` and `configuration:283`, ctl-services `model.rs:87`; the bundled `Ozonic.bcd` header ID is `0x0000000a`, date 2005-09-05 09:10:22 (`_vendor/firmware-1.11.2/README.md`), the same image ctl-services' unit ran (`normal.rs` doc comment: bootloader 2004-09-15, software 2005-09-05, revision 0.0.20, hardware model ID 0x000001).
+* Names: `GetDescriptionString` "Ozonic"; `GetShortDescriptionString` = vt slot `0xa50` (the base, i.e. the description); `GetIconName` "Ozonic-top-1t.tif".
+* Members (ctor): `FWSettingsLevels` at `+0x2d0`; `ConcreteChannelGroup<4>` at `+0xd30` (inputs) and `+0xdf8` (SW returns) — roles from §4.
+* `initHardware` (`0x16a5c`): base `initHardware` (vt `0x960`), then `BaseChannelGroup::SendLevelsToDevice(+0xdf8)` (the SW-return group) on success.
+
+## 2. Engine, channels, rates
+* `SetupAudioEngine` (`0x16f7e`, decomp + asm `0x16f91-0x1700f`): `SetMIDIInputPorts(engine, dev, 2, kPortNames)`, `SetMIDIOutputPorts(engine, dev, 2, kPortNames)`; `[+0x2e4]` in 4, `[+0x2e0]` out 4, `[+0x2e8]` MIDI 1, `[+0x2f0]` inStream 4, `[+0x2ec]` outStream 4; `[+0x320]` = `[+0x328]` = `kInputChannelMap`. **No** sample procs set here (no `[+0x300/0x308/0x310]` writes, unlike the 410) → the base defaults apply; **to confirm** which converter the base picks for 4 + MIDI (Q-MD2) before writing the model.
+* `kPortNames @0x4afe0` = { `"Keyboard"`, `"External"` } (pointers read from the slice). Input and output port lists are the same array.
+* `GetDeviceChannelsForSampleRate` (`0x16ace`, asm `0x16ad2`): always `sDeviceChannels @0x4af00` (no 192 kHz table):
+  * `u32[0..5]` = in 4 / inStream 4 / out 4 / outStream 4 / MIDI 1 / 0; `+0x18` = `+0x20` = `0x2fa90` (`kInputChannelMap`); `+0x28` = 0; `+0x30` = `+0x38` = `0x2faa0` (rates).
+  * groups `{1,1,2,0}` (input pairs 1-2, analog), `{0,1,2,0}` (output pairs 1-2, analog), `{0,0,0,3}` (end).
+* `kInputChannelMap @0x2fa90` = `{0, 2, 1, 3}` (u32). **Open:** how `[+0x320]` / `[+0x328]` and the `+0x18/+0x20` fields are consumed (the 410 used `+0x18/+0x20` as clip-offset pointers only at 192 kHz, Q-410-0 §2). Hypothesis: input wire order L1 L2 R1 R2 → host 1 2 3 4; to decode in `FWBaseEngine` input conversion.
+* Rates `kSupportedInputRatesArray @0x2faa0` (u64, zero-terminated): **44100, 48000, 88200, 96000**; in = out (`GetSupportedInputSampleRates` and `…Output…` return the same array). Agrees with ctl-services `OzonicClkProtocol::FREQ_LIST`.
+* `GetRoundTripLatencyForFDF` (`0x16af8`): FDF 2 → 0xd0, 3 → 0x156, 4 → 0x172, else 0xc2.
+* AC-3: `SupportsAC3` = 0.
+
+## 3. Status packet, meters, clock
+* `GetControlPacketSize` = 0x30 (48 bytes) — snd-bebob `METER_SIZE_OZONIC 48` ("no clock info"; labels analog in ×2, stream in ×2, analog out ×2 = 12 quadlets).
+* `GetFirstSWReturnPeakMeterIndex` = 4.
+* `ReadHSCIData` (`0x16efa`): `UpdatePeakMeters(packet, vt[0xba0]() >> 2)` = 12 peaks; **no** status quadlet, no encoder, no sync bits (the 410 decodes all three).
+* `SetBlankSlateClockSource` = 0; there is no clock-source override in the class → internal clock only (FFADO `normal_avdevice.cpp:113`: "internal only"; ctl-services `OzonicClkProtocol` signal destination music subunit plug 5).
+* `SetHeadphoneSource` = `kIOReturnUnsupported` (`0xe00002bc`): phones source is a hardware knob (manual p.3-5).
+
+## 4. Mixer and settings
+* `InitializeUserSettableProperties` (`0x16c12`, **raw asm** `0x16c1e-0x16c5a`): base `InitializeUserSettableProperties` (`FWRev2AudioDevice` vt `0xb38`), then `FWSettingsLevels::Init` through the `FWSettingsLevels` vtable slot `0x38` with `rdi = this+0x2d0`, `rsi = this`, **`rdx = this+0xdf8` (swReturn)**, `rcx = 0` (output), **`r8 = this+0xd30` (input)**, `r9 = 0` (headphone), stack `0` (auxOut). The decompiler shows this call as `PTR_Init_00048e88(...)` — a misleading label; the asm wins (memory `ghidra-headless-recipe`).
+  * Keys this publishes (clone `base/FWSettings.cpp:45-95`, which mirrors `FWSettingsLevels::Init`): `MASWReturnLevels`, `MASWReturnMute`, `MASWReturnSolo`, `MASWReturnLink`, `MASWReturnRoutingV2` (2 pairs); `MAInputLevels`, `MAInputMute`, `MAInputSolo`, `MAInputLink`, `MAInputPan2` (4), `MADirectMonitoringActive` (= 1), `MAInputRoutingV2` (2 pairs). No output / headphone / aux group → **no** `MAOutput*`, `MAHeadphone*`, `MAGlobalMute`, `MAGlobalDim`. No `FWSettingsAuxSend`, `FWSettingsRotaryControl`, `FWSettingsABSwitch` members.
+* `MapChannelAndFunctionBlock` (`0x16b28`): only types 3 and 6 accepted (others `kIOReturnBadArgument` `0xe00002c2`). Type 3: channel 1-2 → FB 1, channel 3-4 → FB 2 (channel − 2). Type 6: channel 1-2 → FB 3, 3-4 → FB 4 (channel − 2). **To decode** what the official kext sends: map "type 3 / 6" onto the base's level enum (Q-AP0-avc-mixer) and read the AV/C function-block command it builds from this mapping. The v1.11.2 kext is the spec; ctl-services' Ozonic function-block numbers (`OzonicPhysInputProtocol` FB 0x03, `OzonicStreamInputProtocol` FB 0x01, `OzonicMixerProtocol`) are only a decoding aid and do not need to agree.
+* `MapRoutingParameters` (`0x16f28`): accepts source and destination 1..2, `FetchRoutingEntry(…, 8, kRouteTable @0x2fad0)`, then forces both to 1. `kRouteTable` (8 × 16 bytes, u32 fields): `{1,1,1,1}` `{1,1,2,2}` `{1,2,1,257}` `{1,2,2,258}` `{0,1,1,513}` `{0,1,2,514}` `{0,2,1,769}` `{0,2,2,770}` — field meaning (input/return flag, source pair, destination pair, FB code `0xSSDD`) by analogy with the Audiophile's table; **to confirm** from `FetchRoutingEntry`.
+* `ResendCurrentMixerSettings` (`0x16bdc`): base, then `SendLevelsToDevice` for the groups at `+0xba0` and `+0xc00` when their dirty bytes (`+0xbb2`, `+0xc12`) are set, then routing re-sends through the setters at `+0x318`, `+0xc98`, `+0xcf8` (four values from the array at `+0x2e0`, then `count/2` from `+0xc60` and `+0xcc0`). Offsets are inside `FWSettingsLevels` (`+0x2d0` + n); mapping to keys **to do** with the clone's field layout.
+* `ResetToFactorySettings` (`0x16e3a`): base; `FWSettingsLevels::ResetToFactorySettings`; two entries of the inputs group get field `+0x18` = 0; array `+0x2e0` [0] = [1] = 0; array `+0xc60` [0] = [1] = 1. **To map** onto keys and compare with the manual's defaults table (p.14).
+
+## 5. What the Ozonic does not have (vs FW410/Audiophile)
+No `CustomMixerWriteQuads`, no HSCI status decode, no level controller (`TRotaryControl`), no A/B switch, no aux send, no S/PDIF/ADAT, no 176.4/192 kHz table, no AC-3, no clock source change, no headphone source. Everything it uses is already in the clone base (Rev2 AV/C device, `FWSettingsLevels` with AV/C function-block setters from the Audiophile, `FWEngine2`, user client, meter page, MIDI transport).
+
+## 6. Open items (desk)
+1. Input conversion for 4 + MIDI and the use of `kInputChannelMap` (§2).
+2. `MapChannelAndFunctionBlock` types 3/6 → the AV/C commands the official kext sends (§4).
+3. `kRouteTable` field meaning (§4).
+4. Factory reset → keys (§4) vs manual defaults.
+5. MIDI port ↔ AM824 MIDI sub-slot (which of the 8 MPX slots carries "Keyboard"): base behaviour, as for the 410's single port — check `FWBaseEngine` MIDI scheduling (Q-MH).
+6. Flash vs bootloader start: hardware only.

@@ -39,7 +39,7 @@ final class FW1814Profile: DeviceProfile {
         let p = peaks
         // 176.4 / 192 kHz: the DSP mixer is dead (user, hardware, 2026-10-17): no inputs, returns, aux sends, routing or input meters to show.
         if l.rateClass == .quad {
-            return MixerPlan(pageNote: "At 176.4 and 192 kHz the interface's internal mixer is off: audio goes straight through Core Audio, so there are no inputs, software returns, aux sends or routing here, and no input metering. Output levels and the phones are on the Output tab.",
+            return MixerPlan(pageNote: "Mixer off at 176.4 and 192 kHz.",
                              returns: [], returnBus: nil, inputs: [], inputsNote: nil, bus: [])
         }
         var bus: BusPlan?

@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>library</key>
+	<dict>
+		<key>name</key>
+		<string>Mellotron V</string>
+		<key>short name</key>
+		<string>Mellotron V</string>
+		<key>description</key>
+		<string>Arturia Mellotron (standalone plug-in (VST/AU/AAX) and Analog Lab)</string>
+		<key>unique id</key>
+		<integer>21069</integer>
+		<key>priority</key>
+		<integer>450</integer>
+		<key>editors</key>
+		<array>
+			<dict>
+				<key>name</key>
+				<string>Arturia default toggle</string>
+				<key>values</key>
+				<array>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 1</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>msb:0-7</string>
+					</dict>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 2</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>lsb:0-7</string>
+					</dict>
+				</array>
+			</dict>
+		</array>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>MIDICC</key>
+				<integer>1</integer>
+				<key>name</key>
+				<string>Track Selector (tape track A / A-B mix / B / B-C mix / C)</string>
+				<key>desc</key>
+				<string>manual: §3.2.5: 'the Track Selector control comes already assigned to the MIDI Controller #1. This last one is usually sent by the Modulation Wheel'; §6.1.2: 'By default, the Modulation Wheel is assigned to control this parameter' ('All' po</string>
+				<key>control</key>
+				<string>midicc=1 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Volume</string>
+				<key>desc</key>
+				<string>hint: CC 0, unverified (https://r2.gear4music.com/media/94/942290/download_942290.pdf)</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>144</integer>
+				<key>name</key>
+				<string>Pitch Wheel</string>
+				<key>desc</key>
+				<string>manual: §4.3.7: 'Pitch Bend, Mod Wheel and Aftertouch are reserved MIDI controllers'; §6.1.5: 'the Pitch Wheel can dynamically pitch the sound up or down any interval from one semitone up to one octave'</string>
+				<key>control</key>
+				<string>midicc=144</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>131</integer>
+				<key>name</key>
+				<string>AT &gt; Flutter</string>
+				<key>desc</key>
+				<string>manual: §6.2.7: 'the AT &gt; Flutter parameter offers a way to control it directly from the keys' (amount 0.00 by default)</string>
+				<key>control</key>
+				<string>midicc=131</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Tone</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Pitch (tape speed, +/-2 semitones)</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Flutter</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Tape Saturation</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Mechanics</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Noise Floor</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Vel &gt; Volume</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Attack (macro envelope)</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Decay (macro envelope)</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Sustain (macro envelope)</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Release (macro envelope)</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Room Simulator Dry/Wet</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

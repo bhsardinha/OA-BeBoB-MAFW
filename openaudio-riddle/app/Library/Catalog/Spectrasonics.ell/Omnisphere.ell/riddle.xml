@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>riddle</key>
+	<dict>
+		<key>vendor</key>
+		<string>Spectrasonics</string>
+		<key>category</key>
+		<string>Synth</string>
+		<key>provenance</key>
+		<string>manual</string>
+		<key>catalog id</key>
+		<integer>2346</integer>
+		<key>host</key>
+		<string>standalone plug-in</string>
+		<key>kind</key>
+		<string>mixed</string>
+		<key>notes</key>
+		<string>The fixed CCs are the standard modulation-matrix sources: what they do depends on each patch's modulation routing (most factory patches route Wheel CC1; Expression CC11 and Sustain CC64 are used widely). Sources can be remapped globally on the System page MODULATION column ('User CC' is the free source). Everything else (Master Filter, Orb, envelopes, FX) uses right-click &gt; MIDI CC Learn; the MIDI Learn system takes CC, notes and program change but not pitch bend or aftertouch. Assignments are stored with the MULTI / host project and can be saved as MIDI Learn Templates; no factory default template is documented. Omnisphere 2.6+/3 add Hardware Synth Integration (profiles for specific hardware synths/controllers, per the Omnisphere3HW manual pages) and MPE sources when MPE is on. Quotes are from the Omnisphere 2.5 manual; Omnisphere 3 keeps the same source list per its manual structure (not re-read).</string>
+		<key>sources</key>
+		<array>
+			<string>https://support.spectrasonics.net/manual/Omnisphere2/25/en/topic/layer-page-modulation-page04 — Omnisphere 2.5 manual, modulation sources: Wheel CC#1, Breath CC#2, Foot CC#4, Expression CC#11, Sustain CC#64, Sostenuto CC#66, Soft Pedal CC#67, Legato CC#68, User CC, Aftertouch (channel or poly), Pitch Bender, Velocity</string>
+			<string>https://support.spectrasonics.net/manual/Omnisphere2/concepts/automation/page02.html — MIDI Learn: 'MIDI Control Change, Note, and Program Change messages are supported'; 'Pitch Bend and Aftertouch messages are not currently supported in the MIDI Learn system'; stored with the MULTI / host project; MIDI Learn Templates</string>
+			<string>https://support.spectrasonics.net/manual/Omnisphere/system/modulation/page01.html — System page MODULATION column: remap the standard sources (Wheel, Expression, Soft Pedal...) to other CCs; use 'User CC' for non-standard controllers</string>
+			<string>https://support.spectrasonics.net/manual/Omnisphere/main/orb/index.html — the Orb (Angle/Radius, Depth, Inertia; host-automatable)</string>
+			<string>https://support.spectrasonics.net/manual/Omnisphere/main/controls/index.html — Main page: Master Filter (HPF/LPF cutoff and resonance), pitch bend, scale</string>
+		</array>
+		<key>layout</key>
+		<dict>
+			<key>knobs</key>
+			<array>
+				<string>cutoff</string>
+				<string>resonance</string>
+				<string>macro1</string>
+				<string>macro2</string>
+				<string>modulation</string>
+				<string>lfo-rate</string>
+				<string>attack</string>
+				<string>release</string>
+			</array>
+			<key>faders</key>
+			<array>
+				<string>expression</string>
+				<string>volume</string>
+			</array>
+			<key>buttons</key>
+			<array>
+				<string>sustain-pedal</string>
+			</array>
+		</dict>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>role</key>
+				<string>mod-wheel-target</string>
+				<key>group</key>
+				<string>Modulation sources</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://support.spectrasonics.net/manual/Omnisphere2/25/en/topic/layer-page-modulation-page04</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>expression</string>
+				<key>group</key>
+				<string>Modulation sources</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://support.spectrasonics.net/manual/Omnisphere2/25/en/topic/layer-page-modulation-page04</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>expression</string>
+				<key>group</key>
+				<string>Modulation sources</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://support.spectrasonics.net/manual/Omnisphere2/25/en/topic/layer-page-modulation-page04</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>expression</string>
+				<key>group</key>
+				<string>Modulation sources</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://support.spectrasonics.net/manual/Omnisphere2/25/en/topic/layer-page-modulation-page04</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>sustain-pedal</string>
+				<key>group</key>
+				<string>Modulation sources</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://support.spectrasonics.net/manual/Omnisphere2/25/en/topic/layer-page-modulation-page04</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>sustain-pedal</string>
+				<key>group</key>
+				<string>Modulation sources</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://support.spectrasonics.net/manual/Omnisphere2/25/en/topic/layer-page-modulation-page04</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>soft-pedal</string>
+				<key>group</key>
+				<string>Modulation sources</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://support.spectrasonics.net/manual/Omnisphere2/25/en/topic/layer-page-modulation-page04</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>legato</string>
+				<key>group</key>
+				<string>Modulation sources</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://support.spectrasonics.net/manual/Omnisphere2/25/en/topic/layer-page-modulation-page04</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>pitch-bend</string>
+				<key>group</key>
+				<string>Modulation sources</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://support.spectrasonics.net/manual/Omnisphere2/25/en/topic/layer-page-modulation-page04</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>aftertouch</string>
+				<key>group</key>
+				<string>Modulation sources</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://support.spectrasonics.net/manual/Omnisphere2/25/en/topic/layer-page-modulation-page04</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>cutoff</string>
+				<key>group</key>
+				<string>Main page</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>resonance</string>
+				<key>group</key>
+				<string>Main page</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro1</string>
+				<key>group</key>
+				<string>Orb</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro2</string>
+				<key>group</key>
+				<string>Orb</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>modulation</string>
+				<key>group</key>
+				<string>Orb</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>attack</string>
+				<key>group</key>
+				<string>Envelopes</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>release</string>
+				<key>group</key>
+				<string>Envelopes</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>lfo-rate</string>
+				<key>group</key>
+				<string>LFO</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>volume</string>
+				<key>group</key>
+				<string>Mixer</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

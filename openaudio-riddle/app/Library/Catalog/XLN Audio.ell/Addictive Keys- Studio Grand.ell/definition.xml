@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>library</key>
+	<dict>
+		<key>name</key>
+		<string>Addictive Keys: Studio Grand</string>
+		<key>short name</key>
+		<string>Addictive Keys: Studio G</string>
+		<key>description</key>
+		<string>XLN Audio Piano (standalone plug-in (VST/AU/AAX) — the Addictive Keys engine)</string>
+		<key>unique id</key>
+		<integer>21014</integer>
+		<key>priority</key>
+		<integer>450</integer>
+		<key>editors</key>
+		<array>
+			<dict>
+				<key>name</key>
+				<string>XLN Audio default toggle</string>
+				<key>values</key>
+				<array>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 1</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>msb:0-7</string>
+					</dict>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 2</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>lsb:0-7</string>
+					</dict>
+				</array>
+			</dict>
+		</array>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Sustain pedal</string>
+				<key>desc</key>
+				<string>hint: CC 64, unverified (https://support.xlnaudio.com/hc/en-us/articles/16593707709085-Interface-overview-Edit-page-Instrument-settings)</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>XLN Audio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Soft pedal (Una Corda) / Softness</string>
+				<key>desc</key>
+				<string>hint: CC 67, unverified (https://assets.xlnaudio.com/documents/addictive-keys-manual.pdf)</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>XLN Audio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>X-Mod source (mod wheel / aftertouch / CC)</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>XLN Audio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Pedal Noise</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>XLN Audio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Sustain Body</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>XLN Audio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Sustain Noise</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>XLN Audio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Vibrato Depth</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>XLN Audio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Filter Cutoff</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>XLN Audio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Filter Resonance</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>XLN Audio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Volume Envelope Release</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>XLN Audio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Vel &gt; Vol</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>XLN Audio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Instrument Ch 1 volume</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>XLN Audio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>FX Send 1</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>XLN Audio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>FX Send 2</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>XLN Audio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Master volume</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>XLN Audio default toggle</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

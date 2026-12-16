@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>library</key>
+	<dict>
+		<key>name</key>
+		<string>Hollywood Choirs</string>
+		<key>short name</key>
+		<string>Hollywood Choirs</string>
+		<key>description</key>
+		<string>EastWest Choir (Play / Opus (EastWest))</string>
+		<key>unique id</key>
+		<integer>21086</integer>
+		<key>priority</key>
+		<integer>450</integer>
+		<key>editors</key>
+		<array>
+			<dict>
+				<key>name</key>
+				<string>EastWest default toggle</string>
+				<key>values</key>
+				<array>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 1</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>msb:0-7</string>
+					</dict>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 2</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>lsb:0-7</string>
+					</dict>
+				</array>
+			</dict>
+		</array>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>MIDICC</key>
+				<integer>1</integer>
+				<key>name</key>
+				<string>Mod Wheel (dynamics crossfade)</string>
+				<key>desc</key>
+				<string>manual: Hollywood Choirs User Manual 1.0.8 (Play Edition): 'The Mod Wheel (CC1) is used to cross-fade between multiple sample layers of varying dynamic levels' (vowels 3 layers, consonants 2)</string>
+				<key>control</key>
+				<string>midicc=1 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>11</integer>
+				<key>name</key>
+				<string>Expression</string>
+				<key>desc</key>
+				<string>manual: Hollywood Choirs User Manual 1.0.8 (Play Edition): 'Expression (CC11) is used to change an instrument's loudness within an individual line of music, or phrase.'</string>
+				<key>control</key>
+				<string>midicc=11 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>7</integer>
+				<key>name</key>
+				<string>Volume</string>
+				<key>desc</key>
+				<string>manual: Hollywood Choirs User Manual 1.0.8 (Play Edition): 'Volume (CC7) is used to set the overall instrument volume.'</string>
+				<key>control</key>
+				<string>midicc=7 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Velocity (loudness on staccato/marcato; legato speed on legato patches)</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>5</integer>
+				<key>name</key>
+				<string>Portamento / Legato script amount</string>
+				<key>desc</key>
+				<string>manual: Hollywood Choirs User Manual 1.0.8 (Play Edition): 'You can make the portamento effect more pronounced by sending higher values ... on MIDI Continuous Controller 5 (CC5)'; legato script likewise CC5</string>
+				<key>control</key>
+				<string>midicc=5 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>22</integer>
+				<key>name</key>
+				<string>True Legato ("Other" script) poly 0-63 / mono 64-127</string>
+				<key>desc</key>
+				<string>manual: Hollywood Choirs User Manual 1.0.8 (Play Edition): 'The forced monophonic behavior in the Other script can be turned on and off by sending a values on MIDI CC22.'</string>
+				<key>control</key>
+				<string>midicc=22 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Round Robin Reset (note or CC chosen in Settings &gt; Other)</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Keyswitches (blue keys)</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>WordBuilder Multi: instruments on MIDI channels 1-14 (play on the multi; keys advance syllables)</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Mic: Main</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Mic: Close</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Mic: Stage</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Mic: Mid</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Mic: Surround</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Instrument Pan</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Reverb</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

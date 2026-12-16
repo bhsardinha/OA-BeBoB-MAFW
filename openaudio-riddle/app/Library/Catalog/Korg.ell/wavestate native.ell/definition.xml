@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>library</key>
+	<dict>
+		<key>name</key>
+		<string>wavestate native</string>
+		<key>short name</key>
+		<string>wavestate native</string>
+		<key>description</key>
+		<string>Korg Synth (standalone plug-in)</string>
+		<key>unique id</key>
+		<integer>21058</integer>
+		<key>priority</key>
+		<integer>450</integer>
+		<key>editors</key>
+		<array>
+			<dict>
+				<key>name</key>
+				<string>Korg default toggle</string>
+				<key>values</key>
+				<array>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 1</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>msb:0-7</string>
+					</dict>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 2</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>lsb:0-7</string>
+					</dict>
+				</array>
+			</dict>
+		</array>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>MIDICC</key>
+				<integer>16</integer>
+				<key>name</key>
+				<string>Vector Joystick X (VectrJSX)</string>
+				<key>desc</key>
+				<string>manual: Mod Sources: 'VectrJSX CC 16 and VectrJSY CC 17 These are the X- and Y-axis, respectively, of the Vector Joystick (bipolar MIDI CCs #16 and 17).'</string>
+				<key>control</key>
+				<string>midicc=16 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>17</integer>
+				<key>name</key>
+				<string>Vector Joystick Y (VectrJSY)</string>
+				<key>desc</key>
+				<string>manual: Same: 'VectrJSY CC 17' = Y axis of the Vector Joystick (bipolar).</string>
+				<key>control</key>
+				<string>midicc=17 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>1</integer>
+				<key>name</key>
+				<string>Mod Wheel</string>
+				<key>desc</key>
+				<string>manual: Mod Sources: 'Mod Wheel CC 1 This is the standard Mod Wheel (unipolar MIDI CC#1).'</string>
+				<key>control</key>
+				<string>midicc=1 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>146</integer>
+				<key>name</key>
+				<string>Damper</string>
+				<key>desc</key>
+				<string>manual: 'Damper CC 64 This is the damper or sustain pedal (unipolar MIDI CC#64).' Layer 'Rx Damper On: This is the default. The Layer will respond to MIDI CC#64.'</string>
+				<key>control</key>
+				<string>midicc=146 program=64</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>144</integer>
+				<key>name</key>
+				<string>Pitch Bend</string>
+				<key>desc</key>
+				<string>manual: 'Pitch Bend This is the Pitch Bend wheel (MIDI Pitch Bend).' Range set per Program (Pitch Bend Range Up/Down).</string>
+				<key>control</key>
+				<string>midicc=144</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>131</integer>
+				<key>name</key>
+				<string>Aftertouch</string>
+				<key>desc</key>
+				<string>manual: 'Aftertouch and Poly Aftertouch ... MIDI Channel Aftertouch and Poly Aftertouch'; global Aftertouch Source: Off / Channel / Poly / Channel+Poly.</string>
+				<key>control</key>
+				<string>midicc=131</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>9</integer>
+				<key>name</key>
+				<string>Scale Select</string>
+				<key>desc</key>
+				<string>manual: CC Assign table: 'Function Default CC assignment / Scale Select 9'.</string>
+				<key>control</key>
+				<string>midicc=9 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>24</integer>
+				<key>name</key>
+				<string>Performance Mod Knob 1</string>
+				<key>desc</key>
+				<string>manual: CC Assign table: 'Performance Mod Knobs 1…8 24…31' (default; editable / MIDI Learn).</string>
+				<key>control</key>
+				<string>midicc=24 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>25</integer>
+				<key>name</key>
+				<string>Performance Mod Knob 2</string>
+				<key>desc</key>
+				<string>manual: CC Assign table: 'Performance Mod Knobs 1…8 24…31' (default; editable / MIDI Learn).</string>
+				<key>control</key>
+				<string>midicc=25 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>26</integer>
+				<key>name</key>
+				<string>Performance Mod Knob 3</string>
+				<key>desc</key>
+				<string>manual: CC Assign table: 'Performance Mod Knobs 1…8 24…31' (default; editable / MIDI Learn).</string>
+				<key>control</key>
+				<string>midicc=26 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>27</integer>
+				<key>name</key>
+				<string>Performance Mod Knob 4</string>
+				<key>desc</key>
+				<string>manual: CC Assign table: 'Performance Mod Knobs 1…8 24…31' (default; editable / MIDI Learn).</string>
+				<key>control</key>
+				<string>midicc=27 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>28</integer>
+				<key>name</key>
+				<string>Performance Mod Knob 5</string>
+				<key>desc</key>
+				<string>manual: CC Assign table: 'Performance Mod Knobs 1…8 24…31' (default; editable / MIDI Learn).</string>
+				<key>control</key>
+				<string>midicc=28 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>29</integer>
+				<key>name</key>
+				<string>Performance Mod Knob 6</string>
+				<key>desc</key>
+				<string>manual: CC Assign table: 'Performance Mod Knobs 1…8 24…31' (default; editable / MIDI Learn).</string>
+				<key>control</key>
+				<string>midicc=29 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>30</integer>
+				<key>name</key>
+				<string>Performance Mod Knob 7</string>
+				<key>desc</key>
+				<string>manual: CC Assign table: 'Performance Mod Knobs 1…8 24…31' (default; editable / MIDI Learn).</string>
+				<key>control</key>
+				<string>midicc=30 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>31</integer>
+				<key>name</key>
+				<string>Performance Mod Knob 8</string>
+				<key>desc</key>
+				<string>manual: CC Assign table: 'Performance Mod Knobs 1…8 24…31' (default; editable / MIDI Learn).</string>
+				<key>control</key>
+				<string>midicc=31 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>80</integer>
+				<key>name</key>
+				<string>Layer A Mod Knob 1</string>
+				<key>desc</key>
+				<string>manual: CC Assign table: 'Layer A Mod Knobs 1…8 80…87', 'Layer B ... 88…95', 'Layer C ... 102…109', 'Layer D ... 110…117'.</string>
+				<key>control</key>
+				<string>midicc=80 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>library</key>
+	<dict>
+		<key>name</key>
+		<string>Berlin Woodwinds</string>
+		<key>short name</key>
+		<string>Berlin Woodwinds</string>
+		<key>description</key>
+		<string>Orchestral Tools Woodwinds (SINE (earlier editions: Kontakt / Capsule))</string>
+		<key>unique id</key>
+		<integer>21093</integer>
+		<key>priority</key>
+		<integer>450</integer>
+		<key>editors</key>
+		<array>
+			<dict>
+				<key>name</key>
+				<string>Orchestral Tools default toggle</string>
+				<key>values</key>
+				<array>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 1</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>msb:0-7</string>
+					</dict>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 2</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>lsb:0-7</string>
+					</dict>
+				</array>
+			</dict>
+		</array>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>MIDICC</key>
+				<integer>1</integer>
+				<key>name</key>
+				<string>Dynamics (Dynamic XFade)</string>
+				<key>desc</key>
+				<string>manual: Controller Table: 'Dynamic XFade' - Used by: All "Long" articulations; but can be set and used for "Shorts", too - Default Value: CC1 (Modwheel). Common MIDI CCs: 'The modwheel controls morphing through the velocity layers'</string>
+				<key>control</key>
+				<string>midicc=1 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Orchestral Tools default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>11</integer>
+				<key>name</key>
+				<string>Expression (Instrument Vol.2)</string>
+				<key>desc</key>
+				<string>manual: Common MIDI CCs: 'All patches have CC 11 (Expression) set to control the general patch volume'; Technical Terms: 'In all Orchestral Tools collections, it controls the patch volume in conjunction with the actual Volume CC'</string>
+				<key>control</key>
+				<string>midicc=11 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Orchestral Tools default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>7</integer>
+				<key>name</key>
+				<string>Volume (Instrument Vol.1)</string>
+				<key>desc</key>
+				<string>manual: Controller Table (Capsule/Kontakt edition): 'Instrument Vol.1' - All patches in all collections - Default Value: CC7 (Volume); Common MIDI CCs: CC 7 'mapped to the Kontakt volume slider in all patches'</string>
+				<key>control</key>
+				<string>midicc=7 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Orchestral Tools default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>3</integer>
+				<key>name</key>
+				<string>Variations (vibrato styles)</string>
+				<key>desc</key>
+				<string>manual: Controller Table: 'Vibrato Slider' - All "Long" Single Articulations with multiple vibrato styles - Default Value: CC3; SINE: Steinberg forum user: 'The Sustains use CC3 "Variations" in SINE Player to switch vibrato on or off' (LA S</string>
+				<key>control</key>
+				<string>midicc=3 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Orchestral Tools default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>146</integer>
+				<key>name</key>
+				<string>Sustain Pedal</string>
+				<key>desc</key>
+				<string>manual: Controller Table: 'Sustain Pedal' - All patches in all collections - Default Value: CC64; Common MIDI CCs: in Longs patches it holds playing notes after the keys are released</string>
+				<key>control</key>
+				<string>midicc=146 program=64</string>
+				<key>Button</key>
+				<string>Orchestral Tools default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>73</integer>
+				<key>name</key>
+				<string>Attack</string>
+				<key>desc</key>
+				<string>manual: Controller Table (Capsule/Kontakt edition): 'Attack' - All patches in all collections - Default Value: CC73</string>
+				<key>control</key>
+				<string>midicc=73 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Orchestral Tools default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>72</integer>
+				<key>name</key>
+				<string>Release</string>
+				<key>desc</key>
+				<string>manual: Controller Table (Capsule/Kontakt edition): 'Release' - All patches in all collections - Default Value: CC72</string>
+				<key>control</key>
+				<string>midicc=72 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Orchestral Tools default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>15</integer>
+				<key>name</key>
+				<string>Soft Release</string>
+				<key>desc</key>
+				<string>manual: Controller Table (Capsule/Kontakt edition): 'Soft Release' - All patches with mapped Sustains Soft in all collections - Default Value: CC15</string>
+				<key>control</key>
+				<string>midicc=15 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Orchestral Tools default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>14</integer>
+				<key>name</key>
+				<string>XFade/Velocity Mode</string>
+				<key>desc</key>
+				<string>manual: Controller Table (Capsule/Kontakt edition): 'XFade/Velocity Mode' - All Single Articulation patches in all collections - Default Value: CC14</string>
+				<key>control</key>
+				<string>midicc=14 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Orchestral Tools default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>22</integer>
+				<key>name</key>
+				<string>Multi-articulation X Fade/Switch</string>
+				<key>desc</key>
+				<string>manual: Controller Table (Capsule/Kontakt edition): 'MI - X Fade/Switch' - All Multi Articulation patches - Default Value: CC22</string>
+				<key>control</key>
+				<string>midicc=22 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Orchestral Tools default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>30</integer>
+				<key>name</key>
+				<string>Legato On/Off</string>
+				<key>desc</key>
+				<string>manual: Controller Table (Capsule/Kontakt edition): 'Leg Artic &lt;n&gt; On/Off' - All Multi Articulation patches - Default Value: CC30</string>
+				<key>control</key>
+				<string>midicc=30 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Orchestral Tools default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>52</integer>
+				<key>name</key>
+				<string>Retongued Legato</string>
+				<key>desc</key>
+				<string>manual: Controller Table (Capsule/Kontakt edition): 'Retongued Legato' - Selected Berlin Woodwinds Soloists Legato Single Articulations - Default Value: CC52</string>
+				<key>control</key>
+				<string>midicc=52 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Orchestral Tools default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Breath Noise</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Orchestral Tools default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Mic: Close</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Orchestral Tools default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Mic: Tree</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Orchestral Tools default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Mic: A/B</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Orchestral Tools default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Mic: Surround</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Orchestral Tools default toggle</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""OpenAudio Glue app icon from the logo (docs/images/glue_logo.jpg, white background) - user, 2026-10-28.
+"""SUPERSEDED 2026-12-14: the app icon is now the user's own glue.png, already on the macOS grid (Resources/AppIcon.png); AppIcon.icns is
+made from it by openaudio-mafw-bebob/scripts/make-icns.sh. Kept for the record.
+
+OpenAudio Glue app icon from the logo (docs/images/glue_logo.jpg, white background) - user, 2026-10-28.
 
 Makes the white background transparent: near-white, low-saturation pixels connected to the image border are removed (a flood fill,
 so light parts inside the design stay); a 3-pixel band along the cut is feathered and the white is taken out of its colour (no white

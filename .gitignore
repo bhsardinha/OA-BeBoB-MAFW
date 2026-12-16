@@ -48,6 +48,9 @@ openaudio-fw1814/dist/
 openaudio-fw1814/installer/.venv/
 openaudio-mafw-bebob/dist/
 openaudio-mafw-bebob/installer/.venv/
+openaudio-riddle/**/build/
+openaudio-riddle/dist/
+openaudio-riddle/installer/build/
 
 # public copy
 openaudio-*/installer/assets/MAudioFireWireMIDI.plugin/

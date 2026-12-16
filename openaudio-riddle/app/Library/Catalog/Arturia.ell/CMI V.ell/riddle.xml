@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>riddle</key>
+	<dict>
+		<key>vendor</key>
+		<string>Arturia</string>
+		<key>category</key>
+		<string>Synth</string>
+		<key>provenance</key>
+		<string>community</string>
+		<key>catalog id</key>
+		<integer>2331</integer>
+		<key>host</key>
+		<string>standalone plug-in</string>
+		<key>kind</key>
+		<string>mixed</string>
+		<key>notes</key>
+		<string>Pitch bend, CC1, CC11, CC64 and aftertouch are vendor-documented (reserved; CC1/CC11/CC64/AT act only where the preset's Assign page routes them). All other CCs are Absil's Dec 2021 table. Absil also maps Voice2-5 Level (CC19, CC16, CC17, CC91) and Voice2-5 Pan (CC71, CC76, CC77, CC93); only Voice 1 is listed above to stay within the parameter budget. Absil puts Voice1 Pan on CC74, not the filter: a controller whose 'cutoff' knob sends CC74 will pan voice 1 in CMI V. What C1-C6 control depends on the preset (Assign page). Switches S1-S6 have no CC in the table (MIDI Learn). Current CMI V 1.13.x may differ from the 2021 table.</string>
+		<key>sources</key>
+		<array>
+			<string>https://dl.arturia.net/products/cmi-v/manual/cmi-v_Manual_1_0_EN.pdf — CMI V manual 1.0 (2017): reserved Pitch Bend, CC1, CC11, aftertouch, CC64, CC120, CC123 (3.3.9.1); eight macro sliders above the keyboard = Filter, Sample Start, Vibrato Speed, Vibrato Depth, Aux Level, Attack, Damping 1, Damping 2 (Virtual Keyboard section, ch. 3); six Controls C1-C6 and six Switches S1-S6; Assign-page MIDI sources VELO/AT/KBD/MW/EXP(CC#11)/SUS (5.4)</string>
+			<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf — Frans Absil default MIDI CC table, Dec 2021, CMI column (third-party)</string>
+		</array>
+		<key>layout</key>
+		<dict>
+			<key>knobs</key>
+			<array>
+				<string>cutoff</string>
+				<string>timbre</string>
+				<string>lfo-rate</string>
+				<string>lfo-amount</string>
+				<string>reverb</string>
+				<string>attack</string>
+				<string>release</string>
+				<string>volume</string>
+			</array>
+			<key>faders</key>
+			<array>
+				<string>macro1</string>
+				<string>macro2</string>
+				<string>macro3</string>
+				<string>macro4</string>
+				<string>macro5</string>
+				<string>macro6</string>
+				<string>fx-mix</string>
+				<string>volume</string>
+				<string>expression</string>
+			</array>
+			<key>buttons</key>
+			<array>
+				<string>sustain-pedal</string>
+			</array>
+		</dict>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>role</key>
+				<string>pitch-bend</string>
+				<key>group</key>
+				<string>Performance</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://dl.arturia.net/products/cmi-v/manual/cmi-v_Manual_1_0_EN.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>mod-wheel-target</string>
+				<key>group</key>
+				<string>Assign / MIDI</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://dl.arturia.net/products/cmi-v/manual/cmi-v_Manual_1_0_EN.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>expression</string>
+				<key>group</key>
+				<string>Assign / MIDI</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://dl.arturia.net/products/cmi-v/manual/cmi-v_Manual_1_0_EN.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>aftertouch</string>
+				<key>group</key>
+				<string>Assign / MIDI</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://dl.arturia.net/products/cmi-v/manual/cmi-v_Manual_1_0_EN.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>sustain-pedal</string>
+				<key>group</key>
+				<string>Assign / MIDI</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://dl.arturia.net/products/cmi-v/manual/cmi-v_Manual_1_0_EN.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>volume</string>
+				<key>group</key>
+				<string>Output</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>cutoff</string>
+				<key>group</key>
+				<string>Macro sliders</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>timbre</string>
+				<key>group</key>
+				<string>Macro sliders</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>lfo-rate</string>
+				<key>group</key>
+				<string>Macro sliders</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>lfo-amount</string>
+				<key>group</key>
+				<string>Macro sliders</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>reverb</string>
+				<key>group</key>
+				<string>Macro sliders</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>attack</string>
+				<key>group</key>
+				<string>Macro sliders</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>release</string>
+				<key>group</key>
+				<string>Macro sliders</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>release</string>
+				<key>group</key>
+				<string>Macro sliders</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro1</string>
+				<key>group</key>
+				<string>Controls C1-C6</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro2</string>
+				<key>group</key>
+				<string>Controls C1-C6</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro3</string>
+				<key>group</key>
+				<string>Controls C1-C6</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro4</string>
+				<key>group</key>
+				<string>Controls C1-C6</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro5</string>
+				<key>group</key>
+				<string>Controls C1-C6</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro6</string>
+				<key>group</key>
+				<string>Controls C1-C6</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>fx-mix</string>
+				<key>group</key>
+				<string>Mixer</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>volume</string>
+				<key>group</key>
+				<string>Mixer (voices 1-5)</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>pan</string>
+				<key>group</key>
+				<string>Mixer (voices 1-5)</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

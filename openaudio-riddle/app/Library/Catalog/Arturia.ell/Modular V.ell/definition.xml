@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>library</key>
+	<dict>
+		<key>name</key>
+		<string>Modular V</string>
+		<key>short name</key>
+		<string>Modular V</string>
+		<key>description</key>
+		<string>Arturia Synth (standalone plug-in)</string>
+		<key>unique id</key>
+		<integer>21022</integer>
+		<key>priority</key>
+		<integer>450</integer>
+		<key>editors</key>
+		<array>
+			<dict>
+				<key>name</key>
+				<string>Arturia default toggle</string>
+				<key>values</key>
+				<array>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 1</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>msb:0-7</string>
+					</dict>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 2</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>lsb:0-7</string>
+					</dict>
+				</array>
+			</dict>
+		</array>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>MIDICC</key>
+				<integer>144</integer>
+				<key>name</key>
+				<string>Pitch Bend</string>
+				<key>desc</key>
+				<string>manual: Reserved MIDI CC numbers (3.2.9.4): PitchBend, Ctrl Mod Wheel (CC #1), After Touch, Ctrl Sustain On/Off (CC #64)</string>
+				<key>control</key>
+				<string>midicc=144</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>1</integer>
+				<key>name</key>
+				<string>Mod Wheel</string>
+				<key>desc</key>
+				<string>manual: Reserved MIDI CC numbers (3.2.9.4): PitchBend, Ctrl Mod Wheel (CC #1), After Touch, Ctrl Sustain On/Off (CC #64)</string>
+				<key>control</key>
+				<string>midicc=1 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>131</integer>
+				<key>name</key>
+				<string>Aftertouch</string>
+				<key>desc</key>
+				<string>manual: Reserved MIDI CC numbers (3.2.9.4): PitchBend, Ctrl Mod Wheel (CC #1), After Touch, Ctrl Sustain On/Off (CC #64)</string>
+				<key>control</key>
+				<string>midicc=131</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>146</integer>
+				<key>name</key>
+				<string>Sustain</string>
+				<key>desc</key>
+				<string>manual: Reserved MIDI CC numbers (3.2.9.4): PitchBend, Ctrl Mod Wheel (CC #1), After Touch, Ctrl Sustain On/Off (CC #64)</string>
+				<key>control</key>
+				<string>midicc=146 program=64</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>7</integer>
+				<key>name</key>
+				<string>Volume</string>
+				<key>desc</key>
+				<string>community: Modular column, CC7: 'Vol'</string>
+				<key>control</key>
+				<string>midicc=7 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>16</integer>
+				<key>name</key>
+				<string>Filter 1 Cutoff</string>
+				<key>desc</key>
+				<string>community: Modular column, CC16: 'VCF1 Fco'</string>
+				<key>control</key>
+				<string>midicc=16 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>17</integer>
+				<key>name</key>
+				<string>Filter 1 Resonance</string>
+				<key>desc</key>
+				<string>community: Modular column, CC17: 'VCF1 Res'</string>
+				<key>control</key>
+				<string>midicc=17 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>18</integer>
+				<key>name</key>
+				<string>Filter 2 Cutoff</string>
+				<key>desc</key>
+				<string>community: Modular column, CC18: 'VCF2 Fco'</string>
+				<key>control</key>
+				<string>midicc=18 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>19</integer>
+				<key>name</key>
+				<string>Filter 2 Resonance</string>
+				<key>desc</key>
+				<string>community: Modular column, CC19: 'VCF2 Res'</string>
+				<key>control</key>
+				<string>midicc=19 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>73</integer>
+				<key>name</key>
+				<string>Envelope 1 Attack</string>
+				<key>desc</key>
+				<string>community: Modular column, CC73: 'Env1 Tatt'</string>
+				<key>control</key>
+				<string>midicc=73 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>75</integer>
+				<key>name</key>
+				<string>Envelope 1 Decay</string>
+				<key>desc</key>
+				<string>community: Modular column, CC75: 'Env1 Tdec'</string>
+				<key>control</key>
+				<string>midicc=75 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>79</integer>
+				<key>name</key>
+				<string>Envelope 1 Sustain</string>
+				<key>desc</key>
+				<string>community: Modular column, CC79: 'Env1 Lsus'</string>
+				<key>control</key>
+				<string>midicc=79 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>72</integer>
+				<key>name</key>
+				<string>Envelope 1 Release</string>
+				<key>desc</key>
+				<string>community: Modular column, CC72: 'Env1 Trel'</string>
+				<key>control</key>
+				<string>midicc=72 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>80</integer>
+				<key>name</key>
+				<string>Envelope Attack (second set)</string>
+				<key>desc</key>
+				<string>community: Modular column, CC80: 'Env Tatt'</string>
+				<key>control</key>
+				<string>midicc=80 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>81</integer>
+				<key>name</key>
+				<string>Envelope Decay (second set)</string>
+				<key>desc</key>
+				<string>community: Modular column, CC81: 'Env Tdec'</string>
+				<key>control</key>
+				<string>midicc=81 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>82</integer>
+				<key>name</key>
+				<string>Envelope Sustain (second set)</string>
+				<key>desc</key>
+				<string>community: Modular column, CC82: 'Env Lsus'</string>
+				<key>control</key>
+				<string>midicc=82 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>83</integer>
+				<key>name</key>
+				<string>Envelope Release (second set)</string>
+				<key>desc</key>
+				<string>community: Modular column, CC83: 'Env Trel'</string>
+				<key>control</key>
+				<string>midicc=83 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>85</integer>
+				<key>name</key>
+				<string>Envelope Clip</string>
+				<key>desc</key>
+				<string>community: Modular column, CC85: 'Env clip On/Off'</string>
+				<key>control</key>
+				<string>midicc=85 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>91</integer>
+				<key>name</key>
+				<string>Delay Dry/Wet</string>
+				<key>desc</key>
+				<string>community: Modular column, CC91: 'Del DW'</string>
+				<key>control</key>
+				<string>midicc=91 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>93</integer>
+				<key>name</key>
+				<string>Chorus Dry/Wet</string>
+				<key>desc</key>
+				<string>community: Modular column, CC93: 'Cho DW'</string>
+				<key>control</key>
+				<string>midicc=93 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Filter 3 Cutoff</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Glide (Portamento)</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>LFO Rate</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

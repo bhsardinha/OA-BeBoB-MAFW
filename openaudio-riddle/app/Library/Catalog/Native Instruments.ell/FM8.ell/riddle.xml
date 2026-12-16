@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>riddle</key>
+	<dict>
+		<key>vendor</key>
+		<string>Native Instruments</string>
+		<key>category</key>
+		<string>Synth</string>
+		<key>provenance</key>
+		<string>manual</string>
+		<key>catalog id</key>
+		<integer>2352</integer>
+		<key>host</key>
+		<string>standalone plug-in</string>
+		<key>kind</key>
+		<string>mixed</string>
+		<key>notes</key>
+		<string>FM8 has fixed modulation SOURCES (mod wheel CC1, breath CC2, aftertouch, pitch bend, plus 'Ctrl 1'/'Ctrl 2' whose CC numbers are set on the Master page; defaults for Ctrl 1/2 not found) routed per sound in the Modulation Matrix — what the mod wheel does depends on the preset. Any other knob is assigned with MIDI Learn (Application Control Bar) and listed in Master &gt; MIDI Controls; the list is saved as .f8c. Easy-page controls are bipolar meta-parameters. The CC7/CC10 default-list entries come from one forum report (title only readable) and their targets are not confirmed. Sustain pedal (CC64) not mentioned in the v1.0 manual text. Manual used is v1.0; later versions (1.4.x) may differ.</string>
+		<key>sources</key>
+		<array>
+			<string>https://www.deepsonic.ch/deep/docs_manuals/native_instruments_fm8_v.1.0_manual.pdf — FM8 v1.0 manual (NI, mirrored): Modulation Matrix sources (Mod = CC1, Breath = CC2, AT, PB), Options &gt; MIDI Assign (Data Entry CC, controller range 0..100, button thresholds), MIDI Learn, Master &gt; MIDI Controls list, Easy/Morph page parameters</string>
+			<string>https://modeaudio.com/magazine/fm8-tutorial-midi-setup-in-fm8 — tutorial: MIDI Learn button in the Application Control Bar; CC 0-127 mapped to 0-100 by default</string>
+			<string>https://community.native-instruments.com/discussion/6030/fm8-midi-cc-7-and-10-are-assigned-after-reloading — NI community report: CC7 and CC10 reappear in the MIDI Controller Assignment list after reload</string>
+		</array>
+		<key>layout</key>
+		<dict>
+			<key>knobs</key>
+			<array>
+				<string>timbre</string>
+				<string>cutoff</string>
+				<string>env-amount</string>
+				<string>lfo-rate</string>
+				<string>lfo-amount</string>
+			</array>
+			<key>faders</key>
+			<array>
+				<string>attack</string>
+				<string>decay</string>
+				<string>sustain</string>
+				<string>release</string>
+				<string>volume</string>
+			</array>
+		</dict>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>role</key>
+				<string>mod-wheel-target</string>
+				<key>group</key>
+				<string>Modulation Matrix source</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.deepsonic.ch/deep/docs_manuals/native_instruments_fm8_v.1.0_manual.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>expression</string>
+				<key>group</key>
+				<string>Modulation Matrix source</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.deepsonic.ch/deep/docs_manuals/native_instruments_fm8_v.1.0_manual.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>aftertouch</string>
+				<key>group</key>
+				<string>Modulation Matrix source</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.deepsonic.ch/deep/docs_manuals/native_instruments_fm8_v.1.0_manual.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>pitch-bend</string>
+				<key>group</key>
+				<string>Modulation Matrix source</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.deepsonic.ch/deep/docs_manuals/native_instruments_fm8_v.1.0_manual.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>timbre</string>
+				<key>group</key>
+				<string>Options / MIDI Assign</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>unverified</string>
+				<key>source</key>
+				<string>https://www.deepsonic.ch/deep/docs_manuals/native_instruments_fm8_v.1.0_manual.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>volume</string>
+				<key>group</key>
+				<string>Master / MIDI Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>unverified</string>
+				<key>source</key>
+				<string>https://community.native-instruments.com/discussion/6030/fm8-midi-cc-7-and-10-are-assigned-after-reloading</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>x-axis</string>
+				<key>group</key>
+				<string>Morph Square</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>y-axis</string>
+				<key>group</key>
+				<string>Morph Square</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>timbre</string>
+				<key>group</key>
+				<string>Easy page / Timbre</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>cutoff</string>
+				<key>group</key>
+				<string>Easy page / Timbre</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>env-amount</string>
+				<key>group</key>
+				<string>Easy page / Timbre</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>lfo-rate</string>
+				<key>group</key>
+				<string>Easy page / LFO</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>lfo-amount</string>
+				<key>group</key>
+				<string>Easy page / LFO</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>attack</string>
+				<key>group</key>
+				<string>Easy page / Amplitude Envelope</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>decay</string>
+				<key>group</key>
+				<string>Easy page / Amplitude Envelope</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>sustain</string>
+				<key>group</key>
+				<string>Easy page / Amplitude Envelope</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>release</string>
+				<key>group</key>
+				<string>Easy page / Amplitude Envelope</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

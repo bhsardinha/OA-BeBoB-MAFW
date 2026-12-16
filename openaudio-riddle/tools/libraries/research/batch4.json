@@ -1,0 +1,2325 @@
+[
+ {
+  "catalog_id": 2331,
+  "vendor": "Arturia",
+  "product": "CMI V",
+  "category": "Synth",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Pitch Bend",
+    "message": "pitchbend",
+    "number": null,
+    "role": "vibrato",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://dl.arturia.net/products/cmi-v/manual/cmi-v_Manual_1_0_EN.pdf",
+    "quote": "Reserved MIDI CC Numbers (3.3.9.1): PitchBend, Ctrl Mod Wheel (CC #1), Ctrl Expression (CC #11), AfterTouch, Ctrl Sustain On/Off (CC #64), CC #123, CC #120"
+   },
+   {
+    "name": "Mod Wheel (MW)",
+    "message": "cc",
+    "number": 1,
+    "role": "mod-wheel-target",
+    "group": "Assign / MIDI",
+    "evidence": "manual",
+    "source": "https://dl.arturia.net/products/cmi-v/manual/cmi-v_Manual_1_0_EN.pdf",
+    "quote": "Reserved MIDI CC Numbers (3.3.9.1): PitchBend, Ctrl Mod Wheel (CC #1), Ctrl Expression (CC #11), AfterTouch, Ctrl Sustain On/Off (CC #64), CC #123, CC #120; MW (Modulation Wheel) is a source on the Assign page (5.4)"
+   },
+   {
+    "name": "Expression (EXP)",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Assign / MIDI",
+    "evidence": "manual",
+    "source": "https://dl.arturia.net/products/cmi-v/manual/cmi-v_Manual_1_0_EN.pdf",
+    "quote": "EXP (Expression): Controls a parameter offset with the MIDI Controller #11 which normally controls expression (5.4)"
+   },
+   {
+    "name": "Aftertouch (AT)",
+    "message": "aftertouch",
+    "number": null,
+    "role": "expression",
+    "group": "Assign / MIDI",
+    "evidence": "manual",
+    "source": "https://dl.arturia.net/products/cmi-v/manual/cmi-v_Manual_1_0_EN.pdf",
+    "quote": "AT (Aftertouch): ... channel aftertouch. Polyphonic aftertouch is not supported (5.4)"
+   },
+   {
+    "name": "Sustain (SUS)",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Assign / MIDI",
+    "evidence": "manual",
+    "source": "https://dl.arturia.net/products/cmi-v/manual/cmi-v_Manual_1_0_EN.pdf",
+    "quote": "Reserved MIDI CC Numbers (3.3.9.1): PitchBend, Ctrl Mod Wheel (CC #1), Ctrl Expression (CC #11), AfterTouch, Ctrl Sustain On/Off (CC #64), CC #123, CC #120; SUS (Sustain) is an Assign-page source (5.4)"
+   },
+   {
+    "name": "Volume",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Output",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CMI column, CC7: 'Vol'"
+   },
+   {
+    "name": "Filter (macro slider)",
+    "message": "cc",
+    "number": 73,
+    "role": "cutoff",
+    "group": "Macro sliders",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CMI column, CC73: 'Global Filter'"
+   },
+   {
+    "name": "Sample Start (macro slider)",
+    "message": "cc",
+    "number": 75,
+    "role": "timbre",
+    "group": "Macro sliders",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CMI column, CC75: 'Sample Start'"
+   },
+   {
+    "name": "Vibrato Speed (macro slider)",
+    "message": "cc",
+    "number": 79,
+    "role": "lfo-rate",
+    "group": "Macro sliders",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CMI column, CC79: 'Glob Vib Speed'"
+   },
+   {
+    "name": "Vibrato Depth (macro slider)",
+    "message": "cc",
+    "number": 72,
+    "role": "lfo-amount",
+    "group": "Macro sliders",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CMI column, CC72: 'Glob Vib Depth'"
+   },
+   {
+    "name": "Aux Level (macro slider)",
+    "message": "cc",
+    "number": 80,
+    "role": "reverb",
+    "group": "Macro sliders",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CMI column, CC80: 'Glob Aux Lvl'"
+   },
+   {
+    "name": "Attack (macro slider)",
+    "message": "cc",
+    "number": 81,
+    "role": "attack",
+    "group": "Macro sliders",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CMI column, CC81: 'Glob Attack'"
+   },
+   {
+    "name": "Damping 1 (macro slider)",
+    "message": "cc",
+    "number": 82,
+    "role": "release",
+    "group": "Macro sliders",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CMI column, CC82: 'Glob Damping 1'"
+   },
+   {
+    "name": "Damping 2 (macro slider)",
+    "message": "cc",
+    "number": 83,
+    "role": "release",
+    "group": "Macro sliders",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CMI column, CC83: 'Glob Damping 2'"
+   },
+   {
+    "name": "Control C1",
+    "message": "cc",
+    "number": 67,
+    "role": "macro1",
+    "group": "Controls C1-C6",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CMI column, CC67: 'Cntrl1'"
+   },
+   {
+    "name": "Control C2",
+    "message": "cc",
+    "number": 68,
+    "role": "macro2",
+    "group": "Controls C1-C6",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CMI column, CC68: 'Cntrl2'"
+   },
+   {
+    "name": "Control C3",
+    "message": "cc",
+    "number": 69,
+    "role": "macro3",
+    "group": "Controls C1-C6",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CMI column, CC69: 'Cntrl3'"
+   },
+   {
+    "name": "Control C4",
+    "message": "cc",
+    "number": 70,
+    "role": "macro4",
+    "group": "Controls C1-C6",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CMI column, CC70: 'Cntrl4'"
+   },
+   {
+    "name": "Control C5",
+    "message": "cc",
+    "number": 87,
+    "role": "macro5",
+    "group": "Controls C1-C6",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CMI column, CC87: 'Cntrl5'"
+   },
+   {
+    "name": "Control C6",
+    "message": "cc",
+    "number": 88,
+    "role": "macro6",
+    "group": "Controls C1-C6",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CMI column, CC88: 'Cntrl6'"
+   },
+   {
+    "name": "Aux Return",
+    "message": "cc",
+    "number": 85,
+    "role": "fx-mix",
+    "group": "Mixer",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CMI column, CC85: 'Aux Return'"
+   },
+   {
+    "name": "Voice 1 Level",
+    "message": "cc",
+    "number": 18,
+    "role": "volume",
+    "group": "Mixer (voices 1-5)",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CMI column, CC18: 'Voice1 Lvl'"
+   },
+   {
+    "name": "Voice 1 Pan",
+    "message": "cc",
+    "number": 74,
+    "role": "pan",
+    "group": "Mixer (voices 1-5)",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CMI column, CC74: 'Voice1 Pan' (note: not the filter, despite CC74's usual brightness role)"
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "cutoff",
+    "timbre",
+    "lfo-rate",
+    "lfo-amount",
+    "reverb",
+    "attack",
+    "release",
+    "volume"
+   ],
+   "faders": [
+    "macro1",
+    "macro2",
+    "macro3",
+    "macro4",
+    "macro5",
+    "macro6",
+    "fx-mix",
+    "volume",
+    "expression"
+   ],
+   "buttons": [
+    "sustain-pedal",
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://dl.arturia.net/products/cmi-v/manual/cmi-v_Manual_1_0_EN.pdf — CMI V manual 1.0 (2017): reserved Pitch Bend, CC1, CC11, aftertouch, CC64, CC120, CC123 (3.3.9.1); eight macro sliders above the keyboard = Filter, Sample Start, Vibrato Speed, Vibrato Depth, Aux Level, Attack, Damping 1, Damping 2 (Virtual Keyboard section, ch. 3); six Controls C1-C6 and six Switches S1-S6; Assign-page MIDI sources VELO/AT/KBD/MW/EXP(CC#11)/SUS (5.4)",
+   "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf — Frans Absil default MIDI CC table, Dec 2021, CMI column (third-party)"
+  ],
+  "notes": "Pitch bend, CC1, CC11, CC64 and aftertouch are vendor-documented (reserved; CC1/CC11/CC64/AT act only where the preset's Assign page routes them). All other CCs are Absil's Dec 2021 table. Absil also maps Voice2-5 Level (CC19, CC16, CC17, CC91) and Voice2-5 Pan (CC71, CC76, CC77, CC93); only Voice 1 is listed above to stay within the parameter budget. Absil puts Voice1 Pan on CC74, not the filter: a controller whose 'cutoff' knob sends CC74 will pan voice 1 in CMI V. What C1-C6 control depends on the preset (Assign page). Switches S1-S6 have no CC in the table (MIDI Learn). Current CMI V 1.13.x may differ from the 2021 table."
+ },
+ {
+  "catalog_id": 2332,
+  "vendor": "Arturia",
+  "product": "Emulator II V",
+  "category": "Sampler",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Pitchbend Wheel",
+    "message": "pitchbend",
+    "number": null,
+    "role": "vibrato",
+    "group": "Mod Wheel and Pitch Bend",
+    "evidence": "manual",
+    "source": "https://dl.arturia.net/products/emulator-ii-v/manual/emulator-II-v_Manual_1_0_1_EN.pdf",
+    "quote": "Pitch Bend is a reserved MIDI controller that cannot be assigned to other controls (3.4.2); Pitchbend Wheel controls the amount of pitchbend up or down (4.7)"
+   },
+   {
+    "name": "Mod Wheel",
+    "message": "cc",
+    "number": 1,
+    "role": "mod-wheel-target",
+    "group": "Mod Wheel and Pitch Bend",
+    "evidence": "manual",
+    "source": "https://dl.arturia.net/products/emulator-ii-v/manual/emulator-II-v_Manual_1_0_1_EN.pdf",
+    "quote": "You can adjust these controls on-screen but they are best controlled by the pitch bend and modulation wheels on your keyboards. Mod Wheel controls the amount of modulation (4.7)"
+   },
+   {
+    "name": "Aftertouch",
+    "message": "aftertouch",
+    "number": null,
+    "role": "expression",
+    "group": "Controls (mod matrix)",
+    "evidence": "manual",
+    "source": "https://dl.arturia.net/products/emulator-ii-v/manual/emulator-II-v_Manual_1_0_1_EN.pdf",
+    "quote": "There are 5 fixed sources: Velocity, Keyboard, Aftertouch, Pitch wheel, Mod-wheel (5.10)"
+   },
+   {
+    "name": "Frequency",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Resonance",
+    "message": "learn",
+    "number": null,
+    "role": "resonance",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "ENV",
+    "message": "learn",
+    "number": null,
+    "role": "env-amount",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "KBD",
+    "message": "learn",
+    "number": null,
+    "role": "key-follow",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Filter Envelope A",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Filter Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Filter Envelope D",
+    "message": "learn",
+    "number": null,
+    "role": "decay",
+    "group": "Filter Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "VCA Envelope A",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "VCA",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "VCA Envelope R",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "VCA",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "LFO Rate",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-rate",
+    "group": "LFO",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "LFO Delay",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-delay",
+    "group": "LFO",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Vibrato",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-amount",
+    "group": "LFO",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "FX 1 amount",
+    "message": "learn",
+    "number": null,
+    "role": "fx-mix",
+    "group": "FX",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "FX 2 amount",
+    "message": "learn",
+    "number": null,
+    "role": "fx-mix",
+    "group": "FX",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro 1",
+    "message": "learn",
+    "number": null,
+    "role": "macro1",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro 2",
+    "message": "learn",
+    "number": null,
+    "role": "macro2",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "cutoff",
+    "resonance",
+    "env-amount",
+    "key-follow",
+    "lfo-rate",
+    "lfo-delay",
+    "lfo-amount",
+    "fx-mix"
+   ],
+   "faders": [
+    "attack",
+    "decay",
+    "attack",
+    "release",
+    "macro1",
+    "macro2",
+    "macro3",
+    "macro4",
+    "volume"
+   ],
+   "buttons": [
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://dl.arturia.net/products/emulator-ii-v/manual/emulator-II-v_Manual_1_0_1_EN.pdf — Emulator II V manual 1.0.1 (2021): Pitch Bend reserved (3.4.2); MIDI Learn with red/purple controls, generic or Arturia controller selection, Min/Max and relative modes (3.4); Mod Wheel and Pitch Bend section (4.7); 5 fixed mod-matrix sources incl. Aftertouch (5.10); 4 Macros (side panel); control names Frequency, Resonance, ENV, KBD, LFO, VEL, A/D/S/R, Rate, Delay, Vibrato, FX 1-3 amount",
+   "https://fransabsil.nl/htm/midi_arturia_v_collection_default_configuration.htm — Absil's Dec 2021 table has no Emulator II V column (product released later)"
+  ],
+  "notes": "No default CC map is documented for Emulator II V and it is not in Absil's Dec 2021 table; every panel control is MIDI Learn. Pitch bend and aftertouch are vendor-documented; CC1 is graded manual because the manual says the Mod Wheel is driven by the keyboard's modulation wheel (the CC number itself is not printed). Sustain (CC64) and expression (CC11) response is not stated in this manual: not listed. A current version may ship a 'Default' MIDI config with assignments shown in red in the MIDI tab: unverified, check there. Filter/VCA envelope S and R and FX 3 amount, Macros 3-4 are also learnable."
+ },
+ {
+  "catalog_id": 2333,
+  "vendor": "Arturia",
+  "product": "SEM V",
+  "category": "Synth",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Pitch-bend wheel",
+    "message": "pitchbend",
+    "number": null,
+    "role": "vibrato",
+    "group": "Wheels",
+    "evidence": "manual",
+    "source": "https://dl.arturia.net/products/sem-v/manual/sem-v_Manual_3_0_1_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (7.3.2.7): Pitch Bend, Aftertouch (Channel Pressure), All Notes Off (CC #123)"
+   },
+   {
+    "name": "Modulation wheel",
+    "message": "cc",
+    "number": 1,
+    "role": "lfo-amount",
+    "group": "Wheels",
+    "evidence": "manual",
+    "source": "https://dl.arturia.net/products/sem-v/manual/sem-v_Manual_3_0_1_EN.pdf",
+    "quote": "The modulation wheel controls the overall modulation depth of the LFO when the MW switch in the LFO section is turned on (3.10); MIDI modulator 'Mod Wheel: Position of the modulation wheel' (6.7)"
+   },
+   {
+    "name": "Aftertouch",
+    "message": "aftertouch",
+    "number": null,
+    "role": "expression",
+    "group": "MIDI modulators",
+    "evidence": "manual",
+    "source": "https://dl.arturia.net/products/sem-v/manual/sem-v_Manual_3_0_1_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (7.3.2.7): Pitch Bend, Aftertouch (Channel Pressure), All Notes Off (CC #123); MIDI modulator 'Aftertouch: Channel after-pressure on supporting hardware' (6.7)"
+   },
+   {
+    "name": "Volume",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Output",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "SEM column, CC7: 'Vol' (table made with SEM V2, Dec 2021)"
+   },
+   {
+    "name": "VCF Frequency",
+    "message": "cc",
+    "number": 74,
+    "role": "cutoff",
+    "group": "VCF",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "SEM column, CC74: 'VCF Fco' (table made with SEM V2, Dec 2021)"
+   },
+   {
+    "name": "VCF Resonance",
+    "message": "cc",
+    "number": 71,
+    "role": "resonance",
+    "group": "VCF",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "SEM column, CC71: 'VCF Res' (table made with SEM V2, Dec 2021)"
+   },
+   {
+    "name": "VCF Modulation",
+    "message": "cc",
+    "number": 77,
+    "role": "env-amount",
+    "group": "VCF",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "SEM column, CC77: 'VCF Mod' (table made with SEM V2, Dec 2021)"
+   },
+   {
+    "name": "Filter Type (VCF Mode)",
+    "message": "cc",
+    "number": 17,
+    "role": "timbre",
+    "group": "VCF",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "SEM column, CC17: 'VCF Mode' (table made with SEM V2, Dec 2021)"
+   },
+   {
+    "name": "VCO 1 Modulation",
+    "message": "cc",
+    "number": 72,
+    "role": "modulation",
+    "group": "Oscillators",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "SEM column, CC72: 'VCO1 Mod' (table made with SEM V2, Dec 2021)"
+   },
+   {
+    "name": "VCO 2 Modulation",
+    "message": "cc",
+    "number": 83,
+    "role": "modulation",
+    "group": "Oscillators",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "SEM column, CC83: 'VCO2 Mod' (table made with SEM V2, Dec 2021)"
+   },
+   {
+    "name": "VCO 1 waveform mix",
+    "message": "cc",
+    "number": 18,
+    "role": "tone",
+    "group": "Mixer",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "SEM column, CC18: 'VCO1 mix' (table made with SEM V2, Dec 2021)"
+   },
+   {
+    "name": "VCO 2 waveform mix",
+    "message": "cc",
+    "number": 19,
+    "role": "tone",
+    "group": "Mixer",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "SEM column, CC19: 'VCO2 mix' (table made with SEM V2, Dec 2021)"
+   },
+   {
+    "name": "Sub Oscillator wave/noise mix",
+    "message": "cc",
+    "number": 16,
+    "role": "tone",
+    "group": "Mixer",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "SEM column, CC16: 'SubNoise Mix' (table made with SEM V2, Dec 2021)"
+   },
+   {
+    "name": "LFO Rate",
+    "message": "cc",
+    "number": 76,
+    "role": "lfo-rate",
+    "group": "LFO",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "SEM column, CC76: 'LFO1 freq' (table made with SEM V2, Dec 2021)"
+   },
+   {
+    "name": "Envelope 1 Attack",
+    "message": "cc",
+    "number": 80,
+    "role": "attack",
+    "group": "Envelope 1 (VCA)",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "SEM column, CC80: 'Env1 Tatt' (table made with SEM V2, Dec 2021)"
+   },
+   {
+    "name": "Envelope 1 Decay",
+    "message": "cc",
+    "number": 81,
+    "role": "decay",
+    "group": "Envelope 1 (VCA)",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "SEM column, CC81: 'Env1 Tdec' (table made with SEM V2, Dec 2021)"
+   },
+   {
+    "name": "Envelope 1 Sustain",
+    "message": "cc",
+    "number": 82,
+    "role": "sustain",
+    "group": "Envelope 1 (VCA)",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "SEM column, CC82: 'Env1 Lsus' (table made with SEM V2, Dec 2021)"
+   },
+   {
+    "name": "Envelope 2 Attack",
+    "message": "cc",
+    "number": 73,
+    "role": "attack",
+    "group": "Envelope 2",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "SEM column, CC73: 'Env2 Tatt' (table made with SEM V2, Dec 2021)"
+   },
+   {
+    "name": "Envelope 2 Decay",
+    "message": "cc",
+    "number": 75,
+    "role": "decay",
+    "group": "Envelope 2",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "SEM column, CC75: 'Env2 Tdec' (table made with SEM V2, Dec 2021)"
+   },
+   {
+    "name": "Envelope 2 Sustain",
+    "message": "cc",
+    "number": 79,
+    "role": "sustain",
+    "group": "Envelope 2",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "SEM column, CC79: 'Env2 Lsus' (table made with SEM V2, Dec 2021)"
+   },
+   {
+    "name": "Delay dry/wet",
+    "message": "cc",
+    "number": 91,
+    "role": "delay",
+    "group": "Effects",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "SEM column, CC91: 'Del DW' (table made with SEM V2, Dec 2021)"
+   },
+   {
+    "name": "Chorus dry/wet",
+    "message": "cc",
+    "number": 93,
+    "role": "chorus",
+    "group": "Effects",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "SEM column, CC93: 'Cho DW' (table made with SEM V2, Dec 2021)"
+   },
+   {
+    "name": "Portamento",
+    "message": "learn",
+    "number": null,
+    "role": "glide",
+    "group": "Portamento",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Drive",
+    "message": "learn",
+    "number": null,
+    "role": "drive",
+    "group": "Voice Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro 1 (Brightness)",
+    "message": "learn",
+    "number": null,
+    "role": "macro1",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "cutoff",
+    "resonance",
+    "env-amount",
+    "timbre",
+    "lfo-rate",
+    "lfo-amount",
+    "glide",
+    "drive"
+   ],
+   "faders": [
+    "attack",
+    "decay",
+    "sustain",
+    "attack",
+    "decay",
+    "sustain",
+    "delay",
+    "chorus",
+    "volume"
+   ],
+   "buttons": [
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://dl.arturia.net/products/sem-v/manual/sem-v_Manual_3_0_1_EN.pdf — SEM V manual 3.0.1 (2025, SEM V3): reserved Pitch Bend, Aftertouch, CC123 (7.3.2.7); MW switch / mod wheel controls LFO depth (3.10); MIDI Config Generic/Default/Empty, Default config's assigned controls shown red (numbers not printed) (7.3.2.3-4); four Macros named Brightness, Timbre, Time, Movement by default, MIDI-learnable (6.8); MPE Slide CC default 74 (MPE mode only); control names Frequency, Resonance, Keyboard, Filter Type, BP, Rate, MW, Attack/Decay/Sustain, Level, Drive, Hold, Pan, Portamento",
+   "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf — Frans Absil default MIDI CC table, Dec 2021, SEM column (third-party; made with SEM V2)"
+  ],
+  "notes": "Pitch bend and aftertouch (reserved) and the mod wheel are vendor-documented. All other CCs come from Absil's Dec 2021 table, which predates the 2025 SEM V3 redesign (new Sub Oscillator, Drive, Multi-Arp, Macros); V3's Default config may differ: verify in the MIDI tab (assigned controls show red). Absil also lists CC85 'Clip On/Off'. SEM envelopes are A/D/S with Decay also acting as release. Which main-panel source VCO/VCF 'Mod' knobs use (Env 1, Env 2 or LFO) is set per preset, so the roles are approximate. CC64 is not reserved in V3 and the panel Hold switch is a latch; sustain-pedal response is not stated: not listed. MPE Slide = CC74 only in MPE mode. Portamento, Drive and the four Macros: MIDI Learn."
+ },
+ {
+  "catalog_id": 2334,
+  "vendor": "Arturia",
+  "product": "KORG MS-20 V",
+  "category": "Synth",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Pitch Bend",
+    "message": "pitchbend",
+    "number": null,
+    "role": "vibrato",
+    "group": "Wheels",
+    "evidence": "manual",
+    "source": "https://dl.arturia.net/products/korg-ms-20-v/manual/korg-ms-20-v_Manual_1_0_2_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (3.4.2.6): Pitch Bend, Aftertouch (Channel Pressure), All Notes Off (CC #123)"
+   },
+   {
+    "name": "Wheel (Modulation)",
+    "message": "cc",
+    "number": 1,
+    "role": "vibrato",
+    "group": "Wheels",
+    "evidence": "manual",
+    "source": "https://dl.arturia.net/products/korg-ms-20-v/manual/korg-ms-20-v_Manual_1_0_2_EN.pdf",
+    "quote": "Note that the Wheel CV, when not patched elsewhere, provides vibrato (+/- 1 semitone). ... MIDI Modulation Wheel (CC 1) messages for the purpose of VCO vibrato (5.5.4)"
+   },
+   {
+    "name": "Aftertouch",
+    "message": "aftertouch",
+    "number": null,
+    "role": "expression",
+    "group": "Keyboard",
+    "evidence": "manual",
+    "source": "https://dl.arturia.net/products/korg-ms-20-v/manual/korg-ms-20-v_Manual_1_0_2_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (3.4.2.6): Pitch Bend, Aftertouch (Channel Pressure), All Notes Off (CC #123); AFTER CV OUT patch point for aftertouch (5.5.4)"
+   },
+   {
+    "name": "LPF Cutoff Frequency",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "LPF Peak",
+    "message": "learn",
+    "number": null,
+    "role": "resonance",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "HPF Cutoff Frequency",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "HPF Peak",
+    "message": "learn",
+    "number": null,
+    "role": "resonance",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "LPF Cutoff Modulation (EG2/EXT)",
+    "message": "learn",
+    "number": null,
+    "role": "env-amount",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "MG Frequency",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-rate",
+    "group": "Modulation Generator",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "LPF Cutoff Modulation (MG/T.EXT)",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-amount",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Portamento",
+    "message": "learn",
+    "number": null,
+    "role": "glide",
+    "group": "Pitch Modulation",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "EG2 Attack Time",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "EG2",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "EG2 Decay Time",
+    "message": "learn",
+    "number": null,
+    "role": "decay",
+    "group": "EG2",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "EG2 Sustain Level",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "EG2",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "EG2 Release Time",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "EG2",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "VCO 2 Pitch",
+    "message": "learn",
+    "number": null,
+    "role": "tune",
+    "group": "Oscillators",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "VCO 1 Level",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "VCO Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "cutoff",
+    "resonance",
+    "tone",
+    "env-amount",
+    "lfo-rate",
+    "lfo-amount",
+    "glide",
+    "tune"
+   ],
+   "faders": [
+    "attack",
+    "decay",
+    "sustain",
+    "release",
+    "volume",
+    "volume",
+    "fx-mix",
+    "fx-mix",
+    "volume"
+   ],
+   "buttons": [
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://dl.arturia.net/products/korg-ms-20-v/manual/korg-ms-20-v_Manual_1_0_2_EN.pdf — KORG MS-20 V manual 1.0.2 (2022): reserved Pitch Bend, Aftertouch, CC123 (3.4.2.6); Wheel CV = MIDI CC1 vibrato (5.5.4); MIDI Learn with Default configuration shown red (numbers not printed) (3.4.2); MPE Slide default CC74 (MPE only, 3.4.1.1); control names VCO 1/2 Waveform/PW/Scale/Pitch, VCO Mixer, Portamento, HPF/LPF Cutoff Frequency and Peak, MG Frequency/Waveform, EG1 Delay/Attack/Release, EG2 Hold/Attack/Decay/Sustain/Release",
+   "https://fransabsil.nl/htm/midi_arturia_v_collection_default_configuration.htm — Absil's Dec 2021 table has no MS-20 column (product released 2022)"
+  ],
+  "notes": "Only pitch bend, aftertouch and CC1 (mod wheel -> vibrato, when the Wheel CV is not patched elsewhere) are vendor-documented. The manual shows a 'Default' MIDI configuration with assigned controls in red but does not print the CC numbers, and no third-party table covers MS-20 V; treat all panel controls as MIDI Learn (check the MIDI tab for any default assignments). Sustain pedal (CC64) response is not stated: not listed. Some modulation knobs are dual-purpose (MG/T.EXT, EG2/EXT) and change meaning when the patch panel is used."
+ },
+ {
+  "catalog_id": 2335,
+  "vendor": "Arturia",
+  "product": "Acid V",
+  "category": "Bass",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Pitch Bend",
+    "message": "pitchbend",
+    "number": null,
+    "role": "tune",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://dl.arturia.net/products/acid-v/manual/acid-v_Manual_1_1_1_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (7.3.2.6): Pitch Bend, Aftertouch (Channel Pressure), All Notes Off (CC #123)"
+   },
+   {
+    "name": "Accent (by MIDI velocity)",
+    "message": "note",
+    "number": null,
+    "role": "dynamics",
+    "group": "Core Sound Controls",
+    "evidence": "manual",
+    "source": "https://dl.arturia.net/products/acid-v/manual/acid-v_Manual_1_1_1_EN.pdf",
+    "quote": "You actually accent a note either by checking a box for its step in the sequencer or via external MIDI velocity (3.2.7); Accent Velocity Threshold ... sets that velocity (7.3.1.3)"
+   },
+   {
+    "name": "Resonance",
+    "message": "cc",
+    "number": 71,
+    "role": "resonance",
+    "group": "Core Sound Controls",
+    "evidence": "community",
+    "source": "https://forum.arturia.com/t/mapping-acid-v-with-moog-mother-32/1654",
+    "quote": "matjones (user), Arturia forum, 31 Aug 2023: 'Resonance, which is mapped to CC71 by default'"
+   },
+   {
+    "name": "Cutoff",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "Core Sound Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Env Mod",
+    "message": "learn",
+    "number": null,
+    "role": "env-amount",
+    "group": "Core Sound Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Decay",
+    "message": "learn",
+    "number": null,
+    "role": "decay",
+    "group": "Core Sound Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Accent",
+    "message": "learn",
+    "number": null,
+    "role": "dynamics",
+    "group": "Core Sound Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Pitch",
+    "message": "learn",
+    "number": null,
+    "role": "tune",
+    "group": "Core Sound Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Waveform",
+    "message": "learn",
+    "number": null,
+    "role": "timbre",
+    "group": "Core Sound Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Drive",
+    "message": "learn",
+    "number": null,
+    "role": "drive",
+    "group": "Distortion",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Accent Attack",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Advanced voice parameters",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Cutoff Range",
+    "message": "learn",
+    "number": null,
+    "role": "key-follow",
+    "group": "Advanced voice parameters",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Bass Boost",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "Advanced voice parameters",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro 1 (Brightness)",
+    "message": "learn",
+    "number": null,
+    "role": "macro1",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro 2 (Timbre)",
+    "message": "learn",
+    "number": null,
+    "role": "macro2",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro 3 (Time)",
+    "message": "learn",
+    "number": null,
+    "role": "macro3",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro 4 (Movement)",
+    "message": "learn",
+    "number": null,
+    "role": "macro4",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "cutoff",
+    "resonance",
+    "env-amount",
+    "decay",
+    "dynamics",
+    "drive",
+    "tune",
+    "tone"
+   ],
+   "faders": [
+    "macro1",
+    "macro2",
+    "macro3",
+    "macro4",
+    "attack",
+    "volume"
+   ],
+   "buttons": [
+    "timbre",
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://dl.arturia.net/products/acid-v/manual/acid-v_Manual_1_1_1_EN.pdf — Acid V manual 1.1.1 (2023): reserved Pitch Bend, Aftertouch, CC123 (7.3.2.6); Default MIDI configuration exists, assigned controls shown red (numbers not printed) (7.3.2); accent by MIDI velocity with Accent Velocity Threshold (3.2.7, 7.3.1.3); four Macros Brightness/Timbre/Time/Movement (7.3.3); control names Waveform, Pitch, Cutoff, Resonance, Env Mod, Decay, Accent, Drive, Bass Boost, Accent Attack, Cutoff Range",
+   "https://forum.arturia.com/t/mapping-acid-v-with-moog-mother-32/1654 — Arturia forum user post (Aug 2023): Resonance mapped to CC71 by default",
+   "https://fransabsil.nl/htm/midi_arturia_v_collection_default_configuration.htm — Absil's Dec 2021 table has no Acid V column (product released 2023)"
+  ],
+  "notes": "Pitch bend is vendor-documented (reserved); the manual has no mod wheel section and aftertouch is only listed as reserved, not as a modulation source. Accent is triggered by note velocity above the Accent Velocity Threshold (Ext mode), not by a CC. Resonance = CC71 comes from one forum user (community); the rest of the Default config (likely cutoff etc.) is not documented anywhere found: MIDI Learn, and check the MIDI tab where defaults show red. In Ext mode, legato playing gives the 303 slide (no CC). Hold works like a sustain pedal but no CC64 response is documented."
+ },
+ {
+  "catalog_id": 2336,
+  "vendor": "Arturia",
+  "product": "Buchla Easel V",
+  "category": "Synth",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Pitch Bend",
+    "message": "pitchbend",
+    "number": null,
+    "role": "vibrato",
+    "group": "Keyboard",
+    "evidence": "manual",
+    "source": "https://dl.arturia.net/products/buchla-easel-v/manual/buchla-easel-v_Manual_1_0_1_EN.pdf",
+    "quote": "Pitch Bend, Mod Wheel and Aftertouch are reserved MIDI controllers that cannot be assigned to other controls (3.5)"
+   },
+   {
+    "name": "Mod Wheel (Wheel output)",
+    "message": "cc",
+    "number": 1,
+    "role": "mod-wheel-target",
+    "group": "Keyboard / patch bay",
+    "evidence": "manual",
+    "source": "https://dl.arturia.net/products/buchla-easel-v/manual/buchla-easel-v_Manual_1_0_1_EN.pdf",
+    "quote": "Pitch Bend, Mod Wheel and Aftertouch are reserved MIDI controllers that cannot be assigned to other controls (3.5); 'From the Wheel Output you can patch the output of the modulation wheel on your controller to any of the black input patch points' (7.2)"
+   },
+   {
+    "name": "Aftertouch (pressure CV)",
+    "message": "aftertouch",
+    "number": null,
+    "role": "expression",
+    "group": "Keyboard / patch bay",
+    "evidence": "manual",
+    "source": "https://dl.arturia.net/products/buchla-easel-v/manual/buchla-easel-v_Manual_1_0_1_EN.pdf",
+    "quote": "Pitch Bend, Mod Wheel and Aftertouch are reserved MIDI controllers that cannot be assigned to other controls (3.5); 'If your controller has channel aftertouch or poly aftertouch capability, a pressure Control Voltage is generated' (ch. 8)"
+   },
+   {
+    "name": "Pulser Period",
+    "message": "cc",
+    "number": 74,
+    "role": "lfo-rate",
+    "group": "Pulser",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Buchla Easel column, CC74: 'Pls Tper' (channel-1 entry)"
+   },
+   {
+    "name": "Envelope Generator Sustain",
+    "message": "cc",
+    "number": 71,
+    "role": "sustain",
+    "group": "Envelope Generator",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Buchla Easel column, CC71: 'Env Tsus' (channel-1 entry)"
+   },
+   {
+    "name": "Envelope Generator Decay",
+    "message": "cc",
+    "number": 76,
+    "role": "decay",
+    "group": "Envelope Generator",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Buchla Easel column, CC76: 'Env Tdec' (channel-1 entry)"
+   },
+   {
+    "name": "Envelope Generator Mode",
+    "message": "cc",
+    "number": 93,
+    "role": "articulation",
+    "group": "Envelope Generator",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Buchla Easel column, CC93: 'Env mode' (channel-1 entry)"
+   },
+   {
+    "name": "Complex Oscillator pitch modulation level",
+    "message": "cc",
+    "number": 19,
+    "role": "modulation",
+    "group": "Complex Oscillator",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Buchla Easel column, CC19: 'Osc pitch lvl' (channel-1 entry)"
+   },
+   {
+    "name": "Modulation Oscillator Fine tune",
+    "message": "cc",
+    "number": 83,
+    "role": "tune",
+    "group": "Modulation Oscillator",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Buchla Easel column, CC83: 'ModOsc Finetune' (channel-1 entry)"
+   },
+   {
+    "name": "Modulation Oscillator LF modulation",
+    "message": "cc",
+    "number": 81,
+    "role": "lfo-amount",
+    "group": "Modulation Oscillator",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Buchla Easel column, CC81: 'ModOsc LF mod' (channel-1 entry)"
+   },
+   {
+    "name": "Modulation Oscillator modulation source",
+    "message": "cc",
+    "number": 85,
+    "role": "modulation",
+    "group": "Modulation Oscillator",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Buchla Easel column, CC85: 'ModOsc mod src' (channel-1 entry)"
+   },
+   {
+    "name": "Lo Pass Gate 2 mode",
+    "message": "cc",
+    "number": 7,
+    "role": "timbre",
+    "group": "Dual Lo Pass Gate",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Buchla Easel column, CC7: 'LPGate 2 mode' (channel-1 entry) — CC7 is NOT volume on channel 1"
+   },
+   {
+    "name": "Master Volume (MIDI ch 2)",
+    "message": "cc",
+    "number": 71,
+    "role": "volume",
+    "group": "Output",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Buchla Easel column, CC71: 'Master Vol Ch2' (MIDI channel 2 entry)"
+   },
+   {
+    "name": "Complex Oscillator Timbre (MIDI ch 2)",
+    "message": "cc",
+    "number": 81,
+    "role": "timbre",
+    "group": "Complex Oscillator",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Buchla Easel column, CC81: 'Osc timbre Ch2' (MIDI channel 2 entry)"
+   },
+   {
+    "name": "Complex Oscillator Fine tune (MIDI ch 2)",
+    "message": "cc",
+    "number": 72,
+    "role": "tune",
+    "group": "Complex Oscillator",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Buchla Easel column, CC72: 'Osc Finetune Ch2' (MIDI channel 2 entry)"
+   },
+   {
+    "name": "Reverb (MIDI ch 2)",
+    "message": "cc",
+    "number": 91,
+    "role": "reverb",
+    "group": "Output",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Buchla Easel column, CC91: 'Rev lvl Ch2' (MIDI channel 2 entry)"
+   },
+   {
+    "name": "Envelope Generator Attack",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Envelope Generator",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Portamento",
+    "message": "learn",
+    "number": null,
+    "role": "glide",
+    "group": "Keyboard",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "lfo-rate",
+    "modulation",
+    "tune",
+    "lfo-amount",
+    "timbre",
+    "reverb",
+    "glide",
+    "volume"
+   ],
+   "faders": [
+    "attack",
+    "sustain",
+    "decay",
+    "modulation",
+    "timbre"
+   ],
+   "buttons": [
+    "articulation",
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://dl.arturia.net/products/buchla-easel-v/manual/buchla-easel-v_Manual_1_0_1_EN.pdf — Buchla Easel V manual 1.0.1 (2017): Pitch Bend, Mod Wheel and Aftertouch reserved (3.5); receives on all 16 MIDI channels by default (3.6.1, 7.2); Wheel output patch point (7.2); pressure CV from channel/poly aftertouch (ch. 8); control names Complex Oscillator pitch/fine tune/timbre, Modulation Oscillator, Pulser period, Envelope Generator attack/sustain/decay and mode, Dual Lo Pass Gate, Channel A/B, Reverb, Master Volume, Portamento",
+   "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf — Frans Absil default MIDI CC table, Dec 2021, Buchla Easel column (third-party); entries suffixed 'Ch2' are on MIDI channel 2",
+   "https://fransabsil.nl/htm/midi_arturia_v_collection_default_configuration.htm — Absil: 'All instruments have Midi controller assignment for Channel 1 only, the exception being the Buchla Easel'; the Easel uses the same CC numbers on two channels"
+  ],
+  "notes": "Pitch bend, mod wheel (CC1) and aftertouch are vendor-documented (reserved). All other CCs come from Absil's Dec 2021 table, where the Easel's Default config uses the same CC numbers on MIDI channel 1 and MIDI channel 2 with different targets; parameters marked '(MIDI ch 2)' respond only to CCs sent on channel 2. Because the Easel receives on all channels by default, a controller must send on the right channel. On channel 1, CC7 is Lo Pass Gate 2 mode, not volume (Master Volume is CC71 on channel 2). Many channel-1 entries are switches/triggers of the sequencer (CC72 Seq trig, CC73/75/79 Seq Pulses 2-4, CC77 Env trig, CC80 Random trig, CC16 Osc keyboard switch, CC18 ModOsc quantize): not listed as knob parameters. Other channel-2 entries: CC16 Channel A level, CC18 LPGate source, CC19 Pre-Amp source, CC73 ModOsc HF mod, CC74 Reverb On/Off, CC75 ModOsc HF level, CC76/77/93 Sequencer Levels 1-3, CC79 Osc quantize, CC80 Osc timbre waves, CC82 Osc timbre mod level, CC83 Osc timbre level, CC85 LPGate 1 mode. Absil's labels are abbreviated; the exact panel control behind each is interpreted (e.g. 'Osc pitch lvl'), unverified. Envelope Attack and Portamento have no default CC: MIDI Learn."
+ },
+ {
+  "catalog_id": 2337,
+  "vendor": "Arturia",
+  "product": "Pigments",
+  "category": "Synth",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Pitch wheel",
+    "message": "pitchbend",
+    "number": null,
+    "role": "vibrato",
+    "group": "Keyboard",
+    "evidence": "manual",
+    "source": "https://dl.arturia.net/products/pigments/manual/pigments_Manual_7_0_1_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (3.7.2.6): Pitch-bend, Modulation wheel (CC 01), Expression controller (CC 11), Sustain (CC 64), All Notes Off (CC 123), Aftertouch"
+   },
+   {
+    "name": "Mod wheel",
+    "message": "cc",
+    "number": 1,
+    "role": "mod-wheel-target",
+    "group": "Keyboard",
+    "evidence": "manual",
+    "source": "https://dl.arturia.net/products/pigments/manual/pigments_Manual_7_0_1_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (3.7.2.6): Pitch-bend, Modulation wheel (CC 01), Expression controller (CC 11), Sustain (CC 64), All Notes Off (CC 123), Aftertouch; wheels 'will also respond to the appropriate MIDI controller input' (20.1.1)"
+   },
+   {
+    "name": "Expression pedal",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Keyboard",
+    "evidence": "manual",
+    "source": "https://dl.arturia.net/products/pigments/manual/pigments_Manual_7_0_1_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (3.7.2.6): Pitch-bend, Modulation wheel (CC 01), Expression controller (CC 11), Sustain (CC 64), All Notes Off (CC 123), Aftertouch; 'Virtual keyboard, Pitch/Mod wheels, Expression pedal' mod sources"
+   },
+   {
+    "name": "Aftertouch",
+    "message": "aftertouch",
+    "number": null,
+    "role": "expression",
+    "group": "Keyboard",
+    "evidence": "manual",
+    "source": "https://dl.arturia.net/products/pigments/manual/pigments_Manual_7_0_1_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (3.7.2.6): Pitch-bend, Modulation wheel (CC 01), Expression controller (CC 11), Sustain (CC 64), All Notes Off (CC 123), Aftertouch"
+   },
+   {
+    "name": "Sustain",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Keyboard",
+    "evidence": "manual",
+    "source": "https://dl.arturia.net/products/pigments/manual/pigments_Manual_7_0_1_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (3.7.2.6): Pitch-bend, Modulation wheel (CC 01), Expression controller (CC 11), Sustain (CC 64), All Notes Off (CC 123), Aftertouch"
+   },
+   {
+    "name": "Master volume",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Upper toolbar",
+    "evidence": "manual",
+    "source": "https://dl.arturia.net/products/pigments/manual/pigments_Manual_7_0_1_EN.pdf",
+    "quote": "The master volume knob also responds to incoming MIDI CC 7 messages by default"
+   },
+   {
+    "name": "Macro 1",
+    "message": "cc",
+    "number": 16,
+    "role": "macro1",
+    "group": "Macros",
+    "evidence": "unverified",
+    "source": "https://forum.arturia.com/t/mapping-cc-knobs-to-pigments/3244",
+    "quote": "LBH (user), Arturia forum, 20 Feb 2024: 'Perhaps start with using midi CC#16-19 for the Macros like allready is used for Pigments default midi config' — which Macro gets which of CC16-19 is not stated (order assumed)"
+   },
+   {
+    "name": "Macro 2",
+    "message": "cc",
+    "number": 17,
+    "role": "macro2",
+    "group": "Macros",
+    "evidence": "unverified",
+    "source": "https://forum.arturia.com/t/mapping-cc-knobs-to-pigments/3244",
+    "quote": "LBH (user), Arturia forum, 20 Feb 2024: 'Perhaps start with using midi CC#16-19 for the Macros like allready is used for Pigments default midi config' — which Macro gets which of CC16-19 is not stated (order assumed)"
+   },
+   {
+    "name": "Macro 3",
+    "message": "cc",
+    "number": 18,
+    "role": "macro3",
+    "group": "Macros",
+    "evidence": "unverified",
+    "source": "https://forum.arturia.com/t/mapping-cc-knobs-to-pigments/3244",
+    "quote": "LBH (user), Arturia forum, 20 Feb 2024: 'Perhaps start with using midi CC#16-19 for the Macros like allready is used for Pigments default midi config' — which Macro gets which of CC16-19 is not stated (order assumed)"
+   },
+   {
+    "name": "Macro 4",
+    "message": "cc",
+    "number": 19,
+    "role": "macro4",
+    "group": "Macros",
+    "evidence": "unverified",
+    "source": "https://forum.arturia.com/t/mapping-cc-knobs-to-pigments/3244",
+    "quote": "LBH (user), Arturia forum, 20 Feb 2024: 'Perhaps start with using midi CC#16-19 for the Macros like allready is used for Pigments default midi config' — which Macro gets which of CC16-19 is not stated (order assumed)"
+   },
+   {
+    "name": "Filter 1 Cutoff",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "Filters",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Filter 1 Resonance",
+    "message": "learn",
+    "number": null,
+    "role": "resonance",
+    "group": "Filters",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Filter 2 Cutoff",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "Filters",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Env 1 Attack",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Env 1 (amp)",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Env 1 Decay",
+    "message": "learn",
+    "number": null,
+    "role": "decay",
+    "group": "Env 1 (amp)",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Env 1 Release",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Env 1 (amp)",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "LFO 1 Rate",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-rate",
+    "group": "LFO 1",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Glide Time",
+    "message": "learn",
+    "number": null,
+    "role": "glide",
+    "group": "Voicing",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "macro1",
+    "macro2",
+    "macro3",
+    "macro4",
+    "cutoff",
+    "resonance",
+    "tone",
+    "lfo-rate"
+   ],
+   "faders": [
+    "attack",
+    "decay",
+    "release",
+    "glide",
+    "volume",
+    "expression"
+   ],
+   "buttons": [
+    "sustain-pedal",
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://dl.arturia.net/products/pigments/manual/pigments_Manual_7_0_1_EN.pdf — Pigments manual 7.0.1 (2025): reserved Pitch-bend, CC1, CC11, CC64, CC123, Aftertouch (3.7.2.6); master volume responds to CC7 by default; MIDI Config 'Default' gives predetermined assignments (not listed) (3.7.2.5); wheels respond to MIDI input (20.1.1); four Macros; Env 1 hardwired to amp (20.2.1); Glide Time; poly aftertouch can be read as Slide -> Macro 1 (MPE settings)",
+   "https://forum.arturia.com/t/mapping-cc-knobs-to-pigments/3244 — user post (Feb 2024): Pigments Default MIDI config already uses CC16-19 for the Macros",
+   "https://forum.arturia.com/t/pigments-complete-list-of-midi-cc-values/3176 — user reply (Feb 2024): no complete CC list; 'A main subset of controls can be found in MIDI Config: Default'"
+  ],
+  "notes": "Pitch bend, CC1, CC11, CC64, aftertouch and CC7 (master volume) are vendor-documented. Macros on CC16-19 come from one forum user (not Arturia); which Macro takes which CC is assumed in order and is graded unverified — check the MIDI tab (Default config). The Default config's other assignments are not published anywhere found; the rest are MIDI Learn. When MPE is enabled (or poly aftertouch is received as Slide, v5+), Macro 1 follows Slide and ignores other input. Filter, envelope and LFO targets depend on the engines/filters loaded in the preset; the four Macros are the preset-independent performance controls."
+ },
+ {
+  "catalog_id": 2338,
+  "vendor": "u-he",
+  "product": "Diva",
+  "category": "Synth",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Pitch bend",
+    "message": "pitchbend",
+    "number": null,
+    "role": "vibrato",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://dl.u-he.com/manuals/plugins/diva/Diva-user-guide.pdf",
+    "quote": "Up and Down set the pitch bend ranges independently (MAIN: Tuning); Multichannel MIDI performance controls: Pitch bend, Pressure (aftertouch), Modulation (MIDI CC #01)"
+   },
+   {
+    "name": "ModWheel",
+    "message": "cc",
+    "number": 1,
+    "role": "mod-wheel-target",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://dl.u-he.com/manuals/plugins/diva/Diva-user-guide.pdf",
+    "quote": "Each channel will respond individually to the following performance controls: Pitch bend, Pressure (aftertouch), Modulation (MIDI CC #01) (MIDI Specialities)"
+   },
+   {
+    "name": "Pressure",
+    "message": "aftertouch",
+    "number": null,
+    "role": "expression",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://dl.u-he.com/manuals/plugins/diva/Diva-user-guide.pdf",
+    "quote": "As well as normal aftertouch, Diva recognises polyphonic aftertouch ... Both types are combined in the Pressure modulation source"
+   },
+   {
+    "name": "Hold pedal",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://dl.u-he.com/manuals/plugins/diva/Diva-user-guide.pdf",
+    "quote": "All other CC data including mod wheel (CC#01) and hold pedal (CC#64) are sent on channel 1 and therefore remain global i.e. they apply to all voices (MPE section)"
+   },
+   {
+    "name": "Control A",
+    "message": "cc",
+    "number": 2,
+    "role": "expression",
+    "group": "Performance",
+    "evidence": "unverified",
+    "source": "https://dl.u-he.com/manuals/plugins/diva/Diva-user-guide.pdf",
+    "quote": "Diva guide (Preferences, Control A/B Default): 'The list of modulation sources in earlier Diva versions included the fixed MIDI controls Breath (CC#02) and Xpress (CC#11). While retaining backwards compatibility, we replaced them both with the user-definable Control A and Control B sources' — the current default CC is not stated for Diva (the Repro guides and a u-he forum post for Hive say 2 and 11 by default)"
+   },
+   {
+    "name": "Control B",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Performance",
+    "evidence": "unverified",
+    "source": "https://dl.u-he.com/manuals/plugins/diva/Diva-user-guide.pdf",
+    "quote": "Diva guide (Preferences, Control A/B Default): 'The list of modulation sources in earlier Diva versions included the fixed MIDI controls Breath (CC#02) and Xpress (CC#11). While retaining backwards compatibility, we replaced them both with the user-definable Control A and Control B sources' — the current default CC is not stated for Diva (the Repro guides and a u-he forum post for Hive say 2 and 11 by default)"
+   },
+   {
+    "name": "VCF Cutoff",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "Main Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "VCF Emphasis",
+    "message": "learn",
+    "number": null,
+    "role": "resonance",
+    "group": "Main Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "VCF ENV 2 amount",
+    "message": "learn",
+    "number": null,
+    "role": "env-amount",
+    "group": "Main Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "VCF KYBD",
+    "message": "learn",
+    "number": null,
+    "role": "key-follow",
+    "group": "Main Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "HPF Cutoff",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "High-pass Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Envelope 1 Attack",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Envelope 1 (amp)",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Envelope 1 Decay",
+    "message": "learn",
+    "number": null,
+    "role": "decay",
+    "group": "Envelope 1 (amp)",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Envelope 1 Sustain",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "Envelope 1 (amp)",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Envelope 1 Release",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Envelope 1 (amp)",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "LFO 2 Rate",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-rate",
+    "group": "LFOs",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Vibrato",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-amount",
+    "group": "MAIN: Tuning",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Glide",
+    "message": "learn",
+    "number": null,
+    "role": "glide",
+    "group": "MAIN: Tuning",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Effect 1 Mix",
+    "message": "learn",
+    "number": null,
+    "role": "fx-mix",
+    "group": "Effects",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "cutoff",
+    "resonance",
+    "env-amount",
+    "key-follow",
+    "tone",
+    "lfo-rate",
+    "lfo-amount",
+    "glide"
+   ],
+   "faders": [
+    "attack",
+    "decay",
+    "sustain",
+    "release",
+    "fx-mix",
+    "volume",
+    "expression"
+   ],
+   "buttons": [
+    "sustain-pedal",
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://dl.u-he.com/manuals/plugins/diva/Diva-user-guide.pdf — Diva user guide: MIDI Learn page and MIDI Table (CC, channel-sensitive, modes, encoder types); Control A/B Default replaced fixed Breath CC#02 / Xpress CC#11; Pressure = channel + poly aftertouch; CC#01 and CC#64 global in MPE; Bank Select CC#0 + Program Change for the MIDI Programs folder; MPE needs Control A = CC#74; control names Cutoff, Emphasis, KYBD, Attack/Decay/Sustain/Release, Rate, Vibrato, Glide, Mix",
+   "https://dl.u-he.com/manuals/plugins/repro/Repro-5-user-guide.pdf — Repro-5 guide (same u-he framework): Control A/B defaults are Breath (CC#02) and Expression (CC#11) — cited only as context for Diva",
+   "https://www.kvraudio.com/forum/viewtopic.php?p=7452465 — KVR u-he forum (Hive thread, 2019): 'Control A and Control B ... (2 and 11 by default)' — different product, context only"
+  ],
+  "notes": "Pitch bend, CC1, aftertouch (channel and poly, as Pressure) and CC64 are documented in the Diva guide. Control A/B are user-definable performance sources; the Diva guide says they replaced the old fixed Breath (CC2) and Xpress (CC11) but does not print today's default, so CC2/CC11 are graded unverified (stated as defaults in the Repro guides and for Hive). Control A/B only act where a preset routes them. The guide documents no factory MIDI Table entries for panel controls, so all knobs are MIDI Learn (u-he's MIDI Learn page or MIDI Table, per channel). Program Change and Bank Select (CC0) select presets in the MIDI Programs folder only. Parameters available depend on the selected oscillator/filter/envelope models."
+ },
+ {
+  "catalog_id": 2339,
+  "vendor": "u-he",
+  "product": "Repro-5",
+  "category": "Synth",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Pitch Bender (PB)",
+    "message": "pitchbend",
+    "number": null,
+    "role": "vibrato",
+    "group": "Keys",
+    "evidence": "manual",
+    "source": "https://dl.u-he.com/manuals/plugins/repro/Repro-5-user-guide.pdf",
+    "quote": "Repro-5's pitch wheel mirrors incoming MIDI pitchbend data (1-5 keyboard panel)"
+   },
+   {
+    "name": "Modulation Wheel (MOD)",
+    "message": "cc",
+    "number": 1,
+    "role": "mod-wheel-target",
+    "group": "Keys",
+    "evidence": "manual",
+    "source": "https://dl.u-he.com/manuals/plugins/repro/Repro-5-user-guide.pdf",
+    "quote": "Mirrors incoming MIDI CC#01 (modulation wheel) (keyboard panel); two have specific meanings that Repro-5 also recognizes: 01 = modulation wheel 64 = sustain pedal (6-1)"
+   },
+   {
+    "name": "Sustain pedal",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Keys",
+    "evidence": "manual",
+    "source": "https://dl.u-he.com/manuals/plugins/repro/Repro-5-user-guide.pdf",
+    "quote": "two have specific meanings that Repro-5 also recognizes: 01 = modulation wheel 64 = sustain pedal (6-1)"
+   },
+   {
+    "name": "Aftertouch (Pressure)",
+    "message": "aftertouch",
+    "number": null,
+    "role": "expression",
+    "group": "Modulation sources",
+    "evidence": "manual",
+    "source": "https://dl.u-he.com/manuals/plugins/repro/Repro-5-user-guide.pdf",
+    "quote": "As well as normal ('channel') aftertouch, Repro-5 also recognises polyphonic aftertouch ... Both types are combined in the Pressure modulation source (7-3)"
+   },
+   {
+    "name": "Control A",
+    "message": "cc",
+    "number": 2,
+    "role": "expression",
+    "group": "Modulation sources",
+    "evidence": "manual",
+    "source": "https://dl.u-he.com/manuals/plugins/repro/Repro-5-user-guide.pdf",
+    "quote": "Control A/B Default: ... we replaced them both with the user-definable Control A and Control B performance sources, with Breath and Expression set as the defaults (6-4); earlier fixed sources were Breath (CC#02) and Xpress (expression pedal, CC#11)"
+   },
+   {
+    "name": "Control B",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Modulation sources",
+    "evidence": "manual",
+    "source": "https://dl.u-he.com/manuals/plugins/repro/Repro-5-user-guide.pdf",
+    "quote": "Control A/B Default: ... we replaced them both with the user-definable Control A and Control B performance sources, with Breath and Expression set as the defaults (6-4); earlier fixed sources were Breath (CC#02) and Xpress (expression pedal, CC#11)"
+   },
+   {
+    "name": "CUTOFF",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "RESONANCE",
+    "message": "learn",
+    "number": null,
+    "role": "resonance",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "ENVELOPE AMOUNT",
+    "message": "learn",
+    "number": null,
+    "role": "env-amount",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "KEYBOARD AMOUNT",
+    "message": "learn",
+    "number": null,
+    "role": "key-follow",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Filter Envelope ATTACK",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Filter Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Filter Envelope DECAY",
+    "message": "learn",
+    "number": null,
+    "role": "decay",
+    "group": "Filter Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Amplifier ATTACK",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Amplifier Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Amplifier RELEASE",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Amplifier Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "LFO RATE",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-rate",
+    "group": "LFO",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "WHEEL MOD SOURCE MIX",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-wave",
+    "group": "Wheel Mod",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "GLIDE",
+    "message": "learn",
+    "number": null,
+    "role": "glide",
+    "group": "Voice",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "VOICE DETUNE",
+    "message": "learn",
+    "number": null,
+    "role": "tune",
+    "group": "Voice",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "cutoff",
+    "resonance",
+    "env-amount",
+    "key-follow",
+    "lfo-rate",
+    "lfo-wave",
+    "glide",
+    "tune"
+   ],
+   "faders": [
+    "attack",
+    "decay",
+    "attack",
+    "release",
+    "fx-mix",
+    "volume",
+    "expression"
+   ],
+   "buttons": [
+    "sustain-pedal",
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://dl.u-he.com/manuals/plugins/repro/Repro-5-user-guide.pdf — Repro-5 user guide: pitch wheel mirrors MIDI pitch bend and MOD wheel mirrors CC#01 (keyboard panel); recognises CC01 = mod wheel and CC64 = sustain pedal (6-1); MIDI Learn and MIDI Table (6-2, 6-3); Control A/B defaults Breath (CC#02) and Expression (CC#11) (6-4); channel + poly aftertouch as Pressure (7-3); control names CUTOFF, RESONANCE, ENVELOPE AMOUNT, KEYBOARD AMOUNT, ATTACK/DECAY/SUSTAIN/RELEASE, LFO RATE, WHEEL MOD SOURCE MIX, GLIDE, VOICE DETUNE"
+  ],
+  "notes": "All fixed messages are vendor-documented. Control A (CC2) and Control B (CC11) are the default CCs of two user-definable modulation sources; they only do something where a preset routes them (Mod Matrix), and they can be changed globally in Preferences or per instance in the MIDI Table. No factory MIDI Table entries for panel knobs are documented: every panel control is MIDI Learn (MIDI Learn page or MIDI Table, channel-sensitive). GLIDE is only effective while UNISON is on. Program Change/Bank Select load presets from the MIDI Programs folder only."
+ },
+ {
+  "catalog_id": 2340,
+  "vendor": "u-he",
+  "product": "Repro-1",
+  "category": "Synth",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "PITCH wheel",
+    "message": "pitchbend",
+    "number": null,
+    "role": "vibrato",
+    "group": "Keys",
+    "evidence": "manual",
+    "source": "https://dl.u-he.com/manuals/plugins/repro/Repro-1-user-guide.pdf",
+    "quote": "PITCH and MODW: The two on-screen wheels mirror incoming MIDI data (5-0 KEYS); PB RANGE selectors"
+   },
+   {
+    "name": "MODW wheel",
+    "message": "cc",
+    "number": 1,
+    "role": "mod-wheel-target",
+    "group": "Keys",
+    "evidence": "manual",
+    "source": "https://dl.u-he.com/manuals/plugins/repro/Repro-1-user-guide.pdf",
+    "quote": "two have specific meanings that Repro-1 also recognizes: 01 = modulation wheel 64 = sustain pedal (8-1); the depth of modulation routed into the WHEEL path is controlled by the modulation wheel (MIDI CC#01)"
+   },
+   {
+    "name": "Sustain pedal",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Keys",
+    "evidence": "manual",
+    "source": "https://dl.u-he.com/manuals/plugins/repro/Repro-1-user-guide.pdf",
+    "quote": "two have specific meanings that Repro-1 also recognizes: 01 = modulation wheel 64 = sustain pedal (8-1)"
+   },
+   {
+    "name": "Aftertouch",
+    "message": "aftertouch",
+    "number": null,
+    "role": "expression",
+    "group": "Modulation sources",
+    "evidence": "manual",
+    "source": "https://dl.u-he.com/manuals/plugins/repro/Repro-1-user-guide.pdf",
+    "quote": "Aftertouch is listed among the modulation sources (Modulation Sources table; Wavefolder/Perform source lists)"
+   },
+   {
+    "name": "Control A",
+    "message": "cc",
+    "number": 2,
+    "role": "expression",
+    "group": "Modulation sources",
+    "evidence": "manual",
+    "source": "https://dl.u-he.com/manuals/plugins/repro/Repro-1-user-guide.pdf",
+    "quote": "Modulation Sources: 'Control A (default = Breath i.e. CC #02) Control b (default = Expression i.e. CC #11)'; Preferences: Control A/B ... with Breath and Expression set as the defaults (8-4)"
+   },
+   {
+    "name": "Control B",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Modulation sources",
+    "evidence": "manual",
+    "source": "https://dl.u-he.com/manuals/plugins/repro/Repro-1-user-guide.pdf",
+    "quote": "Modulation Sources: 'Control A (default = Breath i.e. CC #02) Control b (default = Expression i.e. CC #11)'; Preferences: Control A/B ... with Breath and Expression set as the defaults (8-4)"
+   },
+   {
+    "name": "CUTOFF",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "RESONANCE",
+    "message": "learn",
+    "number": null,
+    "role": "resonance",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "ENVELOPE AMOUNT",
+    "message": "learn",
+    "number": null,
+    "role": "env-amount",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "KEYBOARD AMOUNT",
+    "message": "learn",
+    "number": null,
+    "role": "key-follow",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Filter Envelope ATTACK",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Filter Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Filter Envelope DECAY",
+    "message": "learn",
+    "number": null,
+    "role": "decay",
+    "group": "Filter Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Filter Envelope SUSTAIN",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "Filter Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Amp Envelope RELEASE",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Amp Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "LFO RATE",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-rate",
+    "group": "LFO",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "MOD LFO (wheel/direct amount)",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-amount",
+    "group": "Modulation",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "GLIDE RATE",
+    "message": "learn",
+    "number": null,
+    "role": "glide",
+    "group": "Glide",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Wavefolder FOLDS",
+    "message": "learn",
+    "number": null,
+    "role": "drive",
+    "group": "Effects (Wavefolder)",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "cutoff",
+    "resonance",
+    "env-amount",
+    "key-follow",
+    "lfo-rate",
+    "lfo-amount",
+    "glide",
+    "drive"
+   ],
+   "faders": [
+    "attack",
+    "decay",
+    "sustain",
+    "release",
+    "fx-mix",
+    "volume",
+    "expression"
+   ],
+   "buttons": [
+    "sustain-pedal",
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://dl.u-he.com/manuals/plugins/repro/Repro-1-user-guide.pdf — Repro-1 user guide: on-screen PITCH and MODW wheels mirror incoming MIDI data, PB RANGE (5-0); WHEEL path depth = MIDI CC#01 (Modulation section); recognises 01 = mod wheel and 64 = sustain pedal (8-1); MIDI Learn and MIDI Table (8-2, 8-3); Control A default = Breath CC#02, Control B default = Expression CC#11 (Modulation Sources, 8-4); control names CUTOFF, RESONANCE, ENVELOPE AMOUNT, KEYBOARD AMOUNT, ATTACK/DECAY/SUSTAIN/RELEASE, LFO RATE, MOD FIL ENV / MOD OSC B / MOD LFO, GLIDE RATE, FOLDS"
+  ],
+  "notes": "All fixed messages are vendor-documented. Control A (CC2) and Control B (CC11) are default CCs of user-definable modulation sources that act only where a preset routes them (PERFORM matrix etc.); they can be changed in Preferences or per instance. Version 1.0 had fixed Breath (CC2) / Expression (CC11) sources instead. No factory MIDI Table entries for panel knobs are documented: every panel control is MIDI Learn (channel-sensitive MIDI Table). Repro-1 is monophonic; the sequencer's ON KEY | ALWAYS switch is not a CC. Whether poly aftertouch is merged into Pressure as in Repro-5 is not stated in the Repro-1 guide."
+ }
+]

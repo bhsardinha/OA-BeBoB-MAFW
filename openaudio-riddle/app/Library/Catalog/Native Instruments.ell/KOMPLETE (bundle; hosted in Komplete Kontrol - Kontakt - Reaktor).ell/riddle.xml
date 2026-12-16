@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>riddle</key>
+	<dict>
+		<key>vendor</key>
+		<string>Native Instruments</string>
+		<key>category</key>
+		<string>Collection</string>
+		<key>provenance</key>
+		<string>manual</string>
+		<key>catalog id</key>
+		<integer>2350</integer>
+		<key>host</key>
+		<string>Komplete Kontrol (NKS) / Kontakt / standalone plug-ins</string>
+		<key>kind</key>
+		<string>mixed</string>
+		<key>notes</key>
+		<string>Bundle/host entry: Komplete contains Kontakt libraries, Reaktor ensembles and standalone synths (Massive X, FM8, Monark, ...), each with its own MIDI behaviour; describe them per product. Common ground: (1) loaded in Komplete Kontrol, every NKS instrument exposes its parameters in pages of 8 knobs (the Perform panel); a third-party keyboard gets no default map: its 8 knobs and page/preset buttons are assigned once with Komplete Kontrol's MIDI Learn (optionally shared across instances), while Komplete Kontrol/Kontrol S-series keyboards are pre-mapped. (2) Kontakt-based instruments follow Kontakt's Instrument Options &gt; Controller rules: CC64 sustain, CC7/CC10 volume/pan only if 'Accept standard controllers for Volume and Pan' is on. Mod wheel, pitch bend and aftertouch are passed to the hosted instrument and their effect is instrument-specific (not documented at the bundle level).</string>
+		<key>sources</key>
+		<array>
+			<string>https://docs.native-instruments.com/online-guides/komplete-kontrol-manual/en/automation-and-midi-control — Komplete Kontrol manual, Automation and MIDI Control: 'A Page contains eight knobs and eight buttons'; third-party controllers: enable in Preferences, then MIDI Learn knobs ('Select a MIDI Learn knob in the software and then turn a knob on your keyboard') and buttons ('assign MIDI CCs to move between parameter pages and switch between presets'); 'Komplete Kontrol keyboards are ready-mapped'; MIDI Assignment editor message types: Control Change, Program Change, Note, Pitchbend</string>
+			<string>https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/KONTAKT_5_6_8_Manual_English.pdf — KONTAKT manual: Kontakt-level CC#64 handling and CC#7/#10 option; MIDI Learn via 'Learn MIDI CC# Automation'</string>
+			<string>https://docs.native-instruments.com/online-guides/massive-x-manual/en/macros — example of a Komplete synth: PB/M/AT sources and 16 macros, no internal CC map</string>
+		</array>
+		<key>layout</key>
+		<dict>
+			<key>knobs</key>
+			<array>
+				<string>macro1</string>
+				<string>macro2</string>
+				<string>macro3</string>
+				<string>macro4</string>
+				<string>macro5</string>
+				<string>macro6</string>
+				<string>macro7</string>
+				<string>macro8</string>
+			</array>
+			<key>faders</key>
+			<array>
+				<string>volume</string>
+				<string>pan</string>
+			</array>
+			<key>buttons</key>
+			<array>
+				<string>preset-prev</string>
+				<string>preset-next</string>
+				<string>sustain-pedal</string>
+			</array>
+		</dict>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>role</key>
+				<string>sustain-pedal</string>
+				<key>group</key>
+				<string>Kontakt host</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/KONTAKT_5_6_8_Manual_English.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>volume</string>
+				<key>group</key>
+				<string>Kontakt host</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/KONTAKT_5_6_8_Manual_English.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>pan</string>
+				<key>group</key>
+				<string>Kontakt host</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/KONTAKT_5_6_8_Manual_English.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro1</string>
+				<key>group</key>
+				<string>Komplete Kontrol (8 knobs per page)</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro2</string>
+				<key>group</key>
+				<string>Komplete Kontrol (8 knobs per page)</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro3</string>
+				<key>group</key>
+				<string>Komplete Kontrol (8 knobs per page)</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro4</string>
+				<key>group</key>
+				<string>Komplete Kontrol (8 knobs per page)</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro5</string>
+				<key>group</key>
+				<string>Komplete Kontrol (8 knobs per page)</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro6</string>
+				<key>group</key>
+				<string>Komplete Kontrol (8 knobs per page)</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro7</string>
+				<key>group</key>
+				<string>Komplete Kontrol (8 knobs per page)</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro8</string>
+				<key>group</key>
+				<string>Komplete Kontrol (8 knobs per page)</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>preset-prev</string>
+				<key>group</key>
+				<string>Komplete Kontrol buttons</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>preset-next</string>
+				<key>group</key>
+				<string>Komplete Kontrol buttons</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

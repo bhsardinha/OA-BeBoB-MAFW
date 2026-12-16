@@ -15,11 +15,11 @@
 	<key>CFBundlePackageType</key>
 	<string>KEXT</string>
 	<key>CFBundleShortVersionString</key>
-	<string>0.4.0</string>
+	<string>0.5.1</string>
 	<key>CFBundleSignature</key>
 	<string>DDRV</string>
 	<key>CFBundleVersion</key>
-	<string>0.4.0</string>
+	<string>0.5.1</string>
 	<key>IOKitPersonalities</key>
 	<dict>
 		<key>FW1814AppleGoAway1</key>
@@ -103,6 +103,19 @@
 			<string>com_openaudio_FWMetaNub</string>
 			<key>IOProviderClass</key>
 			<string>IOFireWireDevice</string>
+		</dict>
+		<key>FWOzonicDevice</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.openaudio.OpenAudioBeBoBMAFW</string>
+			<key>FireWire Product Name</key>
+			<string>Ozonic</string>
+			<key>IOClass</key>
+			<string>com_openaudio_FWOzonicDevice</string>
+			<key>IOProviderClass</key>
+			<string>com_openaudio_FWMetaNub</string>
+			<key>IOUserClientClass</key>
+			<string>com_openaudio_FWUserClient</string>
 		</dict>
 	</dict>
 	<key>OAGlueTapVersion</key>

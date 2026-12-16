@@ -21,6 +21,7 @@ final class HardwareTab: FlippedView, PanelTab {
     private let pairsCheck = ChoiceButton(check: "Show stereo pairs as separate devices")
     private let pairsNote = makeLabel("Each stereo pair also appears as its own\n2-channel CoreAudio device; the multichannel\ndevice stays.", size: 11, color: Theme.text3)
     private var hasAB: Bool { return ctx.profile.hardware.abSwitch }
+    private var hasLevelControl: Bool { return !ctx.profile.levelControllerTargets.isEmpty }
     private let rateDisplay = RateDisplay()
     private let rateStatus = makeLabel("", size: 11, weight: .medium)
     private let stepper = StepperControl()
@@ -54,7 +55,7 @@ final class HardwareTab: FlippedView, PanelTab {
             m.setNumber(MAKeys.enableStereoPairEngines, on ? 0 : 1); m.commit(); self?.refresh()
         }
         pairsNote.maximumNumberOfLines = 3
-        [pairsCheck, pairsNote].forEach { coreAudioCard.addSubview($0) }
+        coreAudioCard.addSubview(pairsCheck)   // no explanatory note on screen (user rule 2026-12-14: explanations go in the manual)
         if let c = ctx.profile.hardwareCard(ctx) {
             c.onChange = { [weak self] in self?.refresh() }
             modelCard = c; addSubview(c.card)
@@ -83,7 +84,7 @@ final class HardwareTab: FlippedView, PanelTab {
         setSource.onAction = { [weak self] in self?.showSheet() }
         dmNote.maximumNumberOfLines = 2; hpNote.maximumNumberOfLines = 2
         [dmRadio, dmNote, hpRadio, hpNote, setSource].forEach { monCard.addSubview($0) }
-        addSubview(knobCard)
+        if hasLevelControl { addSubview(knobCard) }   // MAMonitorKnobStep belongs to the level controller (FWSettingsRotaryControl); the Ozonic has none
         for (b, v) in knobRadios {
             b.onAction = { [weak self] in m.setNumber(MAKeys.monitorKnobStep, v); m.commit(); self?.refresh() }
             knobCard.addSubview(b)
@@ -149,7 +150,7 @@ final class HardwareTab: FlippedView, PanelTab {
     func rebuild() { refresh() }
     static let knobRow: CGFloat = 76
     /// Two 380-pt cards per row, two rows, then the full-width level-knob card.
-    var preferredSize: NSSize { return NSSize(width: 2 * Theme.pad + 2 * 380 + 16, height: 2 * Theme.pad + 186 + 16 + 228 + 16 + HardwareTab.knobRow + (hasAB ? 16 + HardwareTab.knobRow : 0)) }
+    var preferredSize: NSSize { return NSSize(width: 2 * Theme.pad + 2 * 380 + 16, height: 2 * Theme.pad + 186 + 16 + 228 + (hasLevelControl ? 16 + HardwareTab.knobRow : 0) + (hasAB ? 16 + HardwareTab.knobRow : 0)) }
 
     func refresh() {
         let m = ctx.model
@@ -232,7 +233,7 @@ final class HPABSheet {
         let text = makeLabel("Select the source for the A and B positions of the \(name) A/B switch.", size: 12, color: Theme.text2)
         text.maximumNumberOfLines = 2; text.lineBreakMode = .byWordWrapping
         text.frame = NSRect(x: 24, y: 46, width: 392, height: 34)
-        [heading, text].forEach { root.addSubview($0) }
+        root.addSubview(heading)   // the instruction line is manual text (user rule 2026-12-14)
         func row(_ name: String, y: CGFloat, side: Int) -> [ChoiceButton] {
             let l = makeLabel(name, size: 12, color: Theme.text3); l.frame = NSRect(x: 24, y: y + 1, width: 80, height: 18); root.addSubview(l)
             var radios: [ChoiceButton] = []

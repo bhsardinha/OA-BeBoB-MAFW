@@ -1,6 +1,7 @@
 #!/bin/bash
 # Removes every file that any OpenAudio release has installed (this generation and the 0.1.0 "OpenAudio FW1814" generation). Run with sudo.
 #   uninstall.sh            full uninstall: also the launch-at-login item; refreshes the kext caches
+#   uninstall.sh --check    lists what is still installed (every path below, plus stray panel copies) and exits 1 if anything is (preinstall, R160)
 #   uninstall.sh --update   run by the package's preinstall before an install or update (as root): removes the old files of every release so the
 #                           new package installs into a clean system, and keeps the user's settings (helper settings per unit, panel preferences,
 #                           launch at login). Settings live in the user's preferences and are never touched by either mode.
@@ -16,6 +17,7 @@ MODE=; PROGRESS=; DRY=
 while [ $# -gt 0 ]; do
   case $1 in
     --update) MODE=--update; shift;;
+    --check) MODE=--check; shift;;
     --progress) PROGRESS=${2:-}; shift 2;;
     --dry-run) DRY=1; shift;;
     *) shift;;
@@ -40,6 +42,32 @@ RECEIPTS=(com.openaudio.bebobmafw.pkg com.openaudio.fw1814.pkg)
 ICON_DIR="/Library/Application Support/M-Audio/DeviceIcons"
 ICONS=("FW 1814.png" "FW 410.png" "FW Audiophile.png" "Ozonic.tif" "ProFire Lightbridge.png" "ProjectMix.png")
 LOGIN_AGENT=com.openaudio.bebobmafw.panel.plist      # panel's launch at login (plan v8 AP-5.5), in the console user's LaunchAgents
+# Copies of the panel under any name (a Finder duplicate, a renamed copy, one in ~/Applications), found by bundle ID: they would show a second panel
+# in Launchpad and start an old version (user, 2026-12-15, R160). The uninstallers' IDs are not listed: the user may keep one on purpose.
+PANEL_IDS=(com.openaudio.bebobmafw.panel com.openaudio.bebobmafw.firmwaretool    # 0.2.x-
+           com.openaudio.fw1814.panel com.openaudio.controlpanel.fw1814)         # 0.1.0, before 0.1.0
+LAUNCHPAD_NAMES=("OA BeBoB MAFW" "OpenAudio BeBoB MAFW" "OpenAudio Firmware Tool" "OpenAudio FW1814")   # the APPS above, as Launchpad titles them
+HERE=$(cd "$(dirname "$0")" && pwd)
+strays() {
+  local d a id p
+  for d in /Applications /Applications/Utilities /Users/*/Applications; do
+    for a in "$d"/*.app; do
+      [ -d "$a" ] || continue
+      id=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$a/Contents/Info.plist" 2>/dev/null) || continue
+      for p in "${PANEL_IDS[@]}"; do [ "$id" = "$p" ] && echo "$a"; done
+    done
+  done
+  return 0
+}
+
+if [ "$MODE" = "--check" ]; then
+  left=0
+  for f in "${KEXTS[@]}" "${APPS[@]}" "${OTHER_FILES[@]}"; do [ -e "$f" ] && { echo "still installed: $f"; left=1; }; done
+  for l in "${HELPER_LABELS[@]}"; do for f in "/Library/LaunchDaemons/$l.plist" "/Library/PrivilegedHelperTools/$l"; do
+    [ -e "$f" ] && { echo "still installed: $f"; left=1; }; done; done
+  while IFS= read -r a; do [ -n "$a" ] && { echo "still installed (copy of the panel): $a"; left=1; }; done < <(strays)
+  exit $left
+fi
 
 step 5 "Stopping the helper daemon…"
 for l in "${HELPER_LABELS[@]}"; do
@@ -49,9 +77,12 @@ done
 step 15 "Quitting the control panel…"
 # quit the apps by their full executable path: a bare "OA BeBoB MAFW.app" would also match "Uninstall OA BeBoB MAFW.app", the app running this
 for a in "${APPS[@]}"; do X pkill -f "$a/Contents/MacOS/" 2>/dev/null; done
+while IFS= read -r a; do [ -n "$a" ] && X pkill -f "$a/Contents/MacOS/" 2>/dev/null; done < <(strays)
 step 25 "Removing the driver…"
 for k in "${KEXTS[@]}"; do X $SUDO rm -rf "$k"; done
 step 35 "Removing the control panel and the MIDI driver…"
+[ "$MODE" != "--update" ] && [ -x "$HERE/launchpad.sh" ] && X "$HERE/launchpad.sh" remove "${LAUNCHPAD_NAMES[@]}"   # an update keeps the icon's place
+while IFS= read -r a; do [ -n "$a" ] && X $SUDO rm -rf "$a"; done < <(strays)
 for a in "${APPS[@]}" "${OTHER_FILES[@]}"; do X $SUDO rm -rf "$a"; done
 step 45 "Removing the device icons and the package receipts…"
 for f in "${ICONS[@]}"; do X $SUDO rm -f "$ICON_DIR/$f"; done                  # the icons are the reference files: removed by name

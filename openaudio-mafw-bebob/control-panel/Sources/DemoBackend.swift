@@ -55,6 +55,7 @@ final class DemoBackend: PanelBackend {
         ]
         if profile === AudiophileProfile.shared { props = DemoBackend.audiophileProps(rate: rate, info: DemoBackend.audiophileInfoBlock) }
         if profile === FW410Profile.shared { props = DemoBackend.fw410Props(rate: rate, info: info) }
+        if profile === OzonicProfile.shared { props = DemoBackend.ozonicProps(rate: rate) }
         if props["MAEnableStereoPairEngines"] == nil { props["MAEnableStereoPairEngines"] = NSNumber(value: 0) }   // every driver publishes it
     }
 
@@ -80,6 +81,35 @@ final class DemoBackend: PanelBackend {
             "MAHeadphoneSourceV2": NSNumber(value: 17), "MAEnableStereoPairEngines": NSNumber(value: 0),
             "MAClockSource": NSNumber(value: clock.wireValue), "MASampleRate": NSNumber(value: rate), "MARateLocked": NSNumber(value: 1),
             "MAActualProductName": "FireWire 410 (demo)", "MAFirmwareInfo": Data(info),
+        ]
+    }
+
+    /// Ozonic demo state (plan BUILD_OZONIC_PLAN_v3 P-2): exactly the keys the kext publishes (FWSettingsLevels with SW returns 4 + inputs 4,
+    /// Q-OZ-0 §4) with the factory state its reset produces (= manual p.14: links sw on/on, in 1/2 off, in 3/4 on; in 1/2 centred, 3 L, 4 R;
+    /// sw n -> out n, both input pairs -> out 1/2) and a few changes so the snapshots show states. MAFirmwareInfo = the Ozonic unit of
+    /// ctl-services normal.rs (firmware 2005-09-05 09:10:22, bootloader 2004-09-15 05:56:44, model 1 version 1) with a demo GUID.
+    private static func ozonicProps(rate: UInt32) -> [String: Any] {
+        func n(_ v: [Int]) -> [NSNumber] { return v.map { NSNumber(value: $0) } }
+        func zeros(_ c: Int, _ v: Int = 0) -> [NSNumber] { return [NSNumber](repeating: NSNumber(value: v), count: c) }
+        var info = [UInt8](repeating: 0, count: 0x50)
+        for (i, ch) in "bridgeCo".utf8.enumerated() { info[i] = ch }
+        info[0x08] = 1                                                                    // protocol version 1
+        info[0x10...0x17] = [0x0a, 0x6c, 0x0d, 0x00, 0x01, 0x00, 0x00, 0x00]              // GUID 0x000D6C0A_00000001 (hi, lo; demo)
+        info[0x18] = 1; info[0x1C] = 1                                                    // hardware model 1, version 1
+        for (i, ch) in "20050905".utf8.enumerated() { info[0x20 + i] = ch }
+        for (i, ch) in "091022".utf8.enumerated() { info[0x28 + i] = ch }
+        info[0x30] = 0x0a; info[0x34] = 0x14                                              // software ID 0x0a, revision 0.0.20
+        info[0x3a] = 0x08; info[0x3b] = 0x20; info[0x3e] = 0x18                           // base 0x20080000, max 0x180000
+        for (i, ch) in "20040915".utf8.enumerated() { info[0x40 + i] = ch }
+        for (i, ch) in "055644".utf8.enumerated() { info[0x48 + i] = ch }
+        return [
+            "MASWReturnLevels": n([0, 0, -8, -8]), "MASWReturnMute": zeros(4), "MASWReturnSolo": zeros(4), "MASWReturnLink": zeros(4, 1),
+            "MASWReturnRoutingV2": n([1, 2]),
+            "MAInputLevels": n([-12, 0, 0, 0]), "MAInputMute": zeros(4), "MAInputSolo": zeros(4), "MAInputLink": n([0, 0, 1, 1]),
+            "MAInputPan2": n([0, 0, -255, 255]), "MAInputRoutingV2": n([1, 1]),
+            "MADirectMonitoringActive": NSNumber(value: 1), "MAEnableStereoPairEngines": NSNumber(value: 0),
+            "MAClockSource": NSNumber(value: 0x4000_0000), "MASampleRate": NSNumber(value: rate), "MARateLocked": NSNumber(value: 1),
+            "MAActualProductName": "Ozonic (demo)", "MAFirmwareInfo": Data(info),
         ]
     }
 
@@ -283,12 +313,12 @@ extension PanelWindowController {
         print(String(format: "%@ screen centre %.0f,%.0f", prefix, sc.x, sc.y))
         logFrame("full", window)
         if let v = window.contentView { writePNG(v, "\(dir)/\(prefix)-launch.png") }     // state right after opening, before any tab click
-        for name in ["mixer", "output", "hardware", "about"] {
+        for name in tabNames {
             selectTab(name)
             RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.4))
             if let v = window.contentView { writePNG(v, "\(dir)/\(prefix)-\(name).png") }
             logFrame(name, window)
-            if name == "hardware", let panel = hardwareTab()?.presentABSheet() {
+            if name == "hardware", ctx.profile.hardware.abSwitch, let panel = hardwareTab()?.presentABSheet() {
                 RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.6))
                 if let v = panel.contentView { writePNG(v, "\(dir)/\(prefix)-hardware-ab-sheet.png") }
                 window.endSheet(panel)

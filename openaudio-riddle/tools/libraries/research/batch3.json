@@ -1,0 +1,2721 @@
+[
+ {
+  "catalog_id": 2321,
+  "vendor": "Arturia",
+  "product": "Mini V",
+  "category": "Synth",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Pitch Bender",
+    "message": "pitchbend",
+    "number": null,
+    "role": "vibrato",
+    "group": "Left Hand Controls",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/mini-v/manual/mini-v_Manual_4_0_1_EN.pdf",
+    "quote": "it will respond to MIDI Pitch Bend messages (sec. 3.4); Pitch Bend is a reserved MIDI message type (sec. 6.2.6)"
+   },
+   {
+    "name": "Modulation Wheel",
+    "message": "cc",
+    "number": 1,
+    "role": "mod-wheel-target",
+    "group": "Left Hand Controls",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/mini-v/manual/mini-v_Manual_4_0_1_EN.pdf",
+    "quote": "by default the Modwheel will respond to MIDI Control Change (CC) 1 (sec. 3.4)"
+   },
+   {
+    "name": "Aftertouch",
+    "message": "aftertouch",
+    "number": null,
+    "role": "expression",
+    "group": "Keyboard",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/mini-v/manual/mini-v_Manual_4_0_1_EN.pdf",
+    "quote": "Reserved MIDI Message types: ... Aftertouch (Channel Pressure) (sec. 6.2.6); Keyboard tab Aftertouch window (sec. 4.2.2)"
+   },
+   {
+    "name": "Hold",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Tune / Hold / Vintage",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/mini-v/manual/mini-v_Manual_4_0_1_EN.pdf",
+    "quote": "this switch is hardwired to the usual Hold (Sustain) Pedal MIDI Control Change message, CC 64 (sec. 3.3)"
+   },
+   {
+    "name": "Volume",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Output",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "MINI V3 column, CC7: 'Vol'"
+   },
+   {
+    "name": "Cutoff Frequency",
+    "message": "cc",
+    "number": 74,
+    "role": "cutoff",
+    "group": "Filter",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "MINI V3 column, CC74: 'Fco'"
+   },
+   {
+    "name": "Emphasis",
+    "message": "cc",
+    "number": 71,
+    "role": "resonance",
+    "group": "Filter",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "MINI V3 column, CC71: 'Filt emph'"
+   },
+   {
+    "name": "Amount Of Contour",
+    "message": "cc",
+    "number": 72,
+    "role": "env-amount",
+    "group": "Filter",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "MINI V3 column, CC72: 'Filt Amt'"
+   },
+   {
+    "name": "Filter Contour Attack",
+    "message": "cc",
+    "number": 73,
+    "role": "attack",
+    "group": "Filter Contour",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "MINI V3 column, CC73: 'Tatt' (filter contour; loudness contour listed separately as 'Loudn Tatt')"
+   },
+   {
+    "name": "Filter Contour Decay",
+    "message": "cc",
+    "number": 75,
+    "role": "decay",
+    "group": "Filter Contour",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "MINI V3 column, CC75: 'Tdec'"
+   },
+   {
+    "name": "Filter Contour Sustain",
+    "message": "cc",
+    "number": 79,
+    "role": "sustain",
+    "group": "Filter Contour",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "MINI V3 column, CC79: 'Lsus'"
+   },
+   {
+    "name": "Loudness Contour Attack",
+    "message": "cc",
+    "number": 80,
+    "role": "attack",
+    "group": "Loudness Contour",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "MINI V3 column, CC80: 'Loudn Tatt'"
+   },
+   {
+    "name": "Loudness Contour Decay",
+    "message": "cc",
+    "number": 81,
+    "role": "decay",
+    "group": "Loudness Contour",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "MINI V3 column, CC81: 'Loudn Tdec'"
+   },
+   {
+    "name": "Loudness Contour Sustain",
+    "message": "cc",
+    "number": 82,
+    "role": "sustain",
+    "group": "Loudness Contour",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "MINI V3 column, CC82: 'Loudn Lsus'"
+   },
+   {
+    "name": "Decay (Release) switch",
+    "message": "cc",
+    "number": 83,
+    "role": "release",
+    "group": "Loudness Contour",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "MINI V3 column, CC83: 'Dec On/Off'"
+   },
+   {
+    "name": "Oscillator 1 Volume",
+    "message": "cc",
+    "number": 18,
+    "role": "timbre",
+    "group": "Mixer",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "MINI V3 column, CC18: 'Osc1 L'"
+   },
+   {
+    "name": "Oscillator 2 Volume",
+    "message": "cc",
+    "number": 19,
+    "role": "timbre",
+    "group": "Mixer",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "MINI V3 column, CC19: 'Osc2 L'"
+   },
+   {
+    "name": "Oscillator 3 Volume",
+    "message": "cc",
+    "number": 16,
+    "role": "timbre",
+    "group": "Mixer",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "MINI V3 column, CC16: 'Osc3 L'"
+   },
+   {
+    "name": "Noise Volume",
+    "message": "cc",
+    "number": 17,
+    "role": "timbre",
+    "group": "Mixer",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "MINI V3 column, CC17: 'Noise L'"
+   },
+   {
+    "name": "LFO Rate",
+    "message": "cc",
+    "number": 76,
+    "role": "lfo-rate",
+    "group": "LFO (Advanced Panel)",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "MINI V3 column, CC76: 'LFO rate'"
+   },
+   {
+    "name": "Mod Wheel Amount",
+    "message": "cc",
+    "number": 77,
+    "role": "lfo-amount",
+    "group": "Controllers",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "MINI V3 column, CC77: 'MWh amt'"
+   },
+   {
+    "name": "Legato",
+    "message": "cc",
+    "number": 85,
+    "role": "legato",
+    "group": "Controllers",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "MINI V3 column, CC85: 'Leg On/Off'"
+   },
+   {
+    "name": "Delay Dry/Wet",
+    "message": "cc",
+    "number": 91,
+    "role": "delay",
+    "group": "Effects",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "MINI V3 column, CC91: 'Del DW'"
+   },
+   {
+    "name": "Chorus Dry/Wet",
+    "message": "cc",
+    "number": 93,
+    "role": "chorus",
+    "group": "Effects",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "MINI V3 column, CC93: 'Cho DW'"
+   },
+   {
+    "name": "Glide",
+    "message": "learn",
+    "number": null,
+    "role": "glide",
+    "group": "Controllers",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Drive",
+    "message": "learn",
+    "number": null,
+    "role": "drive",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "cutoff",
+    "resonance",
+    "env-amount",
+    "lfo-rate",
+    "lfo-amount",
+    "glide",
+    "drive",
+    "volume"
+   ],
+   "faders": [
+    "attack",
+    "decay",
+    "sustain",
+    "attack",
+    "decay",
+    "sustain",
+    "delay",
+    "chorus",
+    "volume"
+   ],
+   "buttons": [
+    "release",
+    "legato",
+    "sustain-pedal",
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://www.arturia.com/api/download/products/mini-v/manual/mini-v_Manual_4_0_1_EN.pdf — Mini V 4.0.1 manual: CC1 mod wheel default (3.4), Hold = CC64 (3.3), reserved Pitch Bend / Aftertouch / CC123 (6.2.6), 'Default' MIDI config and Generic controller template exist (6.2.1-6.2.2) but their CC numbers are not listed",
+   "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf — Frans Absil, Arturia V Collection default MIDI CC mapping, Dec 2021, MINI V3 column (third-party)"
+  ],
+  "notes": "Fixed CCs other than CC1/CC64/pitch bend/aftertouch come from Absil's Dec 2021 table for Mini V3; Mini V4 (2023, manual 4.0.1) may have changed the 'Default' MIDI config, which the manual does not list. Absil labels CC73/75/79 only 'Tatt/Tdec/Lsus' beside 'Filt Amt'; read as the Filter Contour because the Loudness Contour has its own rows (CC80-82). The defaults apply only while the 'Default' MIDI Config is selected; selecting a controller template (KeyLab etc.) or 'Empty' replaces them. Glide and Drive have no default CC in the table: use MIDI Learn."
+ },
+ {
+  "catalog_id": 2322,
+  "vendor": "Arturia",
+  "product": "Modular V",
+  "category": "Synth",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Pitch Bend",
+    "message": "pitchbend",
+    "number": null,
+    "role": "vibrato",
+    "group": "Keyboard controllers",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/modular-v/manual/Modular_V_Manual_3_0_0_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (3.2.9.4): PitchBend, Ctrl Mod Wheel (CC #1), After Touch, Ctrl Sustain On/Off (CC #64)"
+   },
+   {
+    "name": "Mod Wheel",
+    "message": "cc",
+    "number": 1,
+    "role": "mod-wheel-target",
+    "group": "Keyboard controllers",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/modular-v/manual/Modular_V_Manual_3_0_0_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (3.2.9.4): PitchBend, Ctrl Mod Wheel (CC #1), After Touch, Ctrl Sustain On/Off (CC #64)"
+   },
+   {
+    "name": "Aftertouch",
+    "message": "aftertouch",
+    "number": null,
+    "role": "expression",
+    "group": "Keyboard controllers",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/modular-v/manual/Modular_V_Manual_3_0_0_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (3.2.9.4): PitchBend, Ctrl Mod Wheel (CC #1), After Touch, Ctrl Sustain On/Off (CC #64)"
+   },
+   {
+    "name": "Sustain",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Keyboard controllers",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/modular-v/manual/Modular_V_Manual_3_0_0_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (3.2.9.4): PitchBend, Ctrl Mod Wheel (CC #1), After Touch, Ctrl Sustain On/Off (CC #64)"
+   },
+   {
+    "name": "Volume",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Output",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Modular column, CC7: 'Vol'"
+   },
+   {
+    "name": "Filter 1 Cutoff",
+    "message": "cc",
+    "number": 16,
+    "role": "cutoff",
+    "group": "Filters",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Modular column, CC16: 'VCF1 Fco'"
+   },
+   {
+    "name": "Filter 1 Resonance",
+    "message": "cc",
+    "number": 17,
+    "role": "resonance",
+    "group": "Filters",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Modular column, CC17: 'VCF1 Res'"
+   },
+   {
+    "name": "Filter 2 Cutoff",
+    "message": "cc",
+    "number": 18,
+    "role": "cutoff",
+    "group": "Filters",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Modular column, CC18: 'VCF2 Fco'"
+   },
+   {
+    "name": "Filter 2 Resonance",
+    "message": "cc",
+    "number": 19,
+    "role": "resonance",
+    "group": "Filters",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Modular column, CC19: 'VCF2 Res'"
+   },
+   {
+    "name": "Envelope 1 Attack",
+    "message": "cc",
+    "number": 73,
+    "role": "attack",
+    "group": "Envelopes",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Modular column, CC73: 'Env1 Tatt'"
+   },
+   {
+    "name": "Envelope 1 Decay",
+    "message": "cc",
+    "number": 75,
+    "role": "decay",
+    "group": "Envelopes",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Modular column, CC75: 'Env1 Tdec'"
+   },
+   {
+    "name": "Envelope 1 Sustain",
+    "message": "cc",
+    "number": 79,
+    "role": "sustain",
+    "group": "Envelopes",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Modular column, CC79: 'Env1 Lsus'"
+   },
+   {
+    "name": "Envelope 1 Release",
+    "message": "cc",
+    "number": 72,
+    "role": "release",
+    "group": "Envelopes",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Modular column, CC72: 'Env1 Trel'"
+   },
+   {
+    "name": "Envelope Attack (second set)",
+    "message": "cc",
+    "number": 80,
+    "role": "attack",
+    "group": "Envelopes",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Modular column, CC80: 'Env Tatt'"
+   },
+   {
+    "name": "Envelope Decay (second set)",
+    "message": "cc",
+    "number": 81,
+    "role": "decay",
+    "group": "Envelopes",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Modular column, CC81: 'Env Tdec'"
+   },
+   {
+    "name": "Envelope Sustain (second set)",
+    "message": "cc",
+    "number": 82,
+    "role": "sustain",
+    "group": "Envelopes",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Modular column, CC82: 'Env Lsus'"
+   },
+   {
+    "name": "Envelope Release (second set)",
+    "message": "cc",
+    "number": 83,
+    "role": "release",
+    "group": "Envelopes",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Modular column, CC83: 'Env Trel'"
+   },
+   {
+    "name": "Envelope Clip",
+    "message": "cc",
+    "number": 85,
+    "role": "envelope-clip",
+    "group": "Envelopes",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Modular column, CC85: 'Env clip On/Off'"
+   },
+   {
+    "name": "Delay Dry/Wet",
+    "message": "cc",
+    "number": 91,
+    "role": "delay",
+    "group": "Effects",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Modular column, CC91: 'Del DW'"
+   },
+   {
+    "name": "Chorus Dry/Wet",
+    "message": "cc",
+    "number": 93,
+    "role": "chorus",
+    "group": "Effects",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Modular column, CC93: 'Cho DW'"
+   },
+   {
+    "name": "Filter 3 Cutoff",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "Filters",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Glide (Portamento)",
+    "message": "learn",
+    "number": null,
+    "role": "glide",
+    "group": "Keyboard controllers",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "LFO Rate",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-rate",
+    "group": "LFO",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "cutoff",
+    "resonance",
+    "cutoff",
+    "resonance",
+    "cutoff",
+    "lfo-rate",
+    "glide",
+    "volume"
+   ],
+   "faders": [
+    "attack",
+    "decay",
+    "sustain",
+    "release",
+    "attack",
+    "decay",
+    "sustain",
+    "release",
+    "volume"
+   ],
+   "buttons": [
+    "envelope-clip",
+    "sustain-pedal",
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://www.arturia.com/api/download/products/modular-v/manual/Modular_V_Manual_3_0_0_EN.pdf — Modular V 3.0.0 manual (2016): reserved Pitch Bend, CC1 mod wheel, aftertouch, CC64 sustain, CC123-127 (3.2.9.4); MIDI controller configurations (3.2.10); sound design controllers = 8 envelope sliders for VCA 1/2, two 2D pads, three filter cutoff knobs (3.6.5) — no default CC list",
+   "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf — Frans Absil default MIDI CC table, Dec 2021, Modular column (third-party)"
+  ],
+  "notes": "Only pitch bend, CC1, aftertouch and CC64 are vendor-documented. The other CCs are from Absil's Dec 2021 table; current Modular V versions may differ. Absil labels CC72/73/75/79 'Env1' and CC80-83 plain 'Env'; which envelope the second set drives (probably the second of the eight sound-design envelope sliders for VCA 1/2, manual 3.6.5) is unverified. The Modular V is patch-based: the third filter cutoff knob, glide and LFO rate have no default CC (MIDI Learn). The 'envelope-clip' role is new."
+ },
+ {
+  "catalog_id": 2323,
+  "vendor": "Arturia",
+  "product": "ARP 2600 V",
+  "category": "Synth",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Pitch Bend",
+    "message": "pitchbend",
+    "number": null,
+    "role": "vibrato",
+    "group": "Keyboard",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/arp2600v/manual/ARP_2600_V_Manual_3_0_0_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (3.2.8.4): PitchBend, Ctrl Mod Wheel (CC #1), AfterTouch, Ctrl Expression (CC #11)"
+   },
+   {
+    "name": "Mod Wheel",
+    "message": "cc",
+    "number": 1,
+    "role": "mod-wheel-target",
+    "group": "Keyboard",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/arp2600v/manual/ARP_2600_V_Manual_3_0_0_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (3.2.8.4): PitchBend, Ctrl Mod Wheel (CC #1), AfterTouch, Ctrl Expression (CC #11)"
+   },
+   {
+    "name": "After Touch",
+    "message": "aftertouch",
+    "number": null,
+    "role": "expression",
+    "group": "Keyboard",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/arp2600v/manual/ARP_2600_V_Manual_3_0_0_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (3.2.8.4): PitchBend, Ctrl Mod Wheel (CC #1), AfterTouch, Ctrl Expression (CC #11)"
+   },
+   {
+    "name": "Expression",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Keyboard",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/arp2600v/manual/ARP_2600_V_Manual_3_0_0_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (3.2.8.4): PitchBend, Ctrl Mod Wheel (CC #1), AfterTouch, Ctrl Expression (CC #11)"
+   },
+   {
+    "name": "Volume",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Output",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "ARP2600 column, CC7: 'Vol'"
+   },
+   {
+    "name": "Initial Filter Frequency",
+    "message": "cc",
+    "number": 74,
+    "role": "cutoff",
+    "group": "VCF",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "ARP2600 column, CC74: 'Fco'"
+   },
+   {
+    "name": "Resonance",
+    "message": "cc",
+    "number": 71,
+    "role": "resonance",
+    "group": "VCF",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "ARP2600 column, CC71: 'Res'"
+   },
+   {
+    "name": "ADSR Attack Time",
+    "message": "cc",
+    "number": 73,
+    "role": "attack",
+    "group": "Envelope (ADSR)",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "ARP2600 column, CC73: 'Tatt'"
+   },
+   {
+    "name": "ADSR Decay Time",
+    "message": "cc",
+    "number": 75,
+    "role": "decay",
+    "group": "Envelope (ADSR)",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "ARP2600 column, CC75: 'Tdec'"
+   },
+   {
+    "name": "ADSR Sustain Voltage",
+    "message": "cc",
+    "number": 79,
+    "role": "sustain",
+    "group": "Envelope (ADSR)",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "ARP2600 column, CC79: 'Lsus'"
+   },
+   {
+    "name": "ADSR Release Time",
+    "message": "cc",
+    "number": 72,
+    "role": "release",
+    "group": "Envelope (ADSR)",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "ARP2600 column, CC72: 'Trel'"
+   },
+   {
+    "name": "LFO Speed",
+    "message": "cc",
+    "number": 76,
+    "role": "lfo-rate",
+    "group": "Keyboard / LFO",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "ARP2600 column, CC76: 'LFO speed'"
+   },
+   {
+    "name": "Vibrato Depth",
+    "message": "cc",
+    "number": 77,
+    "role": "lfo-amount",
+    "group": "Keyboard / LFO",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "ARP2600 column, CC77: 'Vib depth'"
+   },
+   {
+    "name": "Ring Modulator Level",
+    "message": "cc",
+    "number": 16,
+    "role": "timbre",
+    "group": "Mixer",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "ARP2600 column, CC16: 'RingMod L'"
+   },
+   {
+    "name": "ADSR Level",
+    "message": "cc",
+    "number": 17,
+    "role": "env-amount",
+    "group": "Mixer",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "ARP2600 column, CC17: 'ADSR L'"
+   },
+   {
+    "name": "Noise Low Pass Frequency",
+    "message": "cc",
+    "number": 18,
+    "role": "tone",
+    "group": "Noise Generator",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "ARP2600 column, CC18: 'Noise Fco'"
+   },
+   {
+    "name": "Noise Volume",
+    "message": "cc",
+    "number": 19,
+    "role": "timbre",
+    "group": "Noise Generator",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "ARP2600 column, CC19: 'Noise L'"
+   },
+   {
+    "name": "VCO 1 Fine Tune",
+    "message": "cc",
+    "number": 82,
+    "role": "tune",
+    "group": "VCO 1",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "ARP2600 column, CC82: 'VCO1 Finetune'"
+   },
+   {
+    "name": "VCO 2 Fine Tune",
+    "message": "cc",
+    "number": 83,
+    "role": "tune",
+    "group": "VCO 2",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "ARP2600 column, CC83: 'VCO2 Finetune'"
+   },
+   {
+    "name": "VCO 3 Fine Tune",
+    "message": "cc",
+    "number": 85,
+    "role": "tune",
+    "group": "VCO 3",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "ARP2600 column, CC85: 'VCO3 Finetune'"
+   },
+   {
+    "name": "Delay Dry/Wet",
+    "message": "cc",
+    "number": 91,
+    "role": "delay",
+    "group": "Effects",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "ARP2600 column, CC91: 'Del DW'"
+   },
+   {
+    "name": "Chorus Dry/Wet",
+    "message": "cc",
+    "number": 93,
+    "role": "chorus",
+    "group": "Effects",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "ARP2600 column, CC93: 'Cho DW'"
+   },
+   {
+    "name": "Portamento",
+    "message": "learn",
+    "number": null,
+    "role": "glide",
+    "group": "Keyboard",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "cutoff",
+    "resonance",
+    "lfo-rate",
+    "lfo-amount",
+    "env-amount",
+    "tone",
+    "glide",
+    "volume"
+   ],
+   "faders": [
+    "attack",
+    "decay",
+    "sustain",
+    "release",
+    "timbre",
+    "timbre",
+    "delay",
+    "chorus",
+    "volume"
+   ],
+   "buttons": [
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://www.arturia.com/api/download/products/arp2600v/manual/ARP_2600_V_Manual_3_0_0_EN.pdf — ARP 2600 V 3.0.0 manual (2016): reserved Pitch Bend, CC1, aftertouch, CC11 expression, CC123-127 (3.2.8.4); parameter names (sec. 4)",
+   "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf — Frans Absil default MIDI CC table, Dec 2021, ARP2600 column (third-party)"
+  ],
+  "notes": "Vendor manual lists reserved controllers only (not CC64; the 2600's hold is the 'KBd Latch' jack). All other CCs come from Absil's Dec 2021 table; ARP 2600 V3 updates (latest Oct 2025) may differ. Absil's 'RingMod L' and 'ADSR L' are levels whose exact module (VCF or VCA mixer input) the table does not say: unverified. 'Tatt/Tdec/Lsus/Trel' read as the ADSR envelope (the AR envelope has no sustain). Portamento has no default CC (MIDI Learn). 'tune' is a new role."
+ },
+ {
+  "catalog_id": 2324,
+  "vendor": "Arturia",
+  "product": "Prophet V",
+  "category": "Synth",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Pitch Bend",
+    "message": "pitchbend",
+    "number": null,
+    "role": "vibrato",
+    "group": "Keyboard",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/prophet-v/manual/Prophet_V_Manual_3_0_0_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (3.2.10.4): PitchBend, Ctrl Mod Wheel (CC #1), AfterTouch, Ctrl Sustain On/Off (CC #64)"
+   },
+   {
+    "name": "Mod Wheel",
+    "message": "cc",
+    "number": 1,
+    "role": "mod-wheel-target",
+    "group": "Wheel Mod",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/prophet-v/manual/Prophet_V_Manual_3_0_0_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (3.2.10.4): PitchBend, Ctrl Mod Wheel (CC #1), AfterTouch, Ctrl Sustain On/Off (CC #64)"
+   },
+   {
+    "name": "AfterTouch",
+    "message": "aftertouch",
+    "number": null,
+    "role": "expression",
+    "group": "Keyboard",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/prophet-v/manual/Prophet_V_Manual_3_0_0_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (3.2.10.4): PitchBend, Ctrl Mod Wheel (CC #1), AfterTouch, Ctrl Sustain On/Off (CC #64)"
+   },
+   {
+    "name": "Sustain",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Keyboard",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/prophet-v/manual/Prophet_V_Manual_3_0_0_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (3.2.10.4): PitchBend, Ctrl Mod Wheel (CC #1), AfterTouch, Ctrl Sustain On/Off (CC #64)"
+   },
+   {
+    "name": "Volume",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Amplifier",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Prophet column, CC7: 'Vol'"
+   },
+   {
+    "name": "Cutoff",
+    "message": "cc",
+    "number": 74,
+    "role": "cutoff",
+    "group": "Filter",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Prophet column, CC74: 'FILT Fco'"
+   },
+   {
+    "name": "Reso",
+    "message": "cc",
+    "number": 71,
+    "role": "resonance",
+    "group": "Filter",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Prophet column, CC71: 'FILT res'"
+   },
+   {
+    "name": "Env Amt",
+    "message": "cc",
+    "number": 17,
+    "role": "env-amount",
+    "group": "Filter",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Prophet column, CC17: 'FILT env amt'"
+   },
+   {
+    "name": "Kbd (filter keyboard follow)",
+    "message": "cc",
+    "number": 85,
+    "role": "key-follow",
+    "group": "Filter",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Prophet column, CC85: 'FILT kbd'"
+   },
+   {
+    "name": "Filter Envelope Attack",
+    "message": "cc",
+    "number": 73,
+    "role": "attack",
+    "group": "Filter Envelope",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Prophet column, CC73: 'FEnv Tatt'"
+   },
+   {
+    "name": "Filter Envelope Decay",
+    "message": "cc",
+    "number": 75,
+    "role": "decay",
+    "group": "Filter Envelope",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Prophet column, CC75: 'FEnv Tdec'"
+   },
+   {
+    "name": "Filter Envelope Sustain",
+    "message": "cc",
+    "number": 79,
+    "role": "sustain",
+    "group": "Filter Envelope",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Prophet column, CC79: 'FEnv Lsus'"
+   },
+   {
+    "name": "Filter Envelope Release",
+    "message": "cc",
+    "number": 72,
+    "role": "release",
+    "group": "Filter Envelope",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Prophet column, CC72: 'FEnv Trel'"
+   },
+   {
+    "name": "Amplifier Envelope Attack",
+    "message": "cc",
+    "number": 80,
+    "role": "attack",
+    "group": "Amplifier Envelope",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Prophet column, CC80: 'AEnv Tatt'"
+   },
+   {
+    "name": "Amplifier Envelope Decay",
+    "message": "cc",
+    "number": 81,
+    "role": "decay",
+    "group": "Amplifier Envelope",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Prophet column, CC81: 'AEnv Tdec'"
+   },
+   {
+    "name": "Amplifier Envelope Sustain",
+    "message": "cc",
+    "number": 82,
+    "role": "sustain",
+    "group": "Amplifier Envelope",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Prophet column, CC82: 'AEnv Lsus'"
+   },
+   {
+    "name": "Amplifier Envelope Release",
+    "message": "cc",
+    "number": 83,
+    "role": "release",
+    "group": "Amplifier Envelope",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Prophet column, CC83: 'AEnv Trel'"
+   },
+   {
+    "name": "LFO Rate",
+    "message": "cc",
+    "number": 76,
+    "role": "lfo-rate",
+    "group": "LFO",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Prophet column, CC76: 'LFO speed'"
+   },
+   {
+    "name": "LFO/Noise",
+    "message": "cc",
+    "number": 77,
+    "role": "lfo-amount",
+    "group": "Wheel Mod",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Prophet column, CC77: 'LFO noise'"
+   },
+   {
+    "name": "Mixer Osc A",
+    "message": "cc",
+    "number": 18,
+    "role": "timbre",
+    "group": "Mixer",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Prophet column, CC18: 'MIX OscA'"
+   },
+   {
+    "name": "Mixer Osc B",
+    "message": "cc",
+    "number": 19,
+    "role": "timbre",
+    "group": "Mixer",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Prophet column, CC19: 'MIX OscB'"
+   },
+   {
+    "name": "Mixer Noise",
+    "message": "cc",
+    "number": 16,
+    "role": "timbre",
+    "group": "Mixer",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Prophet column, CC16: 'MIX Noise'"
+   },
+   {
+    "name": "Delay Dry/Wet",
+    "message": "cc",
+    "number": 91,
+    "role": "delay",
+    "group": "Effects",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Prophet column, CC91: 'Del DW'"
+   },
+   {
+    "name": "Chorus Dry/Wet",
+    "message": "cc",
+    "number": 93,
+    "role": "chorus",
+    "group": "Effects",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Prophet column, CC93: 'Cho DW'"
+   },
+   {
+    "name": "Glide",
+    "message": "learn",
+    "number": null,
+    "role": "glide",
+    "group": "Glide",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "cutoff",
+    "resonance",
+    "env-amount",
+    "key-follow",
+    "lfo-rate",
+    "lfo-amount",
+    "glide",
+    "volume"
+   ],
+   "faders": [
+    "attack",
+    "decay",
+    "sustain",
+    "release",
+    "attack",
+    "decay",
+    "sustain",
+    "release",
+    "volume"
+   ],
+   "buttons": [
+    "sustain-pedal",
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://www.arturia.com/api/download/products/prophet-v/manual/Prophet_V_Manual_3_0_0_EN.pdf — Prophet V 3.0.0 manual (2016): reserved Pitch Bend, CC1, aftertouch, CC64, CC123-127 (3.2.10.4); Prophet-5 panel names CUTOFF, RESO, KBD, ENV AMT, ATTACK/DECAY/SUSTAIN/RELEASE, RATE, LFO/NOISE, GLIDE (4.1)",
+   "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf — Frans Absil default MIDI CC table, Dec 2021, Prophet column (third-party)"
+  ],
+  "notes": "Only pitch bend, CC1, aftertouch and CC64 are vendor-documented. The other CCs come from Absil's Dec 2021 table for Prophet V3 (Prophet-5 layer); later versions may differ, and the table does not say how they apply to the Prophet VS layer or hybrid presets. Glide has no default CC (MIDI Learn). 'key-follow' is a new role."
+ },
+ {
+  "catalog_id": 2325,
+  "vendor": "Arturia",
+  "product": "Jup-8 V",
+  "category": "Synth",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Bender",
+    "message": "pitchbend",
+    "number": null,
+    "role": "vibrato",
+    "group": "Performance",
+    "evidence": "unverified",
+    "source": "https://www.arturia.com/api/download/products/jup-8-v/manual/jup-8-v_Manual_4_0_1_EN.pdf",
+    "quote": "3.4.3 Bender: drag to bend the pitch up or down IF the VCO BEND fader is not at zero (the manual describes the on-screen bender; MIDI pitch bend response not stated explicitly)"
+   },
+   {
+    "name": "Modulation Wheel (LFO MOD)",
+    "message": "cc",
+    "number": 1,
+    "role": "mod-wheel-target",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/jup-8-v/manual/jup-8-v_Manual_4_0_1_EN.pdf",
+    "quote": "3.4.4: Its MIDI CC (continuous controller) number is 01"
+   },
+   {
+    "name": "Aftertouch",
+    "message": "aftertouch",
+    "number": null,
+    "role": "expression",
+    "group": "Keyboard (Advanced)",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/jup-8-v/manual/jup-8-v_Manual_4_0_1_EN.pdf",
+    "quote": "JUP-8 V4 supports both Channel Aftertouch and Poly Aftertouch (Keyboard page of the Advanced Panel)"
+   },
+   {
+    "name": "Volume",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Output",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Jupiter-8 column, CC7: 'Vol'"
+   },
+   {
+    "name": "VCF CUT",
+    "message": "cc",
+    "number": 74,
+    "role": "cutoff",
+    "group": "VCF",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Jupiter-8 column, CC74: 'VCF lpf cut'"
+   },
+   {
+    "name": "VCF RES",
+    "message": "cc",
+    "number": 71,
+    "role": "resonance",
+    "group": "VCF",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Jupiter-8 column, CC71: 'VCF lpf res'"
+   },
+   {
+    "name": "VCF ENV MOD",
+    "message": "cc",
+    "number": 19,
+    "role": "env-amount",
+    "group": "VCF",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Jupiter-8 column, CC19: 'VCF lpf env mod'"
+   },
+   {
+    "name": "HPF CUT",
+    "message": "cc",
+    "number": 18,
+    "role": "tone",
+    "group": "HPF",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Jupiter-8 column, CC18: 'HPF fco'"
+   },
+   {
+    "name": "ENV-1 Attack",
+    "message": "cc",
+    "number": 80,
+    "role": "attack",
+    "group": "ENV-1",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Jupiter-8 column, CC80: 'Env1 Tatt'"
+   },
+   {
+    "name": "ENV-1 Decay",
+    "message": "cc",
+    "number": 81,
+    "role": "decay",
+    "group": "ENV-1",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Jupiter-8 column, CC81: 'Env1 Tdec'"
+   },
+   {
+    "name": "ENV-1 Sustain",
+    "message": "cc",
+    "number": 82,
+    "role": "sustain",
+    "group": "ENV-1",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Jupiter-8 column, CC82: 'Env1 Lsus'"
+   },
+   {
+    "name": "ENV-1 Release",
+    "message": "cc",
+    "number": 83,
+    "role": "release",
+    "group": "ENV-1",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Jupiter-8 column, CC83: 'Env1 Trel'"
+   },
+   {
+    "name": "ENV-2 Attack",
+    "message": "cc",
+    "number": 73,
+    "role": "attack",
+    "group": "ENV-2",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Jupiter-8 column, CC73: 'Env2 Tatt'"
+   },
+   {
+    "name": "ENV-2 Decay",
+    "message": "cc",
+    "number": 75,
+    "role": "decay",
+    "group": "ENV-2",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Jupiter-8 column, CC75: 'Env2 Tdec'"
+   },
+   {
+    "name": "ENV-2 Sustain",
+    "message": "cc",
+    "number": 79,
+    "role": "sustain",
+    "group": "ENV-2",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Jupiter-8 column, CC79: 'Env2 Lsus'"
+   },
+   {
+    "name": "ENV-2 Release",
+    "message": "cc",
+    "number": 72,
+    "role": "release",
+    "group": "ENV-2",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Jupiter-8 column, CC72: 'Env2 Trel'"
+   },
+   {
+    "name": "VCA LVL (ENV-2 level)",
+    "message": "cc",
+    "number": 85,
+    "role": "dynamics",
+    "group": "VCA",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Jupiter-8 column, CC85: 'VCA env2 lvl'"
+   },
+   {
+    "name": "LFO RATE",
+    "message": "cc",
+    "number": 76,
+    "role": "lfo-rate",
+    "group": "LFO",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Jupiter-8 column, CC76: 'LFO rate'"
+   },
+   {
+    "name": "VCO-2 RANGE",
+    "message": "cc",
+    "number": 16,
+    "role": "tune",
+    "group": "VCO-2",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Jupiter-8 column, CC16: 'VCO2 range'"
+   },
+   {
+    "name": "VCO-1 CROSS MOD",
+    "message": "cc",
+    "number": 17,
+    "role": "timbre",
+    "group": "VCO-1",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Jupiter-8 column, CC17: 'VCO1 Vco2 mod'"
+   },
+   {
+    "name": "PORTAMENTO",
+    "message": "learn",
+    "number": null,
+    "role": "glide",
+    "group": "Performance",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "VCF KEY FLW",
+    "message": "learn",
+    "number": null,
+    "role": "key-follow",
+    "group": "VCF",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "cutoff",
+    "resonance",
+    "env-amount",
+    "tone",
+    "lfo-rate",
+    "timbre",
+    "glide",
+    "volume"
+   ],
+   "faders": [
+    "attack",
+    "decay",
+    "sustain",
+    "release",
+    "attack",
+    "decay",
+    "sustain",
+    "release",
+    "dynamics"
+   ],
+   "buttons": [
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://www.arturia.com/api/download/products/jup-8-v/manual/jup-8-v_Manual_4_0_1_EN.pdf — Jup-8 V4 manual 4.0.1 (2020): mod wheel = CC 01 (3.4.4), channel + poly aftertouch, MIDI Controllers tab with generic/Arturia controller selection and Default/Empty MIDI Configs (3.2.2); control names CUT, RES, MOD, KEY FLW, LVL, ATTACK/DECAY/SUSTAIN/RELEASE, RATE, PORTAMENTO",
+   "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf — Frans Absil default MIDI CC table, Dec 2021, Jupiter-8 column (third-party)"
+  ],
+  "notes": "Only CC1 and aftertouch are stated in the vendor manual. The Default MIDI Config shows the assigned controls in red but the manual does not list the numbers; the other CCs come from Absil's Dec 2021 table (Jup-8 V4 era). Absil lists no delay/chorus CC for this instrument. Pitch bend response is described for the on-screen bender only (unverified as a MIDI statement). Portamento and VCF key follow have no default CC (MIDI Learn)."
+ },
+ {
+  "catalog_id": 2326,
+  "vendor": "Arturia",
+  "product": "Jun-6 V",
+  "category": "Synth",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Bender",
+    "message": "pitchbend",
+    "number": null,
+    "role": "vibrato",
+    "group": "Virtual Keyboard",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/jun-6-v/manual/jun-6-v_Manual_1_6_1_EN.pdf",
+    "quote": "Pitch Bend is a reserved MIDI controller that cannot be assigned to other controls (4.4.1)"
+   },
+   {
+    "name": "LFO Mod Wheel",
+    "message": "cc",
+    "number": 1,
+    "role": "mod-wheel-target",
+    "group": "LFO",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/jun-6-v/manual/jun-6-v_Manual_1_6_1_EN.pdf",
+    "quote": "This wheel, which is hardwired to the Mod Wheel of any MIDI keyboard controller, as well as the MIDI CC #01, controls two other parameters: DCO and VCF (5.5.5)"
+   },
+   {
+    "name": "Aftertouch",
+    "message": "aftertouch",
+    "number": null,
+    "role": "expression",
+    "group": "Assign (Advanced Panel)",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/jun-6-v/manual/jun-6-v_Manual_1_6_1_EN.pdf",
+    "quote": "The Jun-6 V is velocity sensitive, responds to aftertouch (6.1.3); Aftertouch slot with assignable destination"
+   },
+   {
+    "name": "Hold",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Hold",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/jun-6-v/manual/jun-6-v_Manual_1_6_1_EN.pdf",
+    "quote": "If you are using a MIDI keyboard controller with a Sustain pedal, or use the MIDI CC #64, these will have the same effect as the Hold button (5.4)"
+   },
+   {
+    "name": "VCF Freq",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "VCF",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "VCF Res",
+    "message": "learn",
+    "number": null,
+    "role": "resonance",
+    "group": "VCF",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "VCF Env",
+    "message": "learn",
+    "number": null,
+    "role": "env-amount",
+    "group": "VCF",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "VCF LFO",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-amount",
+    "group": "VCF",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "HPF",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "HPF",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "ENV A (Attack Time)",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "ENV",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "ENV D (Decay Time)",
+    "message": "learn",
+    "number": null,
+    "role": "decay",
+    "group": "ENV",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "ENV S (Sustain Level)",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "ENV",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "ENV R (Release Time)",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "ENV",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "LFO Rate",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-rate",
+    "group": "LFO",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "DCO PWM",
+    "message": "learn",
+    "number": null,
+    "role": "timbre",
+    "group": "DCO",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Sub-Osc level",
+    "message": "learn",
+    "number": null,
+    "role": "timbre",
+    "group": "DCO",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Noise",
+    "message": "learn",
+    "number": null,
+    "role": "timbre",
+    "group": "DCO",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Chorus (I / II / I+II)",
+    "message": "learn",
+    "number": null,
+    "role": "chorus",
+    "group": "Chorus",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Portamento",
+    "message": "learn",
+    "number": null,
+    "role": "glide",
+    "group": "Virtual Keyboard",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Delay Dry/Wet",
+    "message": "learn",
+    "number": null,
+    "role": "delay",
+    "group": "Delay",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Reverb Dry/Wet",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Reverb",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Volume",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Main Panel",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "cutoff",
+    "resonance",
+    "env-amount",
+    "lfo-amount",
+    "lfo-rate",
+    "tone",
+    "glide",
+    "volume"
+   ],
+   "faders": [
+    "attack",
+    "decay",
+    "sustain",
+    "release",
+    "timbre",
+    "timbre",
+    "timbre",
+    "delay",
+    "reverb"
+   ],
+   "buttons": [
+    "chorus",
+    "sustain-pedal",
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://www.arturia.com/api/download/products/jun-6-v/manual/jun-6-v_Manual_1_6_1_EN.pdf — Jun-6 V manual 1.6.1 (2024): mod wheel = CC #01 (5.5.5), sustain pedal / CC #64 = Hold (5.4), Pitch Bend reserved (4.4.1), aftertouch (6.1.3); control names (ch. 5-6)",
+   "https://dl.arturia.net/products/jun-6-v/manual/Jun-6-V_Manual_1_0_EN.pdf — Jun-6 V manual 1.0: 'By default, no controls come pre-assigned in the Jun-6 V' (MIDI Learn walkthrough)",
+   "https://fransabsil.nl/htm/midi_arturia_v_collection_default_configuration.htm — Absil's Dec 2021 table predates Jun-6 V and has no column for it"
+  ],
+  "notes": "Jun-6 V (2021-22) is not in Absil's Dec 2021 table. Manual 1.0 says no controls are pre-assigned by default; manual 1.6.1 no longer has that sentence and only says assigned controls show red, so a later version may ship a Default config with assignments: unverified, check the MIDI tab. Treat every panel parameter as MIDI Learn. A KVR user reported that a learned fader on the Chorus switch steps through off / I / II / I+II by value (unverified)."
+ },
+ {
+  "catalog_id": 2327,
+  "vendor": "Arturia",
+  "product": "CS-80 V",
+  "category": "Synth",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Ribbon (pitch bend)",
+    "message": "pitchbend",
+    "number": null,
+    "role": "vibrato",
+    "group": "Ribbon and Master",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/cs-80v/manual/cs-80-v_Manual_4_0_1_EN.pdf",
+    "quote": "The ribbon is hard mapped to the pitchbend (5.2.3.3); Pitch Bend is reserved (3.4.2.6)"
+   },
+   {
+    "name": "Mod Wheel",
+    "message": "cc",
+    "number": 1,
+    "role": "mod-wheel-target",
+    "group": "Modulation",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/cs-80v/manual/cs-80-v_Manual_4_0_1_EN.pdf",
+    "quote": "CS-80 V has MIDI mod wheel data (Control Change 1) as an assignable source (6.2.3)"
+   },
+   {
+    "name": "After Touch",
+    "message": "aftertouch",
+    "number": null,
+    "role": "expression",
+    "group": "Touch Response",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/cs-80v/manual/cs-80-v_Manual_4_0_1_EN.pdf",
+    "quote": "Reserved: Aftertouch (Channel Pressure) (3.4.2.6); CS-80 V supports polyphonic aftertouch (6.2.2)"
+   },
+   {
+    "name": "Volume",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Output",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CS-80 column, CC7: 'Vol Ch3'"
+   },
+   {
+    "name": "LPF (cutoff)",
+    "message": "cc",
+    "number": 74,
+    "role": "cutoff",
+    "group": "VCF",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CS-80 column, CC74: 'VCF Fco'"
+   },
+   {
+    "name": "RESL (resonance)",
+    "message": "cc",
+    "number": 71,
+    "role": "resonance",
+    "group": "VCF",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CS-80 column, CC71: 'VCF res'"
+   },
+   {
+    "name": "VCF envelope amount",
+    "message": "cc",
+    "number": 16,
+    "role": "env-amount",
+    "group": "VCF",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CS-80 column, CC16: 'VCF amnt'"
+   },
+   {
+    "name": "VCF Attack",
+    "message": "cc",
+    "number": 73,
+    "role": "attack",
+    "group": "VCF Envelope",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CS-80 column, CC73: 'VCF Tatt'"
+   },
+   {
+    "name": "VCF Decay",
+    "message": "cc",
+    "number": 75,
+    "role": "decay",
+    "group": "VCF Envelope",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CS-80 column, CC75: 'VCF Tdec'"
+   },
+   {
+    "name": "VCF Release",
+    "message": "cc",
+    "number": 72,
+    "role": "release",
+    "group": "VCF Envelope",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CS-80 column, CC72: 'VCF Trel'"
+   },
+   {
+    "name": "VCF AL (Attack Level)",
+    "message": "cc",
+    "number": 79,
+    "role": "env-amount",
+    "group": "VCF Envelope",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CS-80 column, CC79: 'VCF ALvl'"
+   },
+   {
+    "name": "VCA amount",
+    "message": "cc",
+    "number": 17,
+    "role": "dynamics",
+    "group": "VCA",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CS-80 column, CC17: 'VCA amnt'"
+   },
+   {
+    "name": "VCA Attack",
+    "message": "cc",
+    "number": 80,
+    "role": "attack",
+    "group": "VCA Envelope",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CS-80 column, CC80: 'VCA Tatt'"
+   },
+   {
+    "name": "VCA Decay",
+    "message": "cc",
+    "number": 81,
+    "role": "decay",
+    "group": "VCA Envelope",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CS-80 column, CC81: 'VCA Tdec'"
+   },
+   {
+    "name": "VCA Sustain",
+    "message": "cc",
+    "number": 82,
+    "role": "sustain",
+    "group": "VCA Envelope",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CS-80 column, CC82: 'VCA Lsus'"
+   },
+   {
+    "name": "VCA Release",
+    "message": "cc",
+    "number": 83,
+    "role": "release",
+    "group": "VCA Envelope",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CS-80 column, CC83: 'VCA Trel'"
+   },
+   {
+    "name": "Vibrato rate",
+    "message": "cc",
+    "number": 18,
+    "role": "lfo-rate",
+    "group": "Vibrato",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CS-80 column, CC18: 'Vib rate'"
+   },
+   {
+    "name": "Vibrato amount",
+    "message": "cc",
+    "number": 19,
+    "role": "vibrato",
+    "group": "Vibrato",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CS-80 column, CC19: 'Vib amnt'"
+   },
+   {
+    "name": "LFO Speed",
+    "message": "cc",
+    "number": 76,
+    "role": "lfo-rate",
+    "group": "LFO (Sub Oscillator)",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CS-80 column, CC76: 'LFO1 speed'"
+   },
+   {
+    "name": "LFO Delay",
+    "message": "cc",
+    "number": 77,
+    "role": "lfo-amount",
+    "group": "LFO (Sub Oscillator)",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CS-80 column, CC77: 'LFO1 del'"
+   },
+   {
+    "name": "MIX (Channel I vs II)",
+    "message": "cc",
+    "number": 85,
+    "role": "timbre",
+    "group": "Master",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CS-80 column, CC85: 'Mix'"
+   },
+   {
+    "name": "Delay Dry/Wet",
+    "message": "cc",
+    "number": 91,
+    "role": "delay",
+    "group": "Effects",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CS-80 column, CC91: 'Del DW'"
+   },
+   {
+    "name": "Chorus Dry/Wet",
+    "message": "cc",
+    "number": 93,
+    "role": "chorus",
+    "group": "Effects",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "CS-80 column, CC93: 'Cho DW'"
+   },
+   {
+    "name": "BRILLIANCE",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "Master",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "HOLD",
+    "message": "learn",
+    "number": null,
+    "role": "sustain-pedal",
+    "group": "Modulation",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "cutoff",
+    "resonance",
+    "env-amount",
+    "tone",
+    "lfo-rate",
+    "lfo-amount",
+    "vibrato",
+    "volume"
+   ],
+   "faders": [
+    "attack",
+    "decay",
+    "release",
+    "env-amount",
+    "attack",
+    "decay",
+    "sustain",
+    "release",
+    "timbre"
+   ],
+   "buttons": [
+    "sustain-pedal",
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://www.arturia.com/api/download/products/cs-80v/manual/cs-80-v_Manual_4_0_1_EN.pdf — CS-80 V manual 4.0.1: reserved Pitch Bend, Aftertouch (Channel Pressure), CC123 (3.4.2.6); mod wheel = Control Change 1 (6.2.3); ribbon hard-mapped to pitch bend (5.2.3.3); polyphonic aftertouch and MPE (MPE Slide default CC74 applies only in MPE mode); Generic template and Arturia controller templates in the MIDI tab; control names HPF/RESH/LPF/RESL, IL/AL/A/D/R, VCA ADSR, BRILLIANCE, RESONANCE, MIX",
+   "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf — Frans Absil default MIDI CC table, Dec 2021, CS-80 column (third-party)"
+  ],
+  "notes": "Only pitch bend, CC1 and aftertouch are vendor-documented; all other CCs are Absil's Dec 2021 table. Absil writes CC7 as 'Vol Ch3' (meaning of 'Ch3' unexplained: channel 3 or CS-80 Channel; unverified). CS-80 V has two Channels (I and II) each with its own VCF/VCA; the table does not say which Channel CC16/17/71-83 drive. The VCF envelope is IL/AL/A/D/R with no sustain, so CC79 'VCF ALvl' is the Attack Level. Expression pedal and footswitch modes exist (5.2.3.4) but the manual gives no CC numbers; HOLD and BRILLIANCE: MIDI Learn. 'MPE Slide = CC74' is an MPE setting, not a default map."
+ },
+ {
+  "catalog_id": 2328,
+  "vendor": "Arturia",
+  "product": "DX7 V",
+  "category": "Synth",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Pitch bend",
+    "message": "pitchbend",
+    "number": null,
+    "role": "vibrato",
+    "group": "Global settings",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/dx7-v/manual/dx7-v_Manual_1_0_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (3.2.10.4): Pitch bend, Modulation wheel (CC #01), Breath controller (CC #02), Expression controller (CC #11), Sustain (CC #64)"
+   },
+   {
+    "name": "Modulation wheel",
+    "message": "cc",
+    "number": 1,
+    "role": "mod-wheel-target",
+    "group": "Mods",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/dx7-v/manual/dx7-v_Manual_1_0_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (3.2.10.4): Pitch bend, Modulation wheel (CC #01), Breath controller (CC #02), Expression controller (CC #11), Sustain (CC #64)"
+   },
+   {
+    "name": "Breath controller",
+    "message": "cc",
+    "number": 2,
+    "role": "expression",
+    "group": "Mods",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/dx7-v/manual/dx7-v_Manual_1_0_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (3.2.10.4): Pitch bend, Modulation wheel (CC #01), Breath controller (CC #02), Expression controller (CC #11), Sustain (CC #64)"
+   },
+   {
+    "name": "Expression controller",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Mods",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/dx7-v/manual/dx7-v_Manual_1_0_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (3.2.10.4): Pitch bend, Modulation wheel (CC #01), Breath controller (CC #02), Expression controller (CC #11), Sustain (CC #64)"
+   },
+   {
+    "name": "Sustain",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Keyboard",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/dx7-v/manual/dx7-v_Manual_1_0_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (3.2.10.4): Pitch bend, Modulation wheel (CC #01), Breath controller (CC #02), Expression controller (CC #11), Sustain (CC #64)"
+   },
+   {
+    "name": "Aftertouch",
+    "message": "aftertouch",
+    "number": null,
+    "role": "expression",
+    "group": "Mods",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/dx7-v/manual/dx7-v_Manual_1_0_EN.pdf",
+    "quote": "Mods page example: the modulation wheel will decrease the speed of LFO 1 and keyboard aftertouch will increase its speed"
+   },
+   {
+    "name": "Volume",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Global",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/dx7-v/manual/dx7-v_Manual_1_0_EN.pdf",
+    "quote": "This is the master volume control for DX7 V ... It will also respond to incoming MIDI CC #7 messages (3.1.3.1)"
+   },
+   {
+    "name": "Algorithm",
+    "message": "cc",
+    "number": 18,
+    "role": "timbre",
+    "group": "Algorithm",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "DX-7 column, CC18: 'Algorithm'"
+   },
+   {
+    "name": "Feedback",
+    "message": "cc",
+    "number": 85,
+    "role": "timbre",
+    "group": "Quick edit",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "DX-7 column, CC85: 'Feedback'"
+   },
+   {
+    "name": "Operator 1 Output Level",
+    "message": "cc",
+    "number": 75,
+    "role": "timbre",
+    "group": "Operators",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "DX-7 column, CC75: 'Op1 Lvl'"
+   },
+   {
+    "name": "Operator 2 Output Level",
+    "message": "cc",
+    "number": 79,
+    "role": "timbre",
+    "group": "Operators",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "DX-7 column, CC79: 'Op2 Lvl'"
+   },
+   {
+    "name": "Operator 3 Output Level",
+    "message": "cc",
+    "number": 72,
+    "role": "timbre",
+    "group": "Operators",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "DX-7 column, CC72: 'Op3 Lvl'"
+   },
+   {
+    "name": "Operator 4 Output Level",
+    "message": "cc",
+    "number": 81,
+    "role": "timbre",
+    "group": "Operators",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "DX-7 column, CC81: 'Op4 Lvl'"
+   },
+   {
+    "name": "Operator 5 Output Level",
+    "message": "cc",
+    "number": 82,
+    "role": "timbre",
+    "group": "Operators",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "DX-7 column, CC82: 'Op5 Lvl'"
+   },
+   {
+    "name": "Operator 6 Output Level",
+    "message": "cc",
+    "number": 83,
+    "role": "timbre",
+    "group": "Operators",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "DX-7 column, CC83: 'Op6 Lvl'"
+   },
+   {
+    "name": "LFO 1 Rate",
+    "message": "cc",
+    "number": 76,
+    "role": "lfo-rate",
+    "group": "LFO",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "DX-7 column, CC76: 'LFO1 rate'"
+   },
+   {
+    "name": "LFO 1 Delay",
+    "message": "cc",
+    "number": 17,
+    "role": "lfo-delay",
+    "group": "LFO",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "DX-7 column, CC17: 'LFO1 del'"
+   },
+   {
+    "name": "LFO 1 Waveform",
+    "message": "cc",
+    "number": 16,
+    "role": "lfo-wave",
+    "group": "LFO",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "DX-7 column, CC16: 'LFO1 wave'"
+   },
+   {
+    "name": "LFO 1 PMD (pitch mod depth)",
+    "message": "cc",
+    "number": 77,
+    "role": "lfo-amount",
+    "group": "LFO",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "DX-7 column, CC77: 'LFO1 PMD'"
+   },
+   {
+    "name": "Portamento Time",
+    "message": "cc",
+    "number": 19,
+    "role": "glide",
+    "group": "Portamento",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "DX-7 column, CC19: 'Porta time'"
+   },
+   {
+    "name": "Pitch EG",
+    "message": "learn",
+    "number": null,
+    "role": "env-amount",
+    "group": "Quick edit",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Data entry / Macro sliders",
+    "message": "learn",
+    "number": null,
+    "role": "macro1",
+    "group": "Data entry / Macro",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "timbre",
+    "timbre",
+    "lfo-rate",
+    "lfo-amount",
+    "lfo-delay",
+    "glide",
+    "env-amount",
+    "volume"
+   ],
+   "faders": [
+    "timbre",
+    "timbre",
+    "timbre",
+    "timbre",
+    "timbre",
+    "timbre",
+    "macro1",
+    "expression",
+    "volume"
+   ],
+   "buttons": [
+    "lfo-wave",
+    "sustain-pedal",
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://www.arturia.com/api/download/products/dx7-v/manual/dx7-v_Manual_1_0_EN.pdf — DX7 V manual 1.0 (2017): reserved Pitch bend, CC1, CC2 breath, CC11 expression, CC64 sustain, CC123 (3.2.10.4); master volume responds to CC #7 (3.1.3.1); aftertouch as a Mods source; control names Feedback, Pitch EG, Portamento, PMD/AMD",
+   "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf — Frans Absil default MIDI CC table, Dec 2021, DX-7 column (third-party)"
+  ],
+  "notes": "CC1/2/7/11/64, pitch bend and aftertouch are vendor-documented. The other CCs come from Absil's Dec 2021 table and are third-party; the Absil row order (Op1 75, Op2 79, Op3 72, Op4 81, Op5 82, Op6 83) is unusual, recorded as written. Absil gives LFO1 PMD on CC77 (the global panel also has its own PMD knob; which one is mapped is not stated). The four Data entry/Macro sliders are assigned per preset on the Mods page; map them with MIDI Learn. New roles: lfo-delay, lfo-wave."
+ },
+ {
+  "catalog_id": 2329,
+  "vendor": "Arturia",
+  "product": "SQ80 V",
+  "category": "Synth",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Pitchbend Wheel",
+    "message": "pitchbend",
+    "number": null,
+    "role": "vibrato",
+    "group": "Mod Wheel and Pitch Bend",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/sq80-v/manual/sq80-v_Manual_1_0_1_EN.pdf",
+    "quote": "Pitch Bend is a reserved MIDI controller that cannot be assigned to other controls; Pitchbend Wheel lets you bend the pitch up or down (4.4)"
+   },
+   {
+    "name": "Mod Wheel",
+    "message": "cc",
+    "number": 1,
+    "role": "mod-wheel-target",
+    "group": "Mod Wheel and Pitch Bend",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/sq80-v/manual/sq80-v_Manual_1_0_1_EN.pdf",
+    "quote": "you can adjust these controls on-screen but they are best controlled by the pitch bend and modulation wheels on your keyboards; Mod Wheel controls the amount of modulation (4.4) - the number 1 is the MIDI modulation-wheel controller, not printed in the manual"
+   },
+   {
+    "name": "Aftertouch",
+    "message": "aftertouch",
+    "number": null,
+    "role": "expression",
+    "group": "Modulation sources",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/sq80-v/manual/sq80-v_Manual_1_0_1_EN.pdf",
+    "quote": "The midi sources are Modwheel, Velocity, Aftertouch, Keyboard 1, Breath, Velocity-Exp, Expression and Keyboard 2 (5.11)"
+   },
+   {
+    "name": "Breath",
+    "message": "cc",
+    "number": 2,
+    "role": "expression",
+    "group": "Modulation sources",
+    "evidence": "unverified",
+    "source": "https://www.arturia.com/api/download/products/sq80-v/manual/sq80-v_Manual_1_0_1_EN.pdf",
+    "quote": "The midi sources are Modwheel, Velocity, Aftertouch, Keyboard 1, Breath, Velocity-Exp, Expression and Keyboard 2 (5.11) - listed as a source; the CC number (2 = MIDI breath controller) is not printed"
+   },
+   {
+    "name": "Expression",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Modulation sources",
+    "evidence": "unverified",
+    "source": "https://www.arturia.com/api/download/products/sq80-v/manual/sq80-v_Manual_1_0_1_EN.pdf",
+    "quote": "The midi sources are Modwheel, Velocity, Aftertouch, Keyboard 1, Breath, Velocity-Exp, Expression and Keyboard 2 (5.11) - listed as a source; the CC number (11 = MIDI expression) is not printed"
+   },
+   {
+    "name": "Filter Freq",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Filter Resonance",
+    "message": "learn",
+    "number": null,
+    "role": "resonance",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Env 1 (filter) amount",
+    "message": "learn",
+    "number": null,
+    "role": "env-amount",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Env Stage 1 Time",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Envelopes",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Env Stage 2 Time",
+    "message": "learn",
+    "number": null,
+    "role": "decay",
+    "group": "Envelopes",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Env Stage 3 LVL",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "Envelopes",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Env Stage 4 Time",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Envelopes",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "LFO 1 Rate",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-rate",
+    "group": "LFO",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Glide",
+    "message": "learn",
+    "number": null,
+    "role": "glide",
+    "group": "Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Effect mod param (Reverb Decay)",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Effects",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Effect mod param (Delay)",
+    "message": "learn",
+    "number": null,
+    "role": "delay",
+    "group": "Effects",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Level",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "cutoff",
+    "resonance",
+    "env-amount",
+    "lfo-rate",
+    "glide",
+    "reverb",
+    "delay",
+    "volume"
+   ],
+   "faders": [
+    "attack",
+    "decay",
+    "sustain",
+    "release",
+    "expression"
+   ],
+   "buttons": [
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://www.arturia.com/api/download/products/sq80-v/manual/sq80-v_Manual_1_0_1_EN.pdf — SQ80 V manual 1.0.1 (2021): Pitch Bend reserved (MIDI tab); Mod Wheel and Pitch Bend section (4.4); MIDI modulation sources Modwheel, Velocity, Aftertouch, Breath, Expression (5.11); generic or Arturia MIDI controller selection; control names Freq, Resonance, Glide, Level, Rate",
+   "https://fransabsil.nl/htm/midi_arturia_v_collection_default_configuration.htm — Absil's Dec 2021 table predates SQ80 V and has no column for it"
+  ],
+  "notes": "SQ80 V (2022) is not in Absil's Dec 2021 table and the manual lists no default CC map; all panel parameters are MIDI Learn. Pitch bend and aftertouch are vendor-documented. The manual names Breath and Expression as MIDI mod sources without printing their numbers, so CC2/CC11 are graded unverified; CC1 is the MIDI mod wheel, which the manual says drives the Mod Wheel. The SQ-80 envelope mode uses Stage 1-4 Time / LVL controls (5.7.1), mapped here to attack/decay/sustain/release roles."
+ },
+ {
+  "catalog_id": 2330,
+  "vendor": "Arturia",
+  "product": "Synclavier V",
+  "category": "Synth",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Bend Wheel",
+    "message": "pitchbend",
+    "number": null,
+    "role": "vibrato",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/synclavier-v/manual/synclavier-v2_Manual_2_0_1_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (3.2.9.1): PitchBend, Mod Wheel (CC #1), Expression (CC #11), AfterTouch, Sustain On/Off (CC #64)"
+   },
+   {
+    "name": "Mod Wheel",
+    "message": "cc",
+    "number": 1,
+    "role": "mod-wheel-target",
+    "group": "Mods",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/synclavier-v/manual/synclavier-v2_Manual_2_0_1_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (3.2.9.1): PitchBend, Mod Wheel (CC #1), Expression (CC #11), AfterTouch, Sustain On/Off (CC #64)"
+   },
+   {
+    "name": "Expression",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Mods",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/synclavier-v/manual/synclavier-v2_Manual_2_0_1_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (3.2.9.1): PitchBend, Mod Wheel (CC #1), Expression (CC #11), AfterTouch, Sustain On/Off (CC #64)"
+   },
+   {
+    "name": "AfterTouch",
+    "message": "aftertouch",
+    "number": null,
+    "role": "expression",
+    "group": "Mods",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/synclavier-v/manual/synclavier-v2_Manual_2_0_1_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (3.2.9.1): PitchBend, Mod Wheel (CC #1), Expression (CC #11), AfterTouch, Sustain On/Off (CC #64)"
+   },
+   {
+    "name": "Sustain",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://www.arturia.com/api/download/products/synclavier-v/manual/synclavier-v2_Manual_2_0_1_EN.pdf",
+    "quote": "Reserved MIDI CC numbers (3.2.9.1): PitchBend, Mod Wheel (CC #1), Expression (CC #11), AfterTouch, Sustain On/Off (CC #64)"
+   },
+   {
+    "name": "Volume",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Mixer",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Synclavier column, CC7: 'Vol'"
+   },
+   {
+    "name": "FM Mod",
+    "message": "cc",
+    "number": 74,
+    "role": "timbre",
+    "group": "Mixer",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Synclavier column, CC74: 'FM Mod'"
+   },
+   {
+    "name": "FM Ratio",
+    "message": "cc",
+    "number": 71,
+    "role": "tone",
+    "group": "Mixer",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Synclavier column, CC71: 'FM ratio'"
+   },
+   {
+    "name": "FM amount",
+    "message": "cc",
+    "number": 19,
+    "role": "timbre",
+    "group": "Mixer",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Synclavier column, CC19: 'FM amount'"
+   },
+   {
+    "name": "Harmonic Attack",
+    "message": "cc",
+    "number": 73,
+    "role": "attack",
+    "group": "Harmonic Envelope",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Synclavier column, CC73: 'HEnv Tatt'"
+   },
+   {
+    "name": "Harmonic Peak",
+    "message": "cc",
+    "number": 16,
+    "role": "env-amount",
+    "group": "Harmonic Envelope",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Synclavier column, CC16: 'HEnv peak'"
+   },
+   {
+    "name": "Harmonic Decay",
+    "message": "cc",
+    "number": 75,
+    "role": "decay",
+    "group": "Harmonic Envelope",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Synclavier column, CC75: 'HEnv Tdec'"
+   },
+   {
+    "name": "Harmonic Sustain",
+    "message": "cc",
+    "number": 79,
+    "role": "sustain",
+    "group": "Harmonic Envelope",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Synclavier column, CC79: 'HEnv Lsus'"
+   },
+   {
+    "name": "Harmonic Release",
+    "message": "cc",
+    "number": 72,
+    "role": "release",
+    "group": "Harmonic Envelope",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Synclavier column, CC72: 'HEnv Trel'"
+   },
+   {
+    "name": "Amplitude Attack",
+    "message": "cc",
+    "number": 80,
+    "role": "attack",
+    "group": "Amp Envelope",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Synclavier column, CC80: 'AEnv Tatt'"
+   },
+   {
+    "name": "Amplitude Decay",
+    "message": "cc",
+    "number": 81,
+    "role": "decay",
+    "group": "Amp Envelope",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Synclavier column, CC81: 'AEnv Tdec'"
+   },
+   {
+    "name": "Amplitude Sustain",
+    "message": "cc",
+    "number": 82,
+    "role": "sustain",
+    "group": "Amp Envelope",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Synclavier column, CC82: 'AEnv Tsus'"
+   },
+   {
+    "name": "Amplitude Release",
+    "message": "cc",
+    "number": 83,
+    "role": "release",
+    "group": "Amp Envelope",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Synclavier column, CC83: 'AEnv Trel'"
+   },
+   {
+    "name": "Vibrato Rate",
+    "message": "cc",
+    "number": 76,
+    "role": "lfo-rate",
+    "group": "Vibrato",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Synclavier column, CC76: 'Vib rate'"
+   },
+   {
+    "name": "Vibrato Carrier (depth)",
+    "message": "cc",
+    "number": 77,
+    "role": "lfo-amount",
+    "group": "Vibrato",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Synclavier column, CC77: 'Vib carrier'"
+   },
+   {
+    "name": "Portamento Rate",
+    "message": "cc",
+    "number": 17,
+    "role": "glide",
+    "group": "Portamento",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Synclavier column, CC17: 'Porta rate'"
+   },
+   {
+    "name": "Bit Depth",
+    "message": "cc",
+    "number": 18,
+    "role": "drive",
+    "group": "Engine",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Synclavier column, CC18: 'Bit depth'"
+   },
+   {
+    "name": "Chorus",
+    "message": "cc",
+    "number": 93,
+    "role": "chorus",
+    "group": "Mixer",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Synclavier column, CC93: 'Cho DW'"
+   },
+   {
+    "name": "Chorus Fine",
+    "message": "cc",
+    "number": 91,
+    "role": "tune",
+    "group": "Mixer",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Synclavier column, CC91: 'Cho Fine'"
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "timbre",
+    "tone",
+    "timbre",
+    "lfo-rate",
+    "lfo-amount",
+    "glide",
+    "drive",
+    "volume"
+   ],
+   "faders": [
+    "attack",
+    "env-amount",
+    "decay",
+    "sustain",
+    "release",
+    "attack",
+    "decay",
+    "sustain",
+    "release"
+   ],
+   "buttons": [
+    "sustain-pedal",
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://www.arturia.com/api/download/products/synclavier-v/manual/synclavier-v2_Manual_2_0_1_EN.pdf — Synclavier V manual 2.0.1 (2017): reserved Pitch Bend, CC1, CC11, aftertouch, CC64, CC120, CC123 (3.2.9.1); control names Harmonic Attack/Peak/Decay/Sustain/Release, Vibrato Rate/Carrier, FM MOD, FM RATIO, CHORUS/FINE, PORTAMENTO RATE",
+   "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf — Frans Absil default MIDI CC table, Dec 2021, Synclavier column (third-party)"
+  ],
+  "notes": "Pitch bend, CC1, CC11, aftertouch and CC64 are vendor-documented. All other CCs are Absil's Dec 2021 table. Absil lists both 'FM amount' (CC19) and 'FM Mod' (CC74); which panel controls they are (Standard vs Extended panel, or per-Partial vs global) is not stated: unverified. 'Cho DW' on CC93 is recorded as written; the Synclavier CHORUS knob is a pitch-offset duplicate voice, not a wet/dry effect, so the meaning is unverified. Synclavier parameters act on the selected Partial(s)."
+ }
+]

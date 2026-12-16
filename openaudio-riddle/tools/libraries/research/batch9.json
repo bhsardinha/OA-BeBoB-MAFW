@@ -1,0 +1,2729 @@
+[
+ {
+  "catalog_id": 2381,
+  "vendor": "Spitfire Audio",
+  "product": "Hans Zimmer Strings",
+  "category": "Strings",
+  "host": "Spitfire plug-in",
+  "kind": "fixed",
+  "parameters": [
+   {
+    "name": "Dynamics",
+    "message": "cc",
+    "number": 1,
+    "role": "dynamics",
+    "group": "Main controls",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Dynamics 1'"
+   },
+   {
+    "name": "Volume (Expression)",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Main controls",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Expression 11'; Main Controls: '1. VOLUME Often referred to as \"Expression\" in our Kontakt Libraries'"
+   },
+   {
+    "name": "Global Gain",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Global",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Global Gain 7'"
+   },
+   {
+    "name": "Global Pan",
+    "message": "cc",
+    "number": 10,
+    "role": "pan",
+    "group": "Global",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Global Pan 10'"
+   },
+   {
+    "name": "Release",
+    "message": "cc",
+    "number": 17,
+    "role": "release",
+    "group": "Controllers",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Release 17'"
+   },
+   {
+    "name": "Tightness",
+    "message": "cc",
+    "number": 18,
+    "role": "tightness",
+    "group": "Controllers",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Tighness 18' (sic)"
+   },
+   {
+    "name": "Reverb",
+    "message": "cc",
+    "number": 19,
+    "role": "reverb",
+    "group": "Controllers",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Reverb 19'"
+   },
+   {
+    "name": "Vibrato",
+    "message": "cc",
+    "number": 21,
+    "role": "vibrato",
+    "group": "Controllers",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Vibrato 21' (patches with vibrato control only)"
+   },
+   {
+    "name": "Mic: Close",
+    "message": "cc",
+    "number": 22,
+    "role": "mic-mix",
+    "group": "Signal mixer",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Close 22' (signal fader)"
+   },
+   {
+    "name": "Mic: Tree",
+    "message": "cc",
+    "number": 23,
+    "role": "mic-mix",
+    "group": "Signal mixer",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Tree 23' (signal fader)"
+   },
+   {
+    "name": "Mic: Ambient",
+    "message": "cc",
+    "number": 24,
+    "role": "mic-mix",
+    "group": "Signal mixer",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Ambient 24' (signal fader)"
+   },
+   {
+    "name": "Mic: Outriggers",
+    "message": "cc",
+    "number": 25,
+    "role": "mic-mix",
+    "group": "Signal mixer",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Outriggers 25' (signal fader)"
+   },
+   {
+    "name": "Mic: Mid X",
+    "message": "cc",
+    "number": 26,
+    "role": "mic-mix",
+    "group": "Signal mixer",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Mid X 26' (signal fader)"
+   },
+   {
+    "name": "Mic: Mid Y",
+    "message": "cc",
+    "number": 27,
+    "role": "mic-mix",
+    "group": "Signal mixer",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Mid Y 27' (signal fader)"
+   },
+   {
+    "name": "Mic: 808 Array Front",
+    "message": "cc",
+    "number": 28,
+    "role": "mic-mix",
+    "group": "Signal mixer",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': '808 Array Front 28' (signal fader)"
+   },
+   {
+    "name": "Mic: 808 Array Surround",
+    "message": "cc",
+    "number": 29,
+    "role": "mic-mix",
+    "group": "Signal mixer",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': '808 Array Surround 29' (signal fader)"
+   },
+   {
+    "name": "Mic: Bottle",
+    "message": "cc",
+    "number": 30,
+    "role": "mic-mix",
+    "group": "Signal mixer",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Bottle 30' (signal fader)"
+   },
+   {
+    "name": "Mic: Mid Z",
+    "message": "cc",
+    "number": 31,
+    "role": "mic-mix",
+    "group": "Signal mixer",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Mid Z 31' (signal fader)"
+   },
+   {
+    "name": "Mic: Close L",
+    "message": "cc",
+    "number": 33,
+    "role": "mic-mix",
+    "group": "Signal mixer",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Close L 33' (signal fader)"
+   },
+   {
+    "name": "Mic: Close C",
+    "message": "cc",
+    "number": 34,
+    "role": "mic-mix",
+    "group": "Signal mixer",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Close C 34' (signal fader)"
+   },
+   {
+    "name": "Mic: Close R",
+    "message": "cc",
+    "number": 35,
+    "role": "mic-mix",
+    "group": "Signal mixer",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Close R 35' (signal fader)"
+   },
+   {
+    "name": "Mic: Gallery",
+    "message": "cc",
+    "number": 36,
+    "role": "mic-mix",
+    "group": "Signal mixer",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Gallery 36' (signal fader)"
+   },
+   {
+    "name": "Mic: Riser",
+    "message": "cc",
+    "number": 37,
+    "role": "mic-mix",
+    "group": "Signal mixer",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Riser 37' (signal fader)"
+   },
+   {
+    "name": "Mic: Spot Left 1",
+    "message": "cc",
+    "number": 38,
+    "role": "mic-mix",
+    "group": "Signal mixer",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Spot Left 1 38' (signal fader)"
+   },
+   {
+    "name": "Mic: Spot Left 2",
+    "message": "cc",
+    "number": 39,
+    "role": "mic-mix",
+    "group": "Signal mixer",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Spot Left 2 39' (signal fader)"
+   },
+   {
+    "name": "Mic: Spot Left 3",
+    "message": "cc",
+    "number": 40,
+    "role": "mic-mix",
+    "group": "Signal mixer",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Spot Left 3 40' (signal fader)"
+   },
+   {
+    "name": "Mic: Spot Left 4",
+    "message": "cc",
+    "number": 41,
+    "role": "mic-mix",
+    "group": "Signal mixer",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Spot Left 4 41' (signal fader)"
+   },
+   {
+    "name": "Mic: Spot Center 1",
+    "message": "cc",
+    "number": 42,
+    "role": "mic-mix",
+    "group": "Signal mixer",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Spot Center 1 42' (signal fader)"
+   },
+   {
+    "name": "Mic: Spot Center 2",
+    "message": "cc",
+    "number": 43,
+    "role": "mic-mix",
+    "group": "Signal mixer",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Spot Center 2 43' (signal fader)"
+   },
+   {
+    "name": "Mic: Spot Center 3",
+    "message": "cc",
+    "number": 44,
+    "role": "mic-mix",
+    "group": "Signal mixer",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Spot Center 3 44' (signal fader)"
+   },
+   {
+    "name": "Mic: Spot Right 1",
+    "message": "cc",
+    "number": 45,
+    "role": "mic-mix",
+    "group": "Signal mixer",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Spot Right 1 45' (signal fader)"
+   },
+   {
+    "name": "Mic: Spot Right 2",
+    "message": "cc",
+    "number": 46,
+    "role": "mic-mix",
+    "group": "Signal mixer",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Spot Right 2 46' (signal fader)"
+   },
+   {
+    "name": "Mic: Spot Right 3",
+    "message": "cc",
+    "number": 47,
+    "role": "mic-mix",
+    "group": "Signal mixer",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Spot Right 3 47' (signal fader)"
+   },
+   {
+    "name": "Mic: Spot Right 4",
+    "message": "cc",
+    "number": 48,
+    "role": "mic-mix",
+    "group": "Signal mixer",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Hans Zimmer Strings User Manual v2, Appendix C 'Default CC Mappings': 'Spot Right 4 48' (signal fader)"
+   },
+   {
+    "name": "Technique keyswitches (per preset; movable with Keyswitch Adjust)",
+    "message": "note",
+    "number": null,
+    "role": "articulation",
+    "group": "Techniques",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf",
+    "quote": "Technique Trigger: 'KEYSWITCH: Pick a key on the keyboard that will select this technique'; also CC RANGE, VEL. RANGE, MIDI CHANNEL, SPEED"
+   },
+   {
+    "name": "Signal Stereo Width / Pan (close and spot signals)",
+    "message": "learn",
+    "number": null,
+    "role": "stereo-width",
+    "group": "Signal mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Sustain pedal",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Performance",
+    "evidence": "unverified",
+    "source": "https://support.spitfireaudio.com/en/articles/11816113-midi-cc-chart-for-spitfire-audio-libraries",
+    "quote": "Spitfire generic MIDI CC chart: CC 64 Sustain; not in the HZ Strings Appendix C"
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "release",
+    "tightness",
+    "reverb",
+    "pan",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix"
+   ],
+   "faders": [
+    "dynamics",
+    "expression",
+    "vibrato",
+    "volume",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix"
+   ],
+   "buttons": [
+    "articulation",
+    "sustain-pedal"
+   ]
+  },
+  "sources": [
+   "https://www.spitfireaudio.com/cdn/shop/files/HZStrings_Manual_v2.pdf — official Hans Zimmer Strings User Manual v2 (Spitfire plug-in): Appendix C 'Default CC Mappings' (CC 1, 7, 10, 11, 17, 18, 19, 21; mic signals 22-31, 33-48); Main Controls (Volume = 'Expression', Dynamics, configurable knob); Technique Trigger (keyswitch / CC range / velocity / channel / speed); Signal fader and width/pan 'right-click to learn MIDI cc#'",
+   "https://support.spitfireaudio.com/en/articles/11816113-midi-cc-chart-for-spitfire-audio-libraries — Spitfire generic MIDI CC chart (CC 64 sustain)"
+  ],
+  "notes": "All performance and mic CCs are from the official manual's Appendix C. The UI fader labelled 'Volume' is the Expression control (CC 11); 'Global Gain' (CC 7) is separate. No Variation (CC 20) in this library. Mic faders: Close 22, Tree 23, Ambient 24, Outriggers 25, Mids X/Y 26/27, 808 Front/Surround 28/29, Bottle 30, Mid Z 31, Close L/C/R 33-35, Gallery 36, Riser 37, Spots 38-48 (CC 32 skipped). Layout fader slots 5-8 = Tree, Close, Ambient, Outriggers (CC 23, 22, 24, 25). Techniques switch by keyswitch by default. Stereo width/pan of close and spot signals: right-click learn. CC 64 from Spitfire's generic chart only (longs may ignore it)."
+ },
+ {
+  "catalog_id": 2382,
+  "vendor": "Spitfire Audio",
+  "product": "LABS",
+  "category": "Instrument collection",
+  "host": "Spitfire LABS plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Expression",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Main controls",
+    "evidence": "manual",
+    "source": "https://spitfireaudio.zendesk.com/hc/en-us/articles/360012758197",
+    "quote": "Spitfire support 'Installing LABS' (Zendesk, now closed; read via search excerpt): 'Expression - this fader controls the overall volume of the library loaded and is connected to MIDI CC value 11.'"
+   },
+   {
+    "name": "Dynamics (function varies per LABS instrument, e.g. cutoff/brightness)",
+    "message": "cc",
+    "number": 1,
+    "role": "dynamics",
+    "group": "Main controls",
+    "evidence": "manual",
+    "source": "https://spitfireaudio.zendesk.com/hc/en-us/articles/360012758197",
+    "quote": "Spitfire support 'Installing LABS' (search excerpt): 'Dynamics - the Dynamics fader has different purpose depending on the LABS library and is connected to MIDI CC value 1 (or the Mod Wheel on most MIDI Keyboards).'"
+   },
+   {
+    "name": "Reverb (large dial)",
+    "message": "cc",
+    "number": 19,
+    "role": "reverb",
+    "group": "Effects dial",
+    "evidence": "unverified",
+    "source": "https://support.spitfireaudio.com/en/articles/11816113-midi-cc-chart-for-spitfire-audio-libraries",
+    "quote": "Spitfire generic MIDI CC chart: CC 19 Reverb, 'Spitfire Plugin libraries only'; a CC 19 reverb row in the LABS article was seen only in a search summary, not confirmed"
+   },
+   {
+    "name": "Variation (dial, on instruments that have it)",
+    "message": "learn",
+    "number": null,
+    "role": "variation",
+    "group": "Effects dial",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Attack (dial page, on instruments that have it)",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Effects dial",
+    "evidence": "learn",
+    "source": "https://musicradar.com/news/fantastic-free-plugins-spitfire-audio-labs",
+    "quote": "MusicRadar: the large dial 'usually defaults to reverb, if there are other parameters (such as attack and/or release) programmed into the sampler instrument'"
+   },
+   {
+    "name": "Release (dial page, on instruments that have it)",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Effects dial",
+    "evidence": "learn",
+    "source": "https://musicradar.com/news/fantastic-free-plugins-spitfire-audio-labs",
+    "quote": "MusicRadar: other dial parameters 'such as attack and/or release'"
+   },
+   {
+    "name": "Stability (tape instruments)",
+    "message": "learn",
+    "number": null,
+    "role": "stability",
+    "group": "Effects dial",
+    "evidence": "learn",
+    "source": "https://musicradar.com/news/fantastic-free-plugins-spitfire-audio-labs",
+    "quote": "MusicRadar: 'a Stability control, which allows you to set precisely how much tape-warble you desired'"
+   },
+   {
+    "name": "Vibrato (patches with vibrato)",
+    "message": "cc",
+    "number": 21,
+    "role": "vibrato",
+    "group": "Main controls",
+    "evidence": "unverified",
+    "source": "https://support.spitfireaudio.com/en/articles/11816091-what-is-the-difference-between-dynamics-vibrato-and-expression",
+    "quote": "Spitfire support: default controllers 'Dynamics - CC1, Vibrato - CC21, Expression - CC11' (generic, not LABS-specific)"
+   },
+   {
+    "name": "Global volume",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Global",
+    "evidence": "unverified",
+    "source": "https://support.spitfireaudio.com/en/articles/11816113-midi-cc-chart-for-spitfire-audio-libraries",
+    "quote": "Spitfire generic chart: CC 7 Volume, overall level of the plugin (not LABS-specific)"
+   },
+   {
+    "name": "Sustain pedal",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Performance",
+    "evidence": "unverified",
+    "source": "https://support.spitfireaudio.com/en/articles/11816113-midi-cc-chart-for-spitfire-audio-libraries",
+    "quote": "Spitfire generic chart: CC 64 Sustain (0 off / 127 on); not LABS-specific"
+   },
+   {
+    "name": "Technique / patch select (drop-down)",
+    "message": "learn",
+    "number": null,
+    "role": "articulation",
+    "group": "Presets",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "reverb",
+    "variation",
+    "attack",
+    "release",
+    "stability"
+   ],
+   "faders": [
+    "dynamics",
+    "expression",
+    "vibrato",
+    "volume"
+   ],
+   "buttons": [
+    "sustain-pedal",
+    "articulation"
+   ]
+  },
+  "sources": [
+   "https://spitfireaudio.zendesk.com/hc/en-us/articles/360012758197 — Spitfire support 'Installing LABS' (Zendesk help centre, now closed and redirecting; content read only through search excerpts): Expression fader = CC 11, Dynamics fader = CC 1 / mod wheel, purpose varies per library",
+   "https://support.spitfireaudio.com/en/articles/11816113-midi-cc-chart-for-spitfire-audio-libraries — Spitfire generic MIDI CC chart: CC 7 volume, CC 19 reverb (Spitfire plug-in libraries), CC 21 vibrato, CC 64 sustain",
+   "https://support.spitfireaudio.com/en/articles/11816091-what-is-the-difference-between-dynamics-vibrato-and-expression — Spitfire support: default controllers Dynamics CC1, Vibrato CC21, Expression CC11 (generic)",
+   "https://musicradar.com/news/fantastic-free-plugins-spitfire-audio-labs — MusicRadar walkthrough: circular reverb dial that may offer more parameters (attack/release), Dynamics on modulation, Expression, Dynamics adopts cutoff/brightness on some instruments, Variation and Stability dials",
+   "https://support.spitfireaudio.com/en/articles/12034689-how-to-install-labs — LABS and LABS+ unsupported since 31 October 2026; INSTRUMENT (Splice) is the successor"
+  ],
+  "notes": "LABS has two fixed faders: Expression (CC 11) and Dynamics (CC 1 / mod wheel), both from Spitfire's own (now closed) 'Installing LABS' article, read through search excerpts; the Dynamics fader's function changes per instrument (e.g. cutoff/brightness). The large dial defaults to Reverb and, per instrument, pages to Variation / Attack / Release / Stability; CC 19 for reverb comes only from the generic chart (unverified for LABS); a CC 20 'Variation' row was seen in a search summary but could not be confirmed, so Variation is learn. CC 7, 21, 64 are generic Spitfire chart values, unverified for LABS. Right-click Learn MIDI CC is the Spitfire-plug-in mechanism (support article 11816095). LABS is discontinued (no support since 31 Oct 2026)."
+ },
+ {
+  "catalog_id": 2383,
+  "vendor": "EastWest",
+  "product": "Hollywood Orchestra Opus Edition",
+  "category": "Orchestral",
+  "host": "Opus (EastWest; older editions: Play)",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Expression (overall volume; crossfades dynamic layers)",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "MIDI controls",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual, 2.1.2: 'EXPRESSION (CC 11) controls overall volume, and where more than one dynamic exists, crossfades between multiple dynamic layers.'"
+   },
+   {
+    "name": "Mod Wheel (vibrato; articulation select in MOD instruments)",
+    "message": "cc",
+    "number": 1,
+    "role": "vibrato",
+    "group": "MIDI controls",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual, 2.1.2: 'MOD WHEEL (CC 01) controls varying levels of vibrato levels, when available, and in MOD instruments it is also used to select between articulations, or performances.'"
+   },
+   {
+    "name": "Velocity (dynamics on shorts; legato transition speed on Legato instruments)",
+    "message": "learn",
+    "number": null,
+    "role": "velocity",
+    "group": "MIDI controls",
+    "evidence": "learn",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual, 2.1.2: 'Velocity controls dynamics in nearly all short instruments ... In Legato instruments Velocity is used to control how tight (fast) or loose (slow) the timing of legato interval transitions are.' (note velocity, not a CC)"
+   },
+   {
+    "name": "Legato / Portamento Time",
+    "message": "cc",
+    "number": 5,
+    "role": "legato-time",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual, 2.1.5 Performance, CC table: '5 Legato / Portamento Time CONTINUOUSLY VARIABLE (0-127)'"
+   },
+   {
+    "name": "True Legato (polyphonic 0-63 / monophonic 64-127)",
+    "message": "cc",
+    "number": 22,
+    "role": "legato",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual: 'The forced monophonic behavior can be turned on and off by sending values to MIDI CC 22 between 0 and 63 to enable polyphony, and between values 64 and 127 to enable monophonic behavior.'"
+   },
+   {
+    "name": "Portamento Script (on/off)",
+    "message": "cc",
+    "number": 65,
+    "role": "portamento",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual, CC table: '65 Portamento Script OFF ON'"
+   },
+   {
+    "name": "Legato Script (on/off)",
+    "message": "cc",
+    "number": 68,
+    "role": "legato",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual, CC table: '68 Legato Script OFF ON'"
+   },
+   {
+    "name": "Repetitions Script (on/off)",
+    "message": "cc",
+    "number": 69,
+    "role": "repetition",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual, CC table: '69 Repetitions Script OFF ON'"
+   },
+   {
+    "name": "Round Robin Reset (any value 1-127)",
+    "message": "cc",
+    "number": 36,
+    "role": "rr-reset",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual, CC table: '36 Round Robin Reset Any Value Triggers Reset (1-127)' (the text also says the reset CC is set under Preferences / MIDI / Round Robin)"
+   },
+   {
+    "name": "Con Sordino (on/off, strings)",
+    "message": "cc",
+    "number": 15,
+    "role": "mute",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual: 'by sending values between 0-63 (off) or 64-127 (on) to MIDI CC 15.'"
+   },
+   {
+    "name": "Finger Position 1-4 (strings)",
+    "message": "cc",
+    "number": 70,
+    "role": "finger-position",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual: 'values can also be sent on MIDI CC 70 ... 0-38 ... Position 1, 39-76 ... 2, 77-114 ... 3, and 115-127 ... 4.' (Hollywood Strings violins, violas, celli)"
+   },
+   {
+    "name": "Keyswitches (KS instruments, blue keys outside the playing range)",
+    "message": "note",
+    "number": null,
+    "role": "articulation",
+    "group": "Articulations",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual: 'KEYSWITCH (KS) instruments have a range of blue-colored notes that switch an instrument between its various articulations'"
+   },
+   {
+    "name": "Pitch wheel",
+    "message": "pitchbend",
+    "number": null,
+    "role": "pitch-bend",
+    "group": "MIDI controls",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual: 'The VIRTUAL KEYBOARD AREA shows the selected instrument's sampled key range, pitch wheel, modulation wheel (CC 1), and expression wheel (CC 11).' (pitch-bend response depends on the instrument)"
+   },
+   {
+    "name": "Mic: Close",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Microphones",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Mid",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Microphones",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Main",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Microphones",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Surround",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Microphones",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Vintage",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Microphones",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Instrument Volume (rack)",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Instrument Pan (rack)",
+    "message": "learn",
+    "number": null,
+    "role": "pan",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Reverb (send / amount)",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Effects",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "legato-time",
+    "reverb",
+    "pan",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix"
+   ],
+   "faders": [
+    "expression",
+    "vibrato",
+    "volume"
+   ],
+   "buttons": [
+    "articulation",
+    "legato",
+    "portamento",
+    "repetition",
+    "mute",
+    "rr-reset",
+    "finger-position"
+   ]
+  },
+  "sources": [
+   "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf — official Hollywood Orchestra Opus Edition User Manual (EastWest): 2.1.2 Description box (CC 11 Expression = volume + dynamic crossfade, CC 1 Mod Wheel = vibrato / MOD articulation select, velocity on shorts and legato speed); 2.1.5 Performance CC table (CC 5, 15, 22, 36, 65, 68, 69, 70); keyswitch instruments; microphone positions Close/Mid/Main/Surround/Vintage (+Stage for expansions); Automation sub-page with a MIDI Controller Mapping column that re-maps CCs",
+   "https://media.soundsonline.com/manuals/EW-Opus-Software-Manual.pdf — Opus software manual: 'Existing MIDI Controller Mapping assignments can also be re-mapped to any freely available MIDI CC assignment' (quoted in the HO manual's intro)"
+  ],
+  "notes": "All fixed CCs come from the official manual. In Hollywood Orchestra the default split is CC 11 = Expression (volume and dynamic-layer crossfade) and CC 1 = vibrato (or articulation select in MOD instruments), unlike Spitfire/VSL where CC 1 is dynamics. Performance-script CCs: 5 legato/portamento time, 15 con sordino, 22 true-legato mono/poly, 36 round-robin reset, 65 portamento script, 68 legato script, 69 repetition, 70 finger position (strings). Keyswitch (KS) instruments switch articulations with blue keys. Mic faders (Close, Mid, Main, Surround, Vintage; Stage for expansion instruments), rack volume/pan and reverb have no fixed CC in the manual: map via Opus 'Add Automation' / MIDI learn. CC 7, CC 10 and CC 64 are not documented for Opus here (not listed). The older Play-engine Gold/Diamond editions were not checked separately."
+ },
+ {
+  "catalog_id": 2384,
+  "vendor": "EastWest",
+  "product": "Hollywood Strings Opus Edition",
+  "category": "Strings",
+  "host": "Opus (EastWest; older editions: Play)",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Expression (overall volume; crossfades dynamic layers)",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "MIDI controls",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual, 2.1.2: 'EXPRESSION (CC 11) controls overall volume, and where more than one dynamic exists, crossfades between multiple dynamic layers.'"
+   },
+   {
+    "name": "Mod Wheel (vibrato; articulation select in MOD instruments)",
+    "message": "cc",
+    "number": 1,
+    "role": "vibrato",
+    "group": "MIDI controls",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual, 2.1.2: 'MOD WHEEL (CC 01) controls varying levels of vibrato levels, when available, and in MOD instruments it is also used to select between articulations, or performances.'"
+   },
+   {
+    "name": "Velocity (dynamics on shorts; legato transition speed on Legato instruments)",
+    "message": "learn",
+    "number": null,
+    "role": "velocity",
+    "group": "MIDI controls",
+    "evidence": "learn",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual, 2.1.2: 'Velocity controls dynamics in nearly all short instruments ... In Legato instruments Velocity is used to control how tight (fast) or loose (slow) the timing of legato interval transitions are.' (note velocity, not a CC)"
+   },
+   {
+    "name": "Legato / Portamento Time",
+    "message": "cc",
+    "number": 5,
+    "role": "legato-time",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual, 2.1.5 Performance, CC table: '5 Legato / Portamento Time CONTINUOUSLY VARIABLE (0-127)'"
+   },
+   {
+    "name": "True Legato (polyphonic 0-63 / monophonic 64-127)",
+    "message": "cc",
+    "number": 22,
+    "role": "legato",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual: 'The forced monophonic behavior can be turned on and off by sending values to MIDI CC 22 between 0 and 63 to enable polyphony, and between values 64 and 127 to enable monophonic behavior.'"
+   },
+   {
+    "name": "Portamento Script (on/off)",
+    "message": "cc",
+    "number": 65,
+    "role": "portamento",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual, CC table: '65 Portamento Script OFF ON'"
+   },
+   {
+    "name": "Legato Script (on/off)",
+    "message": "cc",
+    "number": 68,
+    "role": "legato",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual, CC table: '68 Legato Script OFF ON'"
+   },
+   {
+    "name": "Repetitions Script (on/off)",
+    "message": "cc",
+    "number": 69,
+    "role": "repetition",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual, CC table: '69 Repetitions Script OFF ON'"
+   },
+   {
+    "name": "Round Robin Reset (any value 1-127)",
+    "message": "cc",
+    "number": 36,
+    "role": "rr-reset",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual, CC table: '36 Round Robin Reset Any Value Triggers Reset (1-127)' (the text also says the reset CC is set under Preferences / MIDI / Round Robin)"
+   },
+   {
+    "name": "Con Sordino (on/off, strings)",
+    "message": "cc",
+    "number": 15,
+    "role": "mute",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual: 'by sending values between 0-63 (off) or 64-127 (on) to MIDI CC 15.'"
+   },
+   {
+    "name": "Finger Position 1-4 (strings)",
+    "message": "cc",
+    "number": 70,
+    "role": "finger-position",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual: 'values can also be sent on MIDI CC 70 ... 0-38 ... Position 1, 39-76 ... 2, 77-114 ... 3, and 115-127 ... 4.' (Hollywood Strings violins, violas, celli)"
+   },
+   {
+    "name": "Keyswitches (KS instruments, blue keys outside the playing range)",
+    "message": "note",
+    "number": null,
+    "role": "articulation",
+    "group": "Articulations",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual: 'KEYSWITCH (KS) instruments have a range of blue-colored notes that switch an instrument between its various articulations'"
+   },
+   {
+    "name": "Pitch wheel",
+    "message": "pitchbend",
+    "number": null,
+    "role": "pitch-bend",
+    "group": "MIDI controls",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual: 'The VIRTUAL KEYBOARD AREA shows the selected instrument's sampled key range, pitch wheel, modulation wheel (CC 1), and expression wheel (CC 11).' (pitch-bend response depends on the instrument)"
+   },
+   {
+    "name": "Mic: Close",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Microphones",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Mid",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Microphones",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Main",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Microphones",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Surround",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Microphones",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Vintage",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Microphones",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Instrument Volume (rack)",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Instrument Pan (rack)",
+    "message": "learn",
+    "number": null,
+    "role": "pan",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Reverb (send / amount)",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Effects",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "legato-time",
+    "reverb",
+    "pan",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix"
+   ],
+   "faders": [
+    "expression",
+    "vibrato",
+    "volume"
+   ],
+   "buttons": [
+    "articulation",
+    "legato",
+    "mute",
+    "finger-position",
+    "portamento",
+    "repetition",
+    "rr-reset"
+   ]
+  },
+  "sources": [
+   "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf — official Hollywood Orchestra Opus Edition User Manual, which documents the Hollywood Strings section: CC 11 Expression (volume + dynamic crossfade), CC 1 Mod Wheel (vibrato / MOD articulation select), Performance CC table 5, 15, 22, 36, 65, 68, 69, 70 ('used in Hollywood Strings (1st Violins, 2nd Violins, Violas, and Celli)' for Finger Position); mics Close/Mid/Main/Surround/Vintage",
+   "https://media.soundsonline.com/manuals/EW-Hollywood-Strings-2-User-Manual.pdf — official Hollywood Strings 2 User Manual 1.1.2 (the 2024 chamber-strings sequel, a separate product): same CC 11 / CC 1 programming ('CC 11 (Expression) crossfades between 4 dynamics ... CC 1 (Mod Wheel) crossfades between Sustain non vibrato and vibrato'), same CC table without CC 70; mics close principal, close section, close overhead, mid, main, surround"
+  ],
+  "notes": "Values from the Hollywood Orchestra Opus Edition manual's strings documentation (Hollywood Strings is sold alone as an Opus Edition with the same instruments; a standalone HS Opus manual URL returned 403). CC 11 = expression and dynamic-layer crossfade, CC 1 = vibrato (non vib / vib / molto where available) or articulation select in MOD patches. Performance-script CCs 5, 15 (con sordino), 22, 36, 65, 68, 69, 70 (finger position 1-4: 0-38 / 39-76 / 77-114 / 115-127). Velocity sets dynamics on shorts and legato transition speed on legato patches. Mic faders, rack volume/pan and reverb: learn via Opus Automation / MIDI Controller Mapping. If the catalog means Hollywood Strings 2 instead: identical CCs except no CC 70, and mics Close Principal / Close Section / Close Overhead / Mid / Main / Surround."
+ },
+ {
+  "catalog_id": 2385,
+  "vendor": "EastWest",
+  "product": "Hollywood Brass Opus Edition",
+  "category": "Brass",
+  "host": "Opus (EastWest; older editions: Play)",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Expression (overall volume; crossfades dynamic layers)",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "MIDI controls",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual, 2.1.2: 'EXPRESSION (CC 11) controls overall volume, and where more than one dynamic exists, crossfades between multiple dynamic layers.'"
+   },
+   {
+    "name": "Mod Wheel (vibrato; articulation select in MOD instruments)",
+    "message": "cc",
+    "number": 1,
+    "role": "vibrato",
+    "group": "MIDI controls",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual, 2.1.2: 'MOD WHEEL (CC 01) controls varying levels of vibrato levels, when available, and in MOD instruments it is also used to select between articulations, or performances.'"
+   },
+   {
+    "name": "Velocity (dynamics on shorts; legato transition speed on Legato instruments)",
+    "message": "learn",
+    "number": null,
+    "role": "velocity",
+    "group": "MIDI controls",
+    "evidence": "learn",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual, 2.1.2: 'Velocity controls dynamics in nearly all short instruments ... In Legato instruments Velocity is used to control how tight (fast) or loose (slow) the timing of legato interval transitions are.' (note velocity, not a CC)"
+   },
+   {
+    "name": "Legato / Portamento Time",
+    "message": "cc",
+    "number": 5,
+    "role": "legato-time",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual, 2.1.5 Performance, CC table: '5 Legato / Portamento Time CONTINUOUSLY VARIABLE (0-127)'"
+   },
+   {
+    "name": "True Legato (polyphonic 0-63 / monophonic 64-127)",
+    "message": "cc",
+    "number": 22,
+    "role": "legato",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual: 'The forced monophonic behavior can be turned on and off by sending values to MIDI CC 22 between 0 and 63 to enable polyphony, and between values 64 and 127 to enable monophonic behavior.'"
+   },
+   {
+    "name": "Portamento Script (on/off)",
+    "message": "cc",
+    "number": 65,
+    "role": "portamento",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual, CC table: '65 Portamento Script OFF ON'"
+   },
+   {
+    "name": "Legato Script (on/off)",
+    "message": "cc",
+    "number": 68,
+    "role": "legato",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual, CC table: '68 Legato Script OFF ON'"
+   },
+   {
+    "name": "Repetitions Script (on/off)",
+    "message": "cc",
+    "number": 69,
+    "role": "repetition",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual, CC table: '69 Repetitions Script OFF ON'"
+   },
+   {
+    "name": "Round Robin Reset (any value 1-127)",
+    "message": "cc",
+    "number": 36,
+    "role": "rr-reset",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual, CC table: '36 Round Robin Reset Any Value Triggers Reset (1-127)' (the text also says the reset CC is set under Preferences / MIDI / Round Robin)"
+   },
+   {
+    "name": "Keyswitches (KS instruments, blue keys outside the playing range)",
+    "message": "note",
+    "number": null,
+    "role": "articulation",
+    "group": "Articulations",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual: 'KEYSWITCH (KS) instruments have a range of blue-colored notes that switch an instrument between its various articulations'"
+   },
+   {
+    "name": "Pitch wheel",
+    "message": "pitchbend",
+    "number": null,
+    "role": "pitch-bend",
+    "group": "MIDI controls",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf",
+    "quote": "Hollywood Orchestra Opus Edition User Manual: 'The VIRTUAL KEYBOARD AREA shows the selected instrument's sampled key range, pitch wheel, modulation wheel (CC 1), and expression wheel (CC 11).' (pitch-bend response depends on the instrument)"
+   },
+   {
+    "name": "Mic: Close",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Microphones",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Mid",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Microphones",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Main",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Microphones",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Surround",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Microphones",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Vintage",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Microphones",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Instrument Volume (rack)",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Instrument Pan (rack)",
+    "message": "learn",
+    "number": null,
+    "role": "pan",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Reverb (send / amount)",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Effects",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "legato-time",
+    "reverb",
+    "pan",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix"
+   ],
+   "faders": [
+    "expression",
+    "vibrato",
+    "volume"
+   ],
+   "buttons": [
+    "articulation",
+    "legato",
+    "portamento",
+    "repetition",
+    "rr-reset"
+   ]
+  },
+  "sources": [
+   "https://media.soundsonline.com/manuals/EW-Hollywood-Orchestra-Opus-Edition-User-Manual.pdf — official Hollywood Orchestra Opus Edition User Manual, which documents the Hollywood Brass section (7 sections, low ensemble, 5 soloists; Long/Short/Effects/Legato/Mutes/Keyswitch categories): CC 11 Expression, CC 1 Mod Wheel, Performance CC table 5, 22, 36, 65, 68, 69; keyswitch instruments; mics Close/Mid/Main/Surround/Vintage"
+  ],
+  "notes": "Values from the Hollywood Orchestra Opus Edition manual (Hollywood Brass is also sold alone as an Opus Edition; a standalone manual URL returned 403). CC 11 = expression with dynamic-layer crossfade, CC 1 = vibrato where the instrument has it, or articulation select in MOD instruments. Performance-script CCs 5, 22, 36, 65, 68, 69. The strings-only scripts (CC 15 con sordino, CC 70 finger position) are omitted: brass mutes are separate instruments in the Mutes folder. Velocity drives dynamics on shorts and legato speed on legato patches. Mic faders, rack volume/pan and reverb: learn via Opus Automation / MIDI Controller Mapping."
+ },
+ {
+  "catalog_id": 2386,
+  "vendor": "EastWest",
+  "product": "Hollywood Choirs",
+  "category": "Choir",
+  "host": "Play / Opus (EastWest)",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Mod Wheel (dynamics crossfade)",
+    "message": "cc",
+    "number": 1,
+    "role": "dynamics",
+    "group": "MIDI controls",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Choirs-User-Manual.pdf",
+    "quote": "Hollywood Choirs User Manual 1.0.8 (Play Edition): 'The Mod Wheel (CC1) is used to cross-fade between multiple sample layers of varying dynamic levels' (vowels 3 layers, consonants 2)"
+   },
+   {
+    "name": "Expression",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "MIDI controls",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Choirs-User-Manual.pdf",
+    "quote": "Hollywood Choirs User Manual 1.0.8 (Play Edition): 'Expression (CC11) is used to change an instrument's loudness within an individual line of music, or phrase.'"
+   },
+   {
+    "name": "Volume",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "MIDI controls",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Choirs-User-Manual.pdf",
+    "quote": "Hollywood Choirs User Manual 1.0.8 (Play Edition): 'Volume (CC7) is used to set the overall instrument volume.'"
+   },
+   {
+    "name": "Velocity (loudness on staccato/marcato; legato speed on legato patches)",
+    "message": "learn",
+    "number": null,
+    "role": "velocity",
+    "group": "MIDI controls",
+    "evidence": "learn",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Choirs-User-Manual.pdf",
+    "quote": "Hollywood Choirs User Manual 1.0.8 (Play Edition): 'MIDI Velocity is used on the short articulations ... An exception ... Legato instruments, where it controls ... the legato transition speed' (note velocity, not a CC)"
+   },
+   {
+    "name": "Portamento / Legato script amount",
+    "message": "cc",
+    "number": 5,
+    "role": "legato-time",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Choirs-User-Manual.pdf",
+    "quote": "Hollywood Choirs User Manual 1.0.8 (Play Edition): 'You can make the portamento effect more pronounced by sending higher values ... on MIDI Continuous Controller 5 (CC5)'; legato script likewise CC5"
+   },
+   {
+    "name": "True Legato (\"Other\" script) poly 0-63 / mono 64-127",
+    "message": "cc",
+    "number": 22,
+    "role": "legato",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Choirs-User-Manual.pdf",
+    "quote": "Hollywood Choirs User Manual 1.0.8 (Play Edition): 'The forced monophonic behavior in the Other script can be turned on and off by sending a values on MIDI CC22.'"
+   },
+   {
+    "name": "Round Robin Reset (note or CC chosen in Settings > Other)",
+    "message": "learn",
+    "number": null,
+    "role": "rr-reset",
+    "group": "Performance",
+    "evidence": "learn",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Choirs-User-Manual.pdf",
+    "quote": "Hollywood Choirs User Manual 1.0.8 (Play Edition): 'The numeric value in the spin box specifies which note number (C3 = 60) or which MIDI Continuous Controller (CC) will be interpreted as a reset.'"
+   },
+   {
+    "name": "Keyswitches (blue keys)",
+    "message": "note",
+    "number": null,
+    "role": "articulation",
+    "group": "Articulations",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Choirs-User-Manual.pdf",
+    "quote": "Hollywood Choirs User Manual 1.0.8 (Play Edition): 'Blue keys are keyswitches that enable the ability to switch between different articulations'"
+   },
+   {
+    "name": "WordBuilder Multi: instruments on MIDI channels 1-14 (play on the multi; keys advance syllables)",
+    "message": "learn",
+    "number": null,
+    "role": "wordbuilder",
+    "group": "WordBuilder",
+    "evidence": "learn",
+    "source": "https://media.soundsonline.com/manuals/EW-Hollywood-Choirs-User-Manual.pdf",
+    "quote": "Hollywood Choirs User Manual 1.0.8 (Play Edition): 'A WB Multi ... assigning each instrument within the multi to separate MIDI channels (1-14) ... every keystroke advancing to the next syllable'"
+   },
+   {
+    "name": "Mic: Main",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Microphones",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Close",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Microphones",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Stage",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Microphones",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Mid",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Microphones",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Surround",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Microphones",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Instrument Pan",
+    "message": "learn",
+    "number": null,
+    "role": "pan",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Reverb",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Effects",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "legato-time",
+    "reverb",
+    "pan",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix"
+   ],
+   "faders": [
+    "dynamics",
+    "expression",
+    "volume"
+   ],
+   "buttons": [
+    "articulation",
+    "legato",
+    "rr-reset"
+   ]
+  },
+  "sources": [
+   "https://media.soundsonline.com/manuals/EW-Hollywood-Choirs-User-Manual.pdf — official Hollywood Choirs User Manual 1.0.8 (Play Edition; its compatibility note says all EW libraries except the original Hollywood Orchestra, Hollywood Solo Instruments and MIDI Guitar run in Opus): 'How To Control Dynamics' (CC1 dynamics crossfade, CC7 volume, CC11 expression, velocity), Portamento/Legato script CC5, 'Other' true-legato CC22, round-robin reset note/CC set by the user, keyswitches, WordBuilder multis on channels 1-14, Diamond mic mixes Main/Close/Stage/Mid/Surround"
+  ],
+  "notes": "All fixed CCs come from the official manual (Play Edition 1.0.8; the Opus Edition was not separately documented at a reachable URL, the standard Opus scripts use the same CC 5 / 22). Unlike the Hollywood Orchestra strings and brass, Hollywood Choirs uses CC 1 for dynamics (crossfading 3 vowel layers / 2 consonant layers), CC 11 for expression and CC 7 for volume; the manual advises initialising CC 1 and CC 11 on load. Round-robin reset has no fixed CC (the user chooses a note or CC in Settings > Other). WordBuilder multis put 14 instruments on channels 1-14. Mic mixes (Diamond: Main, Close, Stage, Mid, Surround; Gold: Main only), pan and reverb are learn."
+ },
+ {
+  "catalog_id": 2387,
+  "vendor": "Vienna Symphonic Library",
+  "product": "Synchron Strings I",
+  "category": "Strings",
+  "host": "Synchron Player",
+  "kind": "fixed",
+  "parameters": [
+   {
+    "name": "Master Volume",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '7 Master Volume Sets the input volume for the instrument'"
+   },
+   {
+    "name": "Timbre Adjust",
+    "message": "cc",
+    "number": 8,
+    "role": "timbre",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '8 Timbre Adjust Softens the timbre of the instrument', default 127"
+   },
+   {
+    "name": "Expression",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '11 Expression Automates volume for more nuanced dynamic adjustments', default 127"
+   },
+   {
+    "name": "Attack",
+    "message": "cc",
+    "number": 22,
+    "role": "attack",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '22 Attack Affects the attack sound of each played articulation', default 0"
+   },
+   {
+    "name": "Release",
+    "message": "cc",
+    "number": 23,
+    "role": "release",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '23 Release Affects the release sound of each played articulation', default 64"
+   },
+   {
+    "name": "Filter (low-pass)",
+    "message": "cc",
+    "number": 24,
+    "role": "cutoff",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '24 Filter Applies a low pass filter when decreasing the value', default 127"
+   },
+   {
+    "name": "Humanize Delay Scale",
+    "message": "cc",
+    "number": 25,
+    "role": "humanize-delay",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '25 Humanize Delay Scale Adds timing imperfections'"
+   },
+   {
+    "name": "Humanize Tuning",
+    "message": "cc",
+    "number": 26,
+    "role": "humanize-tuning",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '26 Humanize Tuning Adds pitch imperfections'"
+   },
+   {
+    "name": "Humanize Amount",
+    "message": "cc",
+    "number": 27,
+    "role": "humanize",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '27 Humanize Amount Introduces human imperfections (Tuning&Delay)', default 127"
+   },
+   {
+    "name": "Dynamic Compr.",
+    "message": "cc",
+    "number": 30,
+    "role": "dynamic-compression",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '30 Dynamic Compr. Compresses the dynamic range of the instrument', default 127"
+   },
+   {
+    "name": "Dynamic Range",
+    "message": "cc",
+    "number": 31,
+    "role": "dynamic-range",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '31 Dynamic Range Compresses/Expands the dynamic range of the instrument', default 64"
+   },
+   {
+    "name": "Legato Blur",
+    "message": "cc",
+    "number": 33,
+    "role": "legato-blur",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '33 Legato Blur Blurs the legato transitions (when overlapping!)'"
+   },
+   {
+    "name": "Stretch Factor",
+    "message": "cc",
+    "number": 34,
+    "role": "stretch",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '34 Stretch Factor Automates the amount of time-stretching if enabled', default 64"
+   },
+   {
+    "name": "Pitch bend",
+    "message": "pitchbend",
+    "number": null,
+    "role": "pitch-bend",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab: 'Pitch Bend Range: Sets the master pitch bend range in half-tone steps.'"
+   },
+   {
+    "name": "Velocity XF (in the Velocity XF presets)",
+    "message": "cc",
+    "number": 2,
+    "role": "velocity-xfade",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/strings-i",
+    "quote": "Synchron Strings I product manual page, 'Velocity XFade Presets': 'The Velocity XF Presets allow you to crossfade between velocities with MIDI CC2, while keystroke velocity affects the amount of marcato'"
+   },
+   {
+    "name": "Vibrato style switch (Dim.Ctrl/B)",
+    "message": "cc",
+    "number": 1,
+    "role": "vibrato",
+    "group": "Dimension controls",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/strings-i",
+    "quote": "Synchron Strings I, Long Notes: 'Use Dim.Ctrl/B (CC1) to switch between regular, lyrical, and no vibrato, as well as ... crossfading options.'"
+   },
+   {
+    "name": "Vibrato crossfade (Dim.Ctrl/C)",
+    "message": "cc",
+    "number": 20,
+    "role": "vibrato-xfade",
+    "group": "Dimension controls",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/strings-i",
+    "quote": "Synchron Strings I: 'XF vibrato Use Dim.Ctrl/C (CC20) to crossfade between light and strong vibrato.'"
+   },
+   {
+    "name": "Marcato attack (Dim.Ctrl/A)",
+    "message": "cc",
+    "number": 3,
+    "role": "marcato",
+    "group": "Dimension controls",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/strings-i",
+    "quote": "Synchron Strings I, Marcato: 'the option to use Dim.Ctrl/A (CC3) to add marcato attacks to the notes'"
+   },
+   {
+    "name": "Vibrato / tremolo crossfade (Dim.Ctrl/E)",
+    "message": "cc",
+    "number": 4,
+    "role": "tremolo-xfade",
+    "group": "Dimension controls",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/strings-i",
+    "quote": "Synchron Strings I, Tremolo: 'crossfade between vibrato and tremolo using Dim.Ctrl/E (CC4)'"
+   },
+   {
+    "name": "Articulation keyswitches",
+    "message": "note",
+    "number": null,
+    "role": "articulation",
+    "group": "Articulations",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/strings-i",
+    "quote": "Synchron Strings I: 'By default the keyswitches for Articulations are mapped from C1 to G#1 (for Middle C = C4) for violins, violas, and cellos, and C5 to G#5 for the double basses'; Type keyswitches from F2 (violins/violas) / F6 (cellos/basses)"
+   },
+   {
+    "name": "Legato auto-speed (Dim.Ctrl/D, playing speed)",
+    "message": "learn",
+    "number": null,
+    "role": "legato",
+    "group": "Dimension controls",
+    "evidence": "learn",
+    "source": "https://www.vsl.co.at/instruments/synchron/strings-i",
+    "quote": "Synchron Strings I, Auto-speed: 'implements a speed controller on Dim.Ctrl/D' (driven by playing speed, not a CC)"
+   },
+   {
+    "name": "Mic: Room-Mix",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Close",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Mid",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "attack",
+    "release",
+    "timbre",
+    "humanize",
+    "legato-blur",
+    "cutoff",
+    "marcato",
+    "tremolo-xfade"
+   ],
+   "faders": [
+    "velocity-xfade",
+    "expression",
+    "vibrato-xfade",
+    "volume",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix"
+   ],
+   "buttons": [
+    "articulation",
+    "vibrato"
+   ]
+  },
+  "sources": [
+   "https://www.vsl.co.at/manuals/synchron-player/perform-tab — official Synchron Player manual, Perform Tab: 'Controllers Overview' table (CC 1 Vel.XF, 7 Master Volume, 8 Timbre Adjust, 11 Expression, 22 Attack, 23 Release, 24 Filter, 25/26/27 Humanize, 30 Dynamic Compr., 31 Dynamic Range, 33 Legato Blur, 34 Stretch Factor; image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png); Pitch Bend Range; sources freely assignable, 'right-click to assign controller'",
+   "https://www.vsl.co.at/instruments/synchron/strings-i — official Synchron Strings I product/manual page (VSL API /api/pages/instruments/synchron/strings-i): Velocity XFade Presets on CC2; Dim.Ctrl/A CC3 marcato, Dim.Ctrl/B CC1 vibrato style, Dim.Ctrl/C CC20 vibrato XF, Dim.Ctrl/E CC4 tremolo XF, Dim.Ctrl/D speed; keyswitch ranges; default mixer = Room-Mix, Close, Mid"
+  ],
+  "notes": "Synchron Player global controls (CC 7, 8, 11, 22-27, 30, 31, 33, 34) come from the official Controllers Overview table. Library-specific: in Synchron Strings I the dedicated 'Velocity XF' presets crossfade dynamics on CC 2 (not CC 1 as in the player's generic table); the regular presets use keystroke velocity. CC 1 is Dim.Ctrl/B (vibrato style switch), CC 20 vibrato crossfade, CC 3 marcato attack, CC 4 vibrato/tremolo crossfade. VSL forum users also report Vel.XF on CC 2 in some Synchron libraries (forum.vsl.co.at/post/298704). Mic faders (Room-Mix, Close, Mid in the standard mixer presets): right-click learn. Synchron Strings Pro (a different product) uses CC 1 for Vel.XF per VSL forum replies; not checked here."
+ },
+ {
+  "catalog_id": 2388,
+  "vendor": "Vienna Symphonic Library",
+  "product": "Synchron Brass",
+  "category": "Brass",
+  "host": "Synchron Player",
+  "kind": "fixed",
+  "parameters": [
+   {
+    "name": "Vel.XF (velocity crossfade, Perform tab)",
+    "message": "cc",
+    "number": 1,
+    "role": "velocity-xfade",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '1 Vel.XF Crossfades between dynamic layers of long articulations', default 80"
+   },
+   {
+    "name": "Master Volume",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '7 Master Volume Sets the input volume for the instrument'"
+   },
+   {
+    "name": "Timbre Adjust",
+    "message": "cc",
+    "number": 8,
+    "role": "timbre",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '8 Timbre Adjust Softens the timbre of the instrument', default 127"
+   },
+   {
+    "name": "Expression",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '11 Expression Automates volume for more nuanced dynamic adjustments', default 127"
+   },
+   {
+    "name": "Attack",
+    "message": "cc",
+    "number": 22,
+    "role": "attack",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '22 Attack Affects the attack sound of each played articulation', default 0"
+   },
+   {
+    "name": "Release",
+    "message": "cc",
+    "number": 23,
+    "role": "release",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '23 Release Affects the release sound of each played articulation', default 64"
+   },
+   {
+    "name": "Filter (low-pass)",
+    "message": "cc",
+    "number": 24,
+    "role": "cutoff",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '24 Filter Applies a low pass filter when decreasing the value', default 127"
+   },
+   {
+    "name": "Humanize Delay Scale",
+    "message": "cc",
+    "number": 25,
+    "role": "humanize-delay",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '25 Humanize Delay Scale Adds timing imperfections'"
+   },
+   {
+    "name": "Humanize Tuning",
+    "message": "cc",
+    "number": 26,
+    "role": "humanize-tuning",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '26 Humanize Tuning Adds pitch imperfections'"
+   },
+   {
+    "name": "Humanize Amount",
+    "message": "cc",
+    "number": 27,
+    "role": "humanize",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '27 Humanize Amount Introduces human imperfections (Tuning&Delay)', default 127"
+   },
+   {
+    "name": "Dynamic Compr.",
+    "message": "cc",
+    "number": 30,
+    "role": "dynamic-compression",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '30 Dynamic Compr. Compresses the dynamic range of the instrument', default 127"
+   },
+   {
+    "name": "Dynamic Range",
+    "message": "cc",
+    "number": 31,
+    "role": "dynamic-range",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '31 Dynamic Range Compresses/Expands the dynamic range of the instrument', default 64"
+   },
+   {
+    "name": "Legato Blur",
+    "message": "cc",
+    "number": 33,
+    "role": "legato-blur",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '33 Legato Blur Blurs the legato transitions (when overlapping!)'"
+   },
+   {
+    "name": "Stretch Factor",
+    "message": "cc",
+    "number": 34,
+    "role": "stretch",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '34 Stretch Factor Automates the amount of time-stretching if enabled', default 64"
+   },
+   {
+    "name": "Pitch bend",
+    "message": "pitchbend",
+    "number": null,
+    "role": "pitch-bend",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab: 'Pitch Bend Range: Sets the master pitch bend range in half-tone steps.'"
+   },
+   {
+    "name": "Vel.XF in VelXF / VelXF sus presets (Precision)",
+    "message": "cc",
+    "number": 1,
+    "role": "velocity-xfade",
+    "group": "Precision preset",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/brass",
+    "quote": "Synchron Brass page, Preset types: '\"VelXF sus\" ... velocity crossfading is activated for long notes and can be controlled with MIDI controller CC1, the modwheel ... In the second, all articulations have velocity crossfading activated for MIDI CC1'"
+   },
+   {
+    "name": "Vibrato crossfading (Dim.Ctrl/C)",
+    "message": "cc",
+    "number": 20,
+    "role": "vibrato",
+    "group": "Dimension controls",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/brass",
+    "quote": "Synchron Brass: 'Vibrato crossfading: Dim.Ctrl/C (MIDI CC20)'"
+   },
+   {
+    "name": "Marcato intensity (Velocity presets, Dim.Ctrl/A)",
+    "message": "cc",
+    "number": 3,
+    "role": "marcato",
+    "group": "Dimension controls",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/brass",
+    "quote": "Synchron Brass: 'Marcato intensity: Dim.Ctrl/A – VelXF sus and VelXF Preset: keystroke velocity; Velocity Preset: MIDI CC3'"
+   },
+   {
+    "name": "Cluster XF (low brass clusters, Dim.Ctrl/B)",
+    "message": "cc",
+    "number": 4,
+    "role": "cluster-xfade",
+    "group": "Dimension controls",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/brass",
+    "quote": "Synchron Brass, Reg. XF Clusters: 'Cluster XF: Dim.Ctrl/B (CC4)'"
+   },
+   {
+    "name": "Articulation keyswitches",
+    "message": "note",
+    "number": null,
+    "role": "articulation",
+    "group": "Articulations",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/brass",
+    "quote": "Synchron Brass: 'By default the Articulation keyswitches are mapped starting from C1 (for Middle C = C4) for trumpets, horns, tenor trombone ... and starting from C6 for the other instruments'"
+   },
+   {
+    "name": "Flow: Dynamics fader (mod wheel or keystroke velocity per articulation)",
+    "message": "cc",
+    "number": 1,
+    "role": "dynamics",
+    "group": "Flow preset",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/brass",
+    "quote": "Synchron Brass product/manual page, Flow Presets: 'The Dynamics fader under the instrument is set to the modwheel (MIDI CC1) or keystroke velocity by default ... You could also set it to a breath controller (MIDI CC2)'"
+   },
+   {
+    "name": "Flow: Humanization",
+    "message": "cc",
+    "number": 27,
+    "role": "humanize",
+    "group": "Flow preset",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/brass",
+    "quote": "Synchron Brass product/manual page, Flow Presets: 'Humanization (MIDI CC27) lets you determine the percentage of not being exactly on time'"
+   },
+   {
+    "name": "Flow: Timbre",
+    "message": "cc",
+    "number": 8,
+    "role": "timbre",
+    "group": "Flow preset",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/brass",
+    "quote": "Synchron Brass product/manual page, Flow Presets: 'Timbre (MIDI CC8) affects the tone of the instrument, making it sound brighter or darker.'"
+   },
+   {
+    "name": "Flow: Switch-Type (short notes: keyswitch or modwheel)",
+    "message": "cc",
+    "number": 101,
+    "role": "articulation",
+    "group": "Flow preset",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/brass",
+    "quote": "Synchron Brass product/manual page, Flow Presets: 'Short notes allow you to choose Switch-Type (MIDI CC101)'"
+   },
+   {
+    "name": "Flow: Legato on/off",
+    "message": "cc",
+    "number": 3,
+    "role": "legato",
+    "group": "Flow preset",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/brass",
+    "quote": "Synchron Brass product/manual page, Flow Presets: 'The Legato option of long notes and trills can be switched on and off with MIDI CC3.'"
+   },
+   {
+    "name": "Flow: Vibrato (soft-switch)",
+    "message": "cc",
+    "number": 20,
+    "role": "vibrato",
+    "group": "Flow preset",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/brass",
+    "quote": "Synchron Brass product/manual page, Flow Presets: 'Some instruments feature a Vibrato fader knob assigned to MIDI CC20'"
+   },
+   {
+    "name": "Flow: Release option",
+    "message": "cc",
+    "number": 4,
+    "role": "release-option",
+    "group": "Flow preset",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/brass",
+    "quote": "Synchron Brass product/manual page, Flow Presets: 'Release offers different release options ... with the help of MIDI CC4.'"
+   },
+   {
+    "name": "Flow: Mic Balance (intimate vs ambient)",
+    "message": "cc",
+    "number": 61,
+    "role": "mic-mix",
+    "group": "Flow preset",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/brass",
+    "quote": "Synchron Brass product/manual page, Flow Presets: 'Mic Balance (MIDI CC61) adjusts the relation between intimate and ambient microphoning.'"
+   },
+   {
+    "name": "Flow: FX/Reverb",
+    "message": "cc",
+    "number": 5,
+    "role": "reverb",
+    "group": "Flow preset",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/brass",
+    "quote": "Synchron Brass product/manual page, Flow Presets: 'FX/Reverb (MIDI CC5) sets the amount of reverb'"
+   },
+   {
+    "name": "Flow: Output Volume",
+    "message": "cc",
+    "number": 63,
+    "role": "output-volume",
+    "group": "Flow preset",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/brass",
+    "quote": "Synchron Brass product/manual page, Flow Presets: 'Output Volume (MIDI CC63) takes care of how much of what you do comes out of the Synchron Player.'"
+   },
+   {
+    "name": "Mic: Close",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Mid Layer",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Main/Room (Decca Tree)",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "attack",
+    "release",
+    "timbre",
+    "humanize",
+    "legato-blur",
+    "cutoff",
+    "reverb",
+    "mic-mix"
+   ],
+   "faders": [
+    "velocity-xfade",
+    "expression",
+    "vibrato",
+    "volume",
+    "dynamic-range"
+   ],
+   "buttons": [
+    "articulation",
+    "legato",
+    "marcato"
+   ]
+  },
+  "sources": [
+   "https://www.vsl.co.at/manuals/synchron-player/perform-tab — official Synchron Player manual, Perform Tab: 'Controllers Overview' table (CC 1 Vel.XF, 7 Master Volume, 8 Timbre Adjust, 11 Expression, 22 Attack, 23 Release, 24 Filter, 25/26/27 Humanize, 30 Dynamic Compr., 31 Dynamic Range, 33 Legato Blur, 34 Stretch Factor; image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png); Pitch Bend Range; sources freely assignable, 'right-click to assign controller'",
+   "https://www.vsl.co.at/instruments/synchron/brass — official Synchron Brass product/manual page (VSL API /api/pages/instruments/synchron/brass): Preset types VelXF sus / VelXF (CC1) / Velocity; Timbre Adjust on CC8; Dim.Ctrl/C CC20 vibrato XF, Dim.Ctrl/A marcato (CC3 in Velocity presets), Dim.Ctrl/B CC4 cluster XF; Flow presets: Dynamics CC1 (or velocity), Humanization CC27, Timbre CC8, Expression CC11, Switch-Type CC101, Legato CC3, Vibrato CC20, Release CC4, Mic Balance CC61, FX/Reverb CC5, Output Volume CC63; keyswitch ranges"
+  ],
+  "notes": "Two preset families: Precision presets (Synchron Player global CCs from the Controllers Overview table plus library dimension controls: CC 1 Vel.XF in VelXF/VelXF sus presets, CC 20 vibrato XF, CC 3 marcato in Velocity presets, CC 4 cluster XF) and Flow presets (CC 1 Dynamics, 3 Legato, 4 Release option, 5 FX/Reverb, 8 Timbre, 11 Expression, 20 Vibrato, 27 Humanization, 61 Mic Balance, 63 Output Volume, 101 Switch-Type). Note CC 4 means 'Release option' in Flow presets but cluster XF in Precision low-brass presets, and CC 23 is the player's Release in Precision presets. Mic faders in Precision mixer presets (standard library: Close, Mid Layer, Main/Room Decca Tree, per the Brass page's 'Microphone positions'): learn."
+ },
+ {
+  "catalog_id": 2389,
+  "vendor": "Vienna Symphonic Library",
+  "product": "Synchron Woodwinds",
+  "category": "Woodwinds",
+  "host": "Synchron Player",
+  "kind": "fixed",
+  "parameters": [
+   {
+    "name": "Vel.XF (velocity crossfade, Perform tab)",
+    "message": "cc",
+    "number": 1,
+    "role": "velocity-xfade",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '1 Vel.XF Crossfades between dynamic layers of long articulations', default 80"
+   },
+   {
+    "name": "Master Volume",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '7 Master Volume Sets the input volume for the instrument'"
+   },
+   {
+    "name": "Timbre Adjust",
+    "message": "cc",
+    "number": 8,
+    "role": "timbre",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '8 Timbre Adjust Softens the timbre of the instrument', default 127"
+   },
+   {
+    "name": "Expression",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '11 Expression Automates volume for more nuanced dynamic adjustments', default 127"
+   },
+   {
+    "name": "Attack",
+    "message": "cc",
+    "number": 22,
+    "role": "attack",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '22 Attack Affects the attack sound of each played articulation', default 0"
+   },
+   {
+    "name": "Release",
+    "message": "cc",
+    "number": 23,
+    "role": "release",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '23 Release Affects the release sound of each played articulation', default 64"
+   },
+   {
+    "name": "Filter (low-pass)",
+    "message": "cc",
+    "number": 24,
+    "role": "cutoff",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '24 Filter Applies a low pass filter when decreasing the value', default 127"
+   },
+   {
+    "name": "Humanize Delay Scale",
+    "message": "cc",
+    "number": 25,
+    "role": "humanize-delay",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '25 Humanize Delay Scale Adds timing imperfections'"
+   },
+   {
+    "name": "Humanize Tuning",
+    "message": "cc",
+    "number": 26,
+    "role": "humanize-tuning",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '26 Humanize Tuning Adds pitch imperfections'"
+   },
+   {
+    "name": "Humanize Amount",
+    "message": "cc",
+    "number": 27,
+    "role": "humanize",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '27 Humanize Amount Introduces human imperfections (Tuning&Delay)', default 127"
+   },
+   {
+    "name": "Dynamic Compr.",
+    "message": "cc",
+    "number": 30,
+    "role": "dynamic-compression",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '30 Dynamic Compr. Compresses the dynamic range of the instrument', default 127"
+   },
+   {
+    "name": "Dynamic Range",
+    "message": "cc",
+    "number": 31,
+    "role": "dynamic-range",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '31 Dynamic Range Compresses/Expands the dynamic range of the instrument', default 64"
+   },
+   {
+    "name": "Legato Blur",
+    "message": "cc",
+    "number": 33,
+    "role": "legato-blur",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '33 Legato Blur Blurs the legato transitions (when overlapping!)'"
+   },
+   {
+    "name": "Stretch Factor",
+    "message": "cc",
+    "number": 34,
+    "role": "stretch",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '34 Stretch Factor Automates the amount of time-stretching if enabled', default 64"
+   },
+   {
+    "name": "Pitch bend",
+    "message": "pitchbend",
+    "number": null,
+    "role": "pitch-bend",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab: 'Pitch Bend Range: Sets the master pitch bend range in half-tone steps.'"
+   },
+   {
+    "name": "Vel.XF in VelXF / VelXF sus presets (Precision)",
+    "message": "cc",
+    "number": 1,
+    "role": "velocity-xfade",
+    "group": "Precision preset",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/woodwinds",
+    "quote": "Synchron Woodwinds page, Preset types: 'In \"VelXF\" Presets, all articulations have velocity crossfading activated so that you can control dynamics with MIDI controller CC1, the modwheel. In \"VelXF sus\" Presets ... only activated for long notes'"
+   },
+   {
+    "name": "Vibrato XF (Dim.Ctrl/C)",
+    "message": "cc",
+    "number": 20,
+    "role": "vibrato",
+    "group": "Dimension controls",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/woodwinds",
+    "quote": "Synchron Woodwinds: 'Vibrato XF: Dim.Ctrl/C (CC20)'"
+   },
+   {
+    "name": "Articulation keyswitches",
+    "message": "note",
+    "number": null,
+    "role": "articulation",
+    "group": "Articulations",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/woodwinds",
+    "quote": "Synchron Woodwinds: 'By default the keyswitches for articulations are mapped starting from C1 (for Middle C = C4) for higher instruments, and from C5 for low range instruments'; types from C2 / C6"
+   },
+   {
+    "name": "Marcato amount (Dim.Ctrl/A, keystroke velocity)",
+    "message": "learn",
+    "number": null,
+    "role": "marcato",
+    "group": "Dimension controls",
+    "evidence": "learn",
+    "source": "https://www.vsl.co.at/instruments/synchron/woodwinds",
+    "quote": "Synchron Woodwinds: 'Marcato amount: Dim.Ctrl/A, keystroke velocity' (velocity, not a CC)"
+   },
+   {
+    "name": "Flow: Dynamics fader (mod wheel or keystroke velocity per articulation)",
+    "message": "cc",
+    "number": 1,
+    "role": "dynamics",
+    "group": "Flow preset",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/woodwinds",
+    "quote": "Synchron Woodwinds product/manual page, Flow Presets: 'The Dynamics fader under the instrument is set to the modwheel (MIDI CC1) or keystroke velocity by default ... You could also set it to a breath controller (MIDI CC2)'"
+   },
+   {
+    "name": "Flow: Humanization",
+    "message": "cc",
+    "number": 27,
+    "role": "humanize",
+    "group": "Flow preset",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/woodwinds",
+    "quote": "Synchron Woodwinds product/manual page, Flow Presets: 'Humanization (MIDI CC27) lets you determine the percentage of not being exactly on time'"
+   },
+   {
+    "name": "Flow: Timbre",
+    "message": "cc",
+    "number": 8,
+    "role": "timbre",
+    "group": "Flow preset",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/woodwinds",
+    "quote": "Synchron Woodwinds product/manual page, Flow Presets: 'Timbre (MIDI CC8) affects the tone of the instrument, making it sound brighter or darker.'"
+   },
+   {
+    "name": "Flow: Switch-Type (short notes: keyswitch or modwheel)",
+    "message": "cc",
+    "number": 101,
+    "role": "articulation",
+    "group": "Flow preset",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/woodwinds",
+    "quote": "Synchron Woodwinds product/manual page, Flow Presets: 'Short notes allow you to choose Switch-Type (MIDI CC101)'"
+   },
+   {
+    "name": "Flow: Legato on/off",
+    "message": "cc",
+    "number": 3,
+    "role": "legato",
+    "group": "Flow preset",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/woodwinds",
+    "quote": "Synchron Woodwinds product/manual page, Flow Presets: 'The Legato option of long notes and trills can be switched on and off with MIDI CC3.'"
+   },
+   {
+    "name": "Flow: Vibrato (soft-switch)",
+    "message": "cc",
+    "number": 20,
+    "role": "vibrato",
+    "group": "Flow preset",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/woodwinds",
+    "quote": "Synchron Woodwinds product/manual page, Flow Presets: 'Some instruments feature a Vibrato fader knob assigned to MIDI CC20'"
+   },
+   {
+    "name": "Flow: Release option",
+    "message": "cc",
+    "number": 4,
+    "role": "release-option",
+    "group": "Flow preset",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/woodwinds",
+    "quote": "Synchron Woodwinds product/manual page, Flow Presets: 'Release offers different release options ... with the help of MIDI CC4.'"
+   },
+   {
+    "name": "Flow: Mic Balance (intimate vs ambient)",
+    "message": "cc",
+    "number": 61,
+    "role": "mic-mix",
+    "group": "Flow preset",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/woodwinds",
+    "quote": "Synchron Woodwinds product/manual page, Flow Presets: 'Mic Balance (MIDI CC61) adjusts the relation between intimate and ambient microphoning.'"
+   },
+   {
+    "name": "Flow: FX/Reverb",
+    "message": "cc",
+    "number": 5,
+    "role": "reverb",
+    "group": "Flow preset",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/woodwinds",
+    "quote": "Synchron Woodwinds product/manual page, Flow Presets: 'FX/Reverb (MIDI CC5) sets the amount of reverb'"
+   },
+   {
+    "name": "Flow: Output Volume",
+    "message": "cc",
+    "number": 63,
+    "role": "output-volume",
+    "group": "Flow preset",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/woodwinds",
+    "quote": "Synchron Woodwinds product/manual page, Flow Presets: 'Output Volume (MIDI CC63) takes care of how much of what you do comes out of the Synchron Player.'"
+   },
+   {
+    "name": "Mic: Room-Mix",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Close",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Mid",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "attack",
+    "release",
+    "timbre",
+    "humanize",
+    "legato-blur",
+    "cutoff",
+    "reverb",
+    "mic-mix"
+   ],
+   "faders": [
+    "velocity-xfade",
+    "expression",
+    "vibrato",
+    "volume",
+    "dynamic-range"
+   ],
+   "buttons": [
+    "articulation",
+    "legato"
+   ]
+  },
+  "sources": [
+   "https://www.vsl.co.at/manuals/synchron-player/perform-tab — official Synchron Player manual, Perform Tab: 'Controllers Overview' table (CC 1 Vel.XF, 7 Master Volume, 8 Timbre Adjust, 11 Expression, 22 Attack, 23 Release, 24 Filter, 25/26/27 Humanize, 30 Dynamic Compr., 31 Dynamic Range, 33 Legato Blur, 34 Stretch Factor; image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png); Pitch Bend Range; sources freely assignable, 'right-click to assign controller'",
+   "https://www.vsl.co.at/instruments/synchron/woodwinds — official Synchron Woodwinds product/manual page (VSL API /api/pages/instruments/synchron/woodwinds): Preset types Velocity / VelXF (CC1) / VelXF sus; Vibrato XF Dim.Ctrl/C CC20; Flow presets: Dynamics CC1 (breath CC2 optional), Humanization CC27, Timbre CC8, Expression CC11, Switch-Type CC101, Legato CC3, Vibrato CC20, Release CC4, Mic Balance CC61, FX/Reverb CC5, Output Volume CC63; keyswitch ranges"
+  ],
+  "notes": "Precision presets: Synchron Player global CCs (official Controllers Overview) plus CC 1 Vel.XF in VelXF presets and CC 20 vibrato XF; marcato amount follows keystroke velocity. Flow presets: CC 1 Dynamics (or velocity; breath CC 2 suggested as an alternative), 3 Legato on/off, 4 Release option, 5 FX/Reverb, 8 Timbre, 11 Expression, 20 Vibrato, 27 Humanization, 61 Mic Balance, 63 Output Volume, 101 Switch-Type. One line of the page says 'Dim.Ctrl/C (CC30)' for long-portato vibrato, the next line says CC20; CC20 used here. Mic faders (default mixer: 'Room-Mix', 'Close', 'Mid', per the Woodwinds page): learn."
+ },
+ {
+  "catalog_id": 2390,
+  "vendor": "Vienna Symphonic Library",
+  "product": "Synchron Percussion I",
+  "category": "Percussion",
+  "host": "Synchron Player",
+  "kind": "fixed",
+  "parameters": [
+   {
+    "name": "Master Volume",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '7 Master Volume Sets the input volume for the instrument'"
+   },
+   {
+    "name": "Timbre Adjust",
+    "message": "cc",
+    "number": 8,
+    "role": "timbre",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '8 Timbre Adjust Softens the timbre of the instrument', default 127"
+   },
+   {
+    "name": "Expression",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '11 Expression Automates volume for more nuanced dynamic adjustments', default 127"
+   },
+   {
+    "name": "Attack",
+    "message": "cc",
+    "number": 22,
+    "role": "attack",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '22 Attack Affects the attack sound of each played articulation', default 0"
+   },
+   {
+    "name": "Release",
+    "message": "cc",
+    "number": 23,
+    "role": "release",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '23 Release Affects the release sound of each played articulation', default 64"
+   },
+   {
+    "name": "Filter (low-pass)",
+    "message": "cc",
+    "number": 24,
+    "role": "cutoff",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '24 Filter Applies a low pass filter when decreasing the value', default 127"
+   },
+   {
+    "name": "Humanize Delay Scale",
+    "message": "cc",
+    "number": 25,
+    "role": "humanize-delay",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '25 Humanize Delay Scale Adds timing imperfections'"
+   },
+   {
+    "name": "Humanize Tuning",
+    "message": "cc",
+    "number": 26,
+    "role": "humanize-tuning",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '26 Humanize Tuning Adds pitch imperfections'"
+   },
+   {
+    "name": "Humanize Amount",
+    "message": "cc",
+    "number": 27,
+    "role": "humanize",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '27 Humanize Amount Introduces human imperfections (Tuning&Delay)', default 127"
+   },
+   {
+    "name": "Dynamic Compr.",
+    "message": "cc",
+    "number": 30,
+    "role": "dynamic-compression",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '30 Dynamic Compr. Compresses the dynamic range of the instrument', default 127"
+   },
+   {
+    "name": "Dynamic Range",
+    "message": "cc",
+    "number": 31,
+    "role": "dynamic-range",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '31 Dynamic Range Compresses/Expands the dynamic range of the instrument', default 64"
+   },
+   {
+    "name": "Legato Blur",
+    "message": "cc",
+    "number": 33,
+    "role": "legato-blur",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '33 Legato Blur Blurs the legato transitions (when overlapping!)'"
+   },
+   {
+    "name": "Stretch Factor",
+    "message": "cc",
+    "number": 34,
+    "role": "stretch",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab > 'Controllers Overview' table (image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png): '34 Stretch Factor Automates the amount of time-stretching if enabled', default 64"
+   },
+   {
+    "name": "Pitch bend",
+    "message": "pitchbend",
+    "number": null,
+    "role": "pitch-bend",
+    "group": "Perform",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-player/perform-tab",
+    "quote": "Synchron Player manual, Perform Tab: 'Pitch Bend Range: Sets the master pitch bend range in half-tone steps.'"
+   },
+   {
+    "name": "Articulation variant (Dim.Ctrl/A: open/secco/coperto, roll length, with/without snare...)",
+    "message": "cc",
+    "number": 1,
+    "role": "articulation",
+    "group": "Dimension controls",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/percussion-i",
+    "quote": "Synchron Percussion I, Timpani: 'Use Dim.Ctrl/A (CC1) to switch between open, secco, and coperto'; Snare: 'Use Dim.Ctrl/A (CC1) to play with or without snare'; Dynamic rolls: 'Use Dim.Ctrl/A (CC1) to change roll duration'"
+   },
+   {
+    "name": "Keyswitches (crescendo/diminuendo A0/B0, beaters, intervals)",
+    "message": "note",
+    "number": null,
+    "role": "articulation",
+    "group": "Articulations",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/instruments/synchron/percussion-i",
+    "quote": "Synchron Percussion I: 'keyswitches (A0/B0) to switch between crescendo and diminuendo'; 'Use C1/C#1 to change beaters'"
+   },
+   {
+    "name": "Velocity (dynamics on single strokes)",
+    "message": "learn",
+    "number": null,
+    "role": "velocity",
+    "group": "Perform",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Main/Room (Decca Tree)",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Close",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Mid",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "attack",
+    "release",
+    "timbre",
+    "humanize",
+    "cutoff",
+    "dynamic-range",
+    "mic-mix",
+    "mic-mix"
+   ],
+   "faders": [
+    "articulation",
+    "expression",
+    "volume"
+   ],
+   "buttons": [
+    "articulation"
+   ]
+  },
+  "sources": [
+   "https://www.vsl.co.at/manuals/synchron-player/perform-tab — official Synchron Player manual, Perform Tab: 'Controllers Overview' table (CC 1 Vel.XF, 7 Master Volume, 8 Timbre Adjust, 11 Expression, 22 Attack, 23 Release, 24 Filter, 25/26/27 Humanize, 30 Dynamic Compr., 31 Dynamic Range, 33 Legato Blur, 34 Stretch Factor; image https://cdn2.vsl.co.at/manuals/vienna_synchron_player/midi_cc_overview.png); Pitch Bend Range; sources freely assignable, 'right-click to assign controller'",
+   "https://www.vsl.co.at/instruments/synchron/percussion-i — official Synchron Percussion I product/manual page (VSL API /api/pages/instruments/synchron/percussion-i): Dim.Ctrl/A on CC1 switches articulation variants (timpani open/secco/coperto, static rolls dynamic selection vs velocity crossfading, roll durations, snare on/off, toms low/high, shakers), A0/B0 crescendo/diminuendo, C1/C#1 beaters; mixer presets with Decca Tree main/room mics",
+   "https://www.vsl.co.at/instruments/synchron/percussion-ii — Synchron Percussion II page: same convention, 'Use Dim-Ctrl/A (CC1, Modwheel) to switch between open, sizzle, and muted articulations'"
+  ],
+  "notes": "Catalog name 'Synchron Percussion' resolved to Synchron Percussion I (Synchron Percussion II follows the same CC conventions). In the percussion libraries CC 1 is Dim.Ctrl/A, an articulation/variant switch (open/secco/coperto, roll duration, snare on/off), and on static timpani rolls it selects between dynamic selection and velocity crossfading; there is no global Vel.XF line in the percussion pages. Synchron Player global CCs (7, 8, 11, 22-27, 30, 31, 33, 34) from the official Controllers Overview table apply as player defaults. Dynamics of single strokes follow note velocity. Mic faders: learn."
+ }
+]

@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>library</key>
+	<dict>
+		<key>name</key>
+		<string>B-3 V</string>
+		<key>short name</key>
+		<string>B-3 V</string>
+		<key>description</key>
+		<string>Arturia Organ (standalone plug-in (VST/AU/AAX) and Analog Lab)</string>
+		<key>unique id</key>
+		<integer>21062</integer>
+		<key>priority</key>
+		<integer>450</integer>
+		<key>editors</key>
+		<array>
+			<dict>
+				<key>name</key>
+				<string>Arturia default toggle</string>
+				<key>values</key>
+				<array>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 1</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>msb:0-7</string>
+					</dict>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 2</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>lsb:0-7</string>
+					</dict>
+				</array>
+			</dict>
+		</array>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>MIDICC</key>
+				<integer>7</integer>
+				<key>name</key>
+				<string>Volume</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), B-3 column: CC7 'Vol'</string>
+				<key>control</key>
+				<string>midicc=7 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>73</integer>
+				<key>name</key>
+				<string>Drawbar 16' (Upper)</string>
+				<key>desc</key>
+				<string>community: Absil, B-3 column: CC73 'Bar 1'</string>
+				<key>control</key>
+				<string>midicc=73 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>75</integer>
+				<key>name</key>
+				<string>Drawbar 5 1/3' (Upper)</string>
+				<key>desc</key>
+				<string>community: Absil, B-3 column: CC75 'Bar 2'</string>
+				<key>control</key>
+				<string>midicc=75 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>79</integer>
+				<key>name</key>
+				<string>Drawbar 8' (Upper)</string>
+				<key>desc</key>
+				<string>community: Absil, B-3 column: CC79 'Bar 3'</string>
+				<key>control</key>
+				<string>midicc=79 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>72</integer>
+				<key>name</key>
+				<string>Drawbar 4' (Upper)</string>
+				<key>desc</key>
+				<string>community: Absil, B-3 column: CC72 'Bar 4'</string>
+				<key>control</key>
+				<string>midicc=72 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>80</integer>
+				<key>name</key>
+				<string>Drawbar 2 2/3' (Upper)</string>
+				<key>desc</key>
+				<string>community: Absil, B-3 column: CC80 'Bar 5'</string>
+				<key>control</key>
+				<string>midicc=80 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>81</integer>
+				<key>name</key>
+				<string>Drawbar 2' (Upper)</string>
+				<key>desc</key>
+				<string>community: Absil, B-3 column: CC81 'Bar 6'</string>
+				<key>control</key>
+				<string>midicc=81 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>82</integer>
+				<key>name</key>
+				<string>Drawbar 1 3/5' (Upper)</string>
+				<key>desc</key>
+				<string>community: Absil, B-3 column: CC82 'Bar 7'</string>
+				<key>control</key>
+				<string>midicc=82 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>83</integer>
+				<key>name</key>
+				<string>Drawbar 1 1/3' (Upper)</string>
+				<key>desc</key>
+				<string>community: Absil, B-3 column: CC83 'Bar 8'</string>
+				<key>control</key>
+				<string>midicc=83 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>85</integer>
+				<key>name</key>
+				<string>Drawbar 1' (Upper)</string>
+				<key>desc</key>
+				<string>community: Absil, B-3 column: CC85 'Bar 9'</string>
+				<key>control</key>
+				<string>midicc=85 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>19</integer>
+				<key>name</key>
+				<string>Leslie On/Off</string>
+				<key>desc</key>
+				<string>community: Absil, B-3 column: CC19 'Leslie On/Off'</string>
+				<key>control</key>
+				<string>midicc=19 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>76</integer>
+				<key>name</key>
+				<string>Chorus/Vibrato type (V1-C3)</string>
+				<key>desc</key>
+				<string>community: Absil, B-3 column: CC76 'Cho type'</string>
+				<key>control</key>
+				<string>midicc=76 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>91</integer>
+				<key>name</key>
+				<string>Vibrato/Chorus Lower on/off</string>
+				<key>desc</key>
+				<string>community: Absil, B-3 column: CC91 'Cho lo'</string>
+				<key>control</key>
+				<string>midicc=91 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>93</integer>
+				<key>name</key>
+				<string>Vibrato/Chorus Upper on/off</string>
+				<key>desc</key>
+				<string>community: Absil, B-3 column: CC93 'Cho up'</string>
+				<key>control</key>
+				<string>midicc=93 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>74</integer>
+				<key>name</key>
+				<string>Brilliance</string>
+				<key>desc</key>
+				<string>community: Absil, B-3 column: CC74 'Brilliance'</string>
+				<key>control</key>
+				<string>midicc=74 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>71</integer>
+				<key>name</key>
+				<string>Key Click Volume</string>
+				<key>desc</key>
+				<string>community: Absil, B-3 column: CC71 'Keycl vol'</string>
+				<key>control</key>
+				<string>midicc=71 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>16</integer>
+				<key>name</key>
+				<string>Drawbar Leakage</string>
+				<key>desc</key>
+				<string>community: Absil, B-3 column: CC16 'Drawb leak'</string>
+				<key>control</key>
+				<string>midicc=16 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>17</integer>
+				<key>name</key>
+				<string>Upper attack (Absil 'Upper att')</string>
+				<key>desc</key>
+				<string>community: Absil, B-3 column: CC17 'Upper att'</string>
+				<key>control</key>
+				<string>midicc=17 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>18</integer>
+				<key>name</key>
+				<string>Lower release (Absil 'Lower rel')</string>
+				<key>desc</key>
+				<string>community: Absil, B-3 column: CC18 'Lower rel'</string>
+				<key>control</key>
+				<string>midicc=18 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Rotary Speed (Slow/Fast)</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Percussion On/Off</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Percussion Volume (Soft)</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Percussion Decay (Fast)</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Percussion Harmonic (Third)</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Overdrive / Drive</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Reverb</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

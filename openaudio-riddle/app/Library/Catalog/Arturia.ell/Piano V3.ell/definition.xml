@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>library</key>
+	<dict>
+		<key>name</key>
+		<string>Piano V3</string>
+		<key>short name</key>
+		<string>Piano V3</string>
+		<key>description</key>
+		<string>Arturia Piano (standalone plug-in (VST/AU/AAX) and Analog Lab)</string>
+		<key>unique id</key>
+		<integer>21011</integer>
+		<key>priority</key>
+		<integer>450</integer>
+		<key>editors</key>
+		<array>
+			<dict>
+				<key>name</key>
+				<string>Arturia default toggle</string>
+				<key>values</key>
+				<array>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 1</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>msb:0-7</string>
+					</dict>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 2</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>lsb:0-7</string>
+					</dict>
+				</array>
+			</dict>
+		</array>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>MIDICC</key>
+				<integer>146</integer>
+				<key>name</key>
+				<string>Ctrl Sustain On/Off</string>
+				<key>desc</key>
+				<string>manual: Reserved MIDI CC numbers ... Ctrl Sustain On/Off (CC #64) (manual p.31)</string>
+				<key>control</key>
+				<string>midicc=146 program=64</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>146</integer>
+				<key>name</key>
+				<string>Ctrl Sostenuto On/Off</string>
+				<key>desc</key>
+				<string>manual: Ctrl Sostenuto On/Off (CC #66) (reserved, cannot be reassigned)</string>
+				<key>control</key>
+				<string>midicc=146 program=66 lsb=127 msb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>146</integer>
+				<key>name</key>
+				<string>Ctrl Soft Pedal On/Off</string>
+				<key>desc</key>
+				<string>manual: Ctrl Soft Pedal On/Off (CC# 67) (reserved)</string>
+				<key>control</key>
+				<string>midicc=146 program=67 lsb=127 msb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>144</integer>
+				<key>name</key>
+				<string>PitchBend</string>
+				<key>desc</key>
+				<string>manual: Reserved ... PitchBend</string>
+				<key>control</key>
+				<string>midicc=144</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>91</integer>
+				<key>name</key>
+				<string>Reverb (Room Dry/Wet)</string>
+				<key>desc</key>
+				<string>community: Frans Absil table (Dec 2021), Piano column: CC91 'Room DW'</string>
+				<key>control</key>
+				<string>midicc=91 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Brightness</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Timbre</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Dynamics</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Stereo Width</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Volume</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Hammer Hardness</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Lid position</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Sustain Pedal noise</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Macro: Brightness</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Macro: Timbre</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Macro: Time</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Macro: Movement</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>library</key>
+	<dict>
+		<key>name</key>
+		<string>Hammond B-3X</string>
+		<key>short name</key>
+		<string>Hammond B-3X</string>
+		<key>description</key>
+		<string>IK Multimedia Organ (standalone plug-in (AU/VST3/AAX))</string>
+		<key>unique id</key>
+		<integer>21061</integer>
+		<key>priority</key>
+		<integer>450</integer>
+		<key>editors</key>
+		<array>
+			<dict>
+				<key>name</key>
+				<string>IK Multimedia default toggle</string>
+				<key>values</key>
+				<array>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 1</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>msb:0-7</string>
+					</dict>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 2</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>lsb:0-7</string>
+					</dict>
+				</array>
+			</dict>
+		</array>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>MIDICC</key>
+				<integer>1</integer>
+				<key>name</key>
+				<string>Leslie Speed (half-moon slow/fast)</string>
+				<key>desc</key>
+				<string>community: the slow/fast switch "is defaulted to Mod Wheel at CC#1" (Corky, Cantabile forum); also listed as CC 1 Leslie speed in the IK forum 'B-3X Default MIDI CC# Parameter' list</string>
+				<key>control</key>
+				<string>midicc=1 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>IK Multimedia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>7</integer>
+				<key>name</key>
+				<string>Master Volume</string>
+				<key>desc</key>
+				<string>community: IK forum user list 'B-3X Default MIDI CC# Parameter': master volume CC 7 (thread seen via search excerpt; page not fetchable after the forum migration)</string>
+				<key>control</key>
+				<string>midicc=7 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>IK Multimedia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>11</integer>
+				<key>name</key>
+				<string>Expression</string>
+				<key>desc</key>
+				<string>community: same list: expression/swell CC 11</string>
+				<key>control</key>
+				<string>midicc=11 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>IK Multimedia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>12</integer>
+				<key>name</key>
+				<string>Upper Drawbar 16'</string>
+				<key>desc</key>
+				<string>community: same list: Upper manual drawbars CC 12-20 (another poster reported 16-24)</string>
+				<key>control</key>
+				<string>midicc=12 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>IK Multimedia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>13</integer>
+				<key>name</key>
+				<string>Upper Drawbar 5 1/3'</string>
+				<key>desc</key>
+				<string>community: same list: Upper manual drawbars CC 12-20 (another poster reported 16-24)</string>
+				<key>control</key>
+				<string>midicc=13 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>IK Multimedia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>14</integer>
+				<key>name</key>
+				<string>Upper Drawbar 8'</string>
+				<key>desc</key>
+				<string>community: same list: Upper manual drawbars CC 12-20 (another poster reported 16-24)</string>
+				<key>control</key>
+				<string>midicc=14 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>IK Multimedia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>15</integer>
+				<key>name</key>
+				<string>Upper Drawbar 4'</string>
+				<key>desc</key>
+				<string>community: same list: Upper manual drawbars CC 12-20 (another poster reported 16-24)</string>
+				<key>control</key>
+				<string>midicc=15 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>IK Multimedia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>16</integer>
+				<key>name</key>
+				<string>Upper Drawbar 2 2/3'</string>
+				<key>desc</key>
+				<string>community: same list: Upper manual drawbars CC 12-20 (another poster reported 16-24)</string>
+				<key>control</key>
+				<string>midicc=16 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>IK Multimedia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>17</integer>
+				<key>name</key>
+				<string>Upper Drawbar 2'</string>
+				<key>desc</key>
+				<string>community: same list: Upper manual drawbars CC 12-20 (another poster reported 16-24)</string>
+				<key>control</key>
+				<string>midicc=17 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>IK Multimedia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>18</integer>
+				<key>name</key>
+				<string>Upper Drawbar 1 3/5'</string>
+				<key>desc</key>
+				<string>community: same list: Upper manual drawbars CC 12-20 (another poster reported 16-24)</string>
+				<key>control</key>
+				<string>midicc=18 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>IK Multimedia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>19</integer>
+				<key>name</key>
+				<string>Upper Drawbar 1 1/3'</string>
+				<key>desc</key>
+				<string>community: same list: Upper manual drawbars CC 12-20 (another poster reported 16-24)</string>
+				<key>control</key>
+				<string>midicc=19 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>IK Multimedia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>20</integer>
+				<key>name</key>
+				<string>Upper Drawbar 1'</string>
+				<key>desc</key>
+				<string>community: same list: Upper manual drawbars CC 12-20 (another poster reported 16-24)</string>
+				<key>control</key>
+				<string>midicc=20 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>IK Multimedia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>21</integer>
+				<key>name</key>
+				<string>Lower Drawbars 16'..1'</string>
+				<key>desc</key>
+				<string>community: same list: Lower manual drawbars CC 21-29 (CC 21 = first lower drawbar, 16')</string>
+				<key>control</key>
+				<string>midicc=21 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>IK Multimedia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>33</integer>
+				<key>name</key>
+				<string>Pedal Drawbar 16'</string>
+				<key>desc</key>
+				<string>community: same list: pedal drawbars CC 33 and 35</string>
+				<key>control</key>
+				<string>midicc=33 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>IK Multimedia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>35</integer>
+				<key>name</key>
+				<string>Pedal Drawbar 8'</string>
+				<key>desc</key>
+				<string>community: same list: pedal drawbars CC 33 and 35</string>
+				<key>control</key>
+				<string>midicc=35 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>IK Multimedia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>36</integer>
+				<key>name</key>
+				<string>PERC (Percussion On/Off)</string>
+				<key>desc</key>
+				<string>community: same list: percussion switch CC 36</string>
+				<key>control</key>
+				<string>midicc=36 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>IK Multimedia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>PERC VOLUME (Soft/Normal)</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>IK Multimedia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>PERC DECAY (Fast/Slow)</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>IK Multimedia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>PERC HARM SEL (2nd/3rd)</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>IK Multimedia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>VIBRATO AND CHORUS selector</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>IK Multimedia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>VIBRATO SWELL</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>IK Multimedia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Overscream (drive)</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>IK Multimedia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Reverb (Post FX)</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>IK Multimedia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Preset recall</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>IK Multimedia default toggle</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

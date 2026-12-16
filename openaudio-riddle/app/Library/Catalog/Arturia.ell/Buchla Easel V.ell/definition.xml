@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>library</key>
+	<dict>
+		<key>name</key>
+		<string>Buchla Easel V</string>
+		<key>short name</key>
+		<string>Buchla Easel V</string>
+		<key>description</key>
+		<string>Arturia Synth (standalone plug-in)</string>
+		<key>unique id</key>
+		<integer>21036</integer>
+		<key>priority</key>
+		<integer>450</integer>
+		<key>editors</key>
+		<array>
+			<dict>
+				<key>name</key>
+				<string>Arturia default toggle</string>
+				<key>values</key>
+				<array>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 1</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>msb:0-7</string>
+					</dict>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 2</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>lsb:0-7</string>
+					</dict>
+				</array>
+			</dict>
+		</array>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>MIDICC</key>
+				<integer>144</integer>
+				<key>name</key>
+				<string>Pitch Bend</string>
+				<key>desc</key>
+				<string>manual: Pitch Bend, Mod Wheel and Aftertouch are reserved MIDI controllers that cannot be assigned to other controls (3.5)</string>
+				<key>control</key>
+				<string>midicc=144</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>1</integer>
+				<key>name</key>
+				<string>Mod Wheel (Wheel output)</string>
+				<key>desc</key>
+				<string>manual: Pitch Bend, Mod Wheel and Aftertouch are reserved MIDI controllers that cannot be assigned to other controls (3.5); 'From the Wheel Output you can patch the output of the modulation wheel on your controller to any of the black input</string>
+				<key>control</key>
+				<string>midicc=1 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>131</integer>
+				<key>name</key>
+				<string>Aftertouch (pressure CV)</string>
+				<key>desc</key>
+				<string>manual: Pitch Bend, Mod Wheel and Aftertouch are reserved MIDI controllers that cannot be assigned to other controls (3.5); 'If your controller has channel aftertouch or poly aftertouch capability, a pressure Control Voltage is generated' (</string>
+				<key>control</key>
+				<string>midicc=131</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>74</integer>
+				<key>name</key>
+				<string>Pulser Period</string>
+				<key>desc</key>
+				<string>community: Buchla Easel column, CC74: 'Pls Tper' (channel-1 entry)</string>
+				<key>control</key>
+				<string>midicc=74 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>71</integer>
+				<key>name</key>
+				<string>Envelope Generator Sustain</string>
+				<key>desc</key>
+				<string>community: Buchla Easel column, CC71: 'Env Tsus' (channel-1 entry)</string>
+				<key>control</key>
+				<string>midicc=71 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>76</integer>
+				<key>name</key>
+				<string>Envelope Generator Decay</string>
+				<key>desc</key>
+				<string>community: Buchla Easel column, CC76: 'Env Tdec' (channel-1 entry)</string>
+				<key>control</key>
+				<string>midicc=76 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>93</integer>
+				<key>name</key>
+				<string>Envelope Generator Mode</string>
+				<key>desc</key>
+				<string>community: Buchla Easel column, CC93: 'Env mode' (channel-1 entry)</string>
+				<key>control</key>
+				<string>midicc=93 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>19</integer>
+				<key>name</key>
+				<string>Complex Oscillator pitch modulation level</string>
+				<key>desc</key>
+				<string>community: Buchla Easel column, CC19: 'Osc pitch lvl' (channel-1 entry)</string>
+				<key>control</key>
+				<string>midicc=19 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>83</integer>
+				<key>name</key>
+				<string>Modulation Oscillator Fine tune</string>
+				<key>desc</key>
+				<string>community: Buchla Easel column, CC83: 'ModOsc Finetune' (channel-1 entry)</string>
+				<key>control</key>
+				<string>midicc=83 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>81</integer>
+				<key>name</key>
+				<string>Modulation Oscillator LF modulation</string>
+				<key>desc</key>
+				<string>community: Buchla Easel column, CC81: 'ModOsc LF mod' (channel-1 entry)</string>
+				<key>control</key>
+				<string>midicc=81 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>85</integer>
+				<key>name</key>
+				<string>Modulation Oscillator modulation source</string>
+				<key>desc</key>
+				<string>community: Buchla Easel column, CC85: 'ModOsc mod src' (channel-1 entry)</string>
+				<key>control</key>
+				<string>midicc=85 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>7</integer>
+				<key>name</key>
+				<string>Lo Pass Gate 2 mode</string>
+				<key>desc</key>
+				<string>community: Buchla Easel column, CC7: 'LPGate 2 mode' (channel-1 entry) — CC7 is NOT volume on channel 1</string>
+				<key>control</key>
+				<string>midicc=7 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>71</integer>
+				<key>name</key>
+				<string>Master Volume (MIDI ch 2)</string>
+				<key>desc</key>
+				<string>community: Buchla Easel column, CC71: 'Master Vol Ch2' (MIDI channel 2 entry)</string>
+				<key>control</key>
+				<string>midicc=71 msb=127 lsb=0 channel=2</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>81</integer>
+				<key>name</key>
+				<string>Complex Oscillator Timbre (MIDI ch 2)</string>
+				<key>desc</key>
+				<string>community: Buchla Easel column, CC81: 'Osc timbre Ch2' (MIDI channel 2 entry)</string>
+				<key>control</key>
+				<string>midicc=81 msb=127 lsb=0 channel=2</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>72</integer>
+				<key>name</key>
+				<string>Complex Oscillator Fine tune (MIDI ch 2)</string>
+				<key>desc</key>
+				<string>community: Buchla Easel column, CC72: 'Osc Finetune Ch2' (MIDI channel 2 entry)</string>
+				<key>control</key>
+				<string>midicc=72 msb=127 lsb=0 channel=2</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>91</integer>
+				<key>name</key>
+				<string>Reverb (MIDI ch 2)</string>
+				<key>desc</key>
+				<string>community: Buchla Easel column, CC91: 'Rev lvl Ch2' (MIDI channel 2 entry)</string>
+				<key>control</key>
+				<string>midicc=91 msb=127 lsb=0 channel=2</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Envelope Generator Attack</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Portamento</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>riddle</key>
+	<dict>
+		<key>vendor</key>
+		<string>Output</string>
+		<key>category</key>
+		<string>Cloud sample instrument</string>
+		<key>provenance</key>
+		<string>learn</string>
+		<key>catalog id</key>
+		<integer>2400</integer>
+		<key>host</key>
+		<string>standalone plug-in (VST/AU/AAX)</string>
+		<key>kind</key>
+		<string>mixed</string>
+		<key>notes</key>
+		<string>No fixed CC is documented: every knob/fader is MIDI learn, and assignments are stored in the DAW session, not the Kit. The fixed MIDI behaviour is note-based: white keys C2-C4 trigger loops/samples, black keys are modifiers (Output's C2/C4 naming; MIDI note numbers not given, so left null). Mod wheel and pitch bend behaviour not documented in the sources found. Macro names change per Kit.</string>
+		<key>sources</key>
+		<array>
+			<string>https://support.output.com/en/articles/10297604-how-to-midi-learn — Output support: MIDI learn by right-click 'LEARN MIDI'; 'MIDI CC assignments get saved with your DAW session, but not saved with the Kit'</string>
+			<string>https://support.output.com/en/articles/10297645 — Output support: 4 Macro controls, Assign Macro to parameters or modulation</string>
+			<string>https://support.output.com/en/articles/10297585-the-keyboard-samplers — Output support: Sampler kits: white keys C2-C4 = Sample Voices, black keys = Modifiers; Playable Pitch</string>
+			<string>https://support.output.com/en/articles/10297599-the-keyboard-instruments — Output support: Instrument kits have no modifiers; range follows the loaded source</string>
+			<string>https://www.soundonsound.com/reviews/output-arcade — SOS review: loops on white keys over two octaves, black-key modifiers (Resequence, Playhead, Repeater), four macro faders, two FX send sliders</string>
+		</array>
+		<key>layout</key>
+		<dict>
+			<key>knobs</key>
+			<array>
+				<string>macro1</string>
+				<string>macro2</string>
+				<string>macro3</string>
+				<string>macro4</string>
+				<string>fx-mix</string>
+				<string>fx-mix</string>
+			</array>
+			<key>faders</key>
+			<array>
+				<string>macro1</string>
+				<string>macro2</string>
+				<string>macro3</string>
+				<string>macro4</string>
+			</array>
+			<key>buttons</key>
+			<array>
+				<string>modifier</string>
+				<string>modifier</string>
+				<string>modifier</string>
+				<string>modifier</string>
+			</array>
+		</dict>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>role</key>
+				<string>trigger</string>
+				<key>group</key>
+				<string>Keyboard</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>modifier</string>
+				<key>group</key>
+				<string>Keyboard</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>pitch</string>
+				<key>group</key>
+				<string>Keyboard</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro1</string>
+				<key>group</key>
+				<string>Macros</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro2</string>
+				<key>group</key>
+				<string>Macros</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro3</string>
+				<key>group</key>
+				<string>Macros</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro4</string>
+				<key>group</key>
+				<string>Macros</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>fx-mix</string>
+				<key>group</key>
+				<string>FX</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>fx-mix</string>
+				<key>group</key>
+				<string>FX</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

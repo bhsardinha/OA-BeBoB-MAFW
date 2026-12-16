@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>riddle</key>
+	<dict>
+		<key>vendor</key>
+		<string>Spitfire Audio</string>
+		<key>category</key>
+		<string>Instrument collection</string>
+		<key>provenance</key>
+		<string>manual</string>
+		<key>catalog id</key>
+		<integer>2382</integer>
+		<key>host</key>
+		<string>Spitfire LABS plug-in</string>
+		<key>kind</key>
+		<string>mixed</string>
+		<key>notes</key>
+		<string>LABS has two fixed faders: Expression (CC 11) and Dynamics (CC 1 / mod wheel), both from Spitfire's own (now closed) 'Installing LABS' article, read through search excerpts; the Dynamics fader's function changes per instrument (e.g. cutoff/brightness). The large dial defaults to Reverb and, per instrument, pages to Variation / Attack / Release / Stability; CC 19 for reverb comes only from the generic chart (unverified for LABS); a CC 20 'Variation' row was seen in a search summary but could not be confirmed, so Variation is learn. CC 7, 21, 64 are generic Spitfire chart values, unverified for LABS. Right-click Learn MIDI CC is the Spitfire-plug-in mechanism (support article 11816095). LABS is discontinued (no support since 31 Oct 2026).</string>
+		<key>sources</key>
+		<array>
+			<string>https://spitfireaudio.zendesk.com/hc/en-us/articles/360012758197 — Spitfire support 'Installing LABS' (Zendesk help centre, now closed and redirecting; content read only through search excerpts): Expression fader = CC 11, Dynamics fader = CC 1 / mod wheel, purpose varies per library</string>
+			<string>https://support.spitfireaudio.com/en/articles/11816113-midi-cc-chart-for-spitfire-audio-libraries — Spitfire generic MIDI CC chart: CC 7 volume, CC 19 reverb (Spitfire plug-in libraries), CC 21 vibrato, CC 64 sustain</string>
+			<string>https://support.spitfireaudio.com/en/articles/11816091-what-is-the-difference-between-dynamics-vibrato-and-expression — Spitfire support: default controllers Dynamics CC1, Vibrato CC21, Expression CC11 (generic)</string>
+			<string>https://musicradar.com/news/fantastic-free-plugins-spitfire-audio-labs — MusicRadar walkthrough: circular reverb dial that may offer more parameters (attack/release), Dynamics on modulation, Expression, Dynamics adopts cutoff/brightness on some instruments, Variation and Stability dials</string>
+			<string>https://support.spitfireaudio.com/en/articles/12034689-how-to-install-labs — LABS and LABS+ unsupported since 31 October 2026; INSTRUMENT (Splice) is the successor</string>
+		</array>
+		<key>layout</key>
+		<dict>
+			<key>knobs</key>
+			<array>
+				<string>reverb</string>
+				<string>variation</string>
+				<string>attack</string>
+				<string>release</string>
+				<string>stability</string>
+			</array>
+			<key>faders</key>
+			<array>
+				<string>dynamics</string>
+				<string>expression</string>
+				<string>vibrato</string>
+				<string>volume</string>
+			</array>
+			<key>buttons</key>
+			<array>
+				<string>sustain-pedal</string>
+				<string>articulation</string>
+			</array>
+		</dict>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>role</key>
+				<string>expression</string>
+				<key>group</key>
+				<string>Main controls</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://spitfireaudio.zendesk.com/hc/en-us/articles/360012758197</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>dynamics</string>
+				<key>group</key>
+				<string>Main controls</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://spitfireaudio.zendesk.com/hc/en-us/articles/360012758197</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>reverb</string>
+				<key>group</key>
+				<string>Effects dial</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>unverified</string>
+				<key>source</key>
+				<string>https://support.spitfireaudio.com/en/articles/11816113-midi-cc-chart-for-spitfire-audio-libraries</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>variation</string>
+				<key>group</key>
+				<string>Effects dial</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>attack</string>
+				<key>group</key>
+				<string>Effects dial</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>release</string>
+				<key>group</key>
+				<string>Effects dial</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>stability</string>
+				<key>group</key>
+				<string>Effects dial</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>vibrato</string>
+				<key>group</key>
+				<string>Main controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>unverified</string>
+				<key>source</key>
+				<string>https://support.spitfireaudio.com/en/articles/11816091-what-is-the-difference-between-dynamics-vibrato-and-expression</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>volume</string>
+				<key>group</key>
+				<string>Global</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>unverified</string>
+				<key>source</key>
+				<string>https://support.spitfireaudio.com/en/articles/11816113-midi-cc-chart-for-spitfire-audio-libraries</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>sustain-pedal</string>
+				<key>group</key>
+				<string>Performance</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>unverified</string>
+				<key>source</key>
+				<string>https://support.spitfireaudio.com/en/articles/11816113-midi-cc-chart-for-spitfire-audio-libraries</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>articulation</string>
+				<key>group</key>
+				<string>Presets</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

@@ -1,0 +1,161 @@
+=== com_m_audio_FWEngine2::ClipPCMOutput @ 00011d72 ===
+
+/* com_m_audio_FWEngine2::ClipPCMOutput(float*, int*, unsigned int, unsigned int) */
+
+undefined8 __thiscall
+com_m_audio_FWEngine2::ClipPCMOutput
+          (com_m_audio_FWEngine2 *this,float *param_1,int *param_2,uint param_3,uint param_4)
+
+{
+  void *pvVar1;
+  long lVar2;
+  uint uVar3;
+  int *piVar4;
+  uint uVar5;
+  uint local_40;
+  uint local_3c;
+  int *local_38;
+  
+  _Float32ToNativeInt32_X86(param_1,param_2,*(int *)(this + 0x2ec) * param_4);
+  if (*(long *)(this + 0x308) != 0) {
+    lVar2 = (*(long **)(this + 0x138))[0x22];
+    uVar3 = (**(code **)(**(long **)(this + 0x138) + 0xa80))();
+    pvVar1 = (void *)(lVar2 + (ulong)uVar3 * 4);
+    uVar3 = (**(code **)(**(long **)(this + 0x138) + 0xa88))();
+    _bzero(pvVar1,(ulong)uVar3 << 2);
+    (**(code **)(this + 0x308))(param_2,pvVar1,param_4);
+  }
+  if (param_4 != 0) {
+    uVar3 = 0;
+    do {
+      piVar4 = (int *)m_audio_b_FWDCLOutputProgram::GetPacketFrameContainingSampleIndex
+                                (*(m_audio_b_FWDCLOutputProgram **)(this + 0x350),uVar3 + param_3,
+                                 *(uint *)(this + 0x224),&local_3c,&local_38,&local_40);
+      uVar5 = local_3c;
+      if (param_4 < local_3c + uVar3) {
+        uVar5 = local_3c + (uVar3 - param_4);
+      }
+      if (*(uint **)(this + 0x328) == (uint *)0x0) {
+        if (*(code **)(this + 0x300) != (code *)0x0) {
+          (**(code **)(this + 0x300))(param_2 + *(int *)(this + 0x2ec) * uVar3,piVar4,uVar5);
+        }
+      }
+      else {
+        RemapSampleFramesForOutput
+                  (param_2 + *(uint *)(this + 0x2ec) * uVar3,piVar4,*(uint *)(this + 0x2e0),
+                   *(uint *)(this + 0x2ec),uVar5,*(uint **)(this + 0x328),*(uint **)(this + 0x330),
+                   *(int *)(this + 0x2e8) != 0);
+      }
+      uVar3 = uVar5 + uVar3;
+    } while (uVar3 < param_4);
+  }
+  return 0;
+}
+
+
+=== ConvertSampleFramesFromInput @ 00027bb6 ===
+
+/* ConvertSampleFramesFromInput(int const*, int*, unsigned int, unsigned int, unsigned int, unsigned
+   int const*, bool) */
+
+void ConvertSampleFramesFromInput
+               (int *param_1,int *param_2,uint param_3,uint param_4,uint param_5,uint *param_6,
+               bool param_7)
+
+{
+  uint uVar1;
+  long lVar2;
+  uint *puVar3;
+  ulong uVar4;
+  uint *puVar5;
+  ulong uVar6;
+  
+  if ((param_5 != 0) && (param_3 != 0)) {
+    uVar6 = (ulong)param_5;
+    lVar2 = 0;
+    uVar4 = (ulong)param_3;
+    puVar5 = param_6;
+    puVar3 = (uint *)param_1;
+    do {
+      do {
+        if (*puVar5 < param_4) {
+          uVar1 = *param_1;
+          param_2[(ulong)*puVar5 + lVar2] =
+               (int)(((uVar1 >> 8 & 0xff00) + (uVar1 >> 0x18) + (uVar1 & 0xff00) * 0x100) * 0x100)
+               >> 8;
+        }
+        param_1 = param_1 + 1;
+        uVar4 = uVar4 - 1;
+        puVar5 = puVar5 + 1;
+      } while (uVar4 != 0);
+      param_1 = (int *)(puVar3 + (param_7 + param_3));
+      lVar2 = lVar2 + (ulong)param_4;
+      uVar6 = uVar6 - 1;
+      uVar4 = (ulong)param_3;
+      puVar5 = param_6;
+      puVar3 = (uint *)param_1;
+    } while (uVar6 != 0);
+  }
+  return;
+}
+
+
+=== RemapSampleFramesForOutput @ 00027aa6 ===
+
+/* RemapSampleFramesForOutput(int const*, int*, unsigned int, unsigned int, unsigned int, unsigned
+   int const*, unsigned int const*, bool) */
+
+void RemapSampleFramesForOutput
+               (int *param_1,int *param_2,uint param_3,uint param_4,uint param_5,uint *param_6,
+               uint *param_7,bool param_8)
+
+{
+  long lVar1;
+  uint *puVar2;
+  long lVar3;
+  uint uVar4;
+  ulong uVar5;
+  uint uVar6;
+  uint *puVar7;
+  
+  lVar3 = (ulong)(param_5 - 1) + 1;
+  lVar1 = 0;
+  do {
+    puVar2 = (uint *)param_1;
+    uVar5 = (ulong)param_4;
+    puVar7 = param_6;
+    if (param_4 != 0) {
+      do {
+        if (*puVar7 < param_8 + param_3) {
+          uVar4 = *puVar2;
+          if (0x7fffff < (int)uVar4) {
+            uVar4 = 0x7fffff;
+          }
+          if ((int)uVar4 < -0x800000) {
+            uVar4 = 0xff800000;
+          }
+          param_2[(ulong)*puVar7 + lVar1] =
+               uVar4 * 0x1000000 + (uVar4 & 0xff00) * 0x100 + (uVar4 >> 8 & 0xff00) + 0x40;
+        }
+        uVar5 = uVar5 - 1;
+        puVar2 = puVar2 + 1;
+        puVar7 = puVar7 + 1;
+      } while (uVar5 != 0);
+    }
+    if ((param_7 != (uint *)0x0) && (*param_7 != 0xffffffff)) {
+      uVar4 = 0;
+      do {
+        uVar5 = (ulong)uVar4;
+        uVar6 = uVar4 + 1;
+        uVar4 = uVar4 + 2;
+        param_2[(ulong)param_7[uVar6] + lVar1] = param_2[(ulong)param_7[uVar5] + lVar1];
+      } while (param_7[uVar4] != 0xffffffff);
+    }
+    param_1 = param_1 + param_4;
+    lVar1 = lVar1 + (ulong)(param_8 + param_3);
+    lVar3 = lVar3 + -1;
+  } while (lVar3 != 0);
+  return;
+}
+
+

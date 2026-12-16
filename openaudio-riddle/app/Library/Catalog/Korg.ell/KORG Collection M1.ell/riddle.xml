@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>riddle</key>
+	<dict>
+		<key>vendor</key>
+		<string>Korg</string>
+		<key>category</key>
+		<string>Rompler</string>
+		<key>provenance</key>
+		<string>manual</string>
+		<key>catalog id</key>
+		<integer>2359</integer>
+		<key>host</key>
+		<string>standalone plug-in</string>
+		<key>kind</key>
+		<string>mixed</string>
+		<key>notes</key>
+		<string>Korg says the hardware M1 MIDI implementation does NOT apply to the software, so the hardware chart is not used. Confirmed fixed CCs: CC10 pan, CC11 expression (since v1.6.0). Other control goes through the controller map: CC# assignments per parameter (Learn mode / CC# selection on the MIDI page, CC 01-95 per the Legacy manual excerpt), savable as a .cmap; naming it 'M1.cmap' makes it the default. The 4 knob CCs listed (8/71/74/79) are Korg's preset M1.cmap for the KORG controller scene — UNVERIFIED as the factory default of KORG Collection M1 (2.x). Pitch bend, mod/joystick, damper and aftertouch handling of the software were not found in an accessible source (the KORG Collection M1 2.x manual could not be downloaded); learn-only rows are named after M1 program parameters (VDF/VDA EG, IFX).</string>
+		<key>sources</key>
+		<array>
+			<string>https://web.archive.org/web/2024id_/https://support.korguser.net/hc/en-us/articles/4403869885081-M1 — KORG support article 'M1' (archived): version history; CC#10 pan and CC#11 expression (v1.6.0); custom CC# assignments saved as a controller map that becomes the default if named 'M1.cmap'; 'All contents in the original M1 manual aren't applicable for the M1 software synthesizer; e.g. MIDI implementation.'</string>
+			<string>https://www.manualsdir.com/manuals/156191/korg-microstation-klc-m1.html?page=2 — Korg controller-setup document (mirror): KLC M1 scene = OSC BAL CC#8, RESO CC#71, CUTOFF CC#74, EG INT CC#79 via Presets/M1.cmap ('These operations will overwrite the previous MIDI Control settings')</string>
+			<string>https://www.manualslib.com/manual/819462/Korg-M1.html — KORG Legacy Collection M1 owner's manual (82 pp., mirror; page text not retrievable here): MIDI page with CC# assignment of the PERFORMANCE parameters and a Learn mode, CC 01-95 (per search excerpt, not read directly)</string>
+			<string>https://www.korg.com/us/support/download/manual/1/139/1685/ — M1 Original (hardware) Owner's Manual; per Korg its MIDI implementation does not apply to the software</string>
+		</array>
+		<key>layout</key>
+		<dict>
+			<key>knobs</key>
+			<array>
+				<string>timbre</string>
+				<string>resonance</string>
+				<string>cutoff</string>
+				<string>env-amount</string>
+				<string>pan</string>
+				<string>fx-mix</string>
+			</array>
+			<key>faders</key>
+			<array>
+				<string>attack</string>
+				<string>decay</string>
+				<string>sustain</string>
+				<string>release</string>
+				<string>volume</string>
+				<string>expression</string>
+			</array>
+		</dict>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>role</key>
+				<string>pan</string>
+				<key>group</key>
+				<string>Program / Mixer</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://web.archive.org/web/2024id_/https://support.korguser.net/hc/en-us/articles/4403869885081-M1</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>expression</string>
+				<key>group</key>
+				<string>Program / Mixer</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://web.archive.org/web/2024id_/https://support.korguser.net/hc/en-us/articles/4403869885081-M1</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>timbre</string>
+				<key>group</key>
+				<string>Performance knobs</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>unverified</string>
+				<key>source</key>
+				<string>https://www.manualsdir.com/manuals/156191/korg-microstation-klc-m1.html?page=2</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>resonance</string>
+				<key>group</key>
+				<string>Performance knobs</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>unverified</string>
+				<key>source</key>
+				<string>https://www.manualsdir.com/manuals/156191/korg-microstation-klc-m1.html?page=2</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>cutoff</string>
+				<key>group</key>
+				<string>Performance knobs</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>unverified</string>
+				<key>source</key>
+				<string>https://www.manualsdir.com/manuals/156191/korg-microstation-klc-m1.html?page=2</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>env-amount</string>
+				<key>group</key>
+				<string>Performance knobs</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>unverified</string>
+				<key>source</key>
+				<string>https://www.manualsdir.com/manuals/156191/korg-microstation-klc-m1.html?page=2</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>attack</string>
+				<key>group</key>
+				<string>VDA EG</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>decay</string>
+				<key>group</key>
+				<string>VDA EG</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>sustain</string>
+				<key>group</key>
+				<string>VDA EG</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>release</string>
+				<key>group</key>
+				<string>VDA EG</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>env-amount</string>
+				<key>group</key>
+				<string>VDF EG</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>fx-mix</string>
+				<key>group</key>
+				<string>Effects</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>volume</string>
+				<key>group</key>
+				<string>Global</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

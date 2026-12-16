@@ -1,0 +1,2511 @@
+// v1.5.2 panel (_extracted/panel, i386): CXOzonicDevice + CFWOz* + Ozonic constructor (88 functions; dtors/metaclass excluded). Ghidra 12.1.4 headless, A1-ghidra/scripts/DecompList.java on a copy of ghidra-project/panel-app, 2026-12-14.
+=== TRegistrar<CFWOzMiniMetersView>::CreateFromStream @ 0006878a ===
+
+/* TRegistrar<CFWOzMiniMetersView>::CreateFromStream(LStream*) */
+
+CFWOzMiniMetersView * TRegistrar<CFWOzMiniMetersView>::CreateFromStream(LStream *param_1)
+
+{
+  CFWOzMiniMetersView *this;
+  
+  this = operator_new(0x138);
+  CFWOzMiniMetersView::CFWOzMiniMetersView(this,param_1);
+  return this;
+}
+
+
+=== TRegistrar<CFWOzHardwareView>::CreateFromStream @ 000687ca ===
+
+/* TRegistrar<CFWOzHardwareView>::CreateFromStream(LStream*) */
+
+CFWOzHardwareView * TRegistrar<CFWOzHardwareView>::CreateFromStream(LStream *param_1)
+
+{
+  CFWOzHardwareView *this;
+  
+  this = operator_new(0x15c);
+  CFWOzHardwareView::CFWOzHardwareView(this,param_1);
+  return this;
+}
+
+
+=== TRegistrar<CFWOzMixerChannelPairView>::CreateFromStream @ 0006880a ===
+
+/* TRegistrar<CFWOzMixerChannelPairView>::CreateFromStream(LStream*) */
+
+CFWOzMixerChannelPairView *
+TRegistrar<CFWOzMixerChannelPairView>::CreateFromStream(LStream *param_1)
+
+{
+  CFWOzMixerChannelPairView *this;
+  
+  this = operator_new(0x108);
+  CFWOzMixerChannelPairView::CFWOzMixerChannelPairView(this,param_1);
+  return this;
+}
+
+
+=== TRegistrar<CFWOzMixerView>::CreateFromStream @ 0006884a ===
+
+/* TRegistrar<CFWOzMixerView>::CreateFromStream(LStream*) */
+
+CFWOzMixerView * TRegistrar<CFWOzMixerView>::CreateFromStream(LStream *param_1)
+
+{
+  CFWOzMixerView *this;
+  
+  this = operator_new(0x138);
+  CFWOzMixerView::CFWOzMixerView(this,param_1);
+  return this;
+}
+
+
+=== FWOzonicConstructor @ 00072c53 ===
+
+/* FWOzonicConstructor(MAIOKitService*) */
+
+CXDevice * FWOzonicConstructor(MAIOKitService *param_1)
+
+{
+  CXDevice *this;
+  
+  this = operator_new(0x118);
+  CXDevice::CXDevice(this,param_1,true);
+  *(undefined ***)this = &PTR__CXOzonicDevice_00164a88;
+  *(undefined ***)(this + 0x30) = &PTR__CXOzonicDevice_00164b08;
+  return this;
+}
+
+
+=== CXOzonicDevice::GetDeviceType @ 00073028 ===
+
+/* CXOzonicDevice::GetDeviceType() */
+
+undefined4 CXOzonicDevice::GetDeviceType(void)
+
+{
+  return 0x46574f7a;
+}
+
+
+=== CXOzonicDevice::GetNumberOfOutputChannels @ 00073032 ===
+
+/* CXOzonicDevice::GetNumberOfOutputChannels() */
+
+undefined4 CXOzonicDevice::GetNumberOfOutputChannels(void)
+
+{
+  return 4;
+}
+
+
+=== CXOzonicDevice::GetNumberOfMixerChannels @ 0007303c ===
+
+/* CXOzonicDevice::GetNumberOfMixerChannels() */
+
+undefined4 CXOzonicDevice::GetNumberOfMixerChannels(void)
+
+{
+  return 8;
+}
+
+
+=== CXOzonicDevice::GetNumberOfInputChannels @ 00073046 ===
+
+/* CXOzonicDevice::GetNumberOfInputChannels() */
+
+undefined4 CXOzonicDevice::GetNumberOfInputChannels(void)
+
+{
+  return 4;
+}
+
+
+=== CXOzonicDevice::GetNumberOfHeadphoneChannels @ 00073050 ===
+
+/* CXOzonicDevice::GetNumberOfHeadphoneChannels() */
+
+undefined4 CXOzonicDevice::GetNumberOfHeadphoneChannels(void)
+
+{
+  return 2;
+}
+
+
+=== CXOzonicDevice::GetNumberOfAuxMonitorSwitchChannels @ 0007305a ===
+
+/* CXOzonicDevice::GetNumberOfAuxMonitorSwitchChannels() */
+
+short __thiscall CXOzonicDevice::GetNumberOfAuxMonitorSwitchChannels(CXOzonicDevice *this)
+
+{
+  short sVar1;
+  short sVar2;
+  
+  sVar1 = (**(code **)(*(int *)this + 0x18))(this);
+  sVar2 = (**(code **)(*(int *)this + 0x60))(this);
+  return sVar1 - sVar2;
+}
+
+
+=== CXOzonicDevice::ReceiveHeadphoneSourceValueChange @ 00073084 ===
+
+/* CXOzonicDevice::ReceiveHeadphoneSourceValueChange(unsigned long, NSString*, objc_object*,
+   unsigned long) */
+
+void CXOzonicDevice::ReceiveHeadphoneSourceValueChange
+               (ulong param_1,NSString *param_2,objc_object *param_3,ulong param_4)
+
+{
+  return;
+}
+
+
+=== CFWOzHardwareView::CFWOzHardwareView @ 00081812 ===
+
+/* CFWOzHardwareView::CFWOzHardwareView(LStream*) */
+
+void __thiscall CFWOzHardwareView::CFWOzHardwareView(CFWOzHardwareView *this,LStream *param_1)
+
+{
+  LAttachable::LAttachable((LAttachable *)(this + 0x154));
+  CHardwareView::CHardwareView((CHardwareView *)this,(LStream *)&PTR_PTR_0018ef64);
+  *(undefined ***)this = &PTR__CFWOzHardwareView_0018ec2c;
+  *(undefined ***)(this + 0x154) = &PTR__CFWOzHardwareView_0018ef48;
+  *(undefined ***)(this + 0x88) = &PTR__CFWOzHardwareView_0018eea0;
+  *(undefined ***)(this + 0xb8) = &PTR__CFWOzHardwareView_0018eeb4;
+  *(undefined ***)(this + 0xe8) = &PTR__CFWOzHardwareView_0018eec8;
+  return;
+}
+
+
+=== CFWOzHardwareView::CFWOzHardwareView @ 000818a2 ===
+
+/* CFWOzHardwareView::CFWOzHardwareView(LStream*) */
+
+void __thiscall CFWOzHardwareView::CFWOzHardwareView(CFWOzHardwareView *this,LStream *param_1)
+
+{
+  int iVar1;
+  
+  CHardwareView::CHardwareView((CHardwareView *)this,param_1 + 4);
+  iVar1 = *(int *)param_1;
+  *(int *)this = iVar1;
+  *(undefined4 *)(this + *(int *)(iVar1 + -0xc)) = *(undefined4 *)(param_1 + 0x34);
+  *(undefined ***)(this + 0x88) = &PTR__CFWOzHardwareView_0018eea0;
+  *(undefined ***)(this + 0xb8) = &PTR__CFWOzHardwareView_0018eeb4;
+  *(undefined4 *)(this + 0xe8) = *(undefined4 *)(param_1 + 0x38);
+  return;
+}
+
+
+=== CFWOzHardwareView::LoadUIElements @ 00081a8a ===
+
+/* CFWOzHardwareView::LoadUIElements() */
+
+void __thiscall CFWOzHardwareView::LoadUIElements(CFWOzHardwareView *this)
+
+{
+  CHardwareView::LoadUIElements((CHardwareView *)this);
+                    /* WARNING: Could not recover jumptable at 0x00081aa7. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*(int *)this + 0x224))();
+  return;
+}
+
+
+=== CFWOzHardwareView::ListenToUIElements @ 00081aaa ===
+
+/* CFWOzHardwareView::ListenToUIElements() */
+
+void __thiscall CFWOzHardwareView::ListenToUIElements(CFWOzHardwareView *this)
+
+{
+  CHardwareView::ListenToUIElements((CHardwareView *)this);
+                    /* WARNING: Could not recover jumptable at 0x00081ac7. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*(int *)this + 0x240))();
+  return;
+}
+
+
+=== CFWOzHardwareView::ListenToMessage @ 00081aca ===
+
+/* CFWOzHardwareView::ListenToMessage(long, void*) */
+
+void __thiscall
+CFWOzHardwareView::ListenToMessage(CFWOzHardwareView *this,long param_1,void *param_2)
+
+{
+  if ((uint)param_1 < 0x13f7) {
+    if ((param_1 - 0x5feU < 0x13) && ((0x41083U >> (param_1 - 0x5feU & 0x1f) & 1) != 0)) {
+      return;
+    }
+  }
+  else if ((uint)param_1 < 0x1401) {
+    if (param_1 == 0x13f7) {
+      return;
+    }
+  }
+  else {
+    if (param_1 == 0x1401) {
+      return;
+    }
+    if (param_1 == 0x1451) {
+      return;
+    }
+    if (param_1 == 0x145a) {
+      return;
+    }
+  }
+  CHardwareView::ListenToMessage((CHardwareView *)this,param_1,param_2);
+  return;
+}
+
+
+=== CFWOzHardwareView::ListenToMessage @ 00081b1a ===
+
+/* non-virtual thunk to CFWOzHardwareView::ListenToMessage(long, void*) */
+
+void __thiscall
+CFWOzHardwareView::ListenToMessage(CFWOzHardwareView *this,long param_1,void *param_2)
+
+{
+  if ((uint)param_1 < 0x13f7) {
+    if ((param_1 - 0x5feU < 0x13) && ((0x41083U >> (param_1 - 0x5feU & 0x1f) & 1) != 0)) {
+      return;
+    }
+  }
+  else if ((uint)param_1 < 0x1401) {
+    if (param_1 == 0x13f7) {
+      return;
+    }
+  }
+  else {
+    if (param_1 == 0x1401) {
+      return;
+    }
+    if (param_1 == 0x1451) {
+      return;
+    }
+    if (param_1 == 0x145a) {
+      return;
+    }
+  }
+  CHardwareView::ListenToMessage((CHardwareView *)(this + -0x88),param_1,param_2);
+  return;
+}
+
+
+=== CFWOzHardwareView::AdaptUIElementsToSettings @ 00081b90 ===
+
+/* CFWOzHardwareView::AdaptUIElementsToSettings() */
+
+void __thiscall CFWOzHardwareView::AdaptUIElementsToSettings(CFWOzHardwareView *this)
+
+{
+  CHardwareView::AdaptUIElementsToSettings((CHardwareView *)this);
+                    /* WARNING: Could not recover jumptable at 0x00081bad. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*(int *)this + 0x25c))();
+  return;
+}
+
+
+=== CFWOzHardwareView::LoadSampleRateDisplay @ 00081bb0 ===
+
+/* CFWOzHardwareView::LoadSampleRateDisplay() */
+
+void CFWOzHardwareView::LoadSampleRateDisplay(void)
+
+{
+  return;
+}
+
+
+=== CFWOzHardwareView::LoadBitDepthControl @ 00081bb6 ===
+
+/* CFWOzHardwareView::LoadBitDepthControl() */
+
+void CFWOzHardwareView::LoadBitDepthControl(void)
+
+{
+  return;
+}
+
+
+=== CFWOzHardwareView::LoadBufferSizeControl @ 00081bbc ===
+
+/* CFWOzHardwareView::LoadBufferSizeControl() */
+
+void CFWOzHardwareView::LoadBufferSizeControl(void)
+
+{
+  return;
+}
+
+
+=== CFWOzHardwareView::LoadSyncSourceBtns @ 00081bc2 ===
+
+/* CFWOzHardwareView::LoadSyncSourceBtns() */
+
+void CFWOzHardwareView::LoadSyncSourceBtns(void)
+
+{
+  return;
+}
+
+
+=== CFWOzHardwareView::LoadAsioDmEnableControl @ 00081bc8 ===
+
+/* CFWOzHardwareView::LoadAsioDmEnableControl() */
+
+void CFWOzHardwareView::LoadAsioDmEnableControl(void)
+
+{
+  return;
+}
+
+
+=== CFWOzHardwareView::ListenToSampleRateDisplay @ 00081bce ===
+
+/* CFWOzHardwareView::ListenToSampleRateDisplay() */
+
+void CFWOzHardwareView::ListenToSampleRateDisplay(void)
+
+{
+  return;
+}
+
+
+=== CFWOzHardwareView::ListenToBitDepthControl @ 00081bd4 ===
+
+/* CFWOzHardwareView::ListenToBitDepthControl() */
+
+void CFWOzHardwareView::ListenToBitDepthControl(void)
+
+{
+  return;
+}
+
+
+=== CFWOzHardwareView::ListenToBufferSizeControl @ 00081bda ===
+
+/* CFWOzHardwareView::ListenToBufferSizeControl() */
+
+void CFWOzHardwareView::ListenToBufferSizeControl(void)
+
+{
+  return;
+}
+
+
+=== CFWOzHardwareView::ListenToSyncSourceBtns @ 00081be0 ===
+
+/* CFWOzHardwareView::ListenToSyncSourceBtns() */
+
+void CFWOzHardwareView::ListenToSyncSourceBtns(void)
+
+{
+  return;
+}
+
+
+=== CFWOzHardwareView::ListenToAsioDmEnableControl @ 00081be6 ===
+
+/* CFWOzHardwareView::ListenToAsioDmEnableControl() */
+
+void CFWOzHardwareView::ListenToAsioDmEnableControl(void)
+
+{
+  return;
+}
+
+
+=== CFWOzHardwareView::AdaptSampleRateDisplay @ 00081bec ===
+
+/* CFWOzHardwareView::AdaptSampleRateDisplay() */
+
+void CFWOzHardwareView::AdaptSampleRateDisplay(void)
+
+{
+  return;
+}
+
+
+=== CFWOzHardwareView::AdaptBitDepthControl @ 00081bf2 ===
+
+/* CFWOzHardwareView::AdaptBitDepthControl() */
+
+void CFWOzHardwareView::AdaptBitDepthControl(void)
+
+{
+  return;
+}
+
+
+=== CFWOzHardwareView::AdaptBufferSizeControl @ 00081bf8 ===
+
+/* CFWOzHardwareView::AdaptBufferSizeControl() */
+
+void CFWOzHardwareView::AdaptBufferSizeControl(void)
+
+{
+  return;
+}
+
+
+=== CFWOzHardwareView::AdaptSyncSourceBtns @ 00081bfe ===
+
+/* CFWOzHardwareView::AdaptSyncSourceBtns() */
+
+void CFWOzHardwareView::AdaptSyncSourceBtns(void)
+
+{
+  return;
+}
+
+
+=== CFWOzHardwareView::AdaptAsioDmEnableControl @ 00081c04 ===
+
+/* CFWOzHardwareView::AdaptAsioDmEnableControl() */
+
+void CFWOzHardwareView::AdaptAsioDmEnableControl(void)
+
+{
+  return;
+}
+
+
+=== CFWOzMixerChannelPairView::CFWOzMixerChannelPairView @ 00081c0a ===
+
+/* CFWOzMixerChannelPairView::CFWOzMixerChannelPairView(LStream*) */
+
+void __thiscall
+CFWOzMixerChannelPairView::CFWOzMixerChannelPairView
+          (CFWOzMixerChannelPairView *this,LStream *param_1)
+
+{
+  LAttachable::LAttachable((LAttachable *)(this + 0x100));
+  CMixerChannelPairView::CMixerChannelPairView
+            ((CMixerChannelPairView *)this,(LStream *)&PTR_PTR_0018fcb4);
+  *(undefined ***)this = &PTR__CFWOzMixerChannelPairView_0018fa4c;
+  *(undefined ***)(this + 0x100) = &PTR__CFWOzMixerChannelPairView_0018fc94;
+  *(undefined ***)(this + 0x88) = &PTR__CFWOzMixerChannelPairView_0018fc6c;
+  *(undefined2 *)(this + 0xf4) = 0;
+  LStream::ReadBlock(param_1,this + 0xf4,1);
+  LStream::ReadBlock(param_1,this + 0xf5,1);
+  *(undefined4 *)(this + 0xf8) = 0;
+  *(undefined4 *)(this + 0xfc) = 0;
+  return;
+}
+
+
+=== CFWOzMixerChannelPairView::CFWOzMixerChannelPairView @ 00081cf0 ===
+
+/* CFWOzMixerChannelPairView::CFWOzMixerChannelPairView(LStream*) */
+
+void __thiscall
+CFWOzMixerChannelPairView::CFWOzMixerChannelPairView
+          (CFWOzMixerChannelPairView *this,LStream *param_1)
+
+{
+  int iVar1;
+  LStream *in_stack_0000000c;
+  
+  CMixerChannelPairView::CMixerChannelPairView((CMixerChannelPairView *)this,param_1 + 4);
+  iVar1 = *(int *)param_1;
+  *(int *)this = iVar1;
+  *(undefined4 *)(this + *(int *)(iVar1 + -0xc)) = *(undefined4 *)(param_1 + 0x1c);
+  *(undefined ***)(this + 0x88) = &PTR__CFWOzMixerChannelPairView_0018fc6c;
+  *(undefined2 *)(this + 0xf4) = 0;
+  LStream::ReadBlock(in_stack_0000000c,this + 0xf4,1);
+  LStream::ReadBlock(in_stack_0000000c,this + 0xf5,1);
+  *(undefined4 *)(this + 0xf8) = 0;
+  *(undefined4 *)(this + 0xfc) = 0;
+  return;
+}
+
+
+=== CFWOzMixerChannelPairView::LoadUIElements @ 00081eca ===
+
+/* CFWOzMixerChannelPairView::LoadUIElements() */
+
+void __thiscall CFWOzMixerChannelPairView::LoadUIElements(CFWOzMixerChannelPairView *this)
+
+{
+  int iVar1;
+  
+  CMixerChannelPairView::LoadUIElements((CMixerChannelPairView *)this);
+  iVar1 = (**(code **)(*(int *)this + 0xc))(this,0x83);
+  if (iVar1 == 0) {
+    *(undefined4 *)(this + 0xf8) = 0;
+  }
+  else {
+    iVar1 = ___dynamic_cast(iVar1,PTR_typeinfo_00163034,PTR_typeinfo_00163038,0xffffffff);
+    *(int *)(this + 0xf8) = iVar1;
+    if (iVar1 != 0) goto LAB_00081f59;
+  }
+  UDebugging::DebugThrow
+            (0x6e696c50,"LoadUIElements",(uchar *)s__Volumes_MacBuild_Source_SVN_Sou_001204f1,0x41);
+LAB_00081f59:
+  iVar1 = (**(code **)(*(int *)this + 0xc))(this,0x84);
+  if (iVar1 == 0) {
+    *(undefined4 *)(this + 0xfc) = 0;
+  }
+  else {
+    iVar1 = ___dynamic_cast(iVar1,PTR_typeinfo_00163034,PTR_typeinfo_00163038,0xffffffff);
+    *(int *)(this + 0xfc) = iVar1;
+    if (iVar1 != 0) {
+      return;
+    }
+  }
+  UDebugging::DebugThrow
+            (0x6e696c50,"LoadUIElements",(uchar *)s__Volumes_MacBuild_Source_SVN_Sou_001204f1,0x44);
+  return;
+}
+
+
+=== CFWOzMixerChannelPairView::ListenToUIElements @ 00081fd6 ===
+
+/* CFWOzMixerChannelPairView::ListenToUIElements() */
+
+void __thiscall CFWOzMixerChannelPairView::ListenToUIElements(CFWOzMixerChannelPairView *this)
+
+{
+  CMixerChannelPairView::ListenToUIElements((CMixerChannelPairView *)this);
+  LBroadcaster::AddListener
+            ((LBroadcaster *)(*(int *)(this + 0xf8) + 0x30),(LListener *)(this + 0x88));
+  LBroadcaster::AddListener
+            ((LBroadcaster *)(*(int *)(this + 0xfc) + 0x30),(LListener *)(this + 0x88));
+  return;
+}
+
+
+=== CFWOzMixerChannelPairView::ListenToMessage @ 00082020 ===
+
+/* CFWOzMixerChannelPairView::ListenToMessage(long, void*) */
+
+void __thiscall
+CFWOzMixerChannelPairView::ListenToMessage
+          (CFWOzMixerChannelPairView *this,long param_1,void *param_2)
+
+{
+  CFWOzMixerChannelPairView CVar1;
+  short sVar2;
+  int iVar3;
+  uint uVar4;
+  int iVar5;
+  char local_12 [2];
+  
+  if (param_1 == 0x5f1) {
+    iVar3 = *(int *)((int)param_2 + 0xc);
+    CVar1 = this[0xb4];
+    if (CVar1 != (CFWOzMixerChannelPairView)0x0) {
+      this[0xb4] = (CFWOzMixerChannelPairView)0x0;
+    }
+    iVar5 = 0;
+    do {
+      (**(code **)(**(int **)(this + iVar5 * 4 + 0xf8) + 0x24))
+                (*(int **)(this + iVar5 * 4 + 0xf8),*(undefined1 *)(iVar3 + iVar5));
+      iVar5 = iVar5 + 1;
+    } while ((short)iVar5 != 2);
+    if (CVar1 != (CFWOzMixerChannelPairView)0x0) {
+      this[0xb4] = (CFWOzMixerChannelPairView)0x1;
+    }
+  }
+  else if (param_1 - 0x83U < 2) {
+    uVar4 = (uint)(param_1 == 0x84);
+    iVar3 = (**(code **)(**(int **)(this + uVar4 * 4 + 0xf8) + 0x20))
+                      (*(int **)(this + uVar4 * 4 + 0xf8));
+    sVar2 = (**(code **)(**(int **)(this + 0xc0) + 0xc))
+                      (*(int **)(this + 0xc0),0x5f1,*(undefined2 *)(this + 0xb6),2,local_12);
+    if ((sVar2 == 0) && ((bool)local_12[uVar4] != (iVar3 == 1))) {
+      local_12[uVar4] = iVar3 == 1;
+      (**(code **)(**(int **)(this + 0xc0) + 0x18))
+                (*(int **)(this + 0xc0),0x5f1,*(undefined2 *)(this + 0xb6),2,local_12,0);
+    }
+  }
+  else {
+    CMixerChannelPairView::ListenToMessage((CMixerChannelPairView *)this,param_1,param_2);
+  }
+  return;
+}
+
+
+=== CFWOzMixerChannelPairView::MapMessageToHWPairID @ 0008215e ===
+
+/* CFWOzMixerChannelPairView::MapMessageToHWPairID(long) */
+
+char __thiscall
+CFWOzMixerChannelPairView::MapMessageToHWPairID(CFWOzMixerChannelPairView *this,long param_1)
+
+{
+  return (param_1 == 0x84) + '\x01';
+}
+
+
+=== CFWOzMixerChannelPairView::ListenToMessage @ 00082174 ===
+
+/* non-virtual thunk to CFWOzMixerChannelPairView::ListenToMessage(long, void*) */
+
+void __thiscall
+CFWOzMixerChannelPairView::ListenToMessage
+          (CFWOzMixerChannelPairView *this,long param_1,void *param_2)
+
+{
+  ListenToMessage(this + -0x88,param_1,param_2);
+  return;
+}
+
+
+=== CFWOzMixerChannelPairView::AdaptUIElementsToSettings @ 0008219e ===
+
+/* CFWOzMixerChannelPairView::AdaptUIElementsToSettings() */
+
+void __thiscall
+CFWOzMixerChannelPairView::AdaptUIElementsToSettings(CFWOzMixerChannelPairView *this)
+
+{
+  short sVar1;
+  undefined1 uVar2;
+  int iVar3;
+  undefined1 local_12 [2];
+  
+  CMixerChannelPairView::AdaptUIElementsToSettings((CMixerChannelPairView *)this);
+  sVar1 = (**(code **)(**(int **)(this + 0xc0) + 0xc))
+                    (*(int **)(this + 0xc0),0x5f1,*(undefined2 *)(this + 0xb6),2,local_12);
+  iVar3 = 0;
+  do {
+    uVar2 = 0;
+    if (sVar1 == 0) {
+      uVar2 = local_12[iVar3];
+    }
+    (**(code **)(**(int **)(this + iVar3 * 4 + 0xf8) + 0x24))
+              (*(int **)(this + iVar3 * 4 + 0xf8),uVar2);
+    iVar3 = iVar3 + 1;
+  } while ((short)iVar3 != 2);
+  return;
+}
+
+
+=== CFWOzMixerChannelPairView::HasChannelAuxControls @ 0008221a ===
+
+/* CFWOzMixerChannelPairView::HasChannelAuxControls() */
+
+undefined4 CFWOzMixerChannelPairView::HasChannelAuxControls(void)
+
+{
+  return 0;
+}
+
+
+=== CFWOzMixerChannelPairView::HasChannelVUMeters @ 00082222 ===
+
+/* CFWOzMixerChannelPairView::HasChannelVUMeters() */
+
+CFWOzMixerChannelPairView __thiscall
+CFWOzMixerChannelPairView::HasChannelVUMeters(CFWOzMixerChannelPairView *this)
+
+{
+  return this[0xf4];
+}
+
+
+=== CFWOzMixerChannelPairView::HasAssignPairControl @ 00082232 ===
+
+/* CFWOzMixerChannelPairView::HasAssignPairControl() */
+
+undefined4 CFWOzMixerChannelPairView::HasAssignPairControl(void)
+
+{
+  return 0;
+}
+
+
+=== CFWOzMixerChannelPairView::HasPairLinkControl @ 0008223a ===
+
+/* CFWOzMixerChannelPairView::HasPairLinkControl() */
+
+CFWOzMixerChannelPairView __thiscall
+CFWOzMixerChannelPairView::HasPairLinkControl(CFWOzMixerChannelPairView *this)
+
+{
+  return this[0xf5];
+}
+
+
+=== CFWOzMixerView::CFWOzMixerView @ 0008224a ===
+
+/* CFWOzMixerView::CFWOzMixerView(LStream*) */
+
+void __thiscall CFWOzMixerView::CFWOzMixerView(CFWOzMixerView *this,LStream *param_1)
+
+{
+  LAttachable::LAttachable((LAttachable *)(this + 0x130));
+  CMixerView::CMixerView((CMixerView *)this,(LStream *)&PTR_PTR_00190644);
+  *(undefined ***)this = &PTR__CFWOzMixerView_0019034c;
+  *(undefined ***)(this + 0x130) = &PTR__CFWOzMixerView_00190624;
+  *(undefined ***)(this + 0x88) = &PTR__CFWOzMixerView_0019057c;
+  *(undefined ***)(this + 0xb8) = &PTR__CFWOzMixerView_00190590;
+  *(undefined ***)(this + 0xe8) = &PTR__CFWOzMixerView_001905a4;
+  this[300] = (CFWOzMixerView)0x0;
+  LStream::ReadBlock(param_1,this + 300,1);
+  return;
+}
+
+
+=== CFWOzMixerView::CFWOzMixerView @ 00082314 ===
+
+/* CFWOzMixerView::CFWOzMixerView(LStream*) */
+
+void __thiscall CFWOzMixerView::CFWOzMixerView(CFWOzMixerView *this,LStream *param_1)
+
+{
+  int iVar1;
+  LStream *in_stack_0000000c;
+  
+  CMixerView::CMixerView((CMixerView *)this,param_1 + 4);
+  iVar1 = *(int *)param_1;
+  *(int *)this = iVar1;
+  *(undefined4 *)(this + *(int *)(iVar1 + -0xc)) = *(undefined4 *)(param_1 + 0x34);
+  *(undefined ***)(this + 0x88) = &PTR__CFWOzMixerView_0019057c;
+  *(undefined ***)(this + 0xb8) = &PTR__CFWOzMixerView_00190590;
+  *(undefined4 *)(this + 0xe8) = *(undefined4 *)(param_1 + 0x38);
+  this[300] = (CFWOzMixerView)0x0;
+  LStream::ReadBlock(in_stack_0000000c,this + 300,1);
+  return;
+}
+
+
+=== CFWOzMixerView::AdaptUIElementsToSettings @ 00082540 ===
+
+/* CFWOzMixerView::AdaptUIElementsToSettings() */
+
+void __thiscall CFWOzMixerView::AdaptUIElementsToSettings(CFWOzMixerView *this)
+
+{
+  char cVar1;
+  int *local_28;
+  LArrayIterator local_24 [20];
+  
+  if (this[300] == (CFWOzMixerView)0x0) {
+    LArrayIterator::LArrayIterator(local_24,*(LArray **)(this + 0x124),0);
+    local_28 = (int *)0x0;
+    while( true ) {
+      cVar1 = LArrayIterator::Next(local_24,&local_28);
+      if (cVar1 == '\0') break;
+      if (local_28 != (int *)0x0) {
+        (**(code **)(*local_28 + 0x1e8))(local_28,*(undefined4 *)(this + 0x11c));
+      }
+    }
+    LArrayIterator::~LArrayIterator(local_24);
+  }
+  else {
+    CMixerView::AdaptUIElementsToSettings((CMixerView *)this);
+  }
+  return;
+}
+
+
+=== CFWOzMixerView::StartViewPolling @ 000825de ===
+
+/* CFWOzMixerView::StartViewPolling() */
+
+void __thiscall CFWOzMixerView::StartViewPolling(CFWOzMixerView *this)
+
+{
+  if (this[300] != (CFWOzMixerView)0x0) {
+    CMixerView::StartViewPolling((CMixerView *)this);
+    return;
+  }
+  return;
+}
+
+
+=== CFWOzMixerView::StopViewPolling @ 000825f6 ===
+
+/* CFWOzMixerView::StopViewPolling() */
+
+void __thiscall CFWOzMixerView::StopViewPolling(CFWOzMixerView *this)
+
+{
+  if (this[300] != (CFWOzMixerView)0x0) {
+    CMixerView::StopViewPolling((CMixerView *)this);
+    return;
+  }
+  return;
+}
+
+
+=== CFWOzMixerView::UpdateOutputPeakLevels @ 0008260e ===
+
+/* CFWOzMixerView::UpdateOutputPeakLevels(middleWareMessage*) */
+
+void __thiscall
+CFWOzMixerView::UpdateOutputPeakLevels(CFWOzMixerView *this,middleWareMessage *param_1)
+
+{
+  if (this[300] != (CFWOzMixerView)0x0) {
+    CMixerView::UpdateOutputPeakLevels((CMixerView *)this,param_1);
+    return;
+  }
+  return;
+}
+
+
+=== CFWOzMixerView::UpdateMixerPairPeakLevels @ 00082626 ===
+
+/* CFWOzMixerView::UpdateMixerPairPeakLevels(middleWareMessage*) */
+
+void __thiscall
+CFWOzMixerView::UpdateMixerPairPeakLevels(CFWOzMixerView *this,middleWareMessage *param_1)
+
+{
+  if (this[300] != (CFWOzMixerView)0x0) {
+    CMixerView::UpdateMixerPairPeakLevels((CMixerView *)this,param_1);
+    return;
+  }
+  return;
+}
+
+
+=== CFWOzMixerView::LoadUIElements @ 0008263e ===
+
+/* CFWOzMixerView::LoadUIElements() */
+
+void __thiscall CFWOzMixerView::LoadUIElements(CFWOzMixerView *this)
+
+{
+  int iVar1;
+  int local_18;
+  int local_14;
+  
+  local_14 = 0;
+  iVar1 = (**(code **)(*(int *)this + 0xc))(this,0xcf1);
+  if (iVar1 == 0) {
+    local_14 = 0;
+LAB_0008269f:
+    UDebugging::DebugThrow
+              (0x6e696c50,"LoadUIElements",
+               (uchar *)
+               "~/Volumes/MacBuild_Source/SVN_Source/FireWireBeBoB_01.11.002/Source/ControlPanel/Source/FWOzonic/ControlPanel/CFWOzMixerView.cp"
+               ,0x9b);
+  }
+  else {
+    local_14 = ___dynamic_cast(iVar1,PTR_typeinfo_00163034,PTR_typeinfo_00163118,0xffffffff);
+    if (local_14 == 0) goto LAB_0008269f;
+  }
+  LArray::AddItem(*(LArray **)(this + 0x124),&local_14,0);
+  iVar1 = (**(code **)(*(int *)this + 0xc))(this,0xcf2);
+  if (iVar1 == 0) {
+    local_14 = 0;
+LAB_0008272c:
+    UDebugging::DebugThrow
+              (0x6e696c50,"LoadUIElements",
+               (uchar *)
+               "~/Volumes/MacBuild_Source/SVN_Source/FireWireBeBoB_01.11.002/Source/ControlPanel/Source/FWOzonic/ControlPanel/CFWOzMixerView.cp"
+               ,0xa0);
+  }
+  else {
+    local_14 = ___dynamic_cast(iVar1,PTR_typeinfo_00163034,PTR_typeinfo_00163118,0xffffffff);
+    if (local_14 == 0) goto LAB_0008272c;
+  }
+  LArray::AddItem(*(LArray **)(this + 0x124),&local_14,0);
+  iVar1 = (**(code **)(*(int *)this + 0xc))(this,0xcef);
+  if (iVar1 == 0) {
+    local_14 = 0;
+LAB_000827b6:
+    UDebugging::DebugThrow
+              (0x6e696c50,"LoadUIElements",
+               (uchar *)
+               "~/Volumes/MacBuild_Source/SVN_Source/FireWireBeBoB_01.11.002/Source/ControlPanel/Source/FWOzonic/ControlPanel/CFWOzMixerView.cp"
+               ,0xa5);
+  }
+  else {
+    local_14 = ___dynamic_cast(iVar1,PTR_typeinfo_00163034,PTR_typeinfo_00163118,0xffffffff);
+    if (local_14 == 0) goto LAB_000827b6;
+  }
+  LArray::AddItem(*(LArray **)(this + 0x124),&local_14,0);
+  iVar1 = (**(code **)(*(int *)this + 0xc))(this,0xcf0);
+  if (iVar1 == 0) {
+    local_14 = 0;
+LAB_00082840:
+    UDebugging::DebugThrow
+              (0x6e696c50,"LoadUIElements",
+               (uchar *)
+               "~/Volumes/MacBuild_Source/SVN_Source/FireWireBeBoB_01.11.002/Source/ControlPanel/Source/FWOzonic/ControlPanel/CFWOzMixerView.cp"
+               ,0xaa);
+  }
+  else {
+    local_14 = ___dynamic_cast(iVar1,PTR_typeinfo_00163034,PTR_typeinfo_00163118,0xffffffff);
+    if (local_14 == 0) goto LAB_00082840;
+  }
+  LArray::AddItem(*(LArray **)(this + 0x124),&local_14,0);
+  if (this[300] == (CFWOzMixerView)0x0) {
+    return;
+  }
+  local_18 = 0;
+  iVar1 = (**(code **)(*(int *)this + 0xc))(this,0xcf9);
+  if (iVar1 == 0) {
+    local_18 = 0;
+LAB_000828de:
+    UDebugging::DebugThrow
+              (0x6e696c50,"LoadUIElements",
+               (uchar *)
+               "~/Volumes/MacBuild_Source/SVN_Source/FireWireBeBoB_01.11.002/Source/ControlPanel/Source/FWOzonic/ControlPanel/CFWOzMixerView.cp"
+               ,0xb4);
+  }
+  else {
+    local_18 = ___dynamic_cast(iVar1,PTR_typeinfo_00163034,PTR_typeinfo_00163110,0xffffffff);
+    if (local_18 == 0) goto LAB_000828de;
+  }
+  LArray::AddItem(*(LArray **)(this + 0x128),&local_18,0);
+  iVar1 = (**(code **)(*(int *)this + 0xc))(this,0xcfa);
+  if (iVar1 == 0) {
+    local_18 = 0;
+LAB_0008296b:
+    UDebugging::DebugThrow
+              (0x6e696c50,"LoadUIElements",
+               (uchar *)
+               "~/Volumes/MacBuild_Source/SVN_Source/FireWireBeBoB_01.11.002/Source/ControlPanel/Source/FWOzonic/ControlPanel/CFWOzMixerView.cp"
+               ,0xb9);
+  }
+  else {
+    local_18 = ___dynamic_cast(iVar1,PTR_typeinfo_00163034,PTR_typeinfo_00163110,0xffffffff);
+    if (local_18 == 0) goto LAB_0008296b;
+  }
+  LArray::AddItem(*(LArray **)(this + 0x128),&local_18,0);
+  iVar1 = (**(code **)(*(int *)this + 0xc))(this,0xcfb);
+  if (iVar1 == 0) {
+    local_18 = 0;
+LAB_000829f5:
+    UDebugging::DebugThrow
+              (0x6e696c50,"LoadUIElements",
+               (uchar *)
+               "~/Volumes/MacBuild_Source/SVN_Source/FireWireBeBoB_01.11.002/Source/ControlPanel/Source/FWOzonic/ControlPanel/CFWOzMixerView.cp"
+               ,0xbe);
+  }
+  else {
+    local_18 = ___dynamic_cast(iVar1,PTR_typeinfo_00163034,PTR_typeinfo_00163110,0xffffffff);
+    if (local_18 == 0) goto LAB_000829f5;
+  }
+  LArray::AddItem(*(LArray **)(this + 0x128),&local_18,0);
+  iVar1 = (**(code **)(*(int *)this + 0xc))(this,0xcfc);
+  if (iVar1 == 0) {
+    local_18 = 0;
+  }
+  else {
+    local_18 = ___dynamic_cast(iVar1,PTR_typeinfo_00163034,PTR_typeinfo_00163110,0xffffffff);
+    if (local_18 != 0) goto LAB_00082aa7;
+  }
+  UDebugging::DebugThrow
+            (0x6e696c50,"LoadUIElements",
+             (uchar *)
+             "~/Volumes/MacBuild_Source/SVN_Source/FireWireBeBoB_01.11.002/Source/ControlPanel/Source/FWOzonic/ControlPanel/CFWOzMixerView.cp"
+             ,0xc3);
+LAB_00082aa7:
+  LArray::AddItem(*(LArray **)(this + 0x128),&local_18,0);
+  return;
+}
+
+
+=== CFWOzMixerView::ListenToUIElements @ 00082aca ===
+
+/* CFWOzMixerView::ListenToUIElements() */
+
+void CFWOzMixerView::ListenToUIElements(void)
+
+{
+  return;
+}
+
+
+=== CFWOzDeviceSettings::CFWOzDeviceSettings @ 00082ad0 ===
+
+/* CFWOzDeviceSettings::CFWOzDeviceSettings(unsigned long) */
+
+void __thiscall CFWOzDeviceSettings::CFWOzDeviceSettings(CFWOzDeviceSettings *this,ulong param_1)
+
+{
+  CFWOzDeviceSettings(this,param_1);
+  return;
+}
+
+
+=== CFWOzDeviceSettings::CFWOzDeviceSettings @ 00082ada ===
+
+/* CFWOzDeviceSettings::CFWOzDeviceSettings(unsigned long) */
+
+void __thiscall CFWOzDeviceSettings::CFWOzDeviceSettings(CFWOzDeviceSettings *this,ulong param_1)
+
+{
+  code *pcVar1;
+  int iVar2;
+  CMiddleWareManager *this_00;
+  undefined4 uVar3;
+  
+  CDeviceSettings::CDeviceSettings((CDeviceSettings *)this,param_1);
+  *(undefined ***)this = &PTR__CFWOzDeviceSettings_001910e8;
+  *(undefined **)(this + 0x30) = &DAT_001911a8;
+  *(undefined4 *)(this + 0x128) = 0;
+  *(undefined4 *)(this + 0x124) = 0;
+  *(undefined4 *)(this + 0x130) = 0;
+  *(undefined4 *)(this + 300) = 0;
+  *(undefined4 *)(this + 0x138) = 0;
+  *(undefined4 *)(this + 0x134) = 0;
+  iVar2 = 0;
+  do {
+    *(undefined4 *)(this + iVar2 * 4 + 0x84) = 0;
+    *(undefined4 *)(this + iVar2 * 4 + 0xa4) = 0xffffffc0;
+    iVar2 = iVar2 + 1;
+  } while ((short)iVar2 != 8);
+  iVar2 = 0;
+  do {
+    this[iVar2 + 0xc4] = (CFWOzDeviceSettings)0x0;
+    this[iVar2 + 200] = (CFWOzDeviceSettings)0x0;
+    this[iVar2 + 0xcc] = (CFWOzDeviceSettings)0x0;
+    *(undefined2 *)(this + iVar2 * 2 + 0xd0) = 0;
+    iVar2 = iVar2 + 1;
+  } while ((short)iVar2 != 4);
+  this[0xd8] = (CFWOzDeviceSettings)0x1;
+  *(undefined4 *)(this + 0xdc) = 0;
+  *(undefined2 *)(this + 0xe0) = 1;
+  this[0xe2] = (CFWOzDeviceSettings)0x0;
+  this[0xe3] = (CFWOzDeviceSettings)0x0;
+  this[0xe4] = (CFWOzDeviceSettings)0x1;
+  this[0xe5] = (CFWOzDeviceSettings)0x1;
+  *(undefined4 *)(this + 0xe8) = 0xffffffc0;
+  *(undefined4 *)(this + 0xec) = 0;
+  *(undefined4 *)(this + 0xf0) = 0x3f800000;
+  *(undefined4 *)(this + 0xf4) = 0xffffffc0;
+  *(undefined4 *)(this + 0xf8) = 0x40;
+  *(undefined4 *)(this + 0xfc) = 0x3f800000;
+  *(undefined4 *)(this + 0x100) = 0xffffffc0;
+  *(undefined4 *)(this + 0x104) = 0;
+  *(undefined4 *)(this + 0x108) = 0x3f800000;
+  *(undefined4 *)(this + 0x10c) = 0xffffffc0;
+  *(undefined4 *)(this + 0x110) = 0;
+  *(undefined4 *)(this + 0x114) = 0x3f800000;
+  *(undefined4 *)(this + 0x118) = 0;
+  *(undefined4 *)(this + 0x11c) = 0;
+  *(undefined4 *)(this + 0x120) = 0x3f800000;
+  pcVar1 = *(code **)(*(int *)this + 0x94);
+  this_00 = (CMiddleWareManager *)CMiddleWareManager::GetMiddleWareMgr();
+  uVar3 = CMiddleWareManager::GetDevice(this_00,param_1);
+  (*pcVar1)(this,uVar3);
+  return;
+}
+
+
+=== CFWOzDeviceSettings::SetSettingData @ 00082d18 ===
+
+/* CFWOzDeviceSettings::SetSettingData(unsigned long, unsigned short, unsigned long, void*, bool&)
+    */
+
+undefined4 __thiscall
+CFWOzDeviceSettings::SetSettingData
+          (CFWOzDeviceSettings *this,ulong param_1,ushort param_2,ulong param_3,void *param_4,
+          bool *param_5)
+
+{
+  undefined4 uVar1;
+  int iVar2;
+  bool local_11;
+  
+  uVar1 = 0;
+  if (0x612 < param_1) {
+    if (param_1 == 0x613) {
+      local_11 = true;
+      if (param_3 == 1) {
+        this[0xe2] = *(CFWOzDeviceSettings *)param_4;
+        goto switchD_00082d5e_caseD_5e3;
+      }
+    }
+    else {
+      if (param_1 != 0x614) goto switchD_00082d5e_caseD_5e4;
+      local_11 = true;
+      if (param_3 == 1) {
+        this[0xe3] = *(CFWOzDeviceSettings *)param_4;
+        goto switchD_00082d5e_caseD_5e3;
+      }
+    }
+    goto LAB_00082f61;
+  }
+  local_11 = false;
+  if (0x5fd < param_1) {
+    if (param_1 == 0x5fe) {
+      local_11 = true;
+      if (param_3 == 1) {
+        this[0xd8] = *(CFWOzDeviceSettings *)param_4;
+        goto switchD_00082d5e_caseD_5e3;
+      }
+    }
+    else {
+      if (param_1 != 0x601) {
+        if (param_1 == 0x602) {
+          if (param_3 == 2) {
+            *(undefined2 *)(this + 0xe0) = *(undefined2 *)param_4;
+          }
+          else {
+            uVar1 = 3;
+            local_11 = true;
+          }
+          goto switchD_00082d5e_caseD_5e3;
+        }
+        goto switchD_00082d5e_caseD_5e4;
+      }
+      local_11 = true;
+      if (param_3 == 4) {
+        *(undefined4 *)(this + 0xdc) = *(undefined4 *)param_4;
+        goto switchD_00082d5e_caseD_5e3;
+      }
+    }
+    goto LAB_00082f61;
+  }
+  switch(param_1) {
+  case 0x5e2:
+    local_11 = param_3 == 1;
+    goto LAB_00082f81;
+  case 0x5e3:
+    goto switchD_00082d5e_caseD_5e3;
+  default:
+switchD_00082d5e_caseD_5e4:
+    local_11 = true;
+    uVar1 = 1;
+    goto switchD_00082d5e_caseD_5e3;
+  case 0x5e9:
+    local_11 = param_3 == 0x20;
+    goto LAB_00082f81;
+  case 0x5eb:
+    local_11 = true;
+    if (((param_3 == 4) && (param_2 != 0)) && (param_2 < 5)) {
+      *(undefined4 *)(this + (uint)param_2 * 4 + 0x80) = *(undefined4 *)param_4;
+      goto switchD_00082d5e_caseD_5e3;
+    }
+    break;
+  case 0x5ec:
+    local_11 = true;
+    if (((param_3 == 4) && (param_2 != 0)) && (param_2 < 9)) {
+      *(undefined4 *)(this + (uint)param_2 * 4 + 0xa0) = *(undefined4 *)param_4;
+      goto switchD_00082d5e_caseD_5e3;
+    }
+    break;
+  case 0x5ee:
+    local_11 = true;
+    if (((param_3 == 1) && (param_2 != 0)) && (param_2 < 9)) {
+      this[param_2 + 0xc3] = *(CFWOzDeviceSettings *)param_4;
+      goto switchD_00082d5e_caseD_5e3;
+    }
+    break;
+  case 0x5ef:
+    local_11 = true;
+    if (((param_3 == 1) && (param_2 != 0)) && (param_2 < 5)) {
+      this[param_2 + 199] = *(CFWOzDeviceSettings *)param_4;
+      goto switchD_00082d5e_caseD_5e3;
+    }
+    break;
+  case 0x5f0:
+    local_11 = true;
+    if (((param_3 == 1) && (param_2 != 0)) && (param_2 < 5)) {
+      this[param_2 + 0xcb] = *(CFWOzDeviceSettings *)param_4;
+      goto switchD_00082d5e_caseD_5e3;
+    }
+    break;
+  case 0x5f1:
+    local_11 = true;
+    if (((param_3 == 2) && (param_2 != 0)) && (param_2 < 5)) {
+      iVar2 = 0;
+      do {
+        this[iVar2 + (uint)param_2 * 2 + 0xce] = *(CFWOzDeviceSettings *)((int)param_4 + iVar2);
+        iVar2 = iVar2 + 1;
+      } while ((short)iVar2 != 2);
+      goto switchD_00082d5e_caseD_5e3;
+    }
+    break;
+  case 0x5f3:
+    local_11 = param_3 == 0x10;
+LAB_00082f81:
+    uVar1 = 3;
+    if (local_11) {
+      uVar1 = 0;
+    }
+    local_11 = !local_11;
+    goto switchD_00082d5e_caseD_5e3;
+  }
+LAB_00082f61:
+  local_11 = true;
+  uVar1 = 3;
+switchD_00082d5e_caseD_5e3:
+  *param_5 = local_11;
+  return uVar1;
+}
+
+
+=== CFWOzDeviceSettings::GetSettingData @ 00082fd4 ===
+
+/* CFWOzDeviceSettings::GetSettingData(unsigned long, unsigned short, unsigned long, void*) */
+
+ushort __thiscall
+CFWOzDeviceSettings::GetSettingData
+          (CFWOzDeviceSettings *this,ulong param_1,ushort param_2,ulong param_3,void *param_4)
+
+{
+  CFWOzDeviceSettings CVar1;
+  ushort uVar2;
+  int iVar3;
+  int *piVar4;
+  undefined4 uVar5;
+  
+  uVar2 = 1;
+  if (0x612 < param_1) {
+    if (param_1 == 0x613) {
+      if (param_3 != 1) {
+        return 3;
+      }
+      *(CFWOzDeviceSettings *)param_4 = this[0xe2];
+      return (byte)this[0xe4] ^ 1;
+    }
+    if (param_1 != 0x614) {
+      return 1;
+    }
+    if (param_3 != 1) {
+      return 3;
+    }
+    *(CFWOzDeviceSettings *)param_4 = this[0xe3];
+    return (byte)this[0xe5] ^ 1;
+  }
+  if (param_1 < 0x5eb) {
+    switch(param_1) {
+    case 0x5de:
+      piVar4 = *(int **)(this + 0x68);
+      iVar3 = *piVar4;
+      uVar5 = 0x5de;
+      break;
+    case 0x5df:
+      piVar4 = *(int **)(this + 0x68);
+      iVar3 = *piVar4;
+      uVar5 = 0x5df;
+      break;
+    case 0x5e0:
+      piVar4 = *(int **)(this + 0x68);
+      iVar3 = *piVar4;
+      uVar5 = 0x5e0;
+      break;
+    case 0x5e1:
+      piVar4 = *(int **)(this + 0x68);
+      iVar3 = *piVar4;
+      uVar5 = 0x5e1;
+      break;
+    default:
+      return 1;
+    }
+    uVar2 = (**(code **)(iVar3 + 0x20))(piVar4,uVar5,param_3,param_4);
+    return uVar2;
+  }
+  if (0x5fd < param_1) {
+    if (param_1 != 0x5fe) {
+      if (param_1 != 0x601) {
+        if (param_1 != 0x602) {
+          return 1;
+        }
+        if (param_3 != 2) {
+          return 3;
+        }
+        *(undefined2 *)param_4 = *(undefined2 *)(this + 0xe0);
+        return 0;
+      }
+      if (param_3 != 4) {
+        return 3;
+      }
+      uVar5 = *(undefined4 *)(this + 0xdc);
+      goto LAB_00083113;
+    }
+    if (param_3 != 1) {
+      return 3;
+    }
+    CVar1 = this[0xd8];
+    goto LAB_00083132;
+  }
+  switch(param_1) {
+  case 0x5eb:
+    if (param_3 != 4) {
+      return 3;
+    }
+    if (param_2 == 0) {
+      return 3;
+    }
+    if (4 < param_2) {
+      return 3;
+    }
+    uVar5 = *(undefined4 *)(this + (uint)param_2 * 4 + 0x80);
+    goto LAB_00083113;
+  case 0x5ec:
+    if (param_3 != 4) {
+      return 3;
+    }
+    if (param_2 == 0) {
+      return 3;
+    }
+    if (8 < param_2) {
+      return 3;
+    }
+    uVar5 = *(undefined4 *)(this + (uint)param_2 * 4 + 0xa0);
+LAB_00083113:
+    *(undefined4 *)param_4 = uVar5;
+    return 0;
+  default:
+    goto switchD_00083016_default;
+  case 0x5ee:
+    if (param_3 != 1) {
+      return 3;
+    }
+    if (param_2 == 0) {
+      return 3;
+    }
+    if (8 < param_2) {
+      return 3;
+    }
+    CVar1 = this[param_2 + 0xc3];
+    break;
+  case 0x5ef:
+    if (param_3 != 1) {
+      return 3;
+    }
+    if (param_2 == 0) {
+      return 3;
+    }
+    if (4 < param_2) {
+      return 3;
+    }
+    CVar1 = this[param_2 + 199];
+    break;
+  case 0x5f0:
+    if (param_3 != 1) {
+      return 3;
+    }
+    if (param_2 == 0) {
+      return 3;
+    }
+    if (4 < param_2) {
+      return 3;
+    }
+    CVar1 = this[param_2 + 0xcb];
+    break;
+  case 0x5f1:
+    uVar2 = 3;
+    if (((param_3 == 2) && (param_2 != 0)) && (param_2 < 5)) {
+      iVar3 = 0;
+      do {
+        *(CFWOzDeviceSettings *)((int)param_4 + iVar3) = this[iVar3 + (uint)param_2 * 2 + 0xce];
+        iVar3 = iVar3 + 1;
+        uVar2 = 0;
+      } while ((short)iVar3 != 2);
+    }
+    goto switchD_00083016_default;
+  }
+LAB_00083132:
+  *(CFWOzDeviceSettings *)param_4 = CVar1;
+  uVar2 = 0;
+switchD_00083016_default:
+  return uVar2;
+}
+
+
+=== CFWOzDeviceSettings::GetSettingRangeData @ 000832d0 ===
+
+/* CFWOzDeviceSettings::GetSettingRangeData(unsigned long, ValueRangeType*) */
+
+undefined4 __thiscall
+CFWOzDeviceSettings::GetSettingRangeData
+          (CFWOzDeviceSettings *this,ulong param_1,ValueRangeType *param_2)
+
+{
+  undefined4 uVar1;
+  
+  if (param_1 < 0x601) {
+    if (param_1 < 0x5f3) {
+      if (param_1 == 0x5e9) {
+        *(undefined4 *)param_2 = *(undefined4 *)(this + 0xe8);
+        *(undefined4 *)(param_2 + 4) = *(undefined4 *)(this + 0xec);
+        uVar1 = *(undefined4 *)(this + 0xf0);
+      }
+      else if (param_1 == 0x5eb) {
+        *(undefined4 *)param_2 = *(undefined4 *)(this + 0xf4);
+        *(undefined4 *)(param_2 + 4) = *(undefined4 *)(this + 0xf8);
+        uVar1 = *(undefined4 *)(this + 0xfc);
+      }
+      else {
+        if (param_1 != 0x5ec) {
+          return 1;
+        }
+        *(undefined4 *)param_2 = *(undefined4 *)(this + 0x100);
+        *(undefined4 *)(param_2 + 4) = *(undefined4 *)(this + 0x104);
+        uVar1 = *(undefined4 *)(this + 0x108);
+      }
+    }
+    else {
+      if (param_1 != 0x5f3) {
+        return 1;
+      }
+      *(undefined4 *)param_2 = *(undefined4 *)(this + 0x10c);
+      *(undefined4 *)(param_2 + 4) = *(undefined4 *)(this + 0x110);
+      uVar1 = *(undefined4 *)(this + 0x114);
+    }
+  }
+  else {
+    if (param_1 != 0x601) {
+      return 1;
+    }
+    *(undefined4 *)param_2 = *(undefined4 *)(this + 0x118);
+    *(undefined4 *)(param_2 + 4) = *(undefined4 *)(this + 0x11c);
+    uVar1 = *(undefined4 *)(this + 0x120);
+  }
+  *(undefined4 *)(param_2 + 8) = uVar1;
+  return 0;
+}
+
+
+=== CFWOzDeviceSettings::CreateNewSettingsFile @ 000833b6 ===
+
+/* CFWOzDeviceSettings::CreateNewSettingsFile() */
+
+CSettingsDataFile * CFWOzDeviceSettings::CreateNewSettingsFile(void)
+
+{
+  CSettingsDataFile *this;
+  
+  this = operator_new(0x6c);
+  CSettingsDataFile::CSettingsDataFile(this,0x4d416677,0x4f5a4f73,3);
+  return this;
+}
+
+
+=== CFWOzDeviceSettings::ReadSettingsFromFile @ 00083408 ===
+
+/* CFWOzDeviceSettings::ReadSettingsFromFile(CSettingsDataFile*) */
+
+int __thiscall
+CFWOzDeviceSettings::ReadSettingsFromFile(CFWOzDeviceSettings *this,CSettingsDataFile *param_1)
+
+{
+  uint uVar1;
+  short sVar2;
+  int iVar3;
+  LStream *this_00;
+  CFWOzDeviceSettings *pCVar4;
+  CFWOzDeviceSettings *pCVar5;
+  ushort uVar6;
+  ulong local_20 [2];
+  char local_16;
+  char local_15;
+  char local_14;
+  char local_13;
+  char local_12;
+  char local_11;
+  
+  sVar2 = -0x32;
+  if (param_1 != (CSettingsDataFile *)0x0) {
+    local_20[1] = 0x3f3f3f3f;
+    local_20[0] = 0;
+    sVar2 = CSettingsDataFile::getHeaderFileInfo(param_1,local_20 + 1,local_20);
+    (**(code **)(*(int *)param_1 + 0x30))(param_1,0x10,1);
+    pCVar4 = this + 0xa4;
+    this_00 = (LStream *)(param_1 + 0x50);
+    uVar6 = 1;
+    do {
+      LStream::ReadBlock(this_00,pCVar4 + -0x20,4);
+      uVar1 = *(uint *)(pCVar4 + -0x20);
+      *(uint *)(pCVar4 + -0x20) =
+           uVar1 >> 0x18 | (uVar1 & 0xff0000) >> 8 | (uVar1 & 0xff00) << 8 | uVar1 << 0x18;
+      LStream::ReadBlock(this_00,pCVar4,4);
+      uVar1 = *(uint *)pCVar4;
+      *(uint *)pCVar4 =
+           uVar1 >> 0x18 | (uVar1 & 0xff0000) >> 8 | (uVar1 & 0xff00) << 8 | uVar1 << 0x18;
+      uVar6 = uVar6 + 1;
+      pCVar4 = pCVar4 + 4;
+    } while (uVar6 < 9);
+    pCVar4 = this + 0xd0;
+    iVar3 = 1;
+    do {
+      local_16 = '\0';
+      LStream::ReadBlock(this_00,&local_16,1);
+      this[iVar3 + 0xc3] = (CFWOzDeviceSettings)(local_16 != '\0');
+      local_15 = '\0';
+      LStream::ReadBlock(this_00,&local_15,1);
+      this[iVar3 + 199] = (CFWOzDeviceSettings)(local_15 != '\0');
+      local_14 = '\0';
+      LStream::ReadBlock(this_00,&local_14,1);
+      this[iVar3 + 0xcb] = (CFWOzDeviceSettings)(local_14 != '\0');
+      uVar6 = 1;
+      pCVar5 = pCVar4;
+      do {
+        local_13 = '\0';
+        LStream::ReadBlock(this_00,&local_13,1);
+        *pCVar5 = (CFWOzDeviceSettings)(local_13 != '\0');
+        uVar6 = uVar6 + 1;
+        pCVar5 = pCVar5 + 1;
+      } while (uVar6 < 3);
+      pCVar4 = pCVar4 + 2;
+      iVar3 = iVar3 + 1;
+    } while ((ushort)iVar3 < 5);
+    if (local_20[0] < 2) {
+      this[0x5d] = (CFWOzDeviceSettings)0x1;
+      this[0xe2] = (CFWOzDeviceSettings)0x0;
+      this[0xe3] = (CFWOzDeviceSettings)0x0;
+    }
+    else {
+      local_12 = '\0';
+      LStream::ReadBlock(this_00,&local_12,1);
+      this[0xe2] = (CFWOzDeviceSettings)(local_12 != '\0');
+      local_11 = '\0';
+      LStream::ReadBlock(this_00,&local_11,1);
+      this[0xe3] = (CFWOzDeviceSettings)(local_11 != '\0');
+      if (2 < local_20[0]) {
+        pCVar4 = this + 0xdc;
+        LStream::ReadBlock(this_00,pCVar4,4);
+        uVar1 = *(uint *)pCVar4;
+        *(uint *)pCVar4 =
+             uVar1 >> 0x18 | (uVar1 & 0xff0000) >> 8 | (uVar1 & 0xff00) << 8 | uVar1 << 0x18;
+        goto LAB_000835c4;
+      }
+    }
+    this[0x5d] = (CFWOzDeviceSettings)0x1;
+  }
+LAB_000835c4:
+  return (int)sVar2;
+}
+
+
+=== CFWOzDeviceSettings::WriteSettingsToFile @ 0008365c ===
+
+/* CFWOzDeviceSettings::WriteSettingsToFile(CSettingsDataFile*) */
+
+undefined4 __thiscall
+CFWOzDeviceSettings::WriteSettingsToFile(CFWOzDeviceSettings *this,CSettingsDataFile *param_1)
+
+{
+  uint uVar1;
+  short sVar2;
+  int iVar3;
+  CFWOzDeviceSettings *pCVar4;
+  ushort uVar5;
+  LStream *this_00;
+  CFWOzDeviceSettings *local_2c;
+  uint local_24;
+  uint local_20;
+  uint local_1c;
+  CFWOzDeviceSettings local_16;
+  CFWOzDeviceSettings local_15;
+  CFWOzDeviceSettings local_14;
+  CFWOzDeviceSettings local_13;
+  CFWOzDeviceSettings local_12;
+  CFWOzDeviceSettings local_11;
+  
+  sVar2 = CSettingsDataFile::UpdateFileHeader(param_1);
+  if (sVar2 != 0) {
+    UDebugging::DebugThrow
+              ((int)sVar2,"WriteSettingsToFile",
+               (uchar *)
+               "\x7f/Volumes/MacBuild_Source/SVN_Source/FireWireBeBoB_01.11.002/Source/ControlPanel/Source/FWOzonic/Settings/CFWOzDeviceSettings.cp"
+               ,0x2e2);
+  }
+  (**(code **)(*(int *)param_1 + 0x30))(param_1,0x10,1);
+  this_00 = (LStream *)(param_1 + 0x50);
+  iVar3 = 0x29;
+  do {
+    uVar1 = *(uint *)(this + iVar3 * 4 + -0x20);
+    local_20 = uVar1 >> 0x18 | (uVar1 & 0xff0000) >> 8 | (uVar1 & 0xff00) << 8 | uVar1 << 0x18;
+    LStream::WriteBlock(this_00,&local_20,4);
+    uVar1 = *(uint *)(this + iVar3 * 4);
+    local_1c = uVar1 >> 0x18 | (uVar1 & 0xff0000) >> 8 | (uVar1 & 0xff00) << 8 | uVar1 << 0x18;
+    LStream::WriteBlock(this_00,&local_1c,4);
+    sVar2 = (short)iVar3;
+    iVar3 = iVar3 + 1;
+  } while ((ushort)(sVar2 - 0x27U) < 9);
+  local_2c = this + 0xd0;
+  iVar3 = 1;
+  do {
+    local_16 = this[iVar3 + 0xc3];
+    LStream::WriteBlock(this_00,&local_16,1);
+    local_15 = this[iVar3 + 199];
+    LStream::WriteBlock(this_00,&local_15,1);
+    local_14 = this[iVar3 + 0xcb];
+    uVar5 = 1;
+    LStream::WriteBlock(this_00,&local_14,1);
+    pCVar4 = local_2c;
+    do {
+      local_13 = *pCVar4;
+      LStream::WriteBlock(this_00,&local_13,1);
+      uVar5 = uVar5 + 1;
+      pCVar4 = pCVar4 + 1;
+    } while (uVar5 < 3);
+    local_2c = local_2c + 2;
+    iVar3 = iVar3 + 1;
+  } while ((ushort)iVar3 < 5);
+  local_12 = this[0xe2];
+  LStream::WriteBlock(this_00,&local_12,1);
+  local_11 = this[0xe3];
+  LStream::WriteBlock(this_00,&local_11,1);
+  uVar1 = *(uint *)(this + 0xdc);
+  local_24 = uVar1 >> 0x18 | (uVar1 & 0xff0000) >> 8 | (uVar1 & 0xff00) << 8 | uVar1 << 0x18;
+  LStream::WriteBlock(this_00,&local_24,4);
+  return 0;
+}
+
+
+=== CFWOzDeviceSettings::ReadSettingsFromHardware @ 00083876 ===
+
+/* CFWOzDeviceSettings::ReadSettingsFromHardware() */
+
+undefined4 __thiscall CFWOzDeviceSettings::ReadSettingsFromHardware(CFWOzDeviceSettings *this)
+
+{
+  short sVar1;
+  int iVar2;
+  int *piVar3;
+  undefined2 uVar4;
+  undefined4 uVar5;
+  uint uVar6;
+  CFWOzDeviceSettings *pCVar7;
+  uint uVar8;
+  bool bVar9;
+  CFWOzDeviceSettings CVar10;
+  CFWOzDeviceSettings *local_24;
+  undefined2 local_1e;
+  int local_1c;
+  undefined4 local_18;
+  undefined2 local_14;
+  CFWOzDeviceSettings local_11;
+  
+  local_11 = (CFWOzDeviceSettings)0x0;
+  local_14 = 0;
+  local_18 = 0;
+  local_1c = 0;
+  local_1e = 0;
+  (**(code **)(**(int **)(this + 0x68) + 0x24))(*(int **)(this + 0x68),0x5e9,this + 0xe8);
+  (**(code **)(**(int **)(this + 0x68) + 0x24))(*(int **)(this + 0x68),0x5eb,this + 0xf4);
+  (**(code **)(**(int **)(this + 0x68) + 0x24))(*(int **)(this + 0x68),0x5ec,this + 0x100);
+  (**(code **)(**(int **)(this + 0x68) + 0x24))(*(int **)(this + 0x68),0x5f3,this + 0x10c);
+  sVar1 = CDeviceSettings::LoadSupportedSampleRates((CDeviceSettings *)this);
+  if ((sVar1 == 0) && (*(int *)(this + 0x7c) != 0)) {
+    *(undefined4 *)(this + 0x118) = 1;
+    *(int *)(this + 0x11c) = *(int *)(this + 0x7c);
+  }
+  else {
+    *(undefined4 *)(this + 0x118) = 0;
+    *(undefined4 *)(this + 0x11c) = 0;
+  }
+  *(undefined4 *)(this + 0x120) = 0x3f800000;
+  uVar8 = 1;
+  do {
+    if ((ushort)uVar8 < 5) {
+      sVar1 = (**(code **)(**(int **)(this + 0x68) + 0x30))
+                        (*(int **)(this + 0x68),0x5eb,uVar8 & 0xffff,4,&local_1c);
+      iVar2 = local_1c;
+      if ((sVar1 != 0) && (iVar2 = 0, 2 < (ushort)uVar8)) {
+        iVar2 = ((uVar8 & 1) << 7 ^ 0x80) - 0x40;
+      }
+      *(int *)(this + uVar8 * 4 + 0x80) = iVar2;
+    }
+    sVar1 = (**(code **)(**(int **)(this + 0x68) + 0x30))
+                      (*(int **)(this + 0x68),0x5ec,uVar8 & 0xffff,4,&local_1c);
+    iVar2 = local_1c;
+    if (sVar1 != 0) {
+      iVar2 = 0;
+    }
+    *(int *)(this + (uVar8 - 1) * 4 + 0xa4) = iVar2;
+    uVar8 = uVar8 + 1;
+  } while ((short)uVar8 != 9);
+  local_24 = this + 0xd0;
+  piVar3 = *(int **)(this + 0x68);
+  uVar8 = 1;
+  do {
+    uVar6 = uVar8 & 0xffff;
+    sVar1 = (**(code **)(*piVar3 + 0x30))(piVar3,0x5ee,uVar6,1,&local_11);
+    if (sVar1 == 0) {
+      bVar9 = local_11 == (CFWOzDeviceSettings)0x0;
+    }
+    else {
+      bVar9 = (short)uVar8 == 1;
+    }
+    this[uVar8 + 0xc3] = (CFWOzDeviceSettings)!bVar9;
+    sVar1 = (**(code **)(**(int **)(this + 0x68) + 0x30))
+                      (*(int **)(this + 0x68),0x5ef,uVar6,1,&local_11);
+    CVar10 = local_11;
+    if (sVar1 != 0) {
+      CVar10 = (CFWOzDeviceSettings)0x0;
+    }
+    this[uVar8 + 199] = CVar10;
+    sVar1 = (**(code **)(**(int **)(this + 0x68) + 0x30))
+                      (*(int **)(this + 0x68),0x5f0,uVar6,1,&local_11);
+    CVar10 = (CFWOzDeviceSettings)0x0;
+    if (sVar1 == 0) {
+      CVar10 = local_11;
+    }
+    this[uVar8 + 0xcb] = CVar10;
+    sVar1 = (**(code **)(**(int **)(this + 0x68) + 0x30))
+                      (*(int **)(this + 0x68),0x5f1,uVar6,2,&local_1e);
+    iVar2 = 0;
+    pCVar7 = local_24;
+    do {
+      if (sVar1 == 0) {
+        CVar10 = *(CFWOzDeviceSettings *)((int)&local_1e + iVar2);
+      }
+      else {
+        CVar10 = (CFWOzDeviceSettings)(iVar2 != 0);
+        if ((uVar8 & 1) != 0) {
+          CVar10 = (CFWOzDeviceSettings)(iVar2 == 0);
+        }
+      }
+      *pCVar7 = CVar10;
+      pCVar7 = pCVar7 + 1;
+      iVar2 = iVar2 + 1;
+    } while ((short)iVar2 != 2);
+    local_24 = local_24 + 2;
+    piVar3 = *(int **)(this + 0x68);
+    uVar8 = uVar8 + 1;
+  } while ((short)uVar8 != 5);
+  sVar1 = (**(code **)(*piVar3 + 0x20))(piVar3,0x5fe,1,&local_11);
+  CVar10 = local_11;
+  if (sVar1 != 0) {
+    CVar10 = (CFWOzDeviceSettings)0x1;
+  }
+  this[0xd8] = CVar10;
+  sVar1 = (**(code **)(**(int **)(this + 0x68) + 0x20))(*(int **)(this + 0x68),0x601,4,&local_18);
+  uVar5 = 0xac44;
+  if (sVar1 == 0) {
+    uVar5 = local_18;
+  }
+  *(undefined4 *)(this + 0xdc) = uVar5;
+  sVar1 = (**(code **)(**(int **)(this + 0x68) + 0x20))(*(int **)(this + 0x68),0x602,2,&local_14);
+  uVar4 = 1;
+  if (sVar1 == 0) {
+    uVar4 = local_14;
+  }
+  *(undefined2 *)(this + 0xe0) = uVar4;
+  sVar1 = (**(code **)(**(int **)(this + 0x68) + 0x20))(*(int **)(this + 0x68),0x613,1,&local_11);
+  CVar10 = local_11;
+  if (sVar1 != 0) {
+    CVar10 = (CFWOzDeviceSettings)0x0;
+  }
+  this[0xe2] = CVar10;
+  this[0xe4] = (CFWOzDeviceSettings)(sVar1 == 0);
+  sVar1 = (**(code **)(**(int **)(this + 0x68) + 0x20))(*(int **)(this + 0x68),0x614,1,&local_11);
+  CVar10 = (CFWOzDeviceSettings)0x0;
+  if (sVar1 == 0) {
+    CVar10 = local_11;
+  }
+  this[0xe3] = CVar10;
+  this[0xe5] = (CFWOzDeviceSettings)(sVar1 == 0);
+  return 0;
+}
+
+
+=== CFWOzDeviceSettings::WriteSettingsToHardware @ 00083c4a ===
+
+/* CFWOzDeviceSettings::WriteSettingsToHardware() */
+
+undefined4 __thiscall CFWOzDeviceSettings::WriteSettingsToHardware(CFWOzDeviceSettings *this)
+
+{
+  uint uVar1;
+  short sVar2;
+  uint uVar3;
+  int *piVar4;
+  CFWOzDeviceSettings *pCVar5;
+  int iVar6;
+  uint uVar7;
+  CFWOzDeviceSettings *local_18;
+  CFWOzDeviceSettings local_11;
+  
+  local_11 = (CFWOzDeviceSettings)0x1;
+  pCVar5 = this + 0x84;
+  iVar6 = 1;
+  uVar3 = 0;
+  do {
+    uVar1 = uVar3 + 1;
+    if ((ushort)uVar1 < 5) {
+      (**(code **)(**(int **)(this + 0x68) + 0x2c))
+                (*(int **)(this + 0x68),0x5eb,uVar1 & 0xffff,4,pCVar5);
+      uVar3 = iVar6 - 1;
+    }
+    (**(code **)(**(int **)(this + 0x68) + 0x2c))
+              (*(int **)(this + 0x68),0x5ec,uVar1 & 0xffff,4,this + uVar3 * 4 + 0xa4);
+    pCVar5 = pCVar5 + 4;
+    iVar6 = iVar6 + 1;
+    uVar3 = uVar1;
+  } while ((ushort)uVar1 != 8);
+  local_18 = this + 0xd0;
+  piVar4 = *(int **)(this + 0x68);
+  uVar3 = 0;
+  do {
+    uVar1 = uVar3 + 1;
+    uVar7 = uVar1 & 0xffff;
+    (**(code **)(*piVar4 + 0x2c))(piVar4,0x5ee,uVar7,1,this + uVar3 + 0xc4);
+    (**(code **)(**(int **)(this + 0x68) + 0x2c))
+              (*(int **)(this + 0x68),0x5ef,uVar7,1,this + uVar3 + 200);
+    (**(code **)(**(int **)(this + 0x68) + 0x2c))
+              (*(int **)(this + 0x68),0x5f0,uVar7,1,this + uVar3 + 0xcc);
+    (**(code **)(**(int **)(this + 0x68) + 0x2c))(*(int **)(this + 0x68),0x5f1,uVar7,2,local_18);
+    local_18 = local_18 + 2;
+    piVar4 = *(int **)(this + 0x68);
+    uVar3 = uVar1;
+  } while ((short)uVar1 != 4);
+  (**(code **)(*piVar4 + 0x28))(piVar4,0x601,4,this + 0xdc);
+  sVar2 = (**(code **)(**(int **)(this + 0x68) + 0x28))(*(int **)(this + 0x68),0x613,1,this + 0xe2);
+  this[0xe4] = (CFWOzDeviceSettings)(sVar2 == 0);
+  sVar2 = (**(code **)(**(int **)(this + 0x68) + 0x28))(*(int **)(this + 0x68),0x614,1,this + 0xe3);
+  this[0xe5] = (CFWOzDeviceSettings)(sVar2 == 0);
+  sVar2 = (**(code **)(**(int **)(this + 0x68) + 0x20))(*(int **)(this + 0x68),0x5fe,1,&local_11);
+  if (sVar2 != 0) {
+    local_11 = (CFWOzDeviceSettings)0x1;
+  }
+  this[0xd8] = local_11;
+  return 0;
+}
+
+
+=== CFWOzDeviceSettings::MapMixerChannelPairToChannelIDs @ 00083e76 ===
+
+/* CFWOzDeviceSettings::MapMixerChannelPairToChannelIDs(unsigned short, unsigned short&, unsigned
+   short&) */
+
+void __thiscall
+CFWOzDeviceSettings::MapMixerChannelPairToChannelIDs
+          (CFWOzDeviceSettings *this,ushort param_1,ushort *param_2,ushort *param_3)
+
+{
+  switch(param_1) {
+  case 1:
+    *param_2 = 1;
+    *param_3 = 2;
+    break;
+  case 2:
+    *param_2 = 3;
+    *param_3 = 4;
+    break;
+  case 3:
+    *param_2 = 5;
+    *param_3 = 6;
+    break;
+  case 4:
+    *param_2 = 7;
+    *param_3 = 8;
+  }
+  return;
+}
+
+
+=== CFWOzDeviceSettings::MapMixerChannelIDToChannelPair @ 00083edc ===
+
+/* CFWOzDeviceSettings::MapMixerChannelIDToChannelPair(unsigned short, unsigned short&) */
+
+void __thiscall
+CFWOzDeviceSettings::MapMixerChannelIDToChannelPair
+          (CFWOzDeviceSettings *this,ushort param_1,ushort *param_2)
+
+{
+  switch(param_1) {
+  case 1:
+  case 2:
+    *param_2 = 1;
+    break;
+  case 3:
+  case 4:
+    *param_2 = 2;
+    break;
+  case 5:
+  case 6:
+    *param_2 = 3;
+    break;
+  case 7:
+  case 8:
+    *param_2 = 4;
+    break;
+  default:
+    *param_2 = 0;
+  }
+  return;
+}
+
+
+=== CFWOzDeviceSettings::MapOutputChannelPairToChannelIDs @ 00083f40 ===
+
+/* CFWOzDeviceSettings::MapOutputChannelPairToChannelIDs(unsigned short, unsigned short&, unsigned
+   short&) */
+
+void __thiscall
+CFWOzDeviceSettings::MapOutputChannelPairToChannelIDs
+          (CFWOzDeviceSettings *this,ushort param_1,ushort *param_2,ushort *param_3)
+
+{
+  if (param_1 == 2) {
+    *param_2 = 3;
+    *param_3 = 4;
+  }
+  else if (param_1 == 1) {
+    *param_2 = 1;
+    *param_3 = 2;
+  }
+  return;
+}
+
+
+=== CFWOzDeviceSettings::MapOutputChannelIDToChannelPair @ 00083f70 ===
+
+/* CFWOzDeviceSettings::MapOutputChannelIDToChannelPair(unsigned short, unsigned short&) */
+
+void __thiscall
+CFWOzDeviceSettings::MapOutputChannelIDToChannelPair
+          (CFWOzDeviceSettings *this,ushort param_1,ushort *param_2)
+
+{
+  if (param_1 - 3 < 2) {
+    *param_2 = 2;
+  }
+  else if (param_1 - 1 < 2) {
+    *param_2 = 1;
+  }
+  else {
+    *param_2 = 0;
+  }
+  return;
+}
+
+
+=== CFWOzDeviceSettings::GetOpenFileTypesID @ 00083f9e ===
+
+/* CFWOzDeviceSettings::GetOpenFileTypesID() */
+
+undefined4 CFWOzDeviceSettings::GetOpenFileTypesID(void)
+
+{
+  return 0x46a;
+}
+
+
+=== CFWOzDeviceSettings::GetDeviceProductNameStr @ 00083fa8 ===
+
+/* CFWOzDeviceSettings::GetDeviceProductNameStr(LStr255&, unsigned char) */
+
+void __thiscall
+CFWOzDeviceSettings::GetDeviceProductNameStr
+          (CFWOzDeviceSettings *this,LStr255 *param_1,uchar param_2)
+
+{
+  short sVar1;
+  
+  if (param_2 == '\0') {
+    sVar1 = 2;
+  }
+  else {
+    sVar1 = 1;
+  }
+  LString::Assign((LString *)param_1,0x46a,sVar1);
+  return;
+}
+
+
+=== CFWOzDeviceSettings::GetDeviceManualNameStr @ 00083fe2 ===
+
+/* CFWOzDeviceSettings::GetDeviceManualNameStr(LStr255&) */
+
+void __thiscall
+CFWOzDeviceSettings::GetDeviceManualNameStr(CFWOzDeviceSettings *this,LStr255 *param_1)
+
+{
+  LString::Assign((LString *)param_1,0x46a,3);
+  return;
+}
+
+
+=== CFWOzDeviceSettings::SaveUIViewData @ 00084008 ===
+
+/* CFWOzDeviceSettings::SaveUIViewData(long, LView*) */
+
+void __thiscall
+CFWOzDeviceSettings::SaveUIViewData(CFWOzDeviceSettings *this,long param_1,LView *param_2)
+
+{
+  if ((uint)param_1 < 0x14) {
+    switch(param_1) {
+    case 1:
+      *(LView **)(this + 0x128) = param_2;
+      break;
+    case 2:
+      *(LView **)(this + 300) = param_2;
+      break;
+    case 3:
+      *(LView **)(this + 0x130) = param_2;
+      break;
+    case 10:
+      *(LView **)(this + 0x124) = param_2;
+    }
+  }
+  else if (param_1 == 0x14) {
+    *(LView **)(this + 0x134) = param_2;
+  }
+  else if (param_1 == 0x15) {
+    *(LView **)(this + 0x138) = param_2;
+  }
+  return;
+}
+
+
+=== CFWOzDeviceSettings::GetUIViewData @ 00084094 ===
+
+/* CFWOzDeviceSettings::GetUIViewData(long, long&, LView*&) */
+
+void __thiscall
+CFWOzDeviceSettings::GetUIViewData
+          (CFWOzDeviceSettings *this,long param_1,long *param_2,LView **param_3)
+
+{
+  int *piVar1;
+  uint uVar2;
+  
+  if ((uint)param_1 < 0x14) {
+    switch(param_1) {
+    case 1:
+      piVar1 = *(int **)(this + 0x68);
+      uVar2 = 0xce4;
+      if (piVar1 != (int *)0x0) {
+        uVar2 = (**(code **)(*piVar1 + 0xc))(piVar1,2);
+        uVar2 = uVar2 & 0xff | 0xce4;
+      }
+      *param_2 = uVar2;
+      *param_3 = *(LView **)(this + 0x128);
+      break;
+    case 2:
+      *param_2 = 0x14b4;
+      *param_3 = *(LView **)(this + 300);
+      break;
+    case 3:
+      *param_2 = (long)"oreFoundation.framework/Versions/A/CoreFoundation";
+      *param_3 = *(LView **)(this + 0x130);
+      break;
+    default:
+      goto switchD_000840c1_caseD_4;
+    case 10:
+      *param_2 = 0xaf0;
+      *param_3 = *(LView **)(this + 0x124);
+    }
+  }
+  else {
+    if (param_1 == 0x14) {
+      *param_2 = (long)&DAT_0000283c;
+      *param_3 = *(LView **)(this + 0x134);
+      return;
+    }
+    if (param_1 == 0x15) {
+      *param_2 = (long)&DAT_0000283d;
+      *param_3 = *(LView **)(this + 0x138);
+      return;
+    }
+switchD_000840c1_caseD_4:
+    *param_2 = 0;
+    *param_3 = (LView *)0x0;
+  }
+  return;
+}
+
+
+=== CFWOzDeviceSettings::ClearSavedMainUIViewData @ 0008418c ===
+
+/* CFWOzDeviceSettings::ClearSavedMainUIViewData() */
+
+void __thiscall CFWOzDeviceSettings::ClearSavedMainUIViewData(CFWOzDeviceSettings *this)
+
+{
+  *(undefined4 *)(this + 0x128) = 0;
+  *(undefined4 *)(this + 0x124) = 0;
+  *(undefined4 *)(this + 0x130) = 0;
+  *(undefined4 *)(this + 300) = 0;
+  return;
+}
+
+
+=== CFWOzDeviceSettings::ClearSavedMiniUIViewData @ 000841bc ===
+
+/* CFWOzDeviceSettings::ClearSavedMiniUIViewData() */
+
+void __thiscall CFWOzDeviceSettings::ClearSavedMiniUIViewData(CFWOzDeviceSettings *this)
+
+{
+  *(undefined4 *)(this + 0x134) = 0;
+  *(undefined4 *)(this + 0x138) = 0;
+  return;
+}
+
+
+=== CFWOzDeviceSettings::GetUIGraphicsData @ 000841d8 ===
+
+/* CFWOzDeviceSettings::GetUIGraphicsData(long, long&, LStr255&) */
+
+void __thiscall
+CFWOzDeviceSettings::GetUIGraphicsData
+          (CFWOzDeviceSettings *this,long param_1,long *param_2,LStr255 *param_3)
+
+{
+  short sVar1;
+  
+  switch(param_1) {
+  case 1:
+    *param_2 = 800;
+    sVar1 = 5;
+    break;
+  case 2:
+    *param_2 = 0x32a;
+    sVar1 = 1;
+    break;
+  case 3:
+    *param_2 = 0x32b;
+    sVar1 = 2;
+    break;
+  case 4:
+    *param_2 = 0x32c;
+    sVar1 = 3;
+    break;
+  case 5:
+    *param_2 = 0x32d;
+    sVar1 = 4;
+    break;
+  default:
+    *param_2 = 0;
+    LString::Assign((LString *)param_3,"");
+    return;
+  }
+  LString::Assign((LString *)param_3,0x46b,sVar1);
+  return;
+}
+
+
+=== CFWOzDeviceSettings::GetTabInfo @ 0008429c ===
+
+/* CFWOzDeviceSettings::GetTabInfo(unsigned short&, short&) */
+
+void __thiscall
+CFWOzDeviceSettings::GetTabInfo(CFWOzDeviceSettings *this,ushort *param_1,short *param_2)
+
+{
+  *param_1 = 3;
+  *param_2 = 0x7d2;
+  return;
+}
+
+
+=== CFWOzDeviceSettings::GetViewMenuID @ 000842b2 ===
+
+/* CFWOzDeviceSettings::GetViewMenuID(short&) */
+
+void __thiscall CFWOzDeviceSettings::GetViewMenuID(CFWOzDeviceSettings *this,short *param_1)
+
+{
+  *param_1 = 0xe9;
+  return;
+}
+
+
+=== CFWOzDeviceSettings::TerminateDevice @ 000842c0 ===
+
+/* CFWOzDeviceSettings::TerminateDevice() */
+
+void __thiscall CFWOzDeviceSettings::TerminateDevice(CFWOzDeviceSettings *this)
+
+{
+  int *piVar1;
+  
+  piVar1 = *(int **)(this + 0x124);
+  if (piVar1 != (int *)0x0) {
+    (**(code **)(*piVar1 + 4))(piVar1);
+  }
+  piVar1 = *(int **)(this + 0x128);
+  if (piVar1 != (int *)0x0) {
+    (**(code **)(*piVar1 + 4))(piVar1);
+  }
+  piVar1 = *(int **)(this + 300);
+  if (piVar1 != (int *)0x0) {
+    (**(code **)(*piVar1 + 4))(piVar1);
+  }
+  piVar1 = *(int **)(this + 0x130);
+  if (piVar1 != (int *)0x0) {
+    (**(code **)(*piVar1 + 4))(piVar1);
+  }
+  piVar1 = *(int **)(this + 0x134);
+  if (piVar1 != (int *)0x0) {
+    (**(code **)(*piVar1 + 4))(piVar1);
+  }
+  piVar1 = *(int **)(this + 0x138);
+  if (piVar1 != (int *)0x0) {
+    (**(code **)(*piVar1 + 4))(piVar1);
+  }
+                    /* WARNING: Could not recover jumptable at 0x0008433e. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*(int *)this + 0x5c))();
+  return;
+}
+
+
+=== CFWOzDeviceSettings::MapOutputPairToControlGroup @ 00084340 ===
+
+/* CFWOzDeviceSettings::MapOutputPairToControlGroup(unsigned short) */
+
+undefined4 CFWOzDeviceSettings::MapOutputPairToControlGroup(ushort param_1)
+
+{
+  return 0;
+}
+
+
+=== CFWOzDeviceSettings::MapMixerPairToControlGroup @ 00084348 ===
+
+/* CFWOzDeviceSettings::MapMixerPairToControlGroup(unsigned short) */
+
+undefined4 CFWOzDeviceSettings::MapMixerPairToControlGroup(ushort param_1)
+
+{
+  return 0;
+}
+
+
+=== CFWOzDeviceSettings::GetDeviceType @ 00084350 ===
+
+/* CFWOzDeviceSettings::GetDeviceType() */
+
+undefined4 CFWOzDeviceSettings::GetDeviceType(void)
+
+{
+  return 0x46574f7a;
+}
+
+
+=== CFWOzDeviceSettings::GetDeviceFileType @ 0008435a ===
+
+/* CFWOzDeviceSettings::GetDeviceFileType() */
+
+undefined4 CFWOzDeviceSettings::GetDeviceFileType(void)
+
+{
+  return 0x4f5a4f73;
+}
+
+
+=== CFWOzMiniMetersView::CFWOzMiniMetersView @ 0008bfbe ===
+
+/* CFWOzMiniMetersView::CFWOzMiniMetersView(LStream*) */
+
+void __thiscall CFWOzMiniMetersView::CFWOzMiniMetersView(CFWOzMiniMetersView *this,LStream *param_1)
+
+{
+  LAttachable::LAttachable((LAttachable *)(this + 0x130));
+  CMetersView::CMetersView((CMetersView *)this,(LStream *)&PTR_PTR_0019a7b4);
+  *(undefined ***)this = &PTR__CFWOzMiniMetersView_0019a4cc;
+  *(undefined ***)(this + 0x130) = &PTR__CFWOzMiniMetersView_0019a798;
+  *(undefined ***)(this + 0x88) = &PTR__CFWOzMiniMetersView_0019a6f0;
+  *(undefined ***)(this + 0xb8) = &PTR__CFWOzMiniMetersView_0019a704;
+  *(undefined ***)(this + 0xe8) = &PTR__CFWOzMiniMetersView_0019a718;
+  return;
+}
+
+
+=== CFWOzMiniMetersView::CFWOzMiniMetersView @ 0008c04e ===
+
+/* CFWOzMiniMetersView::CFWOzMiniMetersView(LStream*) */
+
+void __thiscall CFWOzMiniMetersView::CFWOzMiniMetersView(CFWOzMiniMetersView *this,LStream *param_1)
+
+{
+  int iVar1;
+  
+  CMetersView::CMetersView((CMetersView *)this,param_1 + 4);
+  iVar1 = *(int *)param_1;
+  *(int *)this = iVar1;
+  *(undefined4 *)(this + *(int *)(iVar1 + -0xc)) = *(undefined4 *)(param_1 + 0x34);
+  *(undefined ***)(this + 0x88) = &PTR__CFWOzMiniMetersView_0019a6f0;
+  *(undefined ***)(this + 0xb8) = &PTR__CFWOzMiniMetersView_0019a704;
+  *(undefined4 *)(this + 0xe8) = *(undefined4 *)(param_1 + 0x38);
+  return;
+}
+
+
+=== CFWOzMiniMetersView::LoadUIElements @ 0008c236 ===
+
+/* CFWOzMiniMetersView::LoadUIElements() */
+
+void __thiscall CFWOzMiniMetersView::LoadUIElements(CFWOzMiniMetersView *this)
+
+{
+  int iVar1;
+  int local_14;
+  
+  local_14 = 0;
+  iVar1 = (**(code **)(*(int *)this + 0xc))(this,0xc9);
+  if (iVar1 == 0) {
+    local_14 = 0;
+LAB_0008c297:
+    UDebugging::DebugThrow
+              (0x6e696c50,"LoadUIElements",(uchar *)s__Volumes_MacBuild_Source_SVN_Sou_00120c6a,0x3a
+              );
+  }
+  else {
+    local_14 = ___dynamic_cast(iVar1,PTR_typeinfo_00163034,PTR_typeinfo_00163110,0xffffffff);
+    if (local_14 == 0) goto LAB_0008c297;
+  }
+  LArray::AddItem(*(LArray **)(this + 0x124),&local_14,0);
+  iVar1 = (**(code **)(*(int *)this + 0xc))(this,0xca);
+  if (iVar1 == 0) {
+    local_14 = 0;
+LAB_0008c324:
+    UDebugging::DebugThrow
+              (0x6e696c50,"LoadUIElements",(uchar *)s__Volumes_MacBuild_Source_SVN_Sou_00120c6a,0x3f
+              );
+  }
+  else {
+    local_14 = ___dynamic_cast(iVar1,PTR_typeinfo_00163034,PTR_typeinfo_00163110,0xffffffff);
+    if (local_14 == 0) goto LAB_0008c324;
+  }
+  LArray::AddItem(*(LArray **)(this + 0x124),&local_14,0);
+  iVar1 = (**(code **)(*(int *)this + 0xc))(this,0xcb);
+  if (iVar1 == 0) {
+    local_14 = 0;
+LAB_0008c3ae:
+    UDebugging::DebugThrow
+              (0x6e696c50,"LoadUIElements",(uchar *)s__Volumes_MacBuild_Source_SVN_Sou_00120c6a,0x44
+              );
+  }
+  else {
+    local_14 = ___dynamic_cast(iVar1,PTR_typeinfo_00163034,PTR_typeinfo_00163110,0xffffffff);
+    if (local_14 == 0) goto LAB_0008c3ae;
+  }
+  LArray::AddItem(*(LArray **)(this + 0x124),&local_14,0);
+  iVar1 = (**(code **)(*(int *)this + 0xc))(this,0xcc);
+  if (iVar1 == 0) {
+    local_14 = 0;
+LAB_0008c438:
+    UDebugging::DebugThrow
+              (0x6e696c50,"LoadUIElements",(uchar *)s__Volumes_MacBuild_Source_SVN_Sou_00120c6a,0x49
+              );
+  }
+  else {
+    local_14 = ___dynamic_cast(iVar1,PTR_typeinfo_00163034,PTR_typeinfo_00163110,0xffffffff);
+    if (local_14 == 0) goto LAB_0008c438;
+  }
+  LArray::AddItem(*(LArray **)(this + 0x124),&local_14,0);
+  iVar1 = (**(code **)(*(int *)this + 0xc))(this,0x12d);
+  if (iVar1 == 0) {
+    local_14 = 0;
+LAB_0008c4c2:
+    UDebugging::DebugThrow
+              (0x6e696c50,"LoadUIElements",(uchar *)s__Volumes_MacBuild_Source_SVN_Sou_00120c6a,0x4e
+              );
+  }
+  else {
+    local_14 = ___dynamic_cast(iVar1,PTR_typeinfo_00163034,PTR_typeinfo_00163110,0xffffffff);
+    if (local_14 == 0) goto LAB_0008c4c2;
+  }
+  LArray::AddItem(*(LArray **)(this + 0x124),&local_14,0);
+  iVar1 = (**(code **)(*(int *)this + 0xc))(this,0x12e);
+  if (iVar1 == 0) {
+    local_14 = 0;
+LAB_0008c54c:
+    UDebugging::DebugThrow
+              (0x6e696c50,"LoadUIElements",(uchar *)s__Volumes_MacBuild_Source_SVN_Sou_00120c6a,0x53
+              );
+  }
+  else {
+    local_14 = ___dynamic_cast(iVar1,PTR_typeinfo_00163034,PTR_typeinfo_00163110,0xffffffff);
+    if (local_14 == 0) goto LAB_0008c54c;
+  }
+  LArray::AddItem(*(LArray **)(this + 0x124),&local_14,0);
+  iVar1 = (**(code **)(*(int *)this + 0xc))(this,0x12f);
+  if (iVar1 == 0) {
+    local_14 = 0;
+LAB_0008c5d6:
+    UDebugging::DebugThrow
+              (0x6e696c50,"LoadUIElements",(uchar *)s__Volumes_MacBuild_Source_SVN_Sou_00120c6a,0x58
+              );
+  }
+  else {
+    local_14 = ___dynamic_cast(iVar1,PTR_typeinfo_00163034,PTR_typeinfo_00163110,0xffffffff);
+    if (local_14 == 0) goto LAB_0008c5d6;
+  }
+  LArray::AddItem(*(LArray **)(this + 0x124),&local_14,0);
+  iVar1 = (**(code **)(*(int *)this + 0xc))(this,0x130);
+  if (iVar1 == 0) {
+    local_14 = 0;
+LAB_0008c660:
+    UDebugging::DebugThrow
+              (0x6e696c50,"LoadUIElements",(uchar *)s__Volumes_MacBuild_Source_SVN_Sou_00120c6a,0x5d
+              );
+  }
+  else {
+    local_14 = ___dynamic_cast(iVar1,PTR_typeinfo_00163034,PTR_typeinfo_00163110,0xffffffff);
+    if (local_14 == 0) goto LAB_0008c660;
+  }
+  LArray::AddItem(*(LArray **)(this + 0x124),&local_14,0);
+  iVar1 = (**(code **)(*(int *)this + 0xc))(this,0x191);
+  if (iVar1 == 0) {
+    local_14 = 0;
+LAB_0008c6ea:
+    UDebugging::DebugThrow
+              (0x6e696c50,"LoadUIElements",(uchar *)s__Volumes_MacBuild_Source_SVN_Sou_00120c6a,99);
+  }
+  else {
+    local_14 = ___dynamic_cast(iVar1,PTR_typeinfo_00163034,PTR_typeinfo_00163110,0xffffffff);
+    if (local_14 == 0) goto LAB_0008c6ea;
+  }
+  LArray::AddItem(*(LArray **)(this + 0x128),&local_14,0);
+  iVar1 = (**(code **)(*(int *)this + 0xc))(this,0x192);
+  if (iVar1 == 0) {
+    local_14 = 0;
+LAB_0008c774:
+    UDebugging::DebugThrow
+              (0x6e696c50,"LoadUIElements",(uchar *)s__Volumes_MacBuild_Source_SVN_Sou_00120c6a,0x68
+              );
+  }
+  else {
+    local_14 = ___dynamic_cast(iVar1,PTR_typeinfo_00163034,PTR_typeinfo_00163110,0xffffffff);
+    if (local_14 == 0) goto LAB_0008c774;
+  }
+  LArray::AddItem(*(LArray **)(this + 0x128),&local_14,0);
+  iVar1 = (**(code **)(*(int *)this + 0xc))(this,0x193);
+  if (iVar1 == 0) {
+    local_14 = 0;
+LAB_0008c7fe:
+    UDebugging::DebugThrow
+              (0x6e696c50,"LoadUIElements",(uchar *)s__Volumes_MacBuild_Source_SVN_Sou_00120c6a,0x6d
+              );
+  }
+  else {
+    local_14 = ___dynamic_cast(iVar1,PTR_typeinfo_00163034,PTR_typeinfo_00163110,0xffffffff);
+    if (local_14 == 0) goto LAB_0008c7fe;
+  }
+  LArray::AddItem(*(LArray **)(this + 0x128),&local_14,0);
+  iVar1 = (**(code **)(*(int *)this + 0xc))(this,0x194);
+  if (iVar1 == 0) {
+    local_14 = 0;
+  }
+  else {
+    local_14 = ___dynamic_cast(iVar1,PTR_typeinfo_00163034,PTR_typeinfo_00163110,0xffffffff);
+    if (local_14 != 0) goto LAB_0008c8b0;
+  }
+  UDebugging::DebugThrow
+            (0x6e696c50,"LoadUIElements",(uchar *)s__Volumes_MacBuild_Source_SVN_Sou_00120c6a,0x72);
+LAB_0008c8b0:
+  LArray::AddItem(*(LArray **)(this + 0x128),&local_14,0);
+  return;
+}
+
+
+=== CFWOzMiniMetersView::ListenToUIElements @ 0008c8d2 ===
+
+/* CFWOzMiniMetersView::ListenToUIElements() */
+
+void CFWOzMiniMetersView::ListenToUIElements(void)
+
+{
+  return;
+}
+
+

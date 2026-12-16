@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>riddle</key>
+	<dict>
+		<key>vendor</key>
+		<string>Spectrasonics</string>
+		<key>category</key>
+		<string>Bass</string>
+		<key>provenance</key>
+		<string>manual</string>
+		<key>catalog id</key>
+		<integer>2347</integer>
+		<key>host</key>
+		<string>standalone plug-in</string>
+		<key>kind</key>
+		<string>mixed</string>
+		<key>notes</key>
+		<string>Trilian uses the same engine conventions as Omnisphere: CC64 sustain and CC11 expression are hard-wired by default (switchable with the Sustain/Expression Pedal icons), the other standard CCs are modulation-matrix sources whose effect depends on the patch, and everything else is right-click &gt; MIDI Learn (CC, notes, program change; no pitch bend/aftertouch in MIDI Learn). Articulations are mostly velocity/legato driven within the patches (keyswitch maps not researched). Parameter names below the fixed messages are generic layer controls (not checked one by one against the Trilian UI). Manual pages are labelled 1.5/1.6.</string>
+		<key>sources</key>
+		<array>
+			<string>https://support.spectrasonics.net/manual/Trilian/1.5/en/topic/modulation-sources — Trilian manual: modulation sources Wheel CC#1, Breath CC#2, Foot CC#4, Expression CC#11, Sustain CC#64, Sostenuto CC#66, Soft Pedal CC#67, Legato CC#68, User CC, Aftertouch, Pitch Bender, Velocity</string>
+			<string>https://support.spectrasonics.net/manual/Trilian/1.5/en/topic/sustain-pitch-bend — Sustain and Expression: Sustain Pedal Icon (CC#64 always sustains, default on) and Expression Pedal Icon (CC#11 always controls Expression, default on)</string>
+			<string>https://support.spectrasonics.net/manual/Trilian/1.5/en/topic/midi-learn-concepts — MIDI Learn: CC, notes and program change supported; 'Pitch Bend and Aftertouch messages are not currently supported in the MIDI Learn system'</string>
+			<string>https://support.spectrasonics.net/manual/Trilian/1.5/en/topic/soundsource-zoom-articulations — Release Noise / special articulations</string>
+		</array>
+		<key>layout</key>
+		<dict>
+			<key>knobs</key>
+			<array>
+				<string>cutoff</string>
+				<string>resonance</string>
+				<string>attack</string>
+				<string>release</string>
+				<string>tone</string>
+				<string>glide</string>
+			</array>
+			<key>faders</key>
+			<array>
+				<string>expression</string>
+				<string>volume</string>
+			</array>
+			<key>buttons</key>
+			<array>
+				<string>sustain-pedal</string>
+				<string>soft-pedal</string>
+				<string>legato</string>
+			</array>
+		</dict>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>role</key>
+				<string>sustain-pedal</string>
+				<key>group</key>
+				<string>Performance</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://support.spectrasonics.net/manual/Trilian/1.5/en/topic/sustain-pitch-bend</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>expression</string>
+				<key>group</key>
+				<string>Performance</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://support.spectrasonics.net/manual/Trilian/1.5/en/topic/sustain-pitch-bend</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>mod-wheel-target</string>
+				<key>group</key>
+				<string>Modulation sources</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://support.spectrasonics.net/manual/Trilian/1.5/en/topic/modulation-sources</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>expression</string>
+				<key>group</key>
+				<string>Modulation sources</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://support.spectrasonics.net/manual/Trilian/1.5/en/topic/modulation-sources</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>expression</string>
+				<key>group</key>
+				<string>Modulation sources</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://support.spectrasonics.net/manual/Trilian/1.5/en/topic/modulation-sources</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>sustain-pedal</string>
+				<key>group</key>
+				<string>Modulation sources</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://support.spectrasonics.net/manual/Trilian/1.5/en/topic/modulation-sources</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>soft-pedal</string>
+				<key>group</key>
+				<string>Modulation sources</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://support.spectrasonics.net/manual/Trilian/1.5/en/topic/modulation-sources</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>legato</string>
+				<key>group</key>
+				<string>Modulation sources</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://support.spectrasonics.net/manual/Trilian/1.5/en/topic/modulation-sources</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>pitch-bend</string>
+				<key>group</key>
+				<string>Modulation sources</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://support.spectrasonics.net/manual/Trilian/1.5/en/topic/modulation-sources</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>aftertouch</string>
+				<key>group</key>
+				<string>Modulation sources</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://support.spectrasonics.net/manual/Trilian/1.5/en/topic/modulation-sources</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>cutoff</string>
+				<key>group</key>
+				<string>Filter</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>resonance</string>
+				<key>group</key>
+				<string>Filter</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>attack</string>
+				<key>group</key>
+				<string>Envelopes</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>release</string>
+				<key>group</key>
+				<string>Envelopes</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>tone</string>
+				<key>group</key>
+				<string>Soundsource Zoom</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>glide</string>
+				<key>group</key>
+				<string>Voicing</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>volume</string>
+				<key>group</key>
+				<string>Mixer</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

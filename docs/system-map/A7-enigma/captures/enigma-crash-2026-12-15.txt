@@ -1,0 +1,82 @@
+Enigma_2026-12-15-002900_<computer>.crash
+== ~/Library/Logs/DiagnosticReports/Enigma_2026-12-15-002900_<computer>.crash   (computer name and home path removed)
+Process:         Enigma [733]
+Path:            /Applications/Enigma.app/Contents/MacOS/Enigma
+Identifier:      co.uk.evolution.enigma
+Version:         1.2.2 (???)
+Code Type:       X86 (Native)
+Parent Process:  launchd [125]
+
+Date/Time:       2026-12-15 00:28:58.538 -0200
+OS Version:      Mac OS X 10.6.8 (10K549)
+Report Version:  6
+
+Exception Type:  EXC_BAD_ACCESS (SIGBUS)
+Exception Codes: KERN_PROTECTION_FAILURE at 0x000000000000000c
+Crashed Thread:  2
+
+Thread 0:  Dispatch queue: com.apple.main-thread
+0   libSystem.B.dylib             	0x90b57afa mach_msg_trap + 10
+1   libSystem.B.dylib             	0x90b58267 mach_msg + 68
+2   com.apple.CoreFoundation      	0x0292f2df __CFRunLoopRun + 2079
+3   com.apple.CoreFoundation      	0x0292e3c4 CFRunLoopRunSpecific + 452
+4   com.apple.CoreFoundation      	0x0292e1f1 CFRunLoopRunInMode + 97
+5   com.apple.HIToolbox           	0x0174fe04 RunCurrentEventLoopInMode + 392
+6   com.apple.HIToolbox           	0x0174fbb9 ReceiveNextEventCommon + 354
+7   com.apple.HIToolbox           	0x0174fa3e BlockUntilNextEventMatchingListInMode + 81
+8   com.apple.AppKit              	0x001f3595 _DPSNextEvent + 847
+9   com.apple.AppKit              	0x001f2dd6 -[NSApplication nextEventMatchingMask:untilDate:inMode:dequeue:] + 156
+10  com.apple.AppKit              	0x001b51f3 -[NSApplication run] + 821
+11  com.apple.AppKit              	0x001ad289 NSApplicationMain + 574
+12  co.uk.evolution.enigma        	0x000090be 0x1000 + 32958
+13  co.uk.evolution.enigma        	0x00008fd9 0x1000 + 32729
+
+Thread 1:  Dispatch queue: com.apple.libdispatch-manager
+0   libSystem.B.dylib             	0x90b7e382 kevent + 10
+1   libSystem.B.dylib             	0x90b7ea9c _dispatch_mgr_invoke + 215
+2   libSystem.B.dylib             	0x90b7df59 _dispatch_queue_invoke + 163
+3   libSystem.B.dylib             	0x90b7dcfe _dispatch_worker_thread2 + 240
+4   libSystem.B.dylib             	0x90b7d781 _pthread_wqthread + 390
+5   libSystem.B.dylib             	0x90b7d5c6 start_wqthread + 30
+
+Thread 2 Crashed:
+0   co.uk.evolution.enigma        	0x0003cd3d 0x1000 + 245053
+1   co.uk.evolution.enigma        	0x0003e12e 0x1000 + 250158
+2   co.uk.evolution.enigma        	0x0000a08b 0x1000 + 37003
+3   com.apple.audio.midi.CoreMIDI 	0x000a39f3 MIDIProcess::RunMIDIInThread() + 271
+4   com.apple.audio.midi.CoreMIDI 	0x000862d9 XThread::RunHelper(void*) + 17
+5   com.apple.audio.midi.CoreMIDI 	0x00085ca6 CAPThread::Entry(CAPThread*) + 96
+6   libSystem.B.dylib             	0x90b85259 _pthread_start + 345
+7   libSystem.B.dylib             	0x90b850de thread_start + 34
+
+Thread 3:
+0   libSystem.B.dylib             	0x90b7d412 __workq_kernreturn + 10
+1   libSystem.B.dylib             	0x90b7d9a8 _pthread_wqthread + 941
+2   libSystem.B.dylib             	0x90b7d5c6 start_wqthread + 30
+
+Thread 4:
+0   libSystem.B.dylib             	0x90b7d412 __workq_kernreturn + 10
+1   libSystem.B.dylib             	0x90b7d9a8 _pthread_wqthread + 941
+2   libSystem.B.dylib             	0x90b7d5c6 start_wqthread + 30
+
+Thread 5:
+0   libSystem.B.dylib             	0x90b7d412 __workq_kernreturn + 10
+1   libSystem.B.dylib             	0x90b7d9a8 _pthread_wqthread + 941
+2   libSystem.B.dylib             	0x90b7d5c6 start_wqthread + 30
+
+Thread 2 crashed with X86 Thread State (32-bit):
+  eax: 0x00002f04  ebx: 0x000550f1  ecx: 0x00000065  edx: 0x00000066
+  edi: 0x000550f1  esi: 0x00000000  ebp: 0xb0181cc8  esp: 0xb0181ca4
+   ss: 0x0000001f  efl: 0x00010246  eip: 0x0003cd3d   cs: 0x00000017
+   ds: 0x0000001f   es: 0x0000001f   fs: 0x0000001f   gs: 0x00000037
+  cr2: 0x0000000c
+
+Binary Images:
+    0x1000 -    0x667fd +co.uk.evolution.enigma 1.2.2 (???) /Applications/Enigma.app/Contents/MacOS/Enigma
+   0x72000 -    0x72ff7  com.apple.Cocoa 6.6 (???) <EA27B428-5904-B00B-397A-185588698BCC> /System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa
+   0x75000 -    0xc1ffb  com.apple.audio.midi.CoreMIDI 1.7.1 (42) <FB4D4B64-6ABB-679E-3AA8-21DE9062B4C1> /System/Library/Frameworks/CoreMIDI.framework/Versions/A/CoreMIDI
+   0xe6000 -   0x150fe7  libstdc++.6.dylib 7.9.0 (compatibility 7.0.0) <411D87F4-B7E1-44EB-F201-F8B4F9227213> /usr/lib/libstdc++.6.dylib
+  0x1ab000 -   0xa8eff7  com.apple.AppKit 6.6.8 (1038.36) <A353465E-CFC9-CB75-949D-786F6F7732F6> /System/Library/Frameworks/AppKit.framework/Versions/C/AppKit
+  0xf2a000 -  0x1058fe7  com.apple.CoreData 102.1 (251) <87FE6861-F2D6-773D-ED45-345272E56463> /System/Library/Frameworks/CoreData.framework/Versions/A/CoreData
+ 0x10bc000 -  0x10bcff7  com.apple.ApplicationServices 38 (38) <8012B504-3D83-BFBB-DA65-065E061CFE03> /System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices
+ 0x10c4000 -  0x1201fe7  com.apple.audio.toolbox.AudioToolbox 1.6.7 (1.6.7) <423BDE4D-5082-B6CA-BB2C-E22A037235A4> /System/Library/Frameworks/AudioToolbox.framework/Versions/A/AudioToolbox

@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>riddle</key>
+	<dict>
+		<key>vendor</key>
+		<string>Spectrasonics</string>
+		<key>category</key>
+		<string>Collection</string>
+		<key>provenance</key>
+		<string>community</string>
+		<key>catalog id</key>
+		<integer>2306</integer>
+		<key>host</key>
+		<string>standalone plug-in</string>
+		<key>kind</key>
+		<string>mixed</string>
+		<key>notes</key>
+		<string>Controls differ per patch (the reference guide lists about 37 instruments: LA Custom C7, Rhodes, Wurlitzer, Clavinet, CP-70, Pianet, toy pianos, etc.); the list above uses the manual's Custom Control category names, which appear only on patches that have them. What the mod wheel does is programmed per patch. Neither soft pedal (CC67) nor half-pedalling is documented in the reference guide. Expression CC11 can be turned off in System &gt; MIDI.</string>
+		<key>sources</key>
+		<array>
+			<string>https://support.spectrasonics.net/manual/Keyscape/11/en/topic/midi — official: Mod Wheel CC#1 default and remap, Expression CC#11 default ON</string>
+			<string>https://support.spectrasonics.net/manual/Keyscape/11/en/topic/midi-learn — official: right/Control-click any parameter &gt; MIDI CC Learn; assignments saved with project or as template</string>
+			<string>https://support.spectrasonics.net/manual/Keyscape/11/en/topic/controls — official: 'Each Patch has its own set of Custom Controls' (Character, Tone, Timbre, Tremolo, Chorus, Phaser, Wah-Wah, Distortion, Echo, Reverb, Pedal, Damper, ...)</string>
+			<string>https://forum.ableton.com/viewtopic.php?p=1807685 — community: Keyscape sustain follows CC64</string>
+			<string>https://discuss.cakewalk.com/topic/49412-sustain-pedal-trouble-with-keyscape — community: no sustain setting/assignment inside Keyscape</string>
+		</array>
+		<key>layout</key>
+		<dict>
+			<key>knobs</key>
+			<array>
+				<string>timbre</string>
+				<string>tone</string>
+				<string>tremolo-depth</string>
+				<string>chorus</string>
+				<string>phaser</string>
+				<string>drive</string>
+				<string>delay</string>
+				<string>reverb</string>
+			</array>
+			<key>faders</key>
+			<array>
+				<string>expression</string>
+				<string>hammer</string>
+				<string>sustain</string>
+			</array>
+		</dict>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>role</key>
+				<string>mod-wheel-target</string>
+				<key>group</key>
+				<string>Expression</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://support.spectrasonics.net/manual/Keyscape/11/en/topic/midi</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>expression</string>
+				<key>group</key>
+				<string>Expression</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://support.spectrasonics.net/manual/Keyscape/11/en/topic/midi</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>sustain-pedal</string>
+				<key>group</key>
+				<string>Pedals</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://forum.ableton.com/viewtopic.php?p=1807685</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>timbre</string>
+				<key>group</key>
+				<string>Custom Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>tone</string>
+				<key>group</key>
+				<string>Custom Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>timbre</string>
+				<key>group</key>
+				<string>Custom Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>tremolo-depth</string>
+				<key>group</key>
+				<string>Custom Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>vibrato</string>
+				<key>group</key>
+				<string>Custom Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>chorus</string>
+				<key>group</key>
+				<string>Custom Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>phaser</string>
+				<key>group</key>
+				<string>Custom Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>modulation</string>
+				<key>group</key>
+				<string>Custom Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>drive</string>
+				<key>group</key>
+				<string>Custom Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>drive</string>
+				<key>group</key>
+				<string>Custom Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>delay</string>
+				<key>group</key>
+				<string>Custom Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>reverb</string>
+				<key>group</key>
+				<string>Custom Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>hammer</string>
+				<key>group</key>
+				<string>Custom Controls (TWEAK, LA Custom C7)</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>sustain</string>
+				<key>group</key>
+				<string>Custom Controls (TWEAK, LA Custom C7)</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

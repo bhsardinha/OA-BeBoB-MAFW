@@ -26,7 +26,8 @@ final class StripView: FlippedView {
     struct Geometry {
         let titleY: CGFloat = 12
         let knobY: CGFloat = 36             // caption; knobs at +12 (32 high); values at +46
-        let faderY: CGFloat = 100
+        /// 100 under the aux / balance knob row; 40 when the tab has no top knobs (Ozonic mixer: no aux bus, user 2026-12-15: no empty band)
+        let faderY: CGFloat
         let faderHeight: CGFloat = 176
         var readoutY: CGFloat { return faderY + faderHeight + 4 }
         let lowKnobY: CGFloat?              // pan row (mixer)
@@ -40,8 +41,9 @@ final class StripView: FlippedView {
 
         /// `bottomRows` > 1: extra 24-pt rows under the bottom buttons (a model with four headphone sources shows them 2 x 2); every strip of
         /// the tab gets the same value so the rows line up.
-        init(_ kind: Kind, bottomRows: Int = 1) {
-            let afterReadout: CGFloat = 100 + 176 + 4 + 12
+        init(_ kind: Kind, bottomRows: Int = 1, topKnobs: Bool = true) {
+            faderY = topKnobs ? 100 : 40
+            let afterReadout: CGFloat = faderY + 176 + 4 + 12
             switch kind {
             case .mixer:
                 lowKnobY = afterReadout + 10
@@ -98,13 +100,13 @@ final class StripView: FlippedView {
     var onCommit: (() -> Void)?
 
     init(title: String, features: StripFeatures, kind: Kind, law: FaderLaw = .console, routeLabels: [String] = [], monSources: [PhonesSource] = [],
-         bottomRows: Int = 1) {
+         bottomRows: Int = 1, topKnobs: Bool = true) {
         self.features = features
         self.law = law
         self.routeLabels = routeLabels
         self.monSources = monSources
         self.kind = kind
-        self.geometry = Geometry(kind, bottomRows: bottomRows)
+        self.geometry = Geometry(kind, bottomRows: bottomRows, topKnobs: topKnobs)
         self.title = title
         super.init(frame: NSRect(x: 0, y: 0, width: Theme.stripWidth, height: geometry.height))
         build()

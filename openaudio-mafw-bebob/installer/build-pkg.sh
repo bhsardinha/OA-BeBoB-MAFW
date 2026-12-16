@@ -55,6 +55,7 @@ cp -R "$APPDIR/OA BeBoB MAFW.app" "$ROOT/Applications/"
 cp -R installer/assets/MAudioFireWireMIDI.plugin "$ROOT/Library/Audio/MIDI Drivers/"
 install -d "$ROOT/Library/Application Support/OpenAudio"
 install -m 755 scripts/uninstall.sh "$ROOT/Library/Application Support/OpenAudio/uninstall.sh"
+install -m 755 scripts/launchpad.sh "$ROOT/Library/Application Support/OpenAudio/launchpad.sh"   # used by uninstall.sh (R160)
 cp -R installer/assets/DeviceIcons "$ROOT/Library/Application Support/M-Audio/DeviceIcons"
 chmod 755 "$ROOT/Library/PrivilegedHelperTools/com.openaudio.bebobmafw.helper"
 chmod 644 "$ROOT/Library/LaunchDaemons/com.openaudio.bebobmafw.helper.plist"
@@ -71,6 +72,7 @@ cp installer/scripts/preinstall "$SCRIPTS/"
 cp "$POST" "$SCRIPTS/postinstall"
 [ "$BAND" = modern ] && cp kext/build/modern/imports.txt "$SCRIPTS/"      # the Modern gate's list (postinstall-modern)
 install -m 755 scripts/uninstall.sh "$SCRIPTS/uninstall.sh"      # the update step: the same list the uninstaller uses
+install -m 755 scripts/launchpad.sh "$SCRIPTS/launchpad.sh"      # postinstall: the panel in Launchpad (R160)
 chmod 755 "$SCRIPTS/preinstall" "$SCRIPTS/postinstall"
 
 echo "== pkgbuild / productbuild: package $VERSION $EDITION (driver $DRIVER_V, panel $PANEL_V)"

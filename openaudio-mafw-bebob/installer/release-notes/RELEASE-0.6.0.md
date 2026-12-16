@@ -69,8 +69,7 @@ To remove everything, run **Uninstall OA BeBoB MAFW** from the disk image and re
 - Front-panel knobs can lose clicks on fast turns (as with the official driver).
 - FireWire 1814: an S/PDIF ↔ ADAT switch interrupts audio for about 4 s.
 - After a sleep in which the interface lost power, some routing may need to be set again in the panel.
-- Advanced and Dual windows: most interactions checked only in the panel's demo mode.
-- Modern edition: this release's driver and Glue were built for macOS 11 to 15 but not run there.
+- Advanced window: some interactions checked only in the panel's demo mode.
 
 The full list is in the [README](https://github.com/bhsardinha/OA-BeBoB-MAFW#known-issues).
 

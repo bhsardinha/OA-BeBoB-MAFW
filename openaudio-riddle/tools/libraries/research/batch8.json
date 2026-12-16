@@ -1,0 +1,2337 @@
+[
+ {
+  "catalog_id": 2371,
+  "vendor": "IK Multimedia",
+  "product": "SampleTank 4",
+  "category": "Rompler / workstation",
+  "host": "standalone plug-in (AU/VST/AAX)",
+  "kind": "learn",
+  "parameters": [
+   {
+    "name": "Macro 1 (name set by the preset, e.g. 'Swell')",
+    "message": "learn",
+    "number": null,
+    "role": "macro1",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro 2 (name set by the preset, e.g. 'Swell')",
+    "message": "learn",
+    "number": null,
+    "role": "macro2",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro 3 (name set by the preset, e.g. 'Swell')",
+    "message": "learn",
+    "number": null,
+    "role": "macro3",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro 4 (name set by the preset, e.g. 'Swell')",
+    "message": "learn",
+    "number": null,
+    "role": "macro4",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro 5 (name set by the preset, e.g. 'Swell')",
+    "message": "learn",
+    "number": null,
+    "role": "macro5",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro 6 (name set by the preset, e.g. 'Swell')",
+    "message": "learn",
+    "number": null,
+    "role": "macro6",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro 7 (name set by the preset, e.g. 'Swell')",
+    "message": "learn",
+    "number": null,
+    "role": "macro7",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro 8 (name set by the preset, e.g. 'Swell')",
+    "message": "learn",
+    "number": null,
+    "role": "macro8",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Sustain pedal",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Performance",
+    "evidence": "community",
+    "source": "https://forum.ikmultimedia.com/viewtopic.php?p=113453",
+    "quote": "IK forum reply (2021, thread 'instruments with sostenuto in ST4?'): the patch in question responds to sostenuto/sustain from a MIDI controller; seen via search excerpt only (old forum URLs now 404). Patch-dependent."
+   },
+   {
+    "name": "Volume (Part)",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Pan (Part)",
+    "message": "learn",
+    "number": null,
+    "role": "pan",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Filter Cutoff",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Filter Resonance",
+    "message": "learn",
+    "number": null,
+    "role": "resonance",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Amp Env Attack",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Amp Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Amp Env Decay",
+    "message": "learn",
+    "number": null,
+    "role": "decay",
+    "group": "Amp Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Amp Env Sustain",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "Amp Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Amp Env Release",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Amp Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Reverb send",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "FX",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "macro1",
+    "macro2",
+    "macro3",
+    "macro4",
+    "macro5",
+    "macro6",
+    "macro7",
+    "macro8"
+   ],
+   "faders": [
+    "volume",
+    "cutoff",
+    "resonance",
+    "attack",
+    "decay",
+    "sustain",
+    "release",
+    "reverb"
+   ],
+   "buttons": [
+    "sustain-pedal",
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://forum.ikmultimedia.com/viewtopic.php?p=147170 — IK forum thread 'Control Change don't work with SampleTank 4' (Apr 2024): moderator Promidi: 'by default, Sampletank has not been programmed to respond to CC7 or CC10'; map them with MIDI Learn (read via search excerpts; old forum URLs return 404)",
+   "https://forum.ikmultimedia.com/viewtopic.php?p=113453 — IK forum 'instruments with sostenuto in ST4?': a patch responds to sustain/sostenuto (search excerpt only)",
+   "https://www.kvraudio.com/forum/viewtopic.php?start=480&t=516428 — KVR: effects are reached through the 8 macros; macros can be MIDI-learned to a CC; internal LFOs/envelopes cannot",
+   "https://community.native-instruments.com/discussion/19882/how-to-automate-sampletank-4-midi-assignments-in-kk3-0-3 — NI community: in Komplete Kontrol, right-click on ST4 knobs lists Macro assignments for CC14-CC21 (user report about the host's NKS/KK mapping; not an ST4 default)"
+  ],
+  "notes": "No official default-CC table found; the full ST4 manual (Scribd copies) could not be read. IK forum moderator says ST4 does not respond to CC7/CC10 by default, so volume/pan are learn. MIDI Learn: right-click a control > MIDI Learn; the MIDI jack icon (lower right) opens the MIDI Assignments window. The 8 macros are named per preset (they often front the FX/filter/envelope), so the knob row should be Macro 1-8 learned once. Pitch bend and mod wheel are routed per instrument in the patch (modulation matrix in MAX edition) - no product-specific source confirms a fixed default, so they are not listed. A CC14-CC21 macro list reported by an NI forum user is a Komplete Kontrol mapping, not an ST4 default (not used)."
+ },
+ {
+  "catalog_id": 2372,
+  "vendor": "EastWest",
+  "product": "Forbidden Planet",
+  "category": "Synth collection",
+  "host": "Opus (EastWest player plug-in)",
+  "kind": "fixed",
+  "parameters": [
+   {
+    "name": "X-Fade (layer cross-fade; XY pad x-axis)",
+    "message": "cc",
+    "number": 1,
+    "role": "x-axis",
+    "group": "Parameters / XY Pad",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Forbidden-Planet-User-Manual.pdf",
+    "quote": "MIDI Controls (p.41): 'CC 01 - X-FADE [MOD WHEEL]'; XY Pad: 'X-Fade [CC 01] is engaged by moving the Orbital Control left and right along the x-axis'"
+   },
+   {
+    "name": "Filter (cutoff; XY pad y-axis)",
+    "message": "cc",
+    "number": 11,
+    "role": "y-axis",
+    "group": "Parameters / XY Pad",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Forbidden-Planet-User-Manual.pdf",
+    "quote": "'CC 11 - FILTER'; 'FILTER [CC 11] is engaged by moving the Orbital Control up and down ... controls the filter's cutoff frequency'"
+   },
+   {
+    "name": "Attack",
+    "message": "cc",
+    "number": 14,
+    "role": "attack",
+    "group": "Parameters",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Forbidden-Planet-User-Manual.pdf",
+    "quote": "'CC 14 - ATTACK'"
+   },
+   {
+    "name": "Release",
+    "message": "cc",
+    "number": 15,
+    "role": "release",
+    "group": "Parameters",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Forbidden-Planet-User-Manual.pdf",
+    "quote": "'CC 15 - RELEASE'"
+   },
+   {
+    "name": "Global FX Volume",
+    "message": "cc",
+    "number": 16,
+    "role": "fx-mix",
+    "group": "Parameters",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Forbidden-Planet-User-Manual.pdf",
+    "quote": "'CC 16 - GLOBAL FX VOLUME'"
+   },
+   {
+    "name": "Step LFO Depth",
+    "message": "cc",
+    "number": 17,
+    "role": "lfo-amount",
+    "group": "Parameters",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Forbidden-Planet-User-Manual.pdf",
+    "quote": "'CC 17 - STEP LFO DEPTH'"
+   },
+   {
+    "name": "Arpeggiator Gate",
+    "message": "cc",
+    "number": 18,
+    "role": "arp-gate",
+    "group": "Parameters",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Forbidden-Planet-User-Manual.pdf",
+    "quote": "'CC 18 - ARPEGGIATOR GATE'"
+   },
+   {
+    "name": "Glide Time",
+    "message": "cc",
+    "number": 19,
+    "role": "glide",
+    "group": "Parameters",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Forbidden-Planet-User-Manual.pdf",
+    "quote": "'CC 19 - GLIDE TIME'"
+   },
+   {
+    "name": "Ringmod A",
+    "message": "cc",
+    "number": 20,
+    "role": "ringmod-a",
+    "group": "Parameters",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Forbidden-Planet-User-Manual.pdf",
+    "quote": "'CC 20 - RING MODULATOR A'"
+   },
+   {
+    "name": "Ringmod B",
+    "message": "cc",
+    "number": 21,
+    "role": "ringmod-b",
+    "group": "Parameters",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Forbidden-Planet-User-Manual.pdf",
+    "quote": "'CC 21 - RING MODULATOR B'"
+   },
+   {
+    "name": "Aftertouch (blend between Sources)",
+    "message": "aftertouch",
+    "number": null,
+    "role": "source-blend",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Forbidden-Planet-User-Manual.pdf",
+    "quote": "'MIDI AFTERTOUCH ... is used to blend between Sources across all instruments'"
+   },
+   {
+    "name": "Pitch Wheel (+/-2 semitones)",
+    "message": "pitchbend",
+    "number": null,
+    "role": "pitch-bend",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://media.soundsonline.com/manuals/EW-Forbidden-Planet-User-Manual.pdf",
+    "quote": "'PITCH WHEEL bends the pitch of an instrument plus or minus (+/-) 2 semitones'"
+   },
+   {
+    "name": "Volume (Instrument Rack)",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Pan (Instrument Rack)",
+    "message": "learn",
+    "number": null,
+    "role": "pan",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "attack",
+    "release",
+    "fx-mix",
+    "lfo-amount",
+    "arp-gate",
+    "glide",
+    "ringmod-a",
+    "ringmod-b"
+   ],
+   "faders": [
+    "x-axis",
+    "y-axis",
+    "volume"
+   ],
+   "buttons": [
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://media.soundsonline.com/manuals/EW-Forbidden-Planet-User-Manual.pdf — official EW Forbidden Planet User Manual 1.0.7, Ch.2 'MIDI Controls' (p.41): CC 01/11/14-21 list, velocity, aftertouch, pitch wheel +/-2; 'XY Pad Control' (p.42): x-axis CC 01, y-axis CC 11; Opus Automation sub-page lets the mappings be re-mapped to any free CC"
+  ],
+  "notes": "All fixed CCs are from the official manual. The XY pad (Orbital Control) is real: x = X-Fade (CC 1, mod wheel), y = Filter cutoff (CC 11, expression); for an XY joystick map X to CC1 and Y to CC11. Velocity drives global volume and, on bass instruments, filter cutoff. Opus lets each mapping be moved to another free CC (Automation sub-page), so a user-changed patch may differ. Some instruments (Emotive Control drones) cross-fade 6 layers with CC1 rather than 2."
+ },
+ {
+  "catalog_id": 2373,
+  "vendor": "GForce",
+  "product": "impOSCar3",
+  "category": "Synth (OSCar emulation)",
+  "host": "standalone plug-in (AU/VST3/AAX)",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Modulation (MOD) Wheel (to the ModWheel destination: Drive, Filter Freq, Filter Sep, Filter Q, wavetable positions, LFO amounts)",
+    "message": "cc",
+    "number": 1,
+    "role": "mod-wheel",
+    "group": "Global Controls / Modulation",
+    "evidence": "manual",
+    "source": "https://gforcesoftware.notion.site/Global-Controls-b749fe129d4f4a9181209eeb8c26b09b",
+    "quote": "Global Controls: 'Modulation (MOD) Wheel - Apply an amount of Modulation (MOD) to the sound'; Modulation: 'ModWheel Destination Selection Windows ... ModWheel Amount Knob'. Manual says 'Mod Wheel'; CC 1 is the mod-wheel controller number"
+   },
+   {
+    "name": "Pitch Bend (BEND) Wheel",
+    "message": "pitchbend",
+    "number": null,
+    "role": "pitch-bend",
+    "group": "Global Controls",
+    "evidence": "manual",
+    "source": "https://gforcesoftware.notion.site/Global-Controls-b749fe129d4f4a9181209eeb8c26b09b",
+    "quote": "'Applies an amount of pitch bend ... in accordance to the ranges set up in the bend range settings' (bend up/down up to 24 semitones)"
+   },
+   {
+    "name": "Aftertouch (AT) to the AT destination",
+    "message": "aftertouch",
+    "number": null,
+    "role": "aftertouch",
+    "group": "Modulation",
+    "evidence": "manual",
+    "source": "https://gforcesoftware.notion.site/impOSCar3-Manual-ded98307fb814c8b8a34e6d28bb8a441",
+    "quote": "'Aftertouch (AT) Destination Selection Windows ... AT Amount Knob'"
+   },
+   {
+    "name": "Patch recall (Program Change list)",
+    "message": "program",
+    "number": null,
+    "role": "preset-select",
+    "group": "Patch Browser",
+    "evidence": "manual",
+    "source": "https://gforcesoftware.notion.site/impOSCar3-Manual-ded98307fb814c8b8a34e6d28bb8a441",
+    "quote": "'create a list of patches that can be activated via a program change message' ; 'MIDI Program Change is not available in VST3'"
+   },
+   {
+    "name": "Frequency Knob (filter cutoff)",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Q Knob",
+    "message": "learn",
+    "number": null,
+    "role": "resonance",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Separation Knob",
+    "message": "learn",
+    "number": null,
+    "role": "filter-separation",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Envelope Amount (ENV AMT) Knob",
+    "message": "learn",
+    "number": null,
+    "role": "env-amount",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Filter Drive Knob",
+    "message": "learn",
+    "number": null,
+    "role": "drive",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Env 1 Attack Knob",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Envelopes",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Env 1 Decay Knob",
+    "message": "learn",
+    "number": null,
+    "role": "decay",
+    "group": "Envelopes",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Env 1 Sustain Knob",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "Envelopes",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Env 1 Release Knob",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Envelopes",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "LFO 1 Rate Knob",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-rate",
+    "group": "LFO",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "LFO Pitch Modulation Amount (PITCH MOD) Knob",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-amount",
+    "group": "Modulation",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Glide",
+    "message": "learn",
+    "number": null,
+    "role": "glide",
+    "group": "Triggering",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Reverb Amount Knob",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "FX Section",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Volume Knob",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Global Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Expression (pedal) Amount",
+    "message": "learn",
+    "number": null,
+    "role": "expression",
+    "group": "Velocity, Expression & Pan",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro Knob 1",
+    "message": "learn",
+    "number": null,
+    "role": "macro1",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro Knob 2",
+    "message": "learn",
+    "number": null,
+    "role": "macro2",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro Knob 3",
+    "message": "learn",
+    "number": null,
+    "role": "macro3",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro Knob 4",
+    "message": "learn",
+    "number": null,
+    "role": "macro4",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "macro1",
+    "macro2",
+    "macro3",
+    "macro4",
+    "drive",
+    "env-amount",
+    "lfo-rate",
+    "reverb"
+   ],
+   "faders": [
+    "cutoff",
+    "resonance",
+    "filter-separation",
+    "attack",
+    "decay",
+    "sustain",
+    "release",
+    "glide",
+    "volume"
+   ],
+   "buttons": [
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://gforcesoftware.notion.site/impOSCar3-Manual-ded98307fb814c8b8a34e6d28bb8a441 — official GForce impOSCar3 online manual (Notion) and its impOSCar3_manual.pdf: Header bar 'MIDI CC Button' (click parameter, move knob = learn; double-click number removes; Clear removes all), Macros (4 knobs), Modulation (ModWheel and AT destination/amount), Velocity/Expression (expression pedal section), Patch Browser (Program Change list; not in VST3), Arpeggiator/Bend Range (up to 24 semitones)",
+   "https://gforcesoftware.notion.site/Global-Controls-b749fe129d4f4a9181209eeb8c26b09b — Global Controls page: Pitch Bend wheel, Mod wheel, Volume, Hold"
+  ],
+  "notes": "No factory CC chart in the impOSCar3 manual: every knob is mapped with the MIDI CC button (learn). Fixed by design: mod wheel (to a chosen destination list), pitch bend (range up to 24 semitones), aftertouch, program change (via the Program Change list, AU/AAX only). The Expression section is 'designed for use with an expression pedal' but the manual does not name the CC; CC 11 is the usual expression controller but unverified for impOSCar3, so it is listed as learn. The manual does not say the sustain pedal drives the Keyboard Hold button (unlike Oddity3)."
+ },
+ {
+  "catalog_id": 2374,
+  "vendor": "GForce",
+  "product": "Oddity3",
+  "category": "Synth (ARP Odyssey emulation)",
+  "host": "standalone plug-in (AU/VST3/AAX)",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Hold Switch",
+    "message": "cc",
+    "number": 64,
+    "role": "hold",
+    "group": "Global Controls",
+    "evidence": "manual",
+    "source": "https://gforcesoftware.notion.site/Oddity3-Manual-bc2325b9b3bf4e90904c4ad388bcb2cc",
+    "quote": "Oddity3 Manual (print PDF linked from the online manual), Global Controls: 'CC64 (sustain pedal) is automatically hardwired to control this switch.'"
+   },
+   {
+    "name": "PPC vibrato depth (mod wheel)",
+    "message": "cc",
+    "number": 1,
+    "role": "vibrato",
+    "group": "Global Controls / PPC",
+    "evidence": "manual",
+    "source": "https://gforcesoftware.notion.site/Oddity3-Manual-bc2325b9b3bf4e90904c4ad388bcb2cc",
+    "quote": "'with the default settings, the mod wheel on your controller keyboard changes the depth of modulation' (PPC LFO); Settings: 'Mod wheel PPC sensitivity' Low/Med/High. Manual says 'mod wheel'; CC 1 is the mod-wheel controller number"
+   },
+   {
+    "name": "PPC pitch-bend pads (pitch wheel)",
+    "message": "pitchbend",
+    "number": null,
+    "role": "pitch-bend",
+    "group": "Global Controls / PPC",
+    "evidence": "manual",
+    "source": "https://gforcesoftware.notion.site/Oddity3-Manual-bc2325b9b3bf4e90904c4ad388bcb2cc",
+    "quote": "'the outer 2 PPC pads can be controlled ... by using the pitch-bend wheel on your MIDI controller'; Bend Range 1-48 semitones"
+   },
+   {
+    "name": "Aftertouch (destinations: Filter Cutoff, VCO mod, LFO speed, Macro 1-4 ...)",
+    "message": "aftertouch",
+    "number": null,
+    "role": "aftertouch",
+    "group": "Velocity & Aftertouch",
+    "evidence": "manual",
+    "source": "https://gforcesoftware.notion.site/Oddity3-Manual-bc2325b9b3bf4e90904c4ad388bcb2cc",
+    "quote": "'Right-Click on the display to reveal a list of multiple aftertouch destinations'; 'Oddity3 is Poly Aftertouch compatible'"
+   },
+   {
+    "name": "VCF Frequency Slider",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "Filters (VCF & HPF)",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "VCF Resonance Slider",
+    "message": "learn",
+    "number": null,
+    "role": "resonance",
+    "group": "Filters (VCF & HPF)",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "VCF ADSR/AR Amount Slider",
+    "message": "learn",
+    "number": null,
+    "role": "env-amount",
+    "group": "Filters (VCF & HPF)",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "HPF Cutoff Frequency Slider",
+    "message": "learn",
+    "number": null,
+    "role": "hpf-cutoff",
+    "group": "Filters (VCF & HPF)",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "ADSR Attack slider",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Envelope Generators",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "ADSR Decay slider",
+    "message": "learn",
+    "number": null,
+    "role": "decay",
+    "group": "Envelope Generators",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "ADSR Sustain slider",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "Envelope Generators",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "ADSR Release slider",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Envelope Generators",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "LFO Frequency Slider",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-rate",
+    "group": "LFO",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Portamento (Glide)",
+    "message": "learn",
+    "number": null,
+    "role": "glide",
+    "group": "Global Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Vintage Knob",
+    "message": "learn",
+    "number": null,
+    "role": "vintage",
+    "group": "Global Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Master Volume Knob",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Output",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro Knob 1",
+    "message": "learn",
+    "number": null,
+    "role": "macro1",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro Knob 2",
+    "message": "learn",
+    "number": null,
+    "role": "macro2",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro Knob 3",
+    "message": "learn",
+    "number": null,
+    "role": "macro3",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro Knob 4",
+    "message": "learn",
+    "number": null,
+    "role": "macro4",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "macro1",
+    "macro2",
+    "macro3",
+    "macro4",
+    "vintage",
+    "volume",
+    "env-amount",
+    "hpf-cutoff"
+   ],
+   "faders": [
+    "cutoff",
+    "resonance",
+    "attack",
+    "decay",
+    "sustain",
+    "release",
+    "lfo-rate",
+    "glide"
+   ],
+   "buttons": [
+    "hold",
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://gforcesoftware.notion.site/Oddity3-Manual-bc2325b9b3bf4e90904c4ad388bcb2cc — official GForce online manual (Notion); its 'Oddity3 Manual Print.pdf' download: Global Controls (Hold = CC64 hardwired; PPC pitch-bend; PPC LFO depth on mod wheel by default; bend range 1-48), Settings ('Mod wheel PPC sensitivity'), MIDI CC Button = click-parameter-then-move-knob learn, MIDI CC Clear, Velocity & Aftertouch (poly AT, Macro 1-4 as AT destinations)"
+  ],
+  "notes": "No factory CC chart in the Oddity3 manual: apart from Hold (CC64), mod wheel (PPC vibrato depth) and pitch wheel (PPC bend pads), every slider is assigned with the MIDI CC button (learn). Aftertouch (poly-capable) reaches a chosen destination list. 4 Macro knobs (Macro 1-4). The extended panel (X-LFO, X-ADSR, FX) is also learnable."
+ },
+ {
+  "catalog_id": 2375,
+  "vendor": "GForce",
+  "product": "Minimonsta2",
+  "category": "Synth (Minimoog-inspired)",
+  "host": "standalone plug-in (AU/VST3/AAX)",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Mod Wheel (adds depth to the Mod Amount dial)",
+    "message": "cc",
+    "number": 1,
+    "role": "mod-wheel",
+    "group": "Controllers / Modulation",
+    "evidence": "manual",
+    "source": "https://gforcesoftware.notion.site/Minimonsta2-Manual-e748054c162d4344812361632a30281b",
+    "quote": "Modulation section: 'By default the Mod Wheel (CC1) on your MIDI controller will add further modulation on top of this level'; Settings 'Mod wheel sensitivity': 'Off ... Use this to free CC1 for assignment elsewhere', 'Med - Default'"
+   },
+   {
+    "name": "Hold Button",
+    "message": "cc",
+    "number": 64,
+    "role": "hold",
+    "group": "Global Controls",
+    "evidence": "manual",
+    "source": "https://gforcesoftware.notion.site/Minimonsta2-Manual-e748054c162d4344812361632a30281b",
+    "quote": "'Hold Button ... CC64 (sustain pedal) is automatically hardwired to control this switch.'"
+   },
+   {
+    "name": "Pitch Bend Wheel",
+    "message": "pitchbend",
+    "number": null,
+    "role": "pitch-bend",
+    "group": "Global Controls",
+    "evidence": "manual",
+    "source": "https://gforcesoftware.notion.site/Minimonsta2-Manual-e748054c162d4344812361632a30281b",
+    "quote": "'Bend Range Window - Allows the pitchbend range to be set between 2 and 48 semitones'"
+   },
+   {
+    "name": "Aftertouch (Aftertouch Destination Display & Knob; Macro 1-4 among destinations)",
+    "message": "aftertouch",
+    "number": null,
+    "role": "aftertouch",
+    "group": "Velocity & Aftertouch",
+    "evidence": "manual",
+    "source": "https://gforcesoftware.notion.site/Minimonsta2-Manual-e748054c162d4344812361632a30281b",
+    "quote": "'Any Macro settings applied to Macro Knob 1 will be controllable via aftertouch'"
+   },
+   {
+    "name": "Patch recall (Program Change list)",
+    "message": "program",
+    "number": null,
+    "role": "preset-select",
+    "group": "Patch Browser",
+    "evidence": "manual",
+    "source": "https://gforcesoftware.notion.site/Minimonsta2-Manual-e748054c162d4344812361632a30281b",
+    "quote": "'create a list of patches which can be activated via a program change message' ; 'MIDI Program Change is not available in VST3'"
+   },
+   {
+    "name": "Cutoff Frequency Knob",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Emphasis Knob",
+    "message": "learn",
+    "number": null,
+    "role": "resonance",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Amount of Contour Knob",
+    "message": "learn",
+    "number": null,
+    "role": "env-amount",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Filter Attack Time Knob",
+    "message": "learn",
+    "number": null,
+    "role": "filter-attack",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Filter Decay Time Knob",
+    "message": "learn",
+    "number": null,
+    "role": "filter-decay",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Attack Time Knob",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Loudness Contour",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Decay Time Knob",
+    "message": "learn",
+    "number": null,
+    "role": "decay",
+    "group": "Loudness Contour",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Sustain Level Knob",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "Loudness Contour",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Release Time Knob",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Loudness Contour",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Glide Knob",
+    "message": "learn",
+    "number": null,
+    "role": "glide",
+    "group": "Controllers",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mod Amount Knob",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-amount",
+    "group": "Controllers",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "LFO Rate Knob",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-rate",
+    "group": "Controllers",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Reverb Amount",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "FX",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Vintage Knob",
+    "message": "learn",
+    "number": null,
+    "role": "vintage",
+    "group": "Global Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Volume Knob",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Voices / Output",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro Knob 1",
+    "message": "learn",
+    "number": null,
+    "role": "macro1",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro Knob 2",
+    "message": "learn",
+    "number": null,
+    "role": "macro2",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro Knob 3",
+    "message": "learn",
+    "number": null,
+    "role": "macro3",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro Knob 4",
+    "message": "learn",
+    "number": null,
+    "role": "macro4",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "macro1",
+    "macro2",
+    "macro3",
+    "macro4",
+    "env-amount",
+    "lfo-rate",
+    "lfo-amount",
+    "glide"
+   ],
+   "faders": [
+    "cutoff",
+    "resonance",
+    "attack",
+    "decay",
+    "sustain",
+    "release",
+    "filter-attack",
+    "filter-decay",
+    "volume"
+   ],
+   "buttons": [
+    "hold",
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://gforcesoftware.notion.site/Minimonsta2-Manual-e748054c162d4344812361632a30281b — official GForce Minimonsta2 online manual (Notion; also 'Minimonsta2 Manual Print.pdf'): Global Controls (Pitch Bend 2-48 st, Mod Wheel, Hold = CC64 hardwired), Settings ('Mod wheel sensitivity' Off/Low/Med default/High, Off frees CC1), Modulation ('Mod Wheel (CC1) ... add further modulation'), MIDI CC Button (learn), Velocity & Aftertouch destinations, Program Change list"
+  ],
+  "notes": "The original Minimonsta (2005) had a default CC chart ('Autobind'); Minimonsta2 replaced it with the MIDI CC button learn method (manual intro: 'compared to original Minimonsta's Autobind, the new CC assignment method is a joy'), so the old chart is NOT used here. Fixed: CC1 mod wheel -> Mod Amount (on by default, can be turned off in Settings), CC64 -> Hold, pitch bend, aftertouch (destinations), Program Change list (not in VST3). Four Macro knobs, named per patch."
+ },
+ {
+  "catalog_id": 2376,
+  "vendor": "Spitfire Audio",
+  "product": "BBC Symphony Orchestra",
+  "category": "Orchestral",
+  "host": "Spitfire plug-in (Discover / Core / Professional)",
+  "kind": "fixed",
+  "parameters": [
+   {
+    "name": "Dynamics",
+    "message": "cc",
+    "number": 1,
+    "role": "dynamics",
+    "group": "Controls",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf",
+    "quote": "BBC SO Professional User Manual v4, Appendix C 'Default CC Mappings': 'Dynamics 1' (same in the Core manual)"
+   },
+   {
+    "name": "Global Gain",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Controls",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf",
+    "quote": "BBC SO Professional User Manual v4, Appendix C 'Default CC Mappings': 'Global Gain 7'"
+   },
+   {
+    "name": "Global Pan",
+    "message": "cc",
+    "number": 10,
+    "role": "pan",
+    "group": "Controls",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf",
+    "quote": "BBC SO Professional User Manual v4, Appendix C 'Default CC Mappings': 'Global Pan 10'"
+   },
+   {
+    "name": "Expression",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Controls",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf",
+    "quote": "BBC SO Professional User Manual v4, Appendix C 'Default CC Mappings': 'Expression 11'"
+   },
+   {
+    "name": "Release",
+    "message": "cc",
+    "number": 17,
+    "role": "release",
+    "group": "Controls",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf",
+    "quote": "BBC SO Professional User Manual v4, Appendix C 'Default CC Mappings': 'Release 17'"
+   },
+   {
+    "name": "Tightness",
+    "message": "cc",
+    "number": 18,
+    "role": "tightness",
+    "group": "Controls",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf",
+    "quote": "BBC SO Professional User Manual v4, Appendix C 'Default CC Mappings': 'Tighness 18' (sic; Core manual: 'Tightness 18')"
+   },
+   {
+    "name": "Reverb",
+    "message": "cc",
+    "number": 19,
+    "role": "reverb",
+    "group": "Controls",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf",
+    "quote": "BBC SO Professional User Manual v4, Appendix C 'Default CC Mappings': 'Reverb 19'"
+   },
+   {
+    "name": "Variation",
+    "message": "cc",
+    "number": 20,
+    "role": "variation",
+    "group": "Controls",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf",
+    "quote": "BBC SO Professional User Manual v4, Appendix C 'Default CC Mappings': 'Variation 20'"
+   },
+   {
+    "name": "Vibrato",
+    "message": "cc",
+    "number": 21,
+    "role": "vibrato",
+    "group": "Controls",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf",
+    "quote": "BBC SO Professional User Manual v4, Appendix C 'Default CC Mappings': 'Vibrato 21'"
+   },
+   {
+    "name": "Mic: Mix 1",
+    "message": "cc",
+    "number": 22,
+    "role": "mic-mix",
+    "group": "Mixer (mic signals, Professional)",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf",
+    "quote": "BBC SO Professional User Manual v4, Appendix C 'Default CC Mappings': 'Mix 1 22' (signal faders; Professional edition only)"
+   },
+   {
+    "name": "Mic: Mix 2",
+    "message": "cc",
+    "number": 23,
+    "role": "mic-mix",
+    "group": "Mixer (mic signals, Professional)",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf",
+    "quote": "BBC SO Professional User Manual v4, Appendix C 'Default CC Mappings': 'Mix 2 23' (signal faders; Professional edition only)"
+   },
+   {
+    "name": "Mic: Close",
+    "message": "cc",
+    "number": 24,
+    "role": "mic-mix",
+    "group": "Mixer (mic signals, Professional)",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf",
+    "quote": "BBC SO Professional User Manual v4, Appendix C 'Default CC Mappings': 'Close 24' (signal faders; Professional edition only)"
+   },
+   {
+    "name": "Mic: Tree",
+    "message": "cc",
+    "number": 25,
+    "role": "mic-mix",
+    "group": "Mixer (mic signals, Professional)",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf",
+    "quote": "BBC SO Professional User Manual v4, Appendix C 'Default CC Mappings': 'Tree 25' (signal faders; Professional edition only)"
+   },
+   {
+    "name": "Mic: Outriggers",
+    "message": "cc",
+    "number": 26,
+    "role": "mic-mix",
+    "group": "Mixer (mic signals, Professional)",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf",
+    "quote": "BBC SO Professional User Manual v4, Appendix C 'Default CC Mappings': 'Outriggers 26' (signal faders; Professional edition only)"
+   },
+   {
+    "name": "Mic: Ambient",
+    "message": "cc",
+    "number": 27,
+    "role": "mic-mix",
+    "group": "Mixer (mic signals, Professional)",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf",
+    "quote": "BBC SO Professional User Manual v4, Appendix C 'Default CC Mappings': 'Ambient 27' (signal faders; Professional edition only)"
+   },
+   {
+    "name": "Mic: Mono",
+    "message": "cc",
+    "number": 28,
+    "role": "mic-mix",
+    "group": "Mixer (mic signals, Professional)",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf",
+    "quote": "BBC SO Professional User Manual v4, Appendix C 'Default CC Mappings': 'Mono 28' (signal faders; Professional edition only)"
+   },
+   {
+    "name": "Mic: Leader",
+    "message": "cc",
+    "number": 29,
+    "role": "mic-mix",
+    "group": "Mixer (mic signals, Professional)",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf",
+    "quote": "BBC SO Professional User Manual v4, Appendix C 'Default CC Mappings': 'Leader 29' (signal faders; Professional edition only)"
+   },
+   {
+    "name": "Mic: Close Wide",
+    "message": "cc",
+    "number": 30,
+    "role": "mic-mix",
+    "group": "Mixer (mic signals, Professional)",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf",
+    "quote": "BBC SO Professional User Manual v4, Appendix C 'Default CC Mappings': 'Close Wide 30' (signal faders; Professional edition only)"
+   },
+   {
+    "name": "Mic: Stereo",
+    "message": "cc",
+    "number": 31,
+    "role": "mic-mix",
+    "group": "Mixer (mic signals, Professional)",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf",
+    "quote": "BBC SO Professional User Manual v4, Appendix C 'Default CC Mappings': 'Stereo 31' (signal faders; Professional edition only)"
+   },
+   {
+    "name": "Mic: Mids",
+    "message": "cc",
+    "number": 33,
+    "role": "mic-mix",
+    "group": "Mixer (mic signals, Professional)",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf",
+    "quote": "BBC SO Professional User Manual v4, Appendix C 'Default CC Mappings': 'Mids 33' (signal faders; Professional edition only)"
+   },
+   {
+    "name": "Mic: Sides",
+    "message": "cc",
+    "number": 34,
+    "role": "mic-mix",
+    "group": "Mixer (mic signals, Professional)",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf",
+    "quote": "BBC SO Professional User Manual v4, Appendix C 'Default CC Mappings': 'Sides 34' (signal faders; Professional edition only)"
+   },
+   {
+    "name": "Mic: Balcony",
+    "message": "cc",
+    "number": 35,
+    "role": "mic-mix",
+    "group": "Mixer (mic signals, Professional)",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf",
+    "quote": "BBC SO Professional User Manual v4, Appendix C 'Default CC Mappings': 'Balcony 35' (signal faders; Professional edition only)"
+   },
+   {
+    "name": "Mic: Spill Strings",
+    "message": "cc",
+    "number": 36,
+    "role": "mic-mix",
+    "group": "Mixer (mic signals, Professional)",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf",
+    "quote": "BBC SO Professional User Manual v4, Appendix C 'Default CC Mappings': 'Spill Strings 36' (signal faders; Professional edition only)"
+   },
+   {
+    "name": "Mic: Spill Woodwinds",
+    "message": "cc",
+    "number": 37,
+    "role": "mic-mix",
+    "group": "Mixer (mic signals, Professional)",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf",
+    "quote": "BBC SO Professional User Manual v4, Appendix C 'Default CC Mappings': 'Spill Woodwinds 37' (signal faders; Professional edition only)"
+   },
+   {
+    "name": "Mic: Spill Brass",
+    "message": "cc",
+    "number": 38,
+    "role": "mic-mix",
+    "group": "Mixer (mic signals, Professional)",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf",
+    "quote": "BBC SO Professional User Manual v4, Appendix C 'Default CC Mappings': 'Spill Brass 38' (signal faders; Professional edition only)"
+   },
+   {
+    "name": "Mic: Spill Percussion",
+    "message": "cc",
+    "number": 39,
+    "role": "mic-mix",
+    "group": "Mixer (mic signals, Professional)",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf",
+    "quote": "BBC SO Professional User Manual v4, Appendix C 'Default CC Mappings': 'Spill Percussion 39' (signal faders; Professional edition only)"
+   },
+   {
+    "name": "Mic: Spill Full",
+    "message": "cc",
+    "number": 40,
+    "role": "mic-mix",
+    "group": "Mixer (mic signals, Professional)",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf",
+    "quote": "BBC SO Professional User Manual v4, Appendix C 'Default CC Mappings': 'Spill Full 40' (signal faders; Professional edition only)"
+   },
+   {
+    "name": "Mic: Atmos Front",
+    "message": "cc",
+    "number": 41,
+    "role": "mic-mix",
+    "group": "Mixer (mic signals, Professional)",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf",
+    "quote": "BBC SO Professional User Manual v4, Appendix C 'Default CC Mappings': 'Atmos Front 41' (signal faders; Professional edition only)"
+   },
+   {
+    "name": "Mic: Atmos Rear",
+    "message": "cc",
+    "number": 42,
+    "role": "mic-mix",
+    "group": "Mixer (mic signals, Professional)",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf",
+    "quote": "BBC SO Professional User Manual v4, Appendix C 'Default CC Mappings': 'Atmos Rear 42' (signal faders; Professional edition only)"
+   },
+   {
+    "name": "Sustain pedal",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Performance",
+    "evidence": "unverified",
+    "source": "https://support.spitfireaudio.com/en/articles/11816113-midi-cc-chart-for-spitfire-audio-libraries",
+    "quote": "Spitfire MIDI CC chart: CC 64 Sustain (0 off / 127 on); general Spitfire chart, not the BBC SO appendix"
+   },
+   {
+    "name": "Technique keyswitches (per patch; movable with Keyswitch Adjust)",
+    "message": "note",
+    "number": null,
+    "role": "articulation",
+    "group": "Techniques",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf",
+    "quote": "Technique Trigger: 'KEYSWITCH: Pick a key on the keyboard that will select this technique'; also CC RANGE, VEL. RANGE, MIDI CHANNEL, SPEED triggers"
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "release",
+    "tightness",
+    "reverb",
+    "variation",
+    "mic-mix",
+    "pan"
+   ],
+   "faders": [
+    "dynamics",
+    "expression",
+    "vibrato",
+    "volume"
+   ],
+   "buttons": [
+    "articulation",
+    "sustain-pedal"
+   ]
+  },
+  "sources": [
+   "https://www.spitfireaudio.com/cdn/shop/files/BBCSOPro_Manual_v4_96703953-4d7b-4d52-bdc8-a7b176ed342c.pdf — official BBC SO Professional manual v4: Appendix C 'Default CC Mappings' (CC 1, 7, 10, 11, 17-21, mics 22-31, 33-42); right-click any control/signal fader to learn a CC; Technique Trigger (keyswitch / CC range / velocity / channel / speed); Reset/Clear CC mappings",
+   "https://www.spitfireaudio.com/cdn/shop/files/BBCSOCore_Manual_v4_b0bf6f10-c2df-4799-bef6-d0a73ef95d24.pdf — official BBC SO Core manual v4: Appendix C lists the same controls (CC 1, 7, 10, 11, 17, 18, 19, 20, 21) without mic CCs",
+   "https://support.spitfireaudio.com/en/articles/11816113-midi-cc-chart-for-spitfire-audio-libraries — Spitfire support MIDI CC chart (generic): CC 64 sustain; CC 22-27 mic signals vary by library"
+  ],
+  "notes": "All performance CCs are from the official Appendix C (Professional and Core agree). Mic CCs 22-42 apply to the Professional edition's signals; Core has fewer mic signals and its appendix lists none. Discover (free) has fewer controls (not checked). Techniques switch by keyswitch by default (positions per patch). Sustain CC 64 is from Spitfire's generic CC chart (orchestral long patches may ignore it). Vibrato and Variation only act on patches that have them."
+ },
+ {
+  "catalog_id": 2377,
+  "vendor": "Spitfire Audio",
+  "product": "Albion ONE",
+  "category": "Cinematic orchestra",
+  "host": "Kontakt / Kontakt Player",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Dynamics",
+    "message": "cc",
+    "number": 1,
+    "role": "dynamics",
+    "group": "Expression Controls",
+    "evidence": "manual",
+    "source": "https://r2.gear4music.com/media/112/1129705/download_1129705.pdf",
+    "quote": "Albion ONE user manual, 5. Expression Controls: 'DYNAMICS - CC#1 ... Also controlled via the modulation wheel.'"
+   },
+   {
+    "name": "Vibrato",
+    "message": "cc",
+    "number": 21,
+    "role": "vibrato",
+    "group": "Expression Controls",
+    "evidence": "manual",
+    "source": "https://r2.gear4music.com/media/112/1129705/download_1129705.pdf",
+    "quote": "Albion ONE user manual, 5. Expression Controls: 'VIBRATO - CC#21'"
+   },
+   {
+    "name": "Intensity (legato)",
+    "message": "cc",
+    "number": 15,
+    "role": "legato-intensity",
+    "group": "Expression Controls",
+    "evidence": "manual",
+    "source": "https://r2.gear4music.com/media/112/1129705/download_1129705.pdf",
+    "quote": "Albion ONE user manual, 5. Expression Controls: 'INTENSITY - CC#15 This is a great way to vary and humanise the legato articulations'"
+   },
+   {
+    "name": "Speed (legato interval speed)",
+    "message": "cc",
+    "number": 16,
+    "role": "legato",
+    "group": "Expression Controls",
+    "evidence": "manual",
+    "source": "https://r2.gear4music.com/media/112/1129705/download_1129705.pdf",
+    "quote": "Albion ONE user manual, 5. Expression Controls: 'SPEED - CC#16 Controls legato interval speed'"
+   },
+   {
+    "name": "Release",
+    "message": "cc",
+    "number": 17,
+    "role": "release",
+    "group": "Expression Controls",
+    "evidence": "manual",
+    "source": "https://r2.gear4music.com/media/112/1129705/download_1129705.pdf",
+    "quote": "Albion ONE user manual, 5. Expression Controls: 'RELEASE - CC#17'"
+   },
+   {
+    "name": "Tightness",
+    "message": "cc",
+    "number": 18,
+    "role": "tightness",
+    "group": "Expression Controls",
+    "evidence": "manual",
+    "source": "https://r2.gear4music.com/media/112/1129705/download_1129705.pdf",
+    "quote": "Albion ONE user manual, 5. Expression Controls: 'TIGHTNESS - CC#18'"
+   },
+   {
+    "name": "Expression",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Expression Controls",
+    "evidence": "manual",
+    "source": "https://r2.gear4music.com/media/112/1129705/download_1129705.pdf",
+    "quote": "Albion ONE user manual, 5. Expression Controls: 'EXPRESSION - CC#11 Displays the overall instrument volume (0-100%)'; eDNA: 'Volume or Expression - This defaults to CC11'"
+   },
+   {
+    "name": "Volume (instrument trim)",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Expression Controls",
+    "evidence": "manual",
+    "source": "https://r2.gear4music.com/media/112/1129705/download_1129705.pdf",
+    "quote": "Albion ONE user manual, 5. Expression Controls: 'Remember you can also trim your instrument volume with CC#7.'"
+   },
+   {
+    "name": "Articulation (UACC)",
+    "message": "cc",
+    "number": 32,
+    "role": "articulation",
+    "group": "Articulations",
+    "evidence": "manual",
+    "source": "https://r2.gear4music.com/media/112/1129705/download_1129705.pdf",
+    "quote": "'Locked to UACC ... The default controller channel is #32 but this can be changed by right/CTRL clicking on the padlock'"
+   },
+   {
+    "name": "Articulation keyswitches",
+    "message": "note",
+    "number": null,
+    "role": "articulation",
+    "group": "Articulations",
+    "evidence": "manual",
+    "source": "https://r2.gear4music.com/media/112/1129705/download_1129705.pdf",
+    "quote": "'Unlocked Artic' - Is the standard setting, select articulations via the front panel or associated keyswitch'; 'By KS - The default setting'"
+   },
+   {
+    "name": "eDNA X-Fader (bank A vs B)",
+    "message": "cc",
+    "number": 1,
+    "role": "x-fade",
+    "group": "eDNA (Brunel Loops / Stephenson's Steam Synth)",
+    "evidence": "manual",
+    "source": "https://r2.gear4music.com/media/112/1129705/download_1129705.pdf",
+    "quote": "eDNA X-Fader: 'as default (in factory cartridges) routed to your mod wheel' (manual says mod wheel; CC 1 is the mod-wheel controller)"
+   },
+   {
+    "name": "eDNA Lo Pass filter Frequency",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "eDNA",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "eDNA filter Resonance",
+    "message": "learn",
+    "number": null,
+    "role": "resonance",
+    "group": "eDNA",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "eDNA Release",
+    "message": "learn",
+    "number": null,
+    "role": "edna-release",
+    "group": "eDNA",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Close",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mic Mix",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Tree",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mic Mix",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Outriggers",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mic Mix",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Ambient",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mic Mix",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Sustain pedal",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Performance",
+    "evidence": "unverified",
+    "source": "https://support.spitfireaudio.com/en/articles/11816113-midi-cc-chart-for-spitfire-audio-libraries",
+    "quote": "Spitfire generic chart: CC 64 sustain (not stated in the Albion ONE manual)"
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "legato-intensity",
+    "legato",
+    "release",
+    "tightness",
+    "mic-mix",
+    "cutoff",
+    "resonance"
+   ],
+   "faders": [
+    "dynamics",
+    "expression",
+    "vibrato",
+    "volume"
+   ],
+   "buttons": [
+    "articulation",
+    "sustain-pedal"
+   ]
+  },
+  "sources": [
+   "https://r2.gear4music.com/media/112/1129705/download_1129705.pdf — official Spitfire Albion ONE user manual (Kontakt Player edition, copy hosted by Gear4music): '5. Expression Controls' CC#1, 21, 15, 16, 17, 18, 11, CC#7; articulation locker (UACC default #32, keyswitch default); eDNA X-Fader on mod wheel, Volume/Expression default CC11; Kontakt 'Learn MIDI #CC Automation'; mics close/tree/outriggers/ambient",
+   "https://support.spitfireaudio.com/en/articles/11816113-midi-cc-chart-for-spitfire-audio-libraries — Spitfire generic CC chart (CC64 sustain)"
+  ],
+  "notes": "Orchestral patches: CC1 dynamics, CC21 vibrato, CC15 legato Intensity, CC16 legato Speed, CC17 Release, CC18 Tightness, CC11 expression, CC7 trim, CC32 UACC (manual). eDNA synth/loop patches: X-Fader on the mod wheel by default, volume/expression CC11; filters and envelopes are Kontakt-learn. Mic faders have no fixed CC in this manual. The older 'Albion v5 Redux' manual (the 2011 Albion, a different product) lists CC22-25 for its mic sliders - not applied here. Not checked whether a later Spitfire-plug-in edition of Albion ONE exists with different CCs."
+ },
+ {
+  "catalog_id": 2378,
+  "vendor": "Spitfire Audio",
+  "product": "Spitfire Symphony Orchestra",
+  "category": "Orchestral",
+  "host": "Kontakt / Kontakt Player",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Dynamics",
+    "message": "cc",
+    "number": 1,
+    "role": "dynamics",
+    "group": "Controllers",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/Spitfire_Symphony_Orchestra_Manual_v5.pdf",
+    "quote": "Normale: 'You can use the Modwheel, or a slider set to CC1, to control the dynamic of the sound'"
+   },
+   {
+    "name": "Vibrato",
+    "message": "cc",
+    "number": 21,
+    "role": "vibrato",
+    "group": "Controllers",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/Spitfire_Symphony_Orchestra_Manual_v5.pdf",
+    "quote": "'you can use a slider set to CC21 to control the amount of vibrato'"
+   },
+   {
+    "name": "Expression",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Controllers",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/Spitfire_Symphony_Orchestra_Manual_v5.pdf",
+    "quote": "'Expression - ostensibly instrument trim (CC11), so this adjusts the volume within the instrument volume (CC7)'"
+   },
+   {
+    "name": "Volume (instrument)",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Controllers",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/Spitfire_Symphony_Orchestra_Manual_v5.pdf",
+    "quote": "same passage: 'instrument volume (CC7)'"
+   },
+   {
+    "name": "Speed (legato speed)",
+    "message": "cc",
+    "number": 16,
+    "role": "legato",
+    "group": "Controllers",
+    "evidence": "manual",
+    "source": "https://support.spitfireaudio.com/en/articles/11816113-midi-cc-chart-for-spitfire-audio-libraries",
+    "quote": "Spitfire support MIDI CC chart: CC 16 'Speed / Tightness' controls legato intervals, with Spitfire Symphony Orchestra as the example (vendor support page, paraphrased)"
+   },
+   {
+    "name": "Release",
+    "message": "cc",
+    "number": 17,
+    "role": "release",
+    "group": "Controllers",
+    "evidence": "unverified",
+    "source": "https://support.spitfireaudio.com/en/articles/11816113-midi-cc-chart-for-spitfire-audio-libraries",
+    "quote": "Spitfire generic chart: CC 17 Release, 'only applicable to libraries that have the Release parameter' (SSO has a Release control; its manual gives no CC number)"
+   },
+   {
+    "name": "Tightness",
+    "message": "cc",
+    "number": 18,
+    "role": "tightness",
+    "group": "Controllers",
+    "evidence": "unverified",
+    "source": "https://support.spitfireaudio.com/en/articles/11816113-midi-cc-chart-for-spitfire-audio-libraries",
+    "quote": "Spitfire generic chart: CC 18 Tightness for libraries with that parameter (SSO manual lists Tightness without a CC number; older libraries may use CC 16)"
+   },
+   {
+    "name": "Articulation (UACC / CC Range)",
+    "message": "cc",
+    "number": 32,
+    "role": "articulation",
+    "group": "Articulations",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/Spitfire_Symphony_Orchestra_Manual_v5.pdf",
+    "quote": "'By CC Range ... Our default setting CC used is CC#32 as per our UACC protocol'; Appendix C: 'change articulation by setting CC32 to specific values' (UACC must be enabled)"
+   },
+   {
+    "name": "Articulation keyswitches (red key range)",
+    "message": "note",
+    "number": null,
+    "role": "articulation",
+    "group": "Articulations",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/Spitfire_Symphony_Orchestra_Manual_v5.pdf",
+    "quote": "'The red range is your Keyswitch range for selecting articulations'"
+   },
+   {
+    "name": "Harp pedals D, C, B, E, F, G, A",
+    "message": "cc",
+    "number": 40,
+    "role": "harp-pedals",
+    "group": "Harp",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/Spitfire_Symphony_Orchestra_Manual_v5.pdf",
+    "quote": "Harp: 'The pedals are also mapped to CC40-46' (CC 40 = first pedal; harp patches only)"
+   },
+   {
+    "name": "Mic: Close",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mic Mix",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Tree",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mic Mix",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Ambient",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mic Mix",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Outriggers",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mic Mix",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Leader",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mic Mix",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Sustain pedal",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Performance",
+    "evidence": "unverified",
+    "source": "https://support.spitfireaudio.com/en/articles/11816113-midi-cc-chart-for-spitfire-audio-libraries",
+    "quote": "Spitfire generic chart: CC 64 sustain (not stated in the SSO manual)"
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "release",
+    "tightness",
+    "legato",
+    "mic-mix"
+   ],
+   "faders": [
+    "dynamics",
+    "expression",
+    "vibrato",
+    "volume"
+   ],
+   "buttons": [
+    "articulation",
+    "sustain-pedal"
+   ]
+  },
+  "sources": [
+   "https://www.spitfireaudio.com/cdn/shop/files/Spitfire_Symphony_Orchestra_Manual_v5.pdf — official SSO user manual v5 (Kontakt): Controllers (Dynamics, Vibrato, Release, Tightness, Expression CC11 / volume CC7), Normale (CC1 dynamics, CC21 vibrato), Articulation switcher (keyswitch, CC Range default CC#32, UACC Appendix C), Harp pedals CC40-46, mic positions Close/Tree/Ambient/Outriggers/Leader (mic faders learnable via Kontakt right-click)",
+   "https://support.spitfireaudio.com/en/articles/11816113-midi-cc-chart-for-spitfire-audio-libraries — Spitfire support MIDI CC chart: CC16 Speed (SSO cited), CC17 Release, CC18 Tightness, CC22-27 mics vary by library, CC64 sustain"
+  ],
+  "notes": "Manual-grade: CC1 dynamics, CC21 vibrato, CC11 expression, CC7 volume, CC32 UACC/CC-range articulation, CC40-46 harp pedals. CC16 Speed comes from Spitfire's own support chart (names SSO). Release CC17 and Tightness CC18 are from the generic chart and not stated in the SSO manual (unverified for SSO). Mic faders have no fixed CC in the SSO manual (learn in Kontakt). Speed/Tightness/Release appear only on patches that have them."
+ },
+ {
+  "catalog_id": 2379,
+  "vendor": "Spitfire Audio",
+  "product": "Spitfire Chamber Strings",
+  "category": "Strings",
+  "host": "Kontakt / Kontakt Player",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Dynamics",
+    "message": "cc",
+    "number": 1,
+    "role": "dynamics",
+    "group": "Expression Controls",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/Chamber_Strings_Pro.pdf",
+    "quote": "SCSP user manual, 5. Expression Controls: 'DYNAMICS - CC#1 ... Also controlled via the modulation wheel.'"
+   },
+   {
+    "name": "Vibrato",
+    "message": "cc",
+    "number": 21,
+    "role": "vibrato",
+    "group": "Expression Controls",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/Chamber_Strings_Pro.pdf",
+    "quote": "SCSP user manual, 5. Expression Controls: 'VIBRATO - CC#21 This mixes between vibrato and non, or senza vibrato.'"
+   },
+   {
+    "name": "Speed (legato interval speed)",
+    "message": "cc",
+    "number": 16,
+    "role": "legato",
+    "group": "Expression Controls",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/Chamber_Strings_Pro.pdf",
+    "quote": "SCSP user manual, 5. Expression Controls: 'SPEED - CC#16 Controls legato interval speed.'"
+   },
+   {
+    "name": "Release",
+    "message": "cc",
+    "number": 17,
+    "role": "release",
+    "group": "Expression Controls",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/Chamber_Strings_Pro.pdf",
+    "quote": "SCSP user manual, 5. Expression Controls: 'RELEASE - CC#17 Dialled in all the way, this helps blur the transitions'"
+   },
+   {
+    "name": "Tightness",
+    "message": "cc",
+    "number": 18,
+    "role": "tightness",
+    "group": "Expression Controls",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/Chamber_Strings_Pro.pdf",
+    "quote": "SCSP user manual, 5. Expression Controls: 'TIGHTNESS - CC#18'"
+   },
+   {
+    "name": "Expression",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Expression Controls",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/Chamber_Strings_Pro.pdf",
+    "quote": "SCSP user manual, 5. Expression Controls: 'EXPRESSION - CC#11 Displays the overall instrument volume (0-100%)'"
+   },
+   {
+    "name": "Volume (instrument trim)",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Expression Controls",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/Chamber_Strings_Pro.pdf",
+    "quote": "SCSP user manual, 5. Expression Controls: 'Remember you can also trim your instrument volume with CC#7.'"
+   },
+   {
+    "name": "Articulation (UACC)",
+    "message": "cc",
+    "number": 32,
+    "role": "articulation",
+    "group": "Articulations",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/Chamber_Strings_Pro.pdf",
+    "quote": "'Simply use CC#32 and the table found in Appendix E' (UACC, enabled via the keyswitch locking option)"
+   },
+   {
+    "name": "Articulation keyswitches",
+    "message": "note",
+    "number": null,
+    "role": "articulation",
+    "group": "Articulations",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/Chamber_Strings_Pro.pdf",
+    "quote": "articulations switch 'manually by hand, via keyswitch or via the advanced methods'"
+   },
+   {
+    "name": "Mic: Close",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mic Mix",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Tree",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mic Mix",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Ambient",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mic Mix",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Outriggers",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mic Mix",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Stereo (alt)",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mic Mix",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Close Ribbon (alt)",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mic Mix",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Gallery (alt)",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mic Mix",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Sustain pedal",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Performance",
+    "evidence": "unverified",
+    "source": "https://support.spitfireaudio.com/en/articles/11816113-midi-cc-chart-for-spitfire-audio-libraries",
+    "quote": "Spitfire generic chart: CC 64 sustain (not stated in the Chamber Strings manual)"
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "legato",
+    "release",
+    "tightness",
+    "mic-mix"
+   ],
+   "faders": [
+    "dynamics",
+    "expression",
+    "vibrato",
+    "volume"
+   ],
+   "buttons": [
+    "articulation",
+    "sustain-pedal"
+   ]
+  },
+  "sources": [
+   "https://www.spitfireaudio.com/cdn/shop/files/Chamber_Strings_Pro.pdf — official Spitfire Chamber Strings Professional (SCSP) user manual: '5. Expression Controls' CC#1 Dynamics, CC#21 Vibrato, CC#16 Speed, CC#17 Release, CC#18 Tightness, CC#11 Expression, CC#7 volume; UACC CC#32 (Appendix E); mic positions Close, Tree, Ambient, Outriggers + alt Stereo, Close Ribbon, Gallery",
+   "https://support.spitfireaudio.com/en/articles/11816113-midi-cc-chart-for-spitfire-audio-libraries — Spitfire generic CC chart (CC64 sustain; mic CCs vary by library)"
+  ],
+  "notes": "All performance CCs come from the official Chamber Strings Professional manual (the Core edition uses the same script controls but fewer mics; not separately checked). Mic faders have no fixed CC in the manual (learn in Kontakt). Speed acts on legato patches, Tightness/Release on the relevant articulations."
+ },
+ {
+  "catalog_id": 2380,
+  "vendor": "Spitfire Audio",
+  "product": "Spitfire Solo Strings",
+  "category": "Strings",
+  "host": "Kontakt / Kontakt Player",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Dynamics",
+    "message": "cc",
+    "number": 1,
+    "role": "dynamics",
+    "group": "Expression Controls",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/Spitfire_Solo_Strings_Manual_V3.3.pdf",
+    "quote": "Solo Strings user manual v3.3, 5. Expression Controls: 'DYNAMICS - CC#1 ... Also controlled via the modulation wheel.'"
+   },
+   {
+    "name": "Vibrato",
+    "message": "cc",
+    "number": 21,
+    "role": "vibrato",
+    "group": "Expression Controls",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/Spitfire_Solo_Strings_Manual_V3.3.pdf",
+    "quote": "Solo Strings user manual v3.3, 5. Expression Controls: 'VIBRATO - CC#21'; Total Performance Legato: CC21 65-127 Molto, 33-64 Progressive, 6-32 Non Vibrato, 1-5 Tremolo"
+   },
+   {
+    "name": "Release",
+    "message": "cc",
+    "number": 17,
+    "role": "release",
+    "group": "Expression Controls",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/Spitfire_Solo_Strings_Manual_V3.3.pdf",
+    "quote": "Solo Strings user manual v3.3, 5. Expression Controls: 'RELEASE - CC#17'"
+   },
+   {
+    "name": "Tightness",
+    "message": "cc",
+    "number": 18,
+    "role": "tightness",
+    "group": "Expression Controls",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/Spitfire_Solo_Strings_Manual_V3.3.pdf",
+    "quote": "Solo Strings user manual v3.3, 5. Expression Controls: 'TIGHTNESS - CC#18'"
+   },
+   {
+    "name": "Expression",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Expression Controls",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/Spitfire_Solo_Strings_Manual_V3.3.pdf",
+    "quote": "Solo Strings user manual v3.3, 5. Expression Controls: 'EXPRESSION - CC#11 Displays the overall instrument volume (0-100%)'"
+   },
+   {
+    "name": "Volume (instrument master)",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Expression Controls",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/Spitfire_Solo_Strings_Manual_V3.3.pdf",
+    "quote": "Solo Strings user manual v3.3, 5. Expression Controls: 'Remember you can also trim your instrument volume with CC#7.'"
+   },
+   {
+    "name": "Articulation (UACC)",
+    "message": "cc",
+    "number": 32,
+    "role": "articulation",
+    "group": "Articulations",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/Spitfire_Solo_Strings_Manual_V3.3.pdf",
+    "quote": "'Simply use CC#32 and the table found in Appendix E' (UACC)"
+   },
+   {
+    "name": "Articulation keyswitches",
+    "message": "note",
+    "number": null,
+    "role": "articulation",
+    "group": "Articulations",
+    "evidence": "manual",
+    "source": "https://www.spitfireaudio.com/cdn/shop/files/Spitfire_Solo_Strings_Manual_V3.3.pdf",
+    "quote": "articulations switch 'manually by hand, via keyswitch or via the advanced methods'"
+   },
+   {
+    "name": "Legato type (Total Performance: velocity selects Portamento / Fingered / Bowed ... legato)",
+    "message": "learn",
+    "number": null,
+    "role": "legato",
+    "group": "Total Performance Legato",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Easy Mix (mic distance)",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Close",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mic Mix",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Tree",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mic Mix",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mic: Ambient",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mic Mix",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Sustain pedal",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Performance",
+    "evidence": "unverified",
+    "source": "https://support.spitfireaudio.com/en/articles/11816113-midi-cc-chart-for-spitfire-audio-libraries",
+    "quote": "Spitfire generic chart: CC 64 sustain (not stated in the Solo Strings manual)"
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "release",
+    "tightness",
+    "mic-mix",
+    "legato"
+   ],
+   "faders": [
+    "dynamics",
+    "expression",
+    "vibrato",
+    "volume"
+   ],
+   "buttons": [
+    "articulation",
+    "sustain-pedal"
+   ]
+  },
+  "sources": [
+   "https://www.spitfireaudio.com/cdn/shop/files/Spitfire_Solo_Strings_Manual_V3.3.pdf — official Spitfire Solo Strings user manual v3.3: '5. Expression Controls' CC#1, 21, 17, 18, 11, CC#7 trim; Total Performance Legato CC21 zones; UACC CC#32 (Appendix E); Easy Mix slider; mic positions C, T, A",
+   "https://support.spitfireaudio.com/en/articles/11816113-midi-cc-chart-for-spitfire-audio-libraries — Spitfire generic CC chart (CC64 sustain; CC16 Speed listed generically, not in this manual)"
+  ],
+  "notes": "Manual-grade: CC1 dynamics, CC21 vibrato (on the Virtuoso Total Performance patches CC21 also selects Tremolo 1-5 / Non vib 6-32 / Progressive 33-64 / Molto 65-127, and switches staccato 1-5 vs spiccato 6-127 on shorts), CC17 release, CC18 tightness, CC11 expression, CC7 volume, CC32 UACC. Unlike Chamber Strings, the Solo Strings manual lists no CC16 Speed control. In Total Performance legato, velocity picks the legato type (Vel 1-19 portamento, etc.). Mic faders and Easy Mix have no fixed CC (learn)."
+ }
+]

@@ -4,12 +4,10 @@ A spin-off of OpenAudio BeBoB MAFW. Glue gives each M-Audio FireWire interface a
 1814 Glue"). That device carries the same inputs as the interface, already processed by an analog-style chain, so the colour is
 printed while you record. It is aimed at the control panel's Console mode: analog console → FW1814 at unity → DAW.
 
-**Status: 1.0.0, published 2026-11-09 with OpenAudio BeBoB MAFW 0.6.0.** For the **FireWire 1814 only**. It runs on macOS 10.13.6
-High Sierra with two FW1814s on the build iMac: both Glue devices are live; with every stage off the output is bit-identical to
-the interface's own inputs; the app's settings reach the device (the user's report of 2026-11-02, and use since). The **Modern
-edition (macOS 11 to 15, Intel) is built from the same binaries but has not been run.** Details: [`docs/STATE.md`](docs/STATE.md).
+**Status: 1.0.2 (the new app icon, installer checks), published 2026-12-15 with OpenAudio BeBoB MAFW 0.7.1; 1.0.0 was published 2026-11-09 with 0.6.0.** For the **FireWire 1814 only**. It runs with two FW1814s: both Glue devices are live; with every stage off the output is bit-identical to
+the interface's own inputs; the app's settings reach the device (the user's report of 2026-11-02, and use since). Details: [`docs/STATE.md`](docs/STATE.md).
 
-**Download:** `OpenAudio-Glue-1.0.0-classic.dmg` (macOS 10.13 to 10.15) or `OpenAudio-Glue-1.0.0-modern.dmg` (macOS 11 to 15,
+**Download:** `OpenAudio-Glue-1.0.2-classic.dmg` (macOS 10.13 to 10.15) or `OpenAudio-Glue-1.0.2-modern.dmg` (macOS 11 to 15,
 Intel) from the project's [release v0.6.0](https://github.com/bhsardinha/OA-BeBoB-MAFW/releases/tag/v0.6.0). Install the main
 package 0.6.0 first and restart; the Glue installer stops if the driver (0.4.0 or later) is missing.
 

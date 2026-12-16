@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>riddle</key>
+	<dict>
+		<key>vendor</key>
+		<string>Native Instruments</string>
+		<key>category</key>
+		<string>Synth</string>
+		<key>provenance</key>
+		<string>manual</string>
+		<key>catalog id</key>
+		<integer>2351</integer>
+		<key>host</key>
+		<string>standalone plug-in</string>
+		<key>kind</key>
+		<string>mixed</string>
+		<key>notes</key>
+		<string>Absynth 5 has no fixed CC-to-parameter map: all MIDI control goes through 16 per-preset Macro Controls (Perform &gt; Controllers), assigned by MIDI Learn or by typing a MIDI CC# on the Assignments page; factory presets may carry their own macro CC numbers (not checked). Manual: 'The Pitch Bend and the Modulation Wheel are also Standard Controllers ... which ABSYNTH 5 utilizes' — but the mod wheel acts only where a preset's macro is learned to it (manual example: Macro Control 1 learned to the mod wheel). Macros 15/16 default to an XY control for global surround pan (x = left/right, y = front/back), learn required. Master Envelope knobs 1-4 are also MIDI-learnable (manual, Envelope Window: 'teaching the Master Envelope Knobs to work with a MIDI controller'). Volume CC number is editable per preset (default 7). Velocity routing on the MIDI page. Aftertouch: not mentioned in the Absynth 5 manual text (Absynth 6 lists Aftertouch on its Assign page). Master Envelope knob labels Attack/Release here are the common use, the knobs move user-chosen breakpoints.</string>
+		<key>sources</key>
+		<array>
+			<string>https://www.deepsonic.ch/deep/docs_manuals/native_instruments_absynth_v.5.0_reference_manual.pdf — ABSYNTH 5 Reference Manual (NI, mirrored): 10.2-10.5 Macro Controls, Controllers/Assignments/MIDI pages; CC7 volume default; CC64 sustain; Program List</string>
+			<string>https://native-instruments.com/ni-tech-manuals/absynth-6-user-guide/en/assign-page — Absynth 6 Assign page (16 macros, MIDI CC# field + Learn), for comparison only</string>
+		</array>
+		<key>layout</key>
+		<dict>
+			<key>knobs</key>
+			<array>
+				<string>macro1</string>
+				<string>macro2</string>
+				<string>macro3</string>
+				<string>macro4</string>
+				<string>macro5</string>
+				<string>macro6</string>
+				<string>macro7</string>
+				<string>macro8</string>
+			</array>
+			<key>faders</key>
+			<array>
+				<string>volume</string>
+				<string>attack</string>
+			</array>
+			<key>buttons</key>
+			<array>
+				<string>preset-next</string>
+			</array>
+		</dict>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>role</key>
+				<string>volume</string>
+				<key>group</key>
+				<string>Perform / MIDI page</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.deepsonic.ch/deep/docs_manuals/native_instruments_absynth_v.5.0_reference_manual.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>sustain-pedal</string>
+				<key>group</key>
+				<string>Virtual keyboard</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.deepsonic.ch/deep/docs_manuals/native_instruments_absynth_v.5.0_reference_manual.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>pitch-bend</string>
+				<key>group</key>
+				<string>Perform / MIDI page</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.deepsonic.ch/deep/docs_manuals/native_instruments_absynth_v.5.0_reference_manual.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>preset-next</string>
+				<key>group</key>
+				<string>Browser</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro1</string>
+				<key>group</key>
+				<string>Macro Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro2</string>
+				<key>group</key>
+				<string>Macro Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro3</string>
+				<key>group</key>
+				<string>Macro Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro4</string>
+				<key>group</key>
+				<string>Macro Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro5</string>
+				<key>group</key>
+				<string>Macro Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro6</string>
+				<key>group</key>
+				<string>Macro Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro7</string>
+				<key>group</key>
+				<string>Macro Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro8</string>
+				<key>group</key>
+				<string>Macro Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>x-axis</string>
+				<key>group</key>
+				<string>Macro Controls / XY</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>y-axis</string>
+				<key>group</key>
+				<string>Macro Controls / XY</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>attack</string>
+				<key>group</key>
+				<string>Master Envelope</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>cutoff</string>
+				<key>group</key>
+				<string>Filter (Patch Window)</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>resonance</string>
+				<key>group</key>
+				<string>Filter (Patch Window)</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

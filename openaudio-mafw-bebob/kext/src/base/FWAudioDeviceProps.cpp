@@ -302,7 +302,10 @@ bool com_openaudio_FWAudioDevice::initHardware(IOService *provider)
 
 void com_openaudio_FWAudioDevice::stop(IOService *provider)
 {
-    if (fPropDict) { fPropDict->Detach(); fPropDict->release(); fPropDict = 0; }
+    // R161: detached only (no more work-loop passes); released in free(). A setProperties, a status packet or a knob already running on another
+    // thread when the unit is switched off or unplugged may still hold the pointer: it must stay valid until the device itself is freed (IOKit
+    // holds the device for the length of a setProperties call). Releasing it here, as before, left that window open.
+    if (fPropDict) fPropDict->Detach();
     if (fReady) IOAudioDevice::stop(provider);
     fReady = false;
 }

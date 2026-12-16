@@ -280,6 +280,42 @@ final class SegmentedBar: FlippedView {
 
 /// One channel fader: thin track, value fill from the bottom, flat light cap with a grip line. Clicking the cap drags it relatively,
 /// clicking the track jumps there.
+/// Trackpad and scroll wheel on a value control (user, 2026-12-15: they change the value, they do not scroll the page). Fingers or wheel
+/// up = more, right = more, whatever the system's scroll direction; a trackpad gives one step per `points` of travel (momentum ignored), a
+/// wheel notch one step. `commit` says when the gesture is over (trackpad lifted, or after each wheel notch) and something changed.
+struct ScrollSteps {
+    private var accY: CGFloat = 0, accX: CGFloat = 0, dirty = false
+    var points: CGFloat = 4
+
+    mutating func take(_ e: NSEvent) -> (up: Int, right: Int) {
+        guard e.momentumPhase.isEmpty else { return (0, 0) }
+        if e.phase.contains(.began) { accY = 0; accX = 0 }
+        let inv = e.isDirectionInvertedFromDevice
+        let dy = inv ? -e.scrollingDeltaY : e.scrollingDeltaY, dx = inv ? e.scrollingDeltaX : -e.scrollingDeltaX
+        if e.hasPreciseScrollingDeltas {
+            accY += dy; accX += dx
+            let ny = Int(accY / points), nx = Int(accX / points)
+            accY -= CGFloat(ny) * points; accX -= CGFloat(nx) * points
+            return (ny, nx)
+        }
+        func notches(_ d: CGFloat) -> Int { return d == 0 ? 0 : (d > 0 ? 1 : -1) * max(1, Int(abs(d).rounded())) }
+        return (notches(dy), notches(dx))
+    }
+    mutating func commit(_ e: NSEvent, changed: Bool) -> Bool {
+        if changed { dirty = true }
+        let over = e.phase.contains(.ended) || e.phase.contains(.cancelled) || (e.phase.isEmpty && e.momentumPhase.isEmpty)
+        if over && dirty { dirty = false; return true }
+        return false
+    }
+    /// A fader law value moved by `df` of its travel; at least one value step when the law is coarse there.
+    static func step(_ law: FaderLaw, from value: Int, df: CGFloat) -> Int {
+        guard df != 0 else { return value }
+        var f = law.fraction(forValue: value) + df, v = law.value(forFraction: min(1, max(0, f)))
+        while v == value && f > 0 && f < 1 { f += df > 0 ? 0.005 : -0.005; v = law.value(forFraction: min(1, max(0, f))) }
+        return v
+    }
+}
+
 final class Fader: NSView {
     var value = 0 { didSet { if value != oldValue { needsDisplay = true } } }
     var law = FaderLaw.console { didSet { needsDisplay = true } }
@@ -333,6 +369,16 @@ final class Fader: NSView {
         update(convert(event.locationInWindow, from: nil).y - dragOffset)
     }
     override func mouseUp(with event: NSEvent) { if isEnabled { onCommit?() } }
+
+    private var scroll = ScrollSteps()
+    override func scrollWheel(with event: NSEvent) {
+        guard isEnabled else { return }
+        let n = scroll.take(event).up                                     // the cap follows the fingers: up = towards the top of the track
+        let v = ScrollSteps.step(law, from: value, df: -CGFloat(n) * 0.01)
+        let changed = v != value
+        if changed { value = v; onChange?(v) }
+        if scroll.commit(event, changed: changed) { onCommit?() }
+    }
 }
 
 /// The dB numbers between a fader pair, on the same track geometry as Fader.
@@ -408,6 +454,16 @@ final class Knob: NSView {
         if v != value { value = v; onChange?(v) }
     }
     override func mouseUp(with event: NSEvent) { if isEnabled { onCommit?() } }
+
+    private var scroll = ScrollSteps()
+    override func scrollWheel(with event: NSEvent) {
+        guard isEnabled else { return }
+        let s = scroll.take(event), n = s.up + s.right                     // up or right = clockwise; 1 % of the range per step
+        let v = min(maxValue, max(minValue, value + n * max(1, (maxValue - minValue) / 100)))
+        let changed = v != value
+        if changed { value = v; onChange?(v) }
+        if scroll.commit(event, changed: changed) { onCommit?() }
+    }
 }
 
 /// The on-screen level-controller knob (sidebar). The front-panel knob is an endless encoder, but this one is a bounded control that follows the

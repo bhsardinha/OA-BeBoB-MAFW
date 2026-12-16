@@ -227,4 +227,4 @@ adds to the kext and the panel.
 - **Main driver, same day:** a panic when a second FW1814 was switched on (2026-11-06) was traced to the driver's bus-reset
   reconnect, not to the tap, and fixed (main `PROVENANCE-RESOLUTIONS.md` R144). The user then switched the second unit on and off
   with the fixed driver: audio paused and came back, no panic (the user's report; no capture of the Glue device across it).
-- **Not verified:** the Modern edition has not been run.
+- ~~**Not verified:** the Modern edition has not been run.~~ **Correction 2026-12-15 (main R158):** the user has run Glue, and the panel's Dual window, on the Modern edition; they work.

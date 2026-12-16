@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>library</key>
+	<dict>
+		<key>name</key>
+		<string>Jup-8 V</string>
+		<key>short name</key>
+		<string>Jup-8 V</string>
+		<key>description</key>
+		<string>Arturia Synth (standalone plug-in)</string>
+		<key>unique id</key>
+		<integer>21025</integer>
+		<key>priority</key>
+		<integer>450</integer>
+		<key>editors</key>
+		<array>
+			<dict>
+				<key>name</key>
+				<string>Arturia default toggle</string>
+				<key>values</key>
+				<array>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 1</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>msb:0-7</string>
+					</dict>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 2</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>lsb:0-7</string>
+					</dict>
+				</array>
+			</dict>
+		</array>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Bender</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>1</integer>
+				<key>name</key>
+				<string>Modulation Wheel (LFO MOD)</string>
+				<key>desc</key>
+				<string>manual: 3.4.4: Its MIDI CC (continuous controller) number is 01</string>
+				<key>control</key>
+				<string>midicc=1 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>131</integer>
+				<key>name</key>
+				<string>Aftertouch</string>
+				<key>desc</key>
+				<string>manual: JUP-8 V4 supports both Channel Aftertouch and Poly Aftertouch (Keyboard page of the Advanced Panel)</string>
+				<key>control</key>
+				<string>midicc=131</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>7</integer>
+				<key>name</key>
+				<string>Volume</string>
+				<key>desc</key>
+				<string>community: Jupiter-8 column, CC7: 'Vol'</string>
+				<key>control</key>
+				<string>midicc=7 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>74</integer>
+				<key>name</key>
+				<string>VCF CUT</string>
+				<key>desc</key>
+				<string>community: Jupiter-8 column, CC74: 'VCF lpf cut'</string>
+				<key>control</key>
+				<string>midicc=74 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>71</integer>
+				<key>name</key>
+				<string>VCF RES</string>
+				<key>desc</key>
+				<string>community: Jupiter-8 column, CC71: 'VCF lpf res'</string>
+				<key>control</key>
+				<string>midicc=71 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>19</integer>
+				<key>name</key>
+				<string>VCF ENV MOD</string>
+				<key>desc</key>
+				<string>community: Jupiter-8 column, CC19: 'VCF lpf env mod'</string>
+				<key>control</key>
+				<string>midicc=19 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>18</integer>
+				<key>name</key>
+				<string>HPF CUT</string>
+				<key>desc</key>
+				<string>community: Jupiter-8 column, CC18: 'HPF fco'</string>
+				<key>control</key>
+				<string>midicc=18 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>80</integer>
+				<key>name</key>
+				<string>ENV-1 Attack</string>
+				<key>desc</key>
+				<string>community: Jupiter-8 column, CC80: 'Env1 Tatt'</string>
+				<key>control</key>
+				<string>midicc=80 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>81</integer>
+				<key>name</key>
+				<string>ENV-1 Decay</string>
+				<key>desc</key>
+				<string>community: Jupiter-8 column, CC81: 'Env1 Tdec'</string>
+				<key>control</key>
+				<string>midicc=81 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>82</integer>
+				<key>name</key>
+				<string>ENV-1 Sustain</string>
+				<key>desc</key>
+				<string>community: Jupiter-8 column, CC82: 'Env1 Lsus'</string>
+				<key>control</key>
+				<string>midicc=82 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>83</integer>
+				<key>name</key>
+				<string>ENV-1 Release</string>
+				<key>desc</key>
+				<string>community: Jupiter-8 column, CC83: 'Env1 Trel'</string>
+				<key>control</key>
+				<string>midicc=83 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>73</integer>
+				<key>name</key>
+				<string>ENV-2 Attack</string>
+				<key>desc</key>
+				<string>community: Jupiter-8 column, CC73: 'Env2 Tatt'</string>
+				<key>control</key>
+				<string>midicc=73 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>75</integer>
+				<key>name</key>
+				<string>ENV-2 Decay</string>
+				<key>desc</key>
+				<string>community: Jupiter-8 column, CC75: 'Env2 Tdec'</string>
+				<key>control</key>
+				<string>midicc=75 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>79</integer>
+				<key>name</key>
+				<string>ENV-2 Sustain</string>
+				<key>desc</key>
+				<string>community: Jupiter-8 column, CC79: 'Env2 Lsus'</string>
+				<key>control</key>
+				<string>midicc=79 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>72</integer>
+				<key>name</key>
+				<string>ENV-2 Release</string>
+				<key>desc</key>
+				<string>community: Jupiter-8 column, CC72: 'Env2 Trel'</string>
+				<key>control</key>
+				<string>midicc=72 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>85</integer>
+				<key>name</key>
+				<string>VCA LVL (ENV-2 level)</string>
+				<key>desc</key>
+				<string>community: Jupiter-8 column, CC85: 'VCA env2 lvl'</string>
+				<key>control</key>
+				<string>midicc=85 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>76</integer>
+				<key>name</key>
+				<string>LFO RATE</string>
+				<key>desc</key>
+				<string>community: Jupiter-8 column, CC76: 'LFO rate'</string>
+				<key>control</key>
+				<string>midicc=76 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>16</integer>
+				<key>name</key>
+				<string>VCO-2 RANGE</string>
+				<key>desc</key>
+				<string>community: Jupiter-8 column, CC16: 'VCO2 range'</string>
+				<key>control</key>
+				<string>midicc=16 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>17</integer>
+				<key>name</key>
+				<string>VCO-1 CROSS MOD</string>
+				<key>desc</key>
+				<string>community: Jupiter-8 column, CC17: 'VCO1 Vco2 mod'</string>
+				<key>control</key>
+				<string>midicc=17 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>PORTAMENTO</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>VCF KEY FLW</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

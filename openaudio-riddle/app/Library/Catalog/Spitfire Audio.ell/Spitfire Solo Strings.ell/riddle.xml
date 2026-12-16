@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>riddle</key>
+	<dict>
+		<key>vendor</key>
+		<string>Spitfire Audio</string>
+		<key>category</key>
+		<string>Strings</string>
+		<key>provenance</key>
+		<string>manual</string>
+		<key>catalog id</key>
+		<integer>2380</integer>
+		<key>host</key>
+		<string>Kontakt / Kontakt Player</string>
+		<key>kind</key>
+		<string>mixed</string>
+		<key>notes</key>
+		<string>Manual-grade: CC1 dynamics, CC21 vibrato (on the Virtuoso Total Performance patches CC21 also selects Tremolo 1-5 / Non vib 6-32 / Progressive 33-64 / Molto 65-127, and switches staccato 1-5 vs spiccato 6-127 on shorts), CC17 release, CC18 tightness, CC11 expression, CC7 volume, CC32 UACC. Unlike Chamber Strings, the Solo Strings manual lists no CC16 Speed control. In Total Performance legato, velocity picks the legato type (Vel 1-19 portamento, etc.). Mic faders and Easy Mix have no fixed CC (learn).</string>
+		<key>sources</key>
+		<array>
+			<string>https://www.spitfireaudio.com/cdn/shop/files/Spitfire_Solo_Strings_Manual_V3.3.pdf — official Spitfire Solo Strings user manual v3.3: '5. Expression Controls' CC#1, 21, 17, 18, 11, CC#7 trim; Total Performance Legato CC21 zones; UACC CC#32 (Appendix E); Easy Mix slider; mic positions C, T, A</string>
+			<string>https://support.spitfireaudio.com/en/articles/11816113-midi-cc-chart-for-spitfire-audio-libraries — Spitfire generic CC chart (CC64 sustain; CC16 Speed listed generically, not in this manual)</string>
+		</array>
+		<key>layout</key>
+		<dict>
+			<key>knobs</key>
+			<array>
+				<string>release</string>
+				<string>tightness</string>
+				<string>mic-mix</string>
+				<string>legato</string>
+			</array>
+			<key>faders</key>
+			<array>
+				<string>dynamics</string>
+				<string>expression</string>
+				<string>vibrato</string>
+				<string>volume</string>
+			</array>
+			<key>buttons</key>
+			<array>
+				<string>articulation</string>
+				<string>sustain-pedal</string>
+			</array>
+		</dict>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>role</key>
+				<string>dynamics</string>
+				<key>group</key>
+				<string>Expression Controls</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.spitfireaudio.com/cdn/shop/files/Spitfire_Solo_Strings_Manual_V3.3.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>vibrato</string>
+				<key>group</key>
+				<string>Expression Controls</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.spitfireaudio.com/cdn/shop/files/Spitfire_Solo_Strings_Manual_V3.3.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>release</string>
+				<key>group</key>
+				<string>Expression Controls</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.spitfireaudio.com/cdn/shop/files/Spitfire_Solo_Strings_Manual_V3.3.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>tightness</string>
+				<key>group</key>
+				<string>Expression Controls</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.spitfireaudio.com/cdn/shop/files/Spitfire_Solo_Strings_Manual_V3.3.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>expression</string>
+				<key>group</key>
+				<string>Expression Controls</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.spitfireaudio.com/cdn/shop/files/Spitfire_Solo_Strings_Manual_V3.3.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>volume</string>
+				<key>group</key>
+				<string>Expression Controls</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.spitfireaudio.com/cdn/shop/files/Spitfire_Solo_Strings_Manual_V3.3.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>articulation</string>
+				<key>group</key>
+				<string>Articulations</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.spitfireaudio.com/cdn/shop/files/Spitfire_Solo_Strings_Manual_V3.3.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>articulation</string>
+				<key>group</key>
+				<string>Articulations</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>legato</string>
+				<key>group</key>
+				<string>Total Performance Legato</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>mic-mix</string>
+				<key>group</key>
+				<string>Mixer</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>mic-mix</string>
+				<key>group</key>
+				<string>Mic Mix</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>mic-mix</string>
+				<key>group</key>
+				<string>Mic Mix</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>mic-mix</string>
+				<key>group</key>
+				<string>Mic Mix</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>sustain-pedal</string>
+				<key>group</key>
+				<string>Performance</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>unverified</string>
+				<key>source</key>
+				<string>https://support.spitfireaudio.com/en/articles/11816113-midi-cc-chart-for-spitfire-audio-libraries</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>riddle</key>
+	<dict>
+		<key>vendor</key>
+		<string>Vienna Symphonic Library</string>
+		<key>category</key>
+		<string>Orchestral</string>
+		<key>provenance</key>
+		<string>community</string>
+		<key>sources</key>
+		<array>
+			<string>VSL Synchron Player manual: Expression CC11; VSL forum: VelXF CC1 by default (some presets use CC2 or velocity)</string>
+		</array>
+		<key>layout</key>
+		<dict>
+			<key>faders</key>
+			<array>
+				<string>dynamics</string>
+				<string>expression</string>
+				<string>vibrato</string>
+				<string>reverb</string>
+			</array>
+		</dict>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>role</key>
+				<string>dynamics</string>
+				<key>evidence</key>
+				<string>community</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>expression</string>
+				<key>evidence</key>
+				<string>community</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>vibrato</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>reverb</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

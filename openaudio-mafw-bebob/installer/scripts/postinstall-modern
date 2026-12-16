@@ -32,6 +32,8 @@ if [ -n "$CU" ] && [ -f "$AGENT" ] && [ "$(/usr/libexec/PlistBuddy -c "Print :Pr
   /usr/libexec/PlistBuddy -c "Set :ProgramArguments:0 $PANEL_EXE" "$AGENT" 2>/dev/null
   /usr/sbin/chown "$CU" "$AGENT" 2>/dev/null
 fi
+# Launchpad (user, 2026-12-15, R160): register the panel for the logged-in user and drop the entries of its old names.
+"$(dirname "$0")/launchpad.sh" add "/Applications/OA BeBoB MAFW.app" "OpenAudio BeBoB MAFW" "OpenAudio Firmware Tool" "OpenAudio FW1814" || true
 # CoreMIDI reads its driver folder at MIDIServer start; launchd restarts it on demand.
 /usr/bin/killall MIDIServer 2>/dev/null
 exit 0

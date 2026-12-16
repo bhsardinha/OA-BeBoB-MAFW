@@ -19,6 +19,8 @@ final class SidebarView: FlippedView, PanelTab {
     // Layout (top-down): settings, level control, main output.
     private let inset: CGFloat = 20
     private let knobY: CGFloat = 154, knobSize: CGFloat = 132
+    /// the model has a level controller (front encoder + MARotaryControlV2); the Ozonic has none (plan BUILD_OZONIC_PLAN_v3 P-1)
+    private var hasLevelControl: Bool { return !ctx.profile.levelControllerTargets.isEmpty }
     private var readoutRect: NSRect { return NSRect(x: 0, y: knobY + knobSize + 2, width: bounds.width, height: 16) }
 
     init(context: PanelContext, presets: PresetStore, window: NSWindow?) {
@@ -46,7 +48,7 @@ final class SidebarView: FlippedView, PanelTab {
 
         knob.frame = NSRect(x: ((w - knobSize) / 2).rounded(), y: knobY, width: knobSize, height: knobSize)
         knob.onTurn = { [weak self] n in self?.sendDetents(n) }
-        addSubview(knob)
+        if hasLevelControl { addSubview(knob) }
         let names: [MARotaryMask.Group: String] = [.swReturn: "SW return bus", .output: "Output bus", .input: "Input bus", .headphone: "Phones", .aux: "Aux send"]
         let defs: [(String, MARotaryMask.Group)] = ctx.profile.levelControllerTargets.map { (names[$0] ?? "", $0) }
         for (i, (t, g)) in defs.enumerated() {
@@ -62,7 +64,7 @@ final class SidebarView: FlippedView, PanelTab {
         for (i, b) in [muteB, dimB].enumerated() {
             b.fontSize = 11
             b.frame = NSRect(x: inset + CGFloat(i) * (bw + 8), y: my, width: bw, height: 28)
-            addSubview(b)
+            if ctx.profile.mainOutputMuteDim { addSubview(b) }
         }
         muteB.onClick = { b in m.setNumber(MAKeys.globalMute, b.isOn ? 1 : 0); m.commit() }
         dimB.onClick = { b in m.setNumber(MAKeys.globalDim, b.isOn ? 1 : 0); m.commit() }
@@ -82,9 +84,11 @@ final class SidebarView: FlippedView, PanelTab {
         Theme.sidebar.setFill(); dirtyRect.fill()
         let w = bounds.width
         Theme.caption("Settings", in: NSRect(x: inset, y: 20, width: w - 2 * inset, height: 14), align: .left)
-        Theme.caption("Level Control", in: NSRect(x: inset, y: 130, width: w - 2 * inset, height: 14), align: .left)
-        Theme.draw(readout, in: readoutRect, font: Theme.mono(12, .medium), color: Theme.text2)
-        Theme.caption("Main Output", in: NSRect(x: inset, y: knobY + knobSize + 30 + CGFloat(radios.count) * 28 + 28, width: w - 2 * inset, height: 14), align: .left)
+        if hasLevelControl {
+            Theme.caption("Level Control", in: NSRect(x: inset, y: 130, width: w - 2 * inset, height: 14), align: .left)
+            Theme.draw(readout, in: readoutRect, font: Theme.mono(12, .medium), color: Theme.text2)
+        }
+        if ctx.profile.mainOutputMuteDim { Theme.caption("Main Output", in: NSRect(x: inset, y: knobY + knobSize + 30 + CGFloat(radios.count) * 28 + 28, width: w - 2 * inset, height: 14), align: .left) }
     }
 
     func rebuild() { refresh() }

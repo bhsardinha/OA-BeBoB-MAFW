@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>riddle</key>
+	<dict>
+		<key>vendor</key>
+		<string>Native Instruments</string>
+		<key>category</key>
+		<string>Strings</string>
+		<key>provenance</key>
+		<string>community</string>
+		<key>catalog id</key>
+		<integer>2397</integer>
+		<key>host</key>
+		<string>Kontakt / Kontakt Player</string>
+		<key>kind</key>
+		<string>mixed</string>
+		<key>notes</key>
+		<string>Catalog name 'Session Strings Pro' mapped to the current Session Strings Pro 2 (2018 manual); the original Session Strings Pro (2014) is discontinued and not covered. By default dynamics follow key velocity (community); the user can switch Dynamic Control to Modwheel (CC1) or a chosen CC (field preset 11 per forum). Pitch wheel = scoops/falls or pitch range (default option not stated). Articulation slot keys default not stated in the manual. Every knob is Kontakt MIDI learn.</string>
+		<key>sources</key>
+		<array>
+			<string>https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/SESSION_STRINGS_PRO_2_Manual_English_180516.pdf — official SSP2 manual: Dynamic Control (Midi CC# / Modwheel / Velocity), Pitchbend Setup, Key Switch slots (note or CC, Learn), Shape/Humanize/Insert/Send effects, mixer channel strips</string>
+			<string>https://community.native-instruments.com/discussion/36085/expression-vs-dynamics — NI forum: Dynamics 'By default it is set to velocity and can be switched to mod wheel'; CC field shows 11</string>
+			<string>https://community.native-instruments.com/discussion/comment/134539 — NI forum: 'Midi CC is set to 11' in Dynamic Control</string>
+		</array>
+		<key>layout</key>
+		<dict>
+			<key>knobs</key>
+			<array>
+				<string>attack</string>
+				<string>release</string>
+				<string>release-volume</string>
+				<string>noise</string>
+				<string>width</string>
+				<string>reverb</string>
+				<string>delay</string>
+				<string>drive</string>
+			</array>
+			<key>faders</key>
+			<array>
+				<string>dynamics</string>
+				<string>volume</string>
+				<string>volume</string>
+				<string>volume</string>
+				<string>volume</string>
+				<string>expression</string>
+			</array>
+			<key>buttons</key>
+			<array>
+				<string>articulation</string>
+			</array>
+		</dict>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>role</key>
+				<string>dynamics</string>
+				<key>group</key>
+				<string>Settings: Dynamic Control</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/SESSION_STRINGS_PRO_2_Manual_English_180516.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>expression</string>
+				<key>group</key>
+				<string>Settings: Dynamic Control</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://community.native-instruments.com/discussion/comment/134539</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>pitch-bend</string>
+				<key>group</key>
+				<string>Settings: Pitchbend Setup</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/SESSION_STRINGS_PRO_2_Manual_English_180516.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>articulation</string>
+				<key>group</key>
+				<string>Main: Key Switch</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>attack</string>
+				<key>group</key>
+				<string>Effects: Shape</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>release</string>
+				<key>group</key>
+				<string>Effects: Shape</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>release-volume</string>
+				<key>group</key>
+				<string>Effects: Shape</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>noise</string>
+				<key>group</key>
+				<string>Effects: Shape</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>width</string>
+				<key>group</key>
+				<string>Effects: Shape</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>humanize</string>
+				<key>group</key>
+				<string>Effects: Humanize</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>humanize</string>
+				<key>group</key>
+				<string>Effects: Humanize</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>compression</string>
+				<key>group</key>
+				<string>Effects: Insert</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>drive</string>
+				<key>group</key>
+				<string>Effects: Insert</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>reverb</string>
+				<key>group</key>
+				<string>Effects: Send</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>delay</string>
+				<key>group</key>
+				<string>Effects: Send</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>volume</string>
+				<key>group</key>
+				<string>Mixer</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>volume</string>
+				<key>group</key>
+				<string>Mixer</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>volume</string>
+				<key>group</key>
+				<string>Mixer</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>volume</string>
+				<key>group</key>
+				<string>Mixer</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

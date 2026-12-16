@@ -1,0 +1,2014 @@
+[
+ {
+  "catalog_id": 2301,
+  "vendor": "Native Instruments",
+  "product": "Noire",
+  "category": "Piano",
+  "host": "Kontakt",
+  "kind": "learn",
+  "parameters": [
+   {
+    "name": "Sustain pedal (re-pedalling / half-pedalling in Settings)",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Pedals",
+    "evidence": "community",
+    "source": "https://community.native-instruments.com/discussion/comment/164500",
+    "quote": "NI community (Noire sustain thread, via search excerpt; page body not readable by fetch): staff reply 'Sustain is MIDI CC64'; half-pedal must be enabled in Noire's settings. Kontakt engine handles CC64 per Instrument Options (https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/kontakt/Kontakt_Manual_6.7_English_15_02_2022.pdf)"
+   },
+   {
+    "name": "Dynamics",
+    "message": "learn",
+    "number": null,
+    "role": "dynamics",
+    "group": "Main",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Color",
+    "message": "learn",
+    "number": null,
+    "role": "timbre",
+    "group": "Main",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Tonal Shift",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "Main",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Reverb",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Main",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Delay",
+    "message": "learn",
+    "number": null,
+    "role": "delay",
+    "group": "Main",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Particles Density",
+    "message": "learn",
+    "number": null,
+    "role": "modulation",
+    "group": "Particles",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Particles Variation",
+    "message": "learn",
+    "number": null,
+    "role": "macro1",
+    "group": "Particles",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Particles tonal/mechanical balance",
+    "message": "learn",
+    "number": null,
+    "role": "fx-mix",
+    "group": "Particles",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Attack",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Piano edit / Anatomy",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Release samples volume",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Piano edit / Anatomy",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Body resonance",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "Piano edit / Anatomy",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Pedal noise",
+    "message": "learn",
+    "number": null,
+    "role": "hammer",
+    "group": "Piano edit / Noises",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Stereo Width",
+    "message": "learn",
+    "number": null,
+    "role": "pan",
+    "group": "FX",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Compressor",
+    "message": "learn",
+    "number": null,
+    "role": "drive",
+    "group": "FX",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Instrument Volume (Kontakt)",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Mixer",
+    "evidence": "unverified",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/kontakt/Kontakt_Manual_6.7_English_15_02_2022.pdf",
+    "quote": "Kontakt: CC7/CC10 work only 'Accept standard controllers for Volume and Pan: When activated, you can change the output volume and pan settings of an Instrument by sending MIDI CCs #7 and #10'; whether this .nki has the option on is not documented"
+   },
+   {
+    "name": "Instrument Pan (Kontakt)",
+    "message": "cc",
+    "number": 10,
+    "role": "pan",
+    "group": "Mixer",
+    "evidence": "unverified",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/kontakt/Kontakt_Manual_6.7_English_15_02_2022.pdf",
+    "quote": "Same Kontakt Instrument Option as CC7; default state for this instrument not documented"
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "dynamics",
+    "timbre",
+    "tone",
+    "reverb",
+    "delay",
+    "modulation",
+    "macro1",
+    "fx-mix"
+   ],
+   "faders": [
+    "volume",
+    "attack",
+    "release",
+    "sustain",
+    "hammer",
+    "pan",
+    "drive"
+   ],
+   "buttons": [
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://www.soundonsound.com/reviews/native-instruments-noire — control names: Dynamics, Reverb, Delay, Color, Tonal Shift; Particles Density/Variation/balance; Anatomy, Noises, Tone, Settings (re-pedalling, half-pedalling), FX",
+   "https://community.native-instruments.com/discussion/comment/164500 — community: sustain is CC64 in Noire (search excerpt of staff reply)",
+   "https://community.native-instruments.com/discussion/comment/13218 — community: users report Noire has no soft pedal; NI staff note CC66 = sostenuto, CC67 = soft in Kontakt instruments generally",
+   "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/kontakt/Kontakt_Manual_6.7_English_15_02_2022.pdf — Kontakt: 'Right-click the knob or slider ... Select Learn MIDI CC# Automation' (MIDI learn for instrument controls); CC64 sustain handling in Instrument Options; CC7/CC10 only when 'Accept standard controllers for Volume and Pan' is on"
+  ],
+  "notes": "Two instruments: Noire Pure and Noire Felt (separate .nki). Official Noire manual not reachable (NI PDF URL 404, mirror 403), so parameter names come from the Sound On Sound review and may differ slightly from the UI labels. No soft pedal (CC67) reported. Half-pedal / repedal are off by default and, per users, reset to off on reload. All knobs are MIDI-learnable through Kontakt's 'Learn MIDI CC# Automation'."
+ },
+ {
+  "catalog_id": 2302,
+  "vendor": "Native Instruments",
+  "product": "Alicia's Keys",
+  "category": "Piano",
+  "host": "Kontakt",
+  "kind": "learn",
+  "parameters": [
+   {
+    "name": "Sustain Pedal (Simulate Half Pedaling with Impulse Response)",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Pedals",
+    "evidence": "manual",
+    "source": "https://docs.native-instruments.com/online-guides/alicias-keys-manual/en/interface-and-operation ; https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/kontakt/Kontakt_Manual_6.7_English_15_02_2022.pdf",
+    "quote": "Manual: 'you can gradually press the Sustain Pedal and the more you press it the more resonance emerges ... a Sustain Pedal that is capable of sending continuous values'; Kontakt: Instrument Options: 'MIDI Controller #64 (Sustain Pedal) acts as: ... incoming MIDI controller #64 messages, which are usually being sent by sustain pedals'"
+   },
+   {
+    "name": "Sustenuto Pedal",
+    "message": "cc",
+    "number": 66,
+    "role": "sostenuto",
+    "group": "Pedals",
+    "evidence": "unverified",
+    "source": "https://docs.native-instruments.com/online-guides/alicias-keys-manual/en/interface-and-operation ; https://community.native-instruments.com/discussion/comment/13218",
+    "quote": "Manual documents a Sustenuto pedal (Pedal tab) but gives no CC; CC66 is the MIDI sostenuto controller, named by NI staff for Kontakt instruments in the community thread"
+   },
+   {
+    "name": "Pedal Controllers: Sustain amount",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "Pedal",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Pedal Controllers: Sustenuto amount",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "Pedal",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Digital Ambience Amount",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Room",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Convolution Reverb Amount",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Room",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Stereo Image Spread",
+    "message": "learn",
+    "number": null,
+    "role": "pan",
+    "group": "Room",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Finger Attack Latency",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Keys",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Key Release Decay Time",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Keys",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Self Masking Fadeout Time",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Keys",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Sympathetic Resonance Volume",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "Resonance",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mechanical Key Noise (Pedal Up / Pedal Down)",
+    "message": "learn",
+    "number": null,
+    "role": "hammer",
+    "group": "Noise",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Sustain Pedal Noise (Released / Pressed)",
+    "message": "learn",
+    "number": null,
+    "role": "hammer",
+    "group": "Noise",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Microphone Noise Volume",
+    "message": "learn",
+    "number": null,
+    "role": "hammer",
+    "group": "Noise",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Instrument Volume (Kontakt)",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Mixer",
+    "evidence": "unverified",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/kontakt/Kontakt_Manual_6.7_English_15_02_2022.pdf",
+    "quote": "Kontakt: CC7/CC10 work only 'Accept standard controllers for Volume and Pan: When activated, you can change the output volume and pan settings of an Instrument by sending MIDI CCs #7 and #10'; whether this .nki has the option on is not documented"
+   },
+   {
+    "name": "Instrument Pan (Kontakt)",
+    "message": "cc",
+    "number": 10,
+    "role": "pan",
+    "group": "Mixer",
+    "evidence": "unverified",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/kontakt/Kontakt_Manual_6.7_English_15_02_2022.pdf",
+    "quote": "Same Kontakt Instrument Option as CC7; default state for this instrument not documented"
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "reverb",
+    "reverb",
+    "pan",
+    "attack",
+    "release",
+    "sustain"
+   ],
+   "faders": [
+    "volume",
+    "sustain",
+    "sustain",
+    "hammer",
+    "hammer",
+    "hammer",
+    "release"
+   ],
+   "buttons": [
+    "sustain-pedal",
+    "sostenuto",
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://docs.native-instruments.com/online-guides/alicias-keys-manual/en/interface-and-operation — official NI online manual: Room (Digital Ambience, Convolution Reverb, Stereo Image), Keys, Pedal (half pedaling, Sustain/Sustenuto), Resonance, Noise tabs; no CC numbers given",
+   "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/kontakt/Kontakt_Manual_6.7_English_15_02_2022.pdf — Kontakt: 'Right-click the knob or slider ... Select Learn MIDI CC# Automation' (MIDI learn for instrument controls); CC64 sustain handling in Instrument Options; CC7/CC10 only when 'Accept standard controllers for Volume and Pan' is on",
+   "https://community.native-instruments.com/discussion/comment/13218 — NI staff: CC66 sostenuto, CC67 soft (generic Kontakt statement)"
+  ],
+  "notes": "No soft pedal is documented (only Sustain and Sustenuto). Half pedaling must be enabled with the 'Simulate Half Pedaling with Impulse Response' button and needs a continuous pedal. The manual warns not to use Kontakt's MIDI Transpose (pedal noises misbehave). Users report Komplete Kontrol remapping CC64 in some setups."
+ },
+ {
+  "catalog_id": 2303,
+  "vendor": "Native Instruments",
+  "product": "The Grandeur",
+  "category": "Piano",
+  "host": "Kontakt",
+  "kind": "learn",
+  "parameters": [
+   {
+    "name": "Sustain pedal (HALFPEDAL / REPEDALING)",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Pedals",
+    "evidence": "manual",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/THE_GRANDEUR_Manual_English.pdf ; https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/kontakt/Kontakt_Manual_6.7_English_15_02_2022.pdf",
+    "quote": "THE GRANDEUR manual: 'HALFPEDAL: Enables the use of a continuous sustain pedal for half-pedaling ... (a special continuous sustain pedal, which outputs midi values from 1-127)'; Kontakt manual: Instrument Options: 'MIDI Controller #64 (Sustain Pedal) acts as: ... incoming MIDI controller #64 messages, which are usually being sent by sustain pedals'"
+   },
+   {
+    "name": "COLOR",
+    "message": "learn",
+    "number": null,
+    "role": "timbre",
+    "group": "Tone",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "LID",
+    "message": "learn",
+    "number": null,
+    "role": "lid",
+    "group": "Tone",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "DYNAMIC RANGE",
+    "message": "learn",
+    "number": null,
+    "role": "dynamics",
+    "group": "Anatomy",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "RESONANCES",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "Anatomy",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "EQUALIZER BASS",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "Tone Edit",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "EQUALIZER BODY",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "Tone Edit",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "EQUALIZER AIR",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "Tone Edit",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "TONAL DEPTH",
+    "message": "learn",
+    "number": null,
+    "role": "timbre",
+    "group": "Tone Edit",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "COMPRESSOR / TAPE AMOUNT",
+    "message": "learn",
+    "number": null,
+    "role": "drive",
+    "group": "Tone Edit",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "REL. VOLUME",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Anatomy Edit",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Noises: HAMMER / DAMPER / PEDAL / STRING",
+    "message": "learn",
+    "number": null,
+    "role": "hammer",
+    "group": "Noises",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "SPACE AMOUNT",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Space",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "SPACE SIZE",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Space",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "SPACE DISTANCE",
+    "message": "learn",
+    "number": null,
+    "role": "delay",
+    "group": "Space",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Instrument Volume (Kontakt)",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Mixer",
+    "evidence": "unverified",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/kontakt/Kontakt_Manual_6.7_English_15_02_2022.pdf",
+    "quote": "Kontakt: CC7/CC10 work only 'Accept standard controllers for Volume and Pan: When activated, you can change the output volume and pan settings of an Instrument by sending MIDI CCs #7 and #10'; whether this .nki has the option on is not documented"
+   },
+   {
+    "name": "Instrument Pan (Kontakt)",
+    "message": "cc",
+    "number": 10,
+    "role": "pan",
+    "group": "Mixer",
+    "evidence": "unverified",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/kontakt/Kontakt_Manual_6.7_English_15_02_2022.pdf",
+    "quote": "Same Kontakt Instrument Option as CC7; default state for this instrument not documented"
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "timbre",
+    "dynamics",
+    "sustain",
+    "tone",
+    "timbre",
+    "drive",
+    "release",
+    "delay"
+   ],
+   "faders": [
+    "volume",
+    "reverb",
+    "hammer",
+    "tone",
+    "tone",
+    "tone",
+    "release",
+    "delay",
+    "timbre"
+   ],
+   "buttons": [
+    "lid",
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/THE_GRANDEUR_Manual_English.pdf — official manual (Galaxy Instruments, Steinway D): TONE (COLOR, LID, EQ BASS/BODY/AIR, TONAL DEPTH, TRANSIENTS, LOW KEYS, COMPRESSOR/TAPE), ANATOMY (DYNAMIC RANGE, RESONANCES, OVERTONES, STEREO IMAGE, KEYS, PEDAL halfpedal/repedal, REL. SAMPLE, Noises, TUNING), SPACE (AMOUNT, SIZE, DISTANCE); no CC table",
+   "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/kontakt/Kontakt_Manual_6.7_English_15_02_2022.pdf — Kontakt: 'Right-click the knob or slider ... Select Learn MIDI CC# Automation' (MIDI learn for instrument controls); CC64 sustain handling in Instrument Options; CC7/CC10 only when 'Accept standard controllers for Volume and Pan' is on",
+   "https://community.native-instruments.com/discussion/comment/13218 — community: The Grandeur has no una corda samples"
+  ],
+  "notes": "No soft or sostenuto pedal documented; community reports no una corda samples. HALFPEDAL off turns a continuous pedal into a switch. LID is a 3-position toggle (open/half/closed). Every control is MIDI-learnable via Kontakt."
+ },
+ {
+  "catalog_id": 2304,
+  "vendor": "Native Instruments",
+  "product": "The Maverick",
+  "category": "Piano",
+  "host": "Kontakt",
+  "kind": "learn",
+  "parameters": [
+   {
+    "name": "Sustain pedal (HALFPEDAL / REPEDALING)",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Pedals",
+    "evidence": "manual",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/THE_MAVERICK_Manual_English.pdf ; https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/kontakt/Kontakt_Manual_6.7_English_15_02_2022.pdf",
+    "quote": "THE MAVERICK manual: 'HALFPEDAL: Enables the use of a continuous sustain pedal for half-pedaling ... (a special continuous sustain pedal, which outputs midi values from 1-127)'; Kontakt manual: Instrument Options: 'MIDI Controller #64 (Sustain Pedal) acts as: ... incoming MIDI controller #64 messages, which are usually being sent by sustain pedals'"
+   },
+   {
+    "name": "COLOR",
+    "message": "learn",
+    "number": null,
+    "role": "timbre",
+    "group": "Tone",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "LID",
+    "message": "learn",
+    "number": null,
+    "role": "lid",
+    "group": "Tone",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "DYNAMIC RANGE",
+    "message": "learn",
+    "number": null,
+    "role": "dynamics",
+    "group": "Anatomy",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "RESONANCES",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "Anatomy",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "EQUALIZER BASS",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "Tone Edit",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "EQUALIZER BODY",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "Tone Edit",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "EQUALIZER AIR",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "Tone Edit",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "TONAL DEPTH",
+    "message": "learn",
+    "number": null,
+    "role": "timbre",
+    "group": "Tone Edit",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "COMPRESSOR / TAPE AMOUNT",
+    "message": "learn",
+    "number": null,
+    "role": "drive",
+    "group": "Tone Edit",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "REL. VOLUME",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Anatomy Edit",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Noises: HAMMER / DAMPER / PEDAL / STRING",
+    "message": "learn",
+    "number": null,
+    "role": "hammer",
+    "group": "Noises",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "SPACE AMOUNT",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Space",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "SPACE SIZE",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Space",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "SPACE DISTANCE",
+    "message": "learn",
+    "number": null,
+    "role": "delay",
+    "group": "Space",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Instrument Volume (Kontakt)",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Mixer",
+    "evidence": "unverified",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/kontakt/Kontakt_Manual_6.7_English_15_02_2022.pdf",
+    "quote": "Kontakt: CC7/CC10 work only 'Accept standard controllers for Volume and Pan: When activated, you can change the output volume and pan settings of an Instrument by sending MIDI CCs #7 and #10'; whether this .nki has the option on is not documented"
+   },
+   {
+    "name": "Instrument Pan (Kontakt)",
+    "message": "cc",
+    "number": 10,
+    "role": "pan",
+    "group": "Mixer",
+    "evidence": "unverified",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/kontakt/Kontakt_Manual_6.7_English_15_02_2022.pdf",
+    "quote": "Same Kontakt Instrument Option as CC7; default state for this instrument not documented"
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "timbre",
+    "dynamics",
+    "sustain",
+    "tone",
+    "timbre",
+    "drive",
+    "release",
+    "delay"
+   ],
+   "faders": [
+    "volume",
+    "reverb",
+    "hammer",
+    "tone",
+    "tone",
+    "tone",
+    "release",
+    "delay",
+    "timbre"
+   ],
+   "buttons": [
+    "lid",
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/THE_MAVERICK_Manual_English.pdf — official manual v1.0 (07/2014): same control set and wording as The Grandeur (TONE, ANATOMY, SPACE); no CC table",
+   "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/kontakt/Kontakt_Manual_6.7_English_15_02_2022.pdf — Kontakt: 'Right-click the knob or slider ... Select Learn MIDI CC# Automation' (MIDI learn for instrument controls); CC64 sustain handling in Instrument Options; CC7/CC10 only when 'Accept standard controllers for Volume and Pan' is on"
+  ],
+  "notes": "Same Galaxy Instruments engine and manual text as The Grandeur. No soft/sostenuto pedal documented. Controls are MIDI-learnable via Kontakt."
+ },
+ {
+  "catalog_id": 2305,
+  "vendor": "Native Instruments",
+  "product": "The Giant",
+  "category": "Piano",
+  "host": "Kontakt",
+  "kind": "learn",
+  "parameters": [
+   {
+    "name": "Sustain pedal",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Pedals",
+    "evidence": "manual",
+    "source": "https://www.scribd.com/doc/270891131/The-Giant-Manual-English ; https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/kontakt/Kontakt_Manual_6.7_English_15_02_2022.pdf",
+    "quote": "Manual (search excerpt of the Scribd copy): 'The RESONANCES knob adjusts the volume of these string resonances, when the sustain pedal is down'; Kontakt: Instrument Options: 'MIDI Controller #64 (Sustain Pedal) acts as: ... incoming MIDI controller #64 messages, which are usually being sent by sustain pedals'"
+   },
+   {
+    "name": "COLOR",
+    "message": "learn",
+    "number": null,
+    "role": "timbre",
+    "group": "Tone",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "XXL",
+    "message": "learn",
+    "number": null,
+    "role": "macro1",
+    "group": "Tone",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "DYNAMIC RANGE",
+    "message": "learn",
+    "number": null,
+    "role": "dynamics",
+    "group": "Anatomy",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "RESONANCES",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "Anatomy",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "SPACE AMOUNT",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Space",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "SPACE SIZE",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Space",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "SPACE DISTANCE",
+    "message": "learn",
+    "number": null,
+    "role": "delay",
+    "group": "Space",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Instrument Volume (Kontakt)",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Mixer",
+    "evidence": "unverified",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/kontakt/Kontakt_Manual_6.7_English_15_02_2022.pdf",
+    "quote": "Kontakt: CC7/CC10 work only 'Accept standard controllers for Volume and Pan: When activated, you can change the output volume and pan settings of an Instrument by sending MIDI CCs #7 and #10'; whether this .nki has the option on is not documented"
+   },
+   {
+    "name": "Instrument Pan (Kontakt)",
+    "message": "cc",
+    "number": 10,
+    "role": "pan",
+    "group": "Mixer",
+    "evidence": "unverified",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/kontakt/Kontakt_Manual_6.7_English_15_02_2022.pdf",
+    "quote": "Same Kontakt Instrument Option as CC7; default state for this instrument not documented"
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "timbre",
+    "dynamics",
+    "sustain",
+    "reverb",
+    "reverb",
+    "delay"
+   ],
+   "faders": [
+    "volume"
+   ],
+   "buttons": [
+    "macro1",
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://www.scribd.com/doc/270891131/The-Giant-Manual-English — manual copy (Scribd; body not fetchable): COLOR ('Turning the COLOR knob to the right will make the instrument bigger with more sustain'), XXL, DYNAMIC RANGE, RESONANCES, PEDAL indicator, DISTANCE",
+   "https://www.musicradar.com/reviews/tech/native-instruments-the-giant-572158 — review: Tone, Anatomy and Space sections; separate Cinematic instrument (Sources, Noises FX, convolution)",
+   "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/kontakt/Kontakt_Manual_6.7_English_15_02_2022.pdf — Kontakt: 'Right-click the knob or slider ... Select Learn MIDI CC# Automation' (MIDI learn for instrument controls); CC64 sustain handling in Instrument Options; CC7/CC10 only when 'Accept standard controllers for Volume and Pan' is on"
+  ],
+  "notes": "Two instruments: the normal piano (Tone/Anatomy/Space, Galaxy layout like The Grandeur) and a Cinematic version with different controls (Sources mix, Noises FX, convolution processor). The official manual could not be downloaded (NI URL 404), so the parameter list is partial and from search excerpts; the Anatomy edit page probably mirrors The Grandeur (halfpedal/repedal, noises) but that is unverified. No soft pedal documented."
+ },
+ {
+  "catalog_id": 2306,
+  "vendor": "Spectrasonics",
+  "product": "Keyscape",
+  "category": "Collection",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Mod Wheel (patch-programmed)",
+    "message": "cc",
+    "number": 1,
+    "role": "mod-wheel-target",
+    "group": "Expression",
+    "evidence": "manual",
+    "source": "https://support.spectrasonics.net/manual/Keyscape/11/en/topic/midi",
+    "quote": "'Some Patches in Keyscape have the Mod Wheel (CC#1) programmed to modulate specific parameters' (e.g. wah on Clavinet patches); remappable, 'Reset to Wheel' restores"
+   },
+   {
+    "name": "Expression",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Expression",
+    "evidence": "manual",
+    "source": "https://support.spectrasonics.net/manual/Keyscape/11/en/topic/midi",
+    "quote": "'The default setting for Expression is ON' — 'Expression (CC#11) is useful when you want to control a sound's volume'"
+   },
+   {
+    "name": "Sustain pedal",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Pedals",
+    "evidence": "community",
+    "source": "https://forum.ableton.com/viewtopic.php?p=1807685",
+    "quote": "User: assigning CC64 to another function in Live 'will make my Keyscape sustain stop working'"
+   },
+   {
+    "name": "Character",
+    "message": "learn",
+    "number": null,
+    "role": "timbre",
+    "group": "Custom Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Tone",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "Custom Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Timbre",
+    "message": "learn",
+    "number": null,
+    "role": "timbre",
+    "group": "Custom Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Tremolo",
+    "message": "learn",
+    "number": null,
+    "role": "tremolo-depth",
+    "group": "Custom Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Vibrato",
+    "message": "learn",
+    "number": null,
+    "role": "vibrato",
+    "group": "Custom Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Chorus",
+    "message": "learn",
+    "number": null,
+    "role": "chorus",
+    "group": "Custom Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Phaser",
+    "message": "learn",
+    "number": null,
+    "role": "phaser",
+    "group": "Custom Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Wah-Wah",
+    "message": "learn",
+    "number": null,
+    "role": "modulation",
+    "group": "Custom Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Distortion",
+    "message": "learn",
+    "number": null,
+    "role": "drive",
+    "group": "Custom Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Compression",
+    "message": "learn",
+    "number": null,
+    "role": "drive",
+    "group": "Custom Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Echo",
+    "message": "learn",
+    "number": null,
+    "role": "delay",
+    "group": "Custom Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Reverb",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Custom Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Pedal (noise)",
+    "message": "learn",
+    "number": null,
+    "role": "hammer",
+    "group": "Custom Controls (TWEAK, LA Custom C7)",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Damper (No Damper Above)",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "Custom Controls (TWEAK, LA Custom C7)",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "timbre",
+    "tone",
+    "tremolo-depth",
+    "chorus",
+    "phaser",
+    "drive",
+    "delay",
+    "reverb"
+   ],
+   "faders": [
+    "volume",
+    "expression",
+    "hammer",
+    "sustain"
+   ],
+   "buttons": [
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://support.spectrasonics.net/manual/Keyscape/11/en/topic/midi — official: Mod Wheel CC#1 default and remap, Expression CC#11 default ON",
+   "https://support.spectrasonics.net/manual/Keyscape/11/en/topic/midi-learn — official: right/Control-click any parameter > MIDI CC Learn; assignments saved with project or as template",
+   "https://support.spectrasonics.net/manual/Keyscape/11/en/topic/controls — official: 'Each Patch has its own set of Custom Controls' (Character, Tone, Timbre, Tremolo, Chorus, Phaser, Wah-Wah, Distortion, Echo, Reverb, Pedal, Damper, ...)",
+   "https://forum.ableton.com/viewtopic.php?p=1807685 — community: Keyscape sustain follows CC64",
+   "https://discuss.cakewalk.com/topic/49412-sustain-pedal-trouble-with-keyscape — community: no sustain setting/assignment inside Keyscape"
+  ],
+  "notes": "Controls differ per patch (the reference guide lists about 37 instruments: LA Custom C7, Rhodes, Wurlitzer, Clavinet, CP-70, Pianet, toy pianos, etc.); the list above uses the manual's Custom Control category names, which appear only on patches that have them. What the mod wheel does is programmed per patch. Neither soft pedal (CC67) nor half-pedalling is documented in the reference guide. Expression CC11 can be turned off in System > MIDI."
+ },
+ {
+  "catalog_id": 2307,
+  "vendor": "Modartt",
+  "product": "Pianoteq 8",
+  "category": "Piano",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Sustain Pedal (progressive)",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Pedals",
+    "evidence": "community",
+    "source": "https://forum.modartt.com/viewtopic.php?id=3051",
+    "quote": "User: 'According to the Options>MIDI page, Pianoteq sets itself up with Sustain : 64cc yes, Sostenuto : 66cc yes.' Manual: Minimalistic mapping keeps 'pedals and Pitch Bend' assigned"
+   },
+   {
+    "name": "Sostenuto Pedal",
+    "message": "cc",
+    "number": 66,
+    "role": "sostenuto",
+    "group": "Pedals",
+    "evidence": "community",
+    "source": "https://forum.modartt.com/viewtopic.php?id=3051",
+    "quote": "'Sostenuto : 66cc yes' (user reading Options > MIDI); on the Steingraeber the 3rd pedal (controller 66) defaults to the Mozart Rail (https://forum.modartt.com/viewtopic.php?id=6050)"
+   },
+   {
+    "name": "Soft Pedal (una corda)",
+    "message": "cc",
+    "number": 67,
+    "role": "soft",
+    "group": "Pedals",
+    "evidence": "community",
+    "source": "https://forum.modartt.com/viewtopic.php?id=1701",
+    "quote": "User: 'The una corda / soft pedal is CC#67'"
+   },
+   {
+    "name": "Pitch Bend",
+    "message": "pitchbend",
+    "number": null,
+    "role": "modulation",
+    "group": "Expression",
+    "evidence": "manual",
+    "source": "https://www.modartt.com/user_manual?product=pianoteq&lang=en",
+    "quote": "§2.7: 'Unassign all controllers except pedals and Pitch Bend by choosing Current MIDI Mapping: Minimalistic'"
+   },
+   {
+    "name": "Volume",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Main",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Dynamics",
+    "message": "learn",
+    "number": null,
+    "role": "dynamics",
+    "group": "Main",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Condition",
+    "message": "learn",
+    "number": null,
+    "role": "timbre",
+    "group": "Main",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Hammer hardness",
+    "message": "learn",
+    "number": null,
+    "role": "hammer",
+    "group": "Voicing",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Hammer noise",
+    "message": "learn",
+    "number": null,
+    "role": "hammer",
+    "group": "Voicing",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Hammer tone",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "Voicing",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Soft pedal (smoothing)",
+    "message": "learn",
+    "number": null,
+    "role": "soft",
+    "group": "Voicing",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Unison width",
+    "message": "learn",
+    "number": null,
+    "role": "chorus",
+    "group": "Tuning",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Sympathetic resonance",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "Design",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Lid position",
+    "message": "learn",
+    "number": null,
+    "role": "lid",
+    "group": "Mics & Mix",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Reverb Mix",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Effects",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Reverb Duration",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Effects",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Next preset",
+    "message": "learn",
+    "number": null,
+    "role": "preset-next",
+    "group": "Main",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "dynamics",
+    "timbre",
+    "hammer",
+    "tone",
+    "chorus",
+    "sustain",
+    "reverb",
+    "soft"
+   ],
+   "faders": [
+    "volume",
+    "reverb",
+    "hammer",
+    "sustain"
+   ],
+   "buttons": [
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://www.modartt.com/user_manual?product=pianoteq&lang=en — official manual: §2.7 MIDI options (Minimalistic mapping keeps pedals + Pitch Bend), §3.5.5 Ctrl/Cmd-click any slider = MIDI learn (e.g. Next preset), §3.5.6 Assign MIDI Control (CC 6, 38, 96-101, 120-127, 32-63 not assignable), pedal list (Sustain progressive, Soft/una corda, Harmonic, Sostenuto), Voicing (Hammer hardness/noise/tone, Soft pedal), Condition",
+   "https://forum.modartt.com/viewtopic.php?id=3051 — community: default mapping Sustain 64, Sostenuto 66",
+   "https://forum.modartt.com/viewtopic.php?id=1701 — community: sustain CC64, una corda CC67",
+   "https://forum.modartt.com/viewtopic.php?id=6050 — community: Steingraeber 3rd pedal (CC66) defaults to Mozart Rail"
+  ],
+  "notes": "The manual says the default/Minimalistic mapping keeps the pedals and Pitch Bend but does not print the CC numbers; the numbers come from user posts reading Options > MIDI (check there). The Harmonic pedal exists but its default CC (often said to be 69) was not confirmed. Pedal assignments can change per instrument (e.g. Steingraeber Mozart Rail, harpsichord Buff stop / Rattle pedals). Syngular replaces Hammer noise/Hammer tone/Soft pedal on the main panel with Vibrato/Tremolo Rate and Depth."
+ },
+ {
+  "catalog_id": 2308,
+  "vendor": "Garritan",
+  "product": "CFX Concert Grand",
+  "category": "Piano",
+  "host": "ARIA Player",
+  "kind": "fixed",
+  "parameters": [
+   {
+    "name": "Sustain Pedal On/Off",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Pedals",
+    "evidence": "manual",
+    "source": "https://usermanuals.garritan.com/CFXConcertGrand/Content/midi_controls_automation.htm",
+    "quote": "Garritan CFX manual 'MIDI controls and track automation': Sustain Pedal On/Off = CC 64 (on 1-127)"
+   },
+   {
+    "name": "Sostenuto Pedal On/Off",
+    "message": "cc",
+    "number": 66,
+    "role": "sostenuto",
+    "group": "Pedals",
+    "evidence": "manual",
+    "source": "https://usermanuals.garritan.com/CFXConcertGrand/Content/midi_controls_automation.htm",
+    "quote": "Garritan CFX manual 'MIDI controls and track automation': Sostenuto Pedal On/Off = CC 66 (on 1-127)"
+   },
+   {
+    "name": "Soft Pedal On/Off",
+    "message": "cc",
+    "number": 67,
+    "role": "soft",
+    "group": "Pedals",
+    "evidence": "manual",
+    "source": "https://usermanuals.garritan.com/CFXConcertGrand/Content/midi_controls_automation.htm",
+    "quote": "Garritan CFX manual 'MIDI controls and track automation': Soft Pedal On/Off = CC 67 (off 0-63, on 64-127)"
+   },
+   {
+    "name": "Master Volume",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Master",
+    "evidence": "manual",
+    "source": "https://usermanuals.garritan.com/CFXConcertGrand/Content/midi_controls_automation.htm",
+    "quote": "Garritan CFX manual 'MIDI controls and track automation': Master Volume = CC 7"
+   },
+   {
+    "name": "Master Pan",
+    "message": "cc",
+    "number": 10,
+    "role": "pan",
+    "group": "Master",
+    "evidence": "manual",
+    "source": "https://usermanuals.garritan.com/CFXConcertGrand/Content/midi_controls_automation.htm",
+    "quote": "Garritan CFX manual 'MIDI controls and track automation': Master Pan = CC 10"
+   },
+   {
+    "name": "Close Volume",
+    "message": "cc",
+    "number": 16,
+    "role": "mic-mix",
+    "group": "Mics",
+    "evidence": "manual",
+    "source": "https://usermanuals.garritan.com/CFXConcertGrand/Content/midi_controls_automation.htm",
+    "quote": "Garritan CFX manual 'MIDI controls and track automation': Close Volume = CC 16"
+   },
+   {
+    "name": "Ambient Volume",
+    "message": "cc",
+    "number": 17,
+    "role": "mic-mix",
+    "group": "Mics",
+    "evidence": "manual",
+    "source": "https://usermanuals.garritan.com/CFXConcertGrand/Content/midi_controls_automation.htm",
+    "quote": "Garritan CFX manual 'MIDI controls and track automation': Ambient Volume = CC 17"
+   },
+   {
+    "name": "Pedal Noise",
+    "message": "cc",
+    "number": 76,
+    "role": "hammer",
+    "group": "Piano",
+    "evidence": "manual",
+    "source": "https://usermanuals.garritan.com/CFXConcertGrand/Content/midi_controls_automation.htm",
+    "quote": "Garritan CFX manual 'MIDI controls and track automation': Pedal Noise = CC 76"
+   },
+   {
+    "name": "Sustain Resonance",
+    "message": "cc",
+    "number": 84,
+    "role": "sustain",
+    "group": "Resonance",
+    "evidence": "manual",
+    "source": "https://usermanuals.garritan.com/CFXConcertGrand/Content/midi_controls_automation.htm",
+    "quote": "Garritan CFX manual 'MIDI controls and track automation': Sustain Resonance = CC 84"
+   },
+   {
+    "name": "Sympathetic Resonance",
+    "message": "cc",
+    "number": 87,
+    "role": "sustain",
+    "group": "Resonance",
+    "evidence": "manual",
+    "source": "https://usermanuals.garritan.com/CFXConcertGrand/Content/midi_controls_automation.htm",
+    "quote": "Garritan CFX manual 'MIDI controls and track automation': Sympathetic Resonance = CC 87"
+   },
+   {
+    "name": "Reverb Send Level",
+    "message": "cc",
+    "number": 91,
+    "role": "reverb",
+    "group": "Effects",
+    "evidence": "manual",
+    "source": "https://usermanuals.garritan.com/CFXConcertGrand/Content/midi_controls_automation.htm",
+    "quote": "Garritan CFX manual 'MIDI controls and track automation': Reverb Send Level = CC 91"
+   },
+   {
+    "name": "Saturation",
+    "message": "cc",
+    "number": 93,
+    "role": "drive",
+    "group": "Effects",
+    "evidence": "manual",
+    "source": "https://usermanuals.garritan.com/CFXConcertGrand/Content/midi_controls_automation.htm",
+    "quote": "Garritan CFX manual 'MIDI controls and track automation': Saturation = CC 93"
+   },
+   {
+    "name": "Stretch Tuning",
+    "message": "cc",
+    "number": 100,
+    "role": "tone",
+    "group": "Tuning",
+    "evidence": "manual",
+    "source": "https://usermanuals.garritan.com/CFXConcertGrand/Content/midi_controls_automation.htm",
+    "quote": "Garritan CFX manual 'MIDI controls and track automation': Stretch Tuning = CC 100"
+   },
+   {
+    "name": "Room/Release Volume (ARIA ID 256)",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Release",
+    "evidence": "learn",
+    "source": "https://usermanuals.garritan.com/CFXConcertGrand/Content/midi_controls_automation.htm",
+    "quote": "Listed as 'CC 256' (automation); numbers above 127 cannot be sent as MIDI 1.0 CCs — use DAW automation"
+   },
+   {
+    "name": "Dynamic Range (ARIA ID 259)",
+    "message": "learn",
+    "number": null,
+    "role": "dynamics",
+    "group": "Piano",
+    "evidence": "learn",
+    "source": "https://usermanuals.garritan.com/CFXConcertGrand/Content/midi_controls_automation.htm",
+    "quote": "Listed as 'CC 259' (automation); numbers above 127 cannot be sent as MIDI 1.0 CCs — use DAW automation"
+   },
+   {
+    "name": "Timbre Effect (ARIA ID 489)",
+    "message": "learn",
+    "number": null,
+    "role": "timbre",
+    "group": "Effects",
+    "evidence": "learn",
+    "source": "https://usermanuals.garritan.com/CFXConcertGrand/Content/midi_controls_automation.htm",
+    "quote": "Listed as 'CC 489' (automation); numbers above 127 cannot be sent as MIDI 1.0 CCs — use DAW automation"
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "reverb",
+    "drive",
+    "sustain",
+    "sustain",
+    "hammer",
+    "tone",
+    "pan",
+    "dynamics"
+   ],
+   "faders": [
+    "volume",
+    "mic-mix",
+    "mic-mix",
+    "sustain",
+    "reverb",
+    "hammer"
+   ],
+   "buttons": [
+    "sustain-pedal",
+    "sostenuto",
+    "soft"
+   ]
+  },
+  "sources": [
+   "https://usermanuals.garritan.com/CFXConcertGrand/Content/midi_controls_automation.htm — official CC table for every control (pedals 64/66/67, volume 7, pan 10, mic levels 16/17, widths 14/15, EQ 22-31, pedal noise 76, resonances 84/85/87, reverb 91, saturation 93, stretch tuning 100, plus IDs above 127)",
+   "https://usermanuals.garritan.com/CFXLite/Content/keyboard_and_pedals.htm — official (CFX Lite): 'soft pedal (MIDI CC 67) on the left, the sostenuto pedal (MIDI CC 66) in the middle, and the sustain pedal (MIDI CC 64) on the right'",
+   "https://usermanuals.garritan.com/CFXConcertGrand/Content/midi_channel.htm — default MIDI channel OMNI"
+  ],
+  "notes": "Host is Garritan's ARIA Player. Trimmed here to 17 controls; the manual also fixes CC14/15 Close/Ambient Stereo Width, CC22-24 + CC26 Close EQ Low/Mid/High Gain + Mid Freq, CC25 Close EQ On/Off, CC27-29 + CC31 Ambient EQ Low/Mid/High Gain + Mid Freq, CC30 Ambient EQ On/Off, CC85 Sustain Resonance Bypass (all manual). Entries numbered above 127 (256, 257, 258 Release Crossfade, 259, 268/269 Close/Ambient Mute, 270, 292 Limiter, 300, 489) are ARIA automation IDs that a MIDI 1.0 keyboard cannot send as CCs; they are listed as 'learn' here (ARIA MIDI learn not confirmed). The manual's 'by function' tables give Ambient Pre-Delay as CC 94 instead of 300 — conflicting; not listed as a fixed CC. The on/off ranges for CC25/CC30 are as printed (on 1-64, off 65-127). CFX Lite has a similar but not identical table."
+ },
+ {
+  "catalog_id": 2309,
+  "vendor": "Synthogy",
+  "product": "Ivory 3",
+  "category": "Piano",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Sustain (damper) pedal, continuous / half-pedalling",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Pedals",
+    "evidence": "community",
+    "source": "https://www.soundonsound.com/reviews/synthogy-ivory-3 ; https://medias.audiofanzine.com/files/ivory-ii-manuel-fr-470812.pdf",
+    "quote": "SOS review: praises the 'sustain/damper pedal implementation' with 'a continuous-type damper pedal' and adjustable travel points (no CC number); Ivory II manual lists 64 = sustain pedal"
+   },
+   {
+    "name": "Soft pedal",
+    "message": "cc",
+    "number": 67,
+    "role": "soft",
+    "group": "Pedals",
+    "evidence": "unverified",
+    "source": "https://medias.audiofanzine.com/files/ivory-ii-manuel-fr-470812.pdf",
+    "quote": "Ivory II manual (French) MIDI table: '67 Pédale douce — Déclenche les échantillons Soft pedal'; not confirmed for Ivory 3"
+   },
+   {
+    "name": "Sostenuto pedal",
+    "message": "cc",
+    "number": 66,
+    "role": "sostenuto",
+    "group": "Pedals",
+    "evidence": "unverified",
+    "source": "https://medias.audiofanzine.com/files/ivory-ii-manuel-fr-470812.pdf",
+    "quote": "Ivory II manual: '66 Pédale sostenuto'; not confirmed for Ivory 3"
+   },
+   {
+    "name": "MIDI Volume",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Mixer",
+    "evidence": "unverified",
+    "source": "https://medias.audiofanzine.com/files/ivory-ii-manuel-fr-470812.pdf",
+    "quote": "Ivory II: 'Réponse au volume MIDI (CC7) ... Par défaut ... On'; not confirmed for Ivory 3"
+   },
+   {
+    "name": "MIDI Expression",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Mixer",
+    "evidence": "unverified",
+    "source": "https://medias.audiofanzine.com/files/ivory-ii-manuel-fr-470812.pdf",
+    "quote": "Ivory II: 'Réponse à l'expression MIDI (CC11) ... Par défaut ... On'; not confirmed for Ivory 3"
+   },
+   {
+    "name": "High-resolution velocity (MIDI Velocity Extension)",
+    "message": "cc",
+    "number": 88,
+    "role": "dynamics",
+    "group": "Velocity",
+    "evidence": "community",
+    "source": "https://www.soundonsound.com/reviews/synthogy-ivory-3",
+    "quote": "SOS: the MIDI Velocity Extension scheme works by 'supplementing velocity with MIDI CC88 data'"
+   },
+   {
+    "name": "Timbre",
+    "message": "learn",
+    "number": null,
+    "role": "timbre",
+    "group": "Piano",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Timbre Shift",
+    "message": "learn",
+    "number": null,
+    "role": "timbre",
+    "group": "Piano",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Dynamic Shift",
+    "message": "learn",
+    "number": null,
+    "role": "dynamics",
+    "group": "Piano",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Hammer Strength",
+    "message": "learn",
+    "number": null,
+    "role": "hammer",
+    "group": "Piano",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Shimmer",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "Piano",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Dynamic range",
+    "message": "learn",
+    "number": null,
+    "role": "dynamics",
+    "group": "Piano",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Lid position",
+    "message": "learn",
+    "number": null,
+    "role": "lid",
+    "group": "Piano",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Sympathetic resonance",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "Piano",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Sustain resonance",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "Piano",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Release time",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Piano",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Aux send (chorus / ambience reverb)",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "timbre",
+    "timbre",
+    "dynamics",
+    "hammer",
+    "tone",
+    "sustain",
+    "release",
+    "lid"
+   ],
+   "faders": [
+    "volume",
+    "expression",
+    "reverb",
+    "sustain"
+   ],
+   "buttons": [
+    "sustain-pedal",
+    "sostenuto",
+    "soft"
+   ]
+  },
+  "sources": [
+   "https://www.soundonsound.com/reviews/synthogy-ivory-3 — review: control names (Timbre, Timbre Shift, Shimmer, Hammer Strength, Dynamic Shift, dynamic range, lid, sympathetic/sustain resonance, release multiplier, mixer, Side A/B/M-S/Ambient mics), continuous damper pedal, CC88 velocity extension",
+   "https://medias.audiofanzine.com/files/ivory-ii-manuel-fr-470812.pdf — Ivory II manual (French): MIDI implementation 7 volume, 11 expression, 64 sustain, 66 sostenuto, 67 soft, 119 random creaks (Upright); pitch bend, mod wheel, aftertouch, program change ignored",
+   "https://register.synthogy.com/resonate/preview/index.html — Synthogy: Ivory 3.1 MIDI 2.0 Piano Profile preview with Roland A-88MKII"
+  ],
+  "notes": "No Ivory 3 user guide was found online (a reviewer also reports none). Pedal CCs are from the Ivory II manual and are only 'unverified' for Ivory 3; check Ivory 3's Preferences (which reportedly lists additional MIDI CC codes). Ivory 3 titles include German D and American Concert D; parameter names come from reviews and may differ slightly from the UI. Ivory 3.1 supports the MIDI 2.0 Piano Profile (MIDI-CI)."
+ },
+ {
+  "catalog_id": 2310,
+  "vendor": "Vienna Symphonic Library",
+  "product": "Synchron Pianos",
+  "category": "Piano",
+  "host": "Synchron Pianos player (Vienna Synchron Pianos plug-in)",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Sustain Pedal",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Pedals",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-pianos/settings",
+    "quote": "'Default: Sustain Pedal (CC64), Sostenuto Pedal (CC66), Soft Pedal (CC67)'; Continuous Sustain Pedal default OFF"
+   },
+   {
+    "name": "Sost Pedal",
+    "message": "cc",
+    "number": 66,
+    "role": "sostenuto",
+    "group": "Pedals",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-pianos/play-view",
+    "quote": "'Triggered with MIDI CC 66'"
+   },
+   {
+    "name": "Soft Pedal",
+    "message": "cc",
+    "number": 67,
+    "role": "soft",
+    "group": "Pedals",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-pianos/play-view",
+    "quote": "'Triggered with MIDI CC 67'"
+   },
+   {
+    "name": "Fourth Pedal (Fazioli F308 only)",
+    "message": "cc",
+    "number": 75,
+    "role": "soft",
+    "group": "Pedals",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-pianos/play-view",
+    "quote": "'this pedal sets the hammers nearer to the strings like an upright piano' — 'Triggered with MIDI CC 75'"
+   },
+   {
+    "name": "Volume",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Play",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-pianos/play-view",
+    "quote": "'Triggered with MIDI CC 7.'"
+   },
+   {
+    "name": "Expression",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Play",
+    "evidence": "manual",
+    "source": "https://www.vsl.co.at/manuals/synchron-pianos/play-view",
+    "quote": "'Controls channel volume with MIDI CC11.'"
+   },
+   {
+    "name": "Reverb Control",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Play",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Dynamic Range Control",
+    "message": "learn",
+    "number": null,
+    "role": "dynamics",
+    "group": "Play",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Timbre Shift",
+    "message": "learn",
+    "number": null,
+    "role": "timbre",
+    "group": "Play",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Body",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "Play",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Sympathetic Resonance",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "Play",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Smooth Attack",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Play",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "MIDI Sensitivity",
+    "message": "learn",
+    "number": null,
+    "role": "dynamics",
+    "group": "Play",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Half Pedal",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "Play",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Pedal Noise",
+    "message": "learn",
+    "number": null,
+    "role": "hammer",
+    "group": "Play",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Key Rel. Noise",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Play",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Volume Control (mic channels)",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Play",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "reverb",
+    "dynamics",
+    "timbre",
+    "tone",
+    "sustain",
+    "attack",
+    "hammer",
+    "release"
+   ],
+   "faders": [
+    "volume",
+    "expression",
+    "mic-mix",
+    "reverb"
+   ],
+   "buttons": [
+    "sustain-pedal",
+    "sostenuto",
+    "soft"
+   ]
+  },
+  "sources": [
+   "https://www.vsl.co.at/manuals/synchron-pianos/play-view — official: CC7 Volume, CC11 Expression, CC64/66/67 pedals, CC75 Fourth Pedal; every control has a 'Learn' button and a control-source selector",
+   "https://www.vsl.co.at/manuals/synchron-pianos/settings — official: Pedal CC defaults 64/66/67/75, editable; Continuous Sustain Pedal (CC64) default OFF",
+   "https://forum.vsl.co.at/post/290293 — VSL staff: click 'Learn', the next incoming controller is assigned"
+  ],
+  "notes": "Applies to every Synchron Pianos title (one shared player and manual); the Fourth Pedal exists only on the Fazioli F308. Pedal CCs are editable in Settings. Half-pedalling needs 'Continuous Sustain Pedal' switched on (default OFF). Other Play-view controls have no default CC: assign them with the Learn button."
+ }
+]

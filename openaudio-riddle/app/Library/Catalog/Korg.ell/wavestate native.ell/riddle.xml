@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>riddle</key>
+	<dict>
+		<key>vendor</key>
+		<string>Korg</string>
+		<key>category</key>
+		<string>Synth</string>
+		<key>provenance</key>
+		<string>manual</string>
+		<key>catalog id</key>
+		<integer>2358</integer>
+		<key>host</key>
+		<string>standalone plug-in</string>
+		<key>kind</key>
+		<string>fixed</string>
+		<key>notes</key>
+		<string>Fully documented default map. Mod Knob CCs (Performance 24-31, Layer A 80-87, B 88-95, C 102-109, D 110-117) directly edit the knob values (changes are saved with the sound) and are re-assignable via right-click &gt; MIDI Learn / CC Assign; fixed controller CCs (CC1 mod wheel, CC16/17 vector joystick, CC64 damper) keep working regardless. Program Mod Knob CCs are received/sent on the Global MIDI Channel (Global page, 1-16) for Layers with 'Use Global MIDI Channel' on; Layers can use their own channels. Layer Rx Damper (default On) and Rx Other (CCs, aftertouch, pitch bend) can be switched off per Layer. Any CC 1-119 can also be a modulation source (CC+ unipolar, CC+/- bipolar) routed per sound. Program Change is handled via Set Lists (Global). What the 8 Performance Mod Knobs do is per Performance. Only Layer A Mod Knob 1 is listed as an example; the other Layer knobs follow the table above.</string>
+		<key>sources</key>
+		<array>
+			<string>https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf — wavestate native Owner's Manual (Korg): Global &gt; CC Assign table (Scale Select CC9, Performance Mod Knobs 1-8 CC24-31, Layer A 80-87, B 88-95, C 102-109, D 110-117); MIDI Learn for Mod Knobs; Modulation Sources list (Mod Wheel CC1, Vector Joystick X/Y CC16/17, Damper CC64, Pitch Bend, Aftertouch/Poly AT, CC+ / CC+/- 1-119); Rx Damper; Global MIDI Channel</string>
+			<string>https://manualshive.com/en/manual/korg/wavestate-native/1998655?page=54 — mirror page of the same manual showing the Layer C/D Mod Knob CC table</string>
+		</array>
+		<key>layout</key>
+		<dict>
+			<key>knobs</key>
+			<array>
+				<string>macro1</string>
+				<string>macro2</string>
+				<string>macro3</string>
+				<string>macro4</string>
+				<string>macro5</string>
+				<string>macro6</string>
+				<string>macro7</string>
+				<string>macro8</string>
+			</array>
+			<key>faders</key>
+			<array>
+				<string>timbre</string>
+			</array>
+			<key>buttons</key>
+			<array>
+				<string>sustain-pedal</string>
+				<string>articulation</string>
+			</array>
+		</dict>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>role</key>
+				<string>x-axis</string>
+				<key>group</key>
+				<string>Vector</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>y-axis</string>
+				<key>group</key>
+				<string>Vector</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>mod-wheel-target</string>
+				<key>group</key>
+				<string>Controllers</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>sustain-pedal</string>
+				<key>group</key>
+				<string>Controllers</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>pitch-bend</string>
+				<key>group</key>
+				<string>Controllers</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>aftertouch</string>
+				<key>group</key>
+				<string>Controllers</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>articulation</string>
+				<key>group</key>
+				<string>CC Assign</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro1</string>
+				<key>group</key>
+				<string>Performance Mod Knobs</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro2</string>
+				<key>group</key>
+				<string>Performance Mod Knobs</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro3</string>
+				<key>group</key>
+				<string>Performance Mod Knobs</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro4</string>
+				<key>group</key>
+				<string>Performance Mod Knobs</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro5</string>
+				<key>group</key>
+				<string>Performance Mod Knobs</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro6</string>
+				<key>group</key>
+				<string>Performance Mod Knobs</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro7</string>
+				<key>group</key>
+				<string>Performance Mod Knobs</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro8</string>
+				<key>group</key>
+				<string>Performance Mod Knobs</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>timbre</string>
+				<key>group</key>
+				<string>Layer Mod Knobs</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

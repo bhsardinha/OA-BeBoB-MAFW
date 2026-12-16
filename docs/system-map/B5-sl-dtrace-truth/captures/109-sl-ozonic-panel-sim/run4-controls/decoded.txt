@@ -1,0 +1,94 @@
+tab-mixer:
+    (nothing sent)
+swrtn12-fader-L:
+    MASWReturnLevels = [-1, -1, 0, 0]
+    MASWReturnLevels = [-2, -2, 0, 0]
+    MASWReturnLevels = [-3, -3, 0, 0]
+    MASWReturnLevels = [-5, -5, 0, 0]
+    MASWReturnLevels = [-7, -7, 0, 0]
+    MASWReturnLevels = [-9, -9, 0, 0]
+    MASWReturnLevels = [-13, -13, 0, 0]
+swrtn12-fader-R:
+    (nothing sent)
+swrtn12-link:
+    MASWReturnLink = [0, 0, 1, 1]
+swrtn12-solo:
+    MASWReturnSolo = [1, 1, 0, 0]
+swrtn12-mute:
+    MASWReturnMute = [1, 1, 0, 0]
+swrtn12-out34:
+    MASWReturnRoutingV2 = [3, 2]
+swrtn12-out12:
+    MASWReturnRoutingV2 = [2, 2]
+swrtn34-fader-L:
+    MASWReturnLevels = [-13, -13, -1, -1]
+    MASWReturnLevels = [-13, -13, -2, -2]
+    MASWReturnLevels = [-13, -13, -3, -3]
+    MASWReturnLevels = [-13, -13, -5, -5]
+    MASWReturnLevels = [-13, -13, -7, -7]
+    MASWReturnLevels = [-13, -13, -9, -9]
+    MASWReturnLevels = [-13, -13, -13, -13]
+swrtn34-link:
+    MASWReturnLink = [0, 0, 0, 0]
+swrtn34-out12:
+    MASWReturnRoutingV2 = [2, 3]
+in12-fader-L:
+    MAInputLevels = [-1, 0, 0, 0]
+    MAInputLevels = [-2, 0, 0, 0]
+    MAInputLevels = [-3, 0, 0, 0]
+    MAInputLevels = [-5, 0, 0, 0]
+    MAInputLevels = [-7, 0, 0, 0]
+    MAInputLevels = [-9, 0, 0, 0]
+    MAInputLevels = [-13, 0, 0, 0]
+in12-pan-L:
+    MAInputPan2 = [3, 0, -255, 255]
+    MAInputPan2 = [6, 0, -255, 255]
+    MAInputPan2 = [9, 0, -255, 255]
+    MAInputPan2 = [12, 0, -255, 255]
+    MAInputPan2 = [15, 0, -255, 255]
+    MAInputPan2 = [18, 0, -255, 255]
+    MAInputPan2 = [21, 0, -255, 255]
+    MAInputPan2 = [24, 0, -255, 255]
+    MAInputPan2 = [27, 0, -255, 255]
+in12-pan-R:
+    MAInputPan2 = [27, -3, -255, 255]
+    MAInputPan2 = [27, -6, -255, 255]
+    MAInputPan2 = [27, -9, -255, 255]
+    MAInputPan2 = [27, -12, -255, 255]
+    MAInputPan2 = [27, -15, -255, 255]
+    MAInputPan2 = [27, -18, -255, 255]
+    MAInputPan2 = [27, -21, -255, 255]
+    MAInputPan2 = [27, -24, -255, 255]
+    MAInputPan2 = [27, -27, -255, 255]
+in12-link:
+    MAInputLink = [1, 1, 1, 1]
+in12-solo:
+    MAInputSolo = [1, 1, 0, 0]
+in12-mute:
+    MAInputMute = [1, 1, 0, 0]
+in12-out34:
+    MAInputRoutingV2 = [3, 1]
+in34-fader-L:
+    MAInputLevels = [-13, 0, -1, -1]
+    MAInputLevels = [-13, 0, -2, -2]
+    MAInputLevels = [-13, 0, -3, -3]
+    MAInputLevels = [-13, 0, -5, -5]
+    MAInputLevels = [-13, 0, -7, -7]
+    MAInputLevels = [-13, 0, -9, -9]
+    MAInputLevels = [-13, 0, -13, -13]
+in34-pan-L:
+    (nothing sent)
+in34-link:
+    MAInputLink = [1, 1, 0, 0]
+in34-out34:
+    MAInputRoutingV2 = [3, 3]
+tab-hardware:
+    (nothing sent)
+hw-stereo-pairs:
+    MAEnableStereoPairEngines = <plist version="1.0"><integer>1</integer></plist>
+hw-stereo-pairs:
+    MAEnableStereoPairEngines = <plist version="1.0"><integer>0</integer></plist>
+tab-mixer:
+    (nothing sent)
+settings-reset:
+    (nothing sent)

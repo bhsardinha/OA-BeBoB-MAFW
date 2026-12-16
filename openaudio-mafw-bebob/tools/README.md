@@ -5,8 +5,13 @@ binary built inside `~/oa-build/tools`, so rebuild after each sync**):
 
     cc -o <name> <name>.c -framework CoreAudio -framework CoreFoundation -framework IOKit -framework CoreMIDI
 
+Elsewhere: the **Ozonic volunteer kit** (`../volunteer/ozonic/`: `ozonic-volunteer.sh` check / install / collect / uninstall, `make-kit.sh` builds
+`halinfo`, `ratecycle`, `aduplex`, `looplat`, `midiprobe` and `maprop` for macOS 11+ Intel into `dist/ozonic-volunteer-kit.zip`) and the **emulated
+Ozonic** for Riddle and Enigma (`openaudio-riddle/tools/ozemu/`).
+
 | tool | what it does |
 |---|---|
+| `ozsim/` | **Ozonic panel simulator** (2026-12-14, R148): `ozsim.dylib` (i386 IOKit interposer for the official panel, `DYLD_INSERT_LIBRARIES`; `OZSIM_MODE=sim` shows the device in `OZSIM_PLIST` and hides every other M-Audio class, `trace` passes through and logs; `OZSIM_LOG`, `OZSIM_METER_FILE`), `make-ozonic-plist.py` (the simulated Ozonic, sourced), `ozsim-decode.py` (slpanel `seq` log + `ozsim.log` → action → setProperties), `sl-ozsim-*.seq`. Build on the build PC: `clang -arch i386 -mmacosx-version-min=10.6 -dynamiclib -O2 -Wno-deprecated-declarations -o ozsim.dylib ozsim.c -framework IOKit -framework CoreFoundation`. Recipe and results: capture 109 README |
 | `maprop` | read/write `MA*` properties through the same IOKit calls as the panel; `MA_CLASS=com_m_audio_FW1814Device` selects the official driver on the SL rig; `maprop allxml` prints `MAMetaAllProperties` as an XML plist; `maprop setxml FILE` writes such a dump back with one `setProperties` (as the helper's replay; rate/lock/bandwidth/engine-option and `MAMeta*` keys left out); with two units, `MA_CLASS=com_openaudio_FWAudiophileDevice` (or `…FW1814Device`) picks one |
 | `factory-diff.py` | compares a `maprop allxml` dump taken after `MAMetaResetToFactorySettings` with the official driver's settings file after its factory reset (capture 92 for the Audiophile); acceptance of AP-3.6 in the hardware run |
 | `halwatch` | log CoreAudio HAL notifications of the FW1814 (what Audio MIDI Setup reacts to) |

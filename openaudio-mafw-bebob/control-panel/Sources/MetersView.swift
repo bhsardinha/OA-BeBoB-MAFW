@@ -13,11 +13,11 @@ final class BusStripView: FlippedView {
     private let scale = MeterScale()
     private var greyedFrom: Int
 
-    init(title: String, channels: Int, kind: StripView.Kind, numbers: [String]? = nil) {
+    init(title: String, channels: Int, kind: StripView.Kind, numbers: [String]? = nil, topKnobs: Bool = true) {
         meters = (0..<channels).map { _ in MeterBar() }
         self.title = title
         self.numbers = numbers ?? (1...channels).map { String($0) }
-        geometry = StripView.Geometry(kind)
+        geometry = StripView.Geometry(kind, topKnobs: topKnobs)
         greyedFrom = channels
         let pitch: CGFloat = 10
         let width = max(Theme.stripWidth, 8 + 16 + 10 + CGFloat(channels) * pitch + 8)

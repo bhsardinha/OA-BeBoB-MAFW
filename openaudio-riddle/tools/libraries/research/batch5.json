@@ -1,0 +1,2068 @@
+[
+ {
+  "catalog_id": 2341,
+  "vendor": "Xfer Records",
+  "product": "Serum 2 (also Serum 1)",
+  "category": "Synth",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Mod Wheel",
+    "message": "cc",
+    "number": 1,
+    "role": "mod-wheel-target",
+    "group": "Modulation (matrix source)",
+    "evidence": "manual",
+    "source": "https://www.xferrecords.com/forums/posts/83116",
+    "quote": "steve_xfer (Xfer staff, 2024-05-29): 'There are no default CC assignments (other than CC1 / mod wheel).' Serum 2 User Guide p.211 lists 'Mod Wheel' as a mod-matrix SOURCE (no fixed destination)."
+   },
+   {
+    "name": "Pitch Bend",
+    "message": "pitchbend",
+    "number": null,
+    "role": "tune",
+    "group": "Modulation (matrix source)",
+    "evidence": "manual",
+    "source": "https://xferrecords.com/manual/serum-2",
+    "quote": "Serum 2 User Guide: 'Pitch bend tracking determines whether MIDI pitch bend affects the frequency of an oscillator'; SOURCE list includes 'Pitch Bend'."
+   },
+   {
+    "name": "Aftertouch (channel pressure)",
+    "message": "aftertouch",
+    "number": null,
+    "role": "expression",
+    "group": "Modulation (matrix source)",
+    "evidence": "manual",
+    "source": "https://xferrecords.com/manual/serum-2",
+    "quote": "Serum 2 User Guide p.211, mod matrix SOURCE: '• Aftertouch (channel pressure) • Poly Aftertouch'. Routed in the matrix, no default destination."
+   },
+   {
+    "name": "Sustain (arp latch when ARP on)",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://xferrecords.com/manual/serum-2",
+    "quote": "Serum 2 User Guide (Arpeggiator): 'When the arp is enabled, MIDI CC64 sustain messages sent to Serum will control the latch instead of regular note sustain.'"
+   },
+   {
+    "name": "MACRO 1",
+    "message": "learn",
+    "number": null,
+    "role": "macro1",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "MACRO 2",
+    "message": "learn",
+    "number": null,
+    "role": "macro2",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "MACRO 3",
+    "message": "learn",
+    "number": null,
+    "role": "macro3",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "MACRO 4",
+    "message": "learn",
+    "number": null,
+    "role": "macro4",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Filter 1 CUTOFF",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Filter 1 RES",
+    "message": "learn",
+    "number": null,
+    "role": "resonance",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Filter 1 DRIVE",
+    "message": "learn",
+    "number": null,
+    "role": "drive",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "OSC A WT POS",
+    "message": "learn",
+    "number": null,
+    "role": "timbre",
+    "group": "Oscillator",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "ENV 1 ATTACK",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "ENV 1 DECAY",
+    "message": "learn",
+    "number": null,
+    "role": "decay",
+    "group": "Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "ENV 1 SUSTAIN",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "ENV 1 RELEASE",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "LFO 1 RATE",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-rate",
+    "group": "LFO",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "PORTA",
+    "message": "learn",
+    "number": null,
+    "role": "glide",
+    "group": "Voicing",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Master volume",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Output",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "macro1",
+    "macro2",
+    "macro3",
+    "macro4",
+    "cutoff",
+    "resonance",
+    "drive",
+    "timbre"
+   ],
+   "faders": [
+    "attack",
+    "decay",
+    "sustain",
+    "release",
+    "lfo-rate",
+    "glide",
+    "volume"
+   ],
+   "buttons": []
+  },
+  "sources": [
+   "https://www.xferrecords.com/forums/posts/83116 — Xfer staff: no default CC assignments other than CC1/mod wheel; intended workflow = MIDI Learn + saved MIDI map",
+   "https://xferrecords.com/manual/serum-2 — Serum 2 User Guide (PDF): MIDI Learn, Default.SerumMIDIMap, mod-matrix sources (Mod Wheel, Aftertouch, Poly AT, Pitch Bend, MPE X/Y/Z), CC64 = arp latch, eight macros, CUTOFF/RES/DRIVE, PORTA, preset rockers via prefs file",
+   "https://xferrecords.com/web-manual/serum-2/using-knobs-and-sliders — MIDI Learn and MIDI CC map behaviour"
+  ],
+  "notes": "Only CC1 (mod wheel) is pre-wired, and only as a mod-matrix source: it does nothing until routed in the preset (most factory presets route it). Pitch bend, channel and poly aftertouch, velocity and MPE X/Y/Z are likewise matrix sources. CC64 is normal sustain, but latches the arpeggiator when the arp is on. Everything else uses right-click > MIDI Learn. The map is saved with the DAW session; it is saved in presets but only reloaded if 'Load MIDI Map from Presets' is on (off by default), otherwise Default.SerumMIDIMap (Presets/System/MIDI CC Maps) loads. Preset +/- by CC is possible only by editing Serum2Prefs.json ('Enable CCForRockers': 1, 'CCForRocker Preset +/-': CC number; -1 = unassigned). Serum 2 has eight macros (Serum 1 has four); the MPE pref maps CC10 to note expression X when MPE is on. The Serum 1 manual was not re-read here; the CC1-only statement is from the 2024 forum reply (Serum 1 era) and matches the Serum 2 guide."
+ },
+ {
+  "catalog_id": 2342,
+  "vendor": "Native Instruments",
+  "product": "Massive X",
+  "category": "Synth",
+  "host": "standalone plug-in (also in Komplete Kontrol / NKS)",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "M (Modulation wheel)",
+    "message": "cc",
+    "number": 1,
+    "role": "mod-wheel-target",
+    "group": "Macro bar",
+    "evidence": "manual",
+    "source": "https://docs.native-instruments.com/online-guides/massive-x-manual/en/macros",
+    "quote": "Manual (Macros): 'M (Modulation): A standard MIDI control found on most keyboard controllers, often in the form of a freely adjustable wheel.' (mod wheel = CC1; the number itself is stated in an NI-community reply, thread 47350)"
+   },
+   {
+    "name": "PB (Pitch Bend)",
+    "message": "pitchbend",
+    "number": null,
+    "role": "tune",
+    "group": "Macro bar",
+    "evidence": "manual",
+    "source": "https://docs.native-instruments.com/online-guides/massive-x-manual/en/macros",
+    "quote": "'PB (Pitch Bend): A standard MIDI control found on any keyboard controller, often in the form of a spring-loaded wheel.'"
+   },
+   {
+    "name": "AT (Aftertouch)",
+    "message": "aftertouch",
+    "number": null,
+    "role": "expression",
+    "group": "Macro bar",
+    "evidence": "manual",
+    "source": "https://docs.native-instruments.com/online-guides/massive-x-manual/en/macros",
+    "quote": "'AT (Aftertouch): A special MIDI expression found on many keyboard controllers' (pressure on held keys)."
+   },
+   {
+    "name": "Macro 1",
+    "message": "learn",
+    "number": null,
+    "role": "macro1",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro 2",
+    "message": "learn",
+    "number": null,
+    "role": "macro2",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro 3",
+    "message": "learn",
+    "number": null,
+    "role": "macro3",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro 4",
+    "message": "learn",
+    "number": null,
+    "role": "macro4",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro 5",
+    "message": "learn",
+    "number": null,
+    "role": "macro5",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro 6",
+    "message": "learn",
+    "number": null,
+    "role": "macro6",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro 7",
+    "message": "learn",
+    "number": null,
+    "role": "macro7",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro 8",
+    "message": "learn",
+    "number": null,
+    "role": "macro8",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Osc 1 Wavetable Position",
+    "message": "learn",
+    "number": null,
+    "role": "timbre",
+    "group": "Oscillator",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Filter Cutoff",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Filter Resonance",
+    "message": "learn",
+    "number": null,
+    "role": "resonance",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Morpher cursor",
+    "message": "learn",
+    "number": null,
+    "role": "modulation",
+    "group": "Performer / Morpher",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Amp Envelope Attack",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Amp Envelope Release",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Master Volume",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Output",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "macro1",
+    "macro2",
+    "macro3",
+    "macro4",
+    "macro5",
+    "macro6",
+    "macro7",
+    "macro8"
+   ],
+   "faders": [
+    "cutoff",
+    "resonance",
+    "timbre",
+    "attack",
+    "release",
+    "volume"
+   ],
+   "buttons": []
+  },
+  "sources": [
+   "https://docs.native-instruments.com/online-guides/massive-x-manual/en/macros — Macro bar: PB, M, AT and Macros 1-16; 'MIDI control and host automation ... any Massive X parameter that is assigned to a Macro'",
+   "https://www.native-instruments.com/en/massive-x-quickstart/playing-and-controlling-massive-x — Quickstart: PB/M/AT/16 Macros 'available for automation and MIDI control in your host'; mod wheel has no default target, it is dragged onto a parameter (e.g. Wavetable Position)",
+   "https://community.native-instruments.com/discussion/47350/list-of-predefined-midi-cc-in-massive-x — NI community: mod wheel = CC1; no other predefined CC (page content not retrievable here; from search snippets)",
+   "https://community.native-instruments.com/discussion/28611/midi-cc-11-and-massive-x — NI community: CC11 has no default assignment (search snippet; page did not render)"
+  ],
+  "notes": "Massive X has no MIDI Learn of its own: knobs are controlled by assigning parameters to the 16 Macros, which are host-automatable, then mapping a controller CC to the macro in the DAW or in Komplete Kontrol (NKS pages show the macros). 'learn' here therefore means host/Komplete Kontrol mapping, not an in-plug-in learn. PB, M and AT are drag-and-drop sources with no fixed destination (each preset decides). The manual names the mod wheel ('standard MIDI control') without the number; CC1 is also stated in an NI-community reply. Community reports: no CC11 default; pitch bend cannot be assigned as a macro source in Komplete Kontrol 3.5.1. Parameter names besides Macros are generic (unverified against the full manual)."
+ },
+ {
+  "catalog_id": 2343,
+  "vendor": "Reveal Sound",
+  "product": "Spire",
+  "category": "Synth",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "ModWheel",
+    "message": "cc",
+    "number": 1,
+    "role": "mod-wheel-target",
+    "group": "Modulators (matrix source)",
+    "evidence": "manual",
+    "source": "https://ms.bestservice.com/download_files.php/9515/en",
+    "quote": "Spire User Manual (Reveal Sound, 2018), Modulators: 'The modulation section consists of 4x Envelopes 4x LFOs 2x Steppers Macro Control Matrix PitchWheel ModWheel'; matrix sources include 'MIDI signals and MIDI controllers'."
+   },
+   {
+    "name": "PitchWheel (Bender Up / Down)",
+    "message": "pitchbend",
+    "number": null,
+    "role": "tune",
+    "group": "Pitch",
+    "evidence": "manual",
+    "source": "https://ms.bestservice.com/download_files.php/9515/en",
+    "quote": "'Bender Up / Down – defines pitch bend range for the pitch wheel.'"
+   },
+   {
+    "name": "Aftertouch (matrix source)",
+    "message": "aftertouch",
+    "number": null,
+    "role": "expression",
+    "group": "Matrix",
+    "evidence": "community",
+    "source": "https://www.kvraudio.com/forum/viewtopic.php?p=8966286",
+    "quote": "KVR user (2024): aftertouch in the mod matrix only responds to about the last 30% of the range (from value 90); Reveal Sound side asked for reports to support to re-investigate."
+   },
+   {
+    "name": "Macro 1",
+    "message": "learn",
+    "number": null,
+    "role": "macro1",
+    "group": "Macro Control",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro 2",
+    "message": "learn",
+    "number": null,
+    "role": "macro2",
+    "group": "Macro Control",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro 3",
+    "message": "learn",
+    "number": null,
+    "role": "macro3",
+    "group": "Macro Control",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro 4",
+    "message": "learn",
+    "number": null,
+    "role": "macro4",
+    "group": "Macro Control",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Cut 1",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "Filters",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Res 1",
+    "message": "learn",
+    "number": null,
+    "role": "resonance",
+    "group": "Filters",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Filter Balance",
+    "message": "learn",
+    "number": null,
+    "role": "timbre",
+    "group": "Filters",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "ENV1 ATT (Attack)",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "ENV1 DEC (Decay)",
+    "message": "learn",
+    "number": null,
+    "role": "decay",
+    "group": "Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "ENV1 SUS (Sustain)",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "ENV1 REL (Release)",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "LFO1 Rate",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-rate",
+    "group": "LFO",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Glide",
+    "message": "learn",
+    "number": null,
+    "role": "glide",
+    "group": "Portamento",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Master Volume",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Output",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "macro1",
+    "macro2",
+    "macro3",
+    "macro4",
+    "cutoff",
+    "resonance",
+    "timbre",
+    "glide"
+   ],
+   "faders": [
+    "attack",
+    "decay",
+    "sustain",
+    "release",
+    "lfo-rate",
+    "volume"
+   ],
+   "buttons": []
+  },
+  "sources": [
+   "https://ms.bestservice.com/download_files.php/9515/en — Spire User Manual (Reveal Sound, 2018): MIDI learn/unlearn, ModWheel and PitchWheel modulators, Bender Up/Down range, 4 Macro knobs, Cut/Res, envelopes ATT/DEC/SUS/SLT/SLL/REL, Glide",
+   "https://manualzilla.com/doc/5788965/manual. — 2015 edition of the manual (same MIDI learn text)",
+   "https://www.kvraudio.com/forum/viewtopic.php?p=8966286 — KVR: aftertouch as a matrix source and its limited response range (user report, 2024)"
+  ],
+  "notes": "No default CC table exists in the manual: apart from the mod wheel and pitch wheel (fixed modulators) and velocity/aftertouch as matrix sources, everything is assigned with the MIDI 'learn' button (click learn, click the knob, move the controller; unlearn the same way). The mod wheel is a matrix source with no fixed destination (presets route it); the manual names it but not the CC number (CC1 by MIDI standard). Aftertouch support is reported by users with a response-range bug (2024, status unclear). Spire has only 4 macros. Whether CC64 sustain is honoured is not stated in the manual (not listed). A KVR thread asks how many MIDI-learn assignments are possible (128 suggested, unconfirmed)."
+ },
+ {
+  "catalog_id": 2344,
+  "vendor": "LennarDigital",
+  "product": "Sylenth1",
+  "category": "Synth",
+  "host": "standalone plug-in",
+  "kind": "fixed",
+  "parameters": [
+   {
+    "name": "Modwheel",
+    "message": "cc",
+    "number": 1,
+    "role": "mod-wheel-target",
+    "group": "Keyboard",
+    "evidence": "manual",
+    "source": "http://files.lennardigital.com/manual/Sylenth1Manual.pdf",
+    "quote": "Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Modwheel 1'"
+   },
+   {
+    "name": "Pitchbend",
+    "message": "pitchbend",
+    "number": null,
+    "role": "tune",
+    "group": "Keyboard",
+    "evidence": "manual",
+    "source": "http://files.lennardigital.com/manual/Sylenth1Manual.pdf",
+    "quote": "'The leftmost wheel is the pitch bender. It can be controlled by MIDI ... You can specify the bending range in half notes using the BendRange control.'"
+   },
+   {
+    "name": "Portamento",
+    "message": "cc",
+    "number": 5,
+    "role": "glide",
+    "group": "Keyboard",
+    "evidence": "manual",
+    "source": "http://files.lennardigital.com/manual/Sylenth1Manual.pdf",
+    "quote": "Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Portamento 5'"
+   },
+   {
+    "name": "Main Volume",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Master",
+    "evidence": "manual",
+    "source": "http://files.lennardigital.com/manual/Sylenth1Manual.pdf",
+    "quote": "Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Main Volume 7'"
+   },
+   {
+    "name": "Hold Pedal",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Keyboard",
+    "evidence": "manual",
+    "source": "http://files.lennardigital.com/manual/Sylenth1Manual.pdf",
+    "quote": "Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Hold Pedal 64'"
+   },
+   {
+    "name": "Filter Ctrl Cutoff",
+    "message": "cc",
+    "number": 74,
+    "role": "cutoff",
+    "group": "Filter Control",
+    "evidence": "manual",
+    "source": "http://files.lennardigital.com/manual/Sylenth1Manual.pdf",
+    "quote": "Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Filter Ctrl Cutoff 74'"
+   },
+   {
+    "name": "Filter Ctrl Resonance",
+    "message": "cc",
+    "number": 71,
+    "role": "resonance",
+    "group": "Filter Control",
+    "evidence": "manual",
+    "source": "http://files.lennardigital.com/manual/Sylenth1Manual.pdf",
+    "quote": "Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Filter Ctrl Resonance 71'"
+   },
+   {
+    "name": "Filter Ctrl Keytrack",
+    "message": "cc",
+    "number": 75,
+    "role": "key-follow",
+    "group": "Filter Control",
+    "evidence": "manual",
+    "source": "http://files.lennardigital.com/manual/Sylenth1Manual.pdf",
+    "quote": "Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Filter Ctrl Keytrack 75'"
+   },
+   {
+    "name": "Filter A Drive",
+    "message": "cc",
+    "number": 67,
+    "role": "drive",
+    "group": "Filter A",
+    "evidence": "manual",
+    "source": "http://files.lennardigital.com/manual/Sylenth1Manual.pdf",
+    "quote": "Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Filter A Drive 67'"
+   },
+   {
+    "name": "Filter A Cutoff",
+    "message": "cc",
+    "number": 72,
+    "role": "cutoff",
+    "group": "Filter A",
+    "evidence": "manual",
+    "source": "http://files.lennardigital.com/manual/Sylenth1Manual.pdf",
+    "quote": "Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Filter A Cutoff 72'"
+   },
+   {
+    "name": "Filter A Resonance",
+    "message": "cc",
+    "number": 69,
+    "role": "resonance",
+    "group": "Filter A",
+    "evidence": "manual",
+    "source": "http://files.lennardigital.com/manual/Sylenth1Manual.pdf",
+    "quote": "Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Filter A Resonance 69'"
+   },
+   {
+    "name": "AmpEnv A Attack",
+    "message": "cc",
+    "number": 76,
+    "role": "attack",
+    "group": "Amp Envelope A",
+    "evidence": "manual",
+    "source": "http://files.lennardigital.com/manual/Sylenth1Manual.pdf",
+    "quote": "Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'AmpEnv A Attack 76'"
+   },
+   {
+    "name": "AmpEnv A Decay",
+    "message": "cc",
+    "number": 77,
+    "role": "decay",
+    "group": "Amp Envelope A",
+    "evidence": "manual",
+    "source": "http://files.lennardigital.com/manual/Sylenth1Manual.pdf",
+    "quote": "Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'AmpEnv A Decay 77'"
+   },
+   {
+    "name": "AmpEnv A Sustain",
+    "message": "cc",
+    "number": 78,
+    "role": "sustain",
+    "group": "Amp Envelope A",
+    "evidence": "manual",
+    "source": "http://files.lennardigital.com/manual/Sylenth1Manual.pdf",
+    "quote": "Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'AmpEnv A Sustain 78'"
+   },
+   {
+    "name": "AmpEnv A Release",
+    "message": "cc",
+    "number": 79,
+    "role": "release",
+    "group": "Amp Envelope A",
+    "evidence": "manual",
+    "source": "http://files.lennardigital.com/manual/Sylenth1Manual.pdf",
+    "quote": "Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'AmpEnv A Release 79'"
+   },
+   {
+    "name": "LFO 1 Rate",
+    "message": "cc",
+    "number": 84,
+    "role": "lfo-rate",
+    "group": "LFO 1",
+    "evidence": "manual",
+    "source": "http://files.lennardigital.com/manual/Sylenth1Manual.pdf",
+    "quote": "Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'LFO 1 Rate 84'"
+   },
+   {
+    "name": "LFO 1 Gain",
+    "message": "cc",
+    "number": 85,
+    "role": "lfo-amount",
+    "group": "LFO 1",
+    "evidence": "manual",
+    "source": "http://files.lennardigital.com/manual/Sylenth1Manual.pdf",
+    "quote": "Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'LFO 1 Gain 85'"
+   },
+   {
+    "name": "Mix A",
+    "message": "cc",
+    "number": 8,
+    "role": "timbre",
+    "group": "Mixer",
+    "evidence": "manual",
+    "source": "http://files.lennardigital.com/manual/Sylenth1Manual.pdf",
+    "quote": "Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Mix A 8'"
+   },
+   {
+    "name": "Mix B",
+    "message": "cc",
+    "number": 9,
+    "role": "tone",
+    "group": "Mixer",
+    "evidence": "manual",
+    "source": "http://files.lennardigital.com/manual/Sylenth1Manual.pdf",
+    "quote": "Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Mix B 9'"
+   },
+   {
+    "name": "Reverb Dry/Wet",
+    "message": "cc",
+    "number": 91,
+    "role": "reverb",
+    "group": "Effects",
+    "evidence": "manual",
+    "source": "http://files.lennardigital.com/manual/Sylenth1Manual.pdf",
+    "quote": "Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Reverb Dry/Wet 91'"
+   },
+   {
+    "name": "Delay Dry/Wet",
+    "message": "cc",
+    "number": 92,
+    "role": "delay",
+    "group": "Effects",
+    "evidence": "manual",
+    "source": "http://files.lennardigital.com/manual/Sylenth1Manual.pdf",
+    "quote": "Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Delay Dry/Wet 92'"
+   },
+   {
+    "name": "Chorus Dry/Wet",
+    "message": "cc",
+    "number": 66,
+    "role": "chorus",
+    "group": "Effects",
+    "evidence": "manual",
+    "source": "http://files.lennardigital.com/manual/Sylenth1Manual.pdf",
+    "quote": "Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Chorus Dry/Wet 66'"
+   },
+   {
+    "name": "Phaser Dry/Wet",
+    "message": "cc",
+    "number": 95,
+    "role": "phaser",
+    "group": "Effects",
+    "evidence": "manual",
+    "source": "http://files.lennardigital.com/manual/Sylenth1Manual.pdf",
+    "quote": "Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Phaser Dry/Wet 95'"
+   },
+   {
+    "name": "Distortion Amount",
+    "message": "cc",
+    "number": 93,
+    "role": "drive",
+    "group": "Effects",
+    "evidence": "manual",
+    "source": "http://files.lennardigital.com/manual/Sylenth1Manual.pdf",
+    "quote": "Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Distortion Amount 93'"
+   },
+   {
+    "name": "Program change (first 128 programs of the bank)",
+    "message": "program",
+    "number": null,
+    "role": "preset-next",
+    "group": "Programs",
+    "evidence": "manual",
+    "source": "http://files.lennardigital.com/manual/Sylenth1Manual.pdf",
+    "quote": "3.5: 'By sending a program change message via MIDI (as there are only 128 MIDI programs, you can only select the first 128 programs this way).'"
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "cutoff",
+    "resonance",
+    "key-follow",
+    "drive",
+    "lfo-rate",
+    "lfo-amount",
+    "glide",
+    "timbre"
+   ],
+   "faders": [
+    "attack",
+    "decay",
+    "sustain",
+    "release",
+    "reverb",
+    "delay",
+    "chorus",
+    "phaser",
+    "volume"
+   ],
+   "buttons": [
+    "sustain-pedal"
+   ]
+  },
+  "sources": [
+   "http://files.lennardigital.com/manual/Sylenth1Manual.pdf — official Sylenth1 User Manual v2.5: 3.4 MIDI control ('Each knob has a default CC parameter, listed in the appendix'), MIDI Learn / Forget, program change, pitch bend/modwheel; 6.1 MIDI Control Changes table",
+   "https://www.lennardigital.com/sylenth1/manual.php — LennarDigital manual download page",
+   "https://www.kvraudio.com/forum/viewtopic.php?p=3573581 — KVR (2009/2013): users hit the default CC map (controller faders on CC74/CC76 also move Sylenth1 knobs); no option to disable the defaults; one user calls CC74 'filter resonance', which contradicts the manual (74 = Filter Ctrl Cutoff)"
+  ],
+  "notes": "Sylenth1 is one of the few synths with a full default CC map (manual v2.5 appendix 6.1). Complete table: 1 Modwheel, 5 Portamento, 7 Main Volume, 8 Mix A, 9 Mix B, 10-14 Osc A1 Volume/Phase/Detune/Stereo/Pan, 15-19 Osc A2 (same order), 20-24 Osc B1, 25-29 Osc B2, 64 Hold Pedal, 65 Chorus Delay, 66 Chorus Dry/Wet, 67/68 Filter A/B Drive, 69/70 Filter A/B Resonance, 71 Filter Ctrl Resonance, 72/73 Filter A/B Cutoff, 74 Filter Ctrl Cutoff, 75 Filter Ctrl Keytrack, 76-79 AmpEnv A A/D/S/R, 80-83 AmpEnv B A/D/S/R, 84-86 LFO 1 Rate/Gain/Offset, 87-89 LFO 2 Rate/Gain/Offset, 91 Reverb Dry/Wet, 92 Delay Dry/Wet, 93 Distortion Amount, 94 Distortion Dry/Wet, 95 Phaser Dry/Wet, 96 Phaser CenterFreq, 97 Phaser Spread, 102 Reverb Predelay, 103 Reverb Damp, 104 Reverb Size, 105 Reverb Width, 106/107 Delay Time Left/Right, 108 Delay LowCut, 109 Delay HighCut, 110 Delay Smear, 111 Delay Spread, 112 Delay Feedback, 113 Delay Width, 114 Phaser LR Offset, 115 Phaser Width, 116 Phaser LFO Rate, 117 Phaser LFO Gain, 118 Phaser Feedback, 119 EQ Bass, 123 All Notes Off, 124 Comp Threshold, 125 Comp Attack, 127 Comp Release. Note CC11 is Osc A1 Phase and CC10 Osc A1 Volume, not expression/pan: a keyboard sending CC10/CC11 will move oscillator knobs. Any knob can be re-learned (right-click > Midi Learn / Midi Forget); learned CCs are stored permanently (global, survive host restart). The modwheel is a source in the Misc modulation panels (no fixed destination). Aftertouch and velocity are listed as Misc modulation sources (manual p.~907 'velocity, aftertouch, keytrack, modwheel'), not entered as fixed messages here. Roles 'timbre'/'tone' for Mix A/B are approximations. KVR users report the default map cannot be switched off (only per-knob Midi Forget/Learn or remapping the controller); one KVR user's claim that CC74 = filter resonance contradicts the manual (74 = Filter Ctrl Cutoff). Default map checked against manual v2.5 only (Sylenth1 v3 behaviour not re-checked)."
+ },
+ {
+  "catalog_id": 2345,
+  "vendor": "Korg",
+  "product": "KORG Collection",
+  "category": "Collection",
+  "host": "standalone plug-ins (one per instrument: M1, WAVESTATION, TRITON, MS-20, Polysix, Mono/Poly, ARP ODYSSEY, Prophecy, microKORG, EP-1, ELECTRIBE-R, ...)",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Mod Wheel",
+    "message": "cc",
+    "number": 1,
+    "role": "mod-wheel-target",
+    "group": "Common (wheels)",
+    "evidence": "manual",
+    "source": "https://www.korguser.net/collection/manual/EP-1/KC_EP-1_OM.pdf/EP-1_OM_E.pdf",
+    "quote": "KORG Collection EP-1 manual (Mod sources): 'Mod Wheel CC 1 - This is the standard Mod Wheel (unipolar MIDI CC#1).' microKORG (KORG Collection) manual: 'MOD wheel operations or CC#1 will vary the cutoff frequency.'"
+   },
+   {
+    "name": "Damper",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Common (pedal)",
+    "evidence": "manual",
+    "source": "https://www.korguser.net/collection/manual/EP-1/KC_EP-1_OM.pdf/EP-1_OM_E.pdf",
+    "quote": "EP-1 manual: 'Damper CC 64 - This is the damper or sustain pedal (unipolar MIDI CC#64).'"
+   },
+   {
+    "name": "Pitch Bend",
+    "message": "pitchbend",
+    "number": null,
+    "role": "tune",
+    "group": "Common (wheels)",
+    "evidence": "manual",
+    "source": "https://www.korguser.net/collection/manual/EP-1/KC_EP-1_OM.pdf/EP-1_OM_E.pdf",
+    "quote": "EP-1 manual: 'This is the Pitch Bend wheel (MIDI Pitch Bend) ... in addition to its hard-wired control of pitch.' microKORG manual: pitch bend range parameter in semitones."
+   },
+   {
+    "name": "Aftertouch",
+    "message": "aftertouch",
+    "number": null,
+    "role": "expression",
+    "group": "Common",
+    "evidence": "manual",
+    "source": "https://www.korguser.net/collection/manual/EP-1/KC_EP-1_OM.pdf/EP-1_OM_E.pdf",
+    "quote": "EP-1 manual: 'Aftertouch and Poly Aftertouch: These are MIDI Channel Aftertouch and Poly Aftertouch'; Settings > Aftertouch Source (Off/Channel/Poly/Channel+Poly)."
+   },
+   {
+    "name": "MS-20: LPF CUTOFF FREQENCY",
+    "message": "cc",
+    "number": 74,
+    "role": "cutoff",
+    "group": "MS-20 (Legacy default map)",
+    "evidence": "manual",
+    "source": "https://cdn.korg.com/us/support/download/files/feef2bca9a4f84c86ca0224cee8d7c6f.pdf",
+    "quote": "KORG Legacy Collection MS-20 Controller Owner's manual (2004), 'MIDI controller chart: The following CC#s are assigned to the parameters of the MS-20 software': 'LPF CUTOFF FREQENCY 74'"
+   },
+   {
+    "name": "MS-20: LPF PEAK",
+    "message": "cc",
+    "number": 71,
+    "role": "resonance",
+    "group": "MS-20 (Legacy default map)",
+    "evidence": "manual",
+    "source": "https://cdn.korg.com/us/support/download/files/feef2bca9a4f84c86ca0224cee8d7c6f.pdf",
+    "quote": "KORG Legacy Collection MS-20 Controller Owner's manual (2004), 'MIDI controller chart: The following CC#s are assigned to the parameters of the MS-20 software': 'LPF PEAK 71'"
+   },
+   {
+    "name": "MS-20: HPF CUTOFF FREQENCY",
+    "message": "cc",
+    "number": 28,
+    "role": "tone",
+    "group": "MS-20 (Legacy default map)",
+    "evidence": "manual",
+    "source": "https://cdn.korg.com/us/support/download/files/feef2bca9a4f84c86ca0224cee8d7c6f.pdf",
+    "quote": "KORG Legacy Collection MS-20 Controller Owner's manual (2004), 'MIDI controller chart: The following CC#s are assigned to the parameters of the MS-20 software': 'HPF CUTOFF FREQENCY 28'"
+   },
+   {
+    "name": "MS-20: EG2 ATTACK TIME",
+    "message": "cc",
+    "number": 73,
+    "role": "attack",
+    "group": "MS-20 (Legacy default map)",
+    "evidence": "manual",
+    "source": "https://cdn.korg.com/us/support/download/files/feef2bca9a4f84c86ca0224cee8d7c6f.pdf",
+    "quote": "KORG Legacy Collection MS-20 Controller Owner's manual (2004), 'MIDI controller chart: The following CC#s are assigned to the parameters of the MS-20 software': 'EG2 ATTACK TIME 73'"
+   },
+   {
+    "name": "MS-20: EG2 DECAY TIME",
+    "message": "cc",
+    "number": 75,
+    "role": "decay",
+    "group": "MS-20 (Legacy default map)",
+    "evidence": "manual",
+    "source": "https://cdn.korg.com/us/support/download/files/feef2bca9a4f84c86ca0224cee8d7c6f.pdf",
+    "quote": "KORG Legacy Collection MS-20 Controller Owner's manual (2004), 'MIDI controller chart: The following CC#s are assigned to the parameters of the MS-20 software': 'EG2 DECAY TIME 75'"
+   },
+   {
+    "name": "MS-20: EG2 SUSTAIN LEVEL",
+    "message": "cc",
+    "number": 70,
+    "role": "sustain",
+    "group": "MS-20 (Legacy default map)",
+    "evidence": "manual",
+    "source": "https://cdn.korg.com/us/support/download/files/feef2bca9a4f84c86ca0224cee8d7c6f.pdf",
+    "quote": "KORG Legacy Collection MS-20 Controller Owner's manual (2004), 'MIDI controller chart: The following CC#s are assigned to the parameters of the MS-20 software': 'EG2 SUSTAIN LEVEL 70'"
+   },
+   {
+    "name": "MS-20: EG2 RELEASE TIME",
+    "message": "cc",
+    "number": 72,
+    "role": "release",
+    "group": "MS-20 (Legacy default map)",
+    "evidence": "manual",
+    "source": "https://cdn.korg.com/us/support/download/files/feef2bca9a4f84c86ca0224cee8d7c6f.pdf",
+    "quote": "KORG Legacy Collection MS-20 Controller Owner's manual (2004), 'MIDI controller chart: The following CC#s are assigned to the parameters of the MS-20 software': 'EG2 RELEASE TIME 72'"
+   },
+   {
+    "name": "MS-20: MG FREQENCY",
+    "message": "cc",
+    "number": 27,
+    "role": "lfo-rate",
+    "group": "MS-20 (Legacy default map)",
+    "evidence": "manual",
+    "source": "https://cdn.korg.com/us/support/download/files/feef2bca9a4f84c86ca0224cee8d7c6f.pdf",
+    "quote": "KORG Legacy Collection MS-20 Controller Owner's manual (2004), 'MIDI controller chart: The following CC#s are assigned to the parameters of the MS-20 software': 'MG FREQENCY 27'"
+   },
+   {
+    "name": "MS-20: VCO MASTER PORTAMENTO",
+    "message": "cc",
+    "number": 5,
+    "role": "glide",
+    "group": "MS-20 (Legacy default map)",
+    "evidence": "manual",
+    "source": "https://cdn.korg.com/us/support/download/files/feef2bca9a4f84c86ca0224cee8d7c6f.pdf",
+    "quote": "KORG Legacy Collection MS-20 Controller Owner's manual (2004), 'MIDI controller chart: The following CC#s are assigned to the parameters of the MS-20 software': 'VCO MASTER PORTAMENTO 5'"
+   },
+   {
+    "name": "MS-20: OUTPUT VOLUME",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "MS-20 (Legacy default map)",
+    "evidence": "manual",
+    "source": "https://cdn.korg.com/us/support/download/files/feef2bca9a4f84c86ca0224cee8d7c6f.pdf",
+    "quote": "KORG Legacy Collection MS-20 Controller Owner's manual (2004), 'MIDI controller chart: The following CC#s are assigned to the parameters of the MS-20 software': 'OUTPUT VOLUME 7'"
+   },
+   {
+    "name": "Edit-page knobs (right-click > MIDI CC# Learn / MIDI Map Learn)",
+    "message": "learn",
+    "number": null,
+    "role": "macro1",
+    "group": "Common (learn)",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "cutoff",
+    "resonance",
+    "tone",
+    "lfo-rate",
+    "glide",
+    "macro1"
+   ],
+   "faders": [
+    "attack",
+    "decay",
+    "sustain",
+    "release",
+    "volume"
+   ],
+   "buttons": [
+    "sustain-pedal"
+   ]
+  },
+  "sources": [
+   "https://www.korguser.net/collection/manual/EP-1/KC_EP-1_OM.pdf/EP-1_OM_E.pdf — KORG Collection EP-1 Owner's Manual: Mod Wheel CC#1, Damper CC#64, Pitch Bend, Channel/Poly Aftertouch; MIDI Map (right-click > 'MIDI Map Learn' / 'Assign MIDI Map'), one assignment per CC, global map, 'Reset MIDI Map To Default'",
+   "https://www.korguser.net/collection/manual/microKORG/KC_microKORG_OM.pdf/KC4_microKORG_OM_E1.pdf — KORG Collection microKORG Owner's Manual: 'right-click to use the MIDI CC# Learn function'; MOD wheel = CC#1 (e.g. cutoff / LFO2 frequency)",
+   "https://cdn.korg.com/us/support/download/files/feef2bca9a4f84c86ca0224cee8d7c6f.pdf — KORG Legacy Collection MS-20 Controller manual (2004): full default CC chart of the MS-20 software",
+   "https://www.korguser.net/ — KORG Collection manuals host (KORG)",
+   "http://www.korgforums.com/forum/phpBB3/viewtopic.php?t=129719 — Korg Forums: ELECTRIBE-R plug-in, right-click 'Learn' assigns a CC (user report)"
+  ],
+  "notes": "Collection entry: describes the shared behaviour, not every instrument. Common: Mod Wheel = CC1, Damper = CC64, pitch bend and aftertouch are standard sources (confirmed in the KORG Collection EP-1 and microKORG manuals). Knobs are assigned by right-clicking a control and choosing MIDI CC# Learn / MIDI Map Learn (newer plug-ins keep a global MIDI Map with Min/Max, save/load and 'Reset MIDI Map To Default'; the factory default map contents of EP-1 are not listed in the manual). The MS-20 CCs come from the 2004 Legacy Collection MS-20 controller chart (also: VCO1 WAVE 77, PW 14, VCO2 PITCH 19, EG1 ATTACK 23 / RELEASE 26, MG WAVE 76, LPF mod 85/79, HPF PEAK 29, ESP 11/88-91); whether the current KORG Collection MS-20 still ships this default map is not verified. Legacy M1 had 8 PERFORMANCE-page knobs with assignable CC# and Learn mode (ManualsLib, page not retrievable). Instruments differ: check each plug-in's manual for its default map."
+ },
+ {
+  "catalog_id": 2346,
+  "vendor": "Spectrasonics",
+  "product": "Omnisphere",
+  "category": "Synth",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Wheel",
+    "message": "cc",
+    "number": 1,
+    "role": "mod-wheel-target",
+    "group": "Modulation sources",
+    "evidence": "manual",
+    "source": "https://support.spectrasonics.net/manual/Omnisphere2/25/en/topic/layer-page-modulation-page04",
+    "quote": "Omnisphere 2.5 manual, Mod Sources: 'Wheel: The value from Modulation Wheel MIDI Controller (MIDI CC#1)'"
+   },
+   {
+    "name": "Breath Controller",
+    "message": "cc",
+    "number": 2,
+    "role": "expression",
+    "group": "Modulation sources",
+    "evidence": "manual",
+    "source": "https://support.spectrasonics.net/manual/Omnisphere2/25/en/topic/layer-page-modulation-page04",
+    "quote": "Omnisphere 2.5 manual, Mod Sources: 'Breath Controller: The value of a Breath Controller MIDI device (MIDI CC#2)'"
+   },
+   {
+    "name": "Foot Controller",
+    "message": "cc",
+    "number": 4,
+    "role": "expression",
+    "group": "Modulation sources",
+    "evidence": "manual",
+    "source": "https://support.spectrasonics.net/manual/Omnisphere2/25/en/topic/layer-page-modulation-page04",
+    "quote": "Omnisphere 2.5 manual, Mod Sources: 'Foot Controller: The value of a MIDI Foot Controller (MIDI CC#4)'"
+   },
+   {
+    "name": "Expression",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Modulation sources",
+    "evidence": "manual",
+    "source": "https://support.spectrasonics.net/manual/Omnisphere2/25/en/topic/layer-page-modulation-page04",
+    "quote": "Omnisphere 2.5 manual, Mod Sources: 'Expression: The value of a continuous MIDI Expression (MIDI CC#11)'"
+   },
+   {
+    "name": "Sustain",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Modulation sources",
+    "evidence": "manual",
+    "source": "https://support.spectrasonics.net/manual/Omnisphere2/25/en/topic/layer-page-modulation-page04",
+    "quote": "Omnisphere 2.5 manual, Mod Sources: 'Sustain: The value from a MIDI Sustain Pedal (MIDI CC#64)'"
+   },
+   {
+    "name": "Sostenuto",
+    "message": "cc",
+    "number": 66,
+    "role": "sustain-pedal",
+    "group": "Modulation sources",
+    "evidence": "manual",
+    "source": "https://support.spectrasonics.net/manual/Omnisphere2/25/en/topic/layer-page-modulation-page04",
+    "quote": "Omnisphere 2.5 manual, Mod Sources: 'Sostenuto: The value from a MIDI Sostenuto Pedal (MIDI CC#66)'"
+   },
+   {
+    "name": "Soft Pedal",
+    "message": "cc",
+    "number": 67,
+    "role": "soft-pedal",
+    "group": "Modulation sources",
+    "evidence": "manual",
+    "source": "https://support.spectrasonics.net/manual/Omnisphere2/25/en/topic/layer-page-modulation-page04",
+    "quote": "Omnisphere 2.5 manual, Mod Sources: 'Soft Pedal: The value from a MIDI Soft Pedal (MIDI CC#67)'"
+   },
+   {
+    "name": "Legato",
+    "message": "cc",
+    "number": 68,
+    "role": "legato",
+    "group": "Modulation sources",
+    "evidence": "manual",
+    "source": "https://support.spectrasonics.net/manual/Omnisphere2/25/en/topic/layer-page-modulation-page04",
+    "quote": "Omnisphere 2.5 manual, Mod Sources: 'Legato: The value from a MIDI Legato Pedal (MIDI CC#68)'"
+   },
+   {
+    "name": "Pitch Bender",
+    "message": "pitchbend",
+    "number": null,
+    "role": "tune",
+    "group": "Modulation sources",
+    "evidence": "manual",
+    "source": "https://support.spectrasonics.net/manual/Omnisphere2/25/en/topic/layer-page-modulation-page04",
+    "quote": "'Pitch Bender: The value from the Pitch Bend MIDI Controller'"
+   },
+   {
+    "name": "Aftertouch",
+    "message": "aftertouch",
+    "number": null,
+    "role": "expression",
+    "group": "Modulation sources",
+    "evidence": "manual",
+    "source": "https://support.spectrasonics.net/manual/Omnisphere2/25/en/topic/layer-page-modulation-page04",
+    "quote": "'Aftertouch: The MIDI note pressure value (Channel or Polyphonic Aftertouch)'"
+   },
+   {
+    "name": "Master Filter Cutoff (Lowpass)",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "Main page",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Master Filter Resonance",
+    "message": "learn",
+    "number": null,
+    "role": "resonance",
+    "group": "Main page",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Orb Angle",
+    "message": "learn",
+    "number": null,
+    "role": "macro1",
+    "group": "Orb",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Orb Radius",
+    "message": "learn",
+    "number": null,
+    "role": "macro2",
+    "group": "Orb",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Orb Depth",
+    "message": "learn",
+    "number": null,
+    "role": "modulation",
+    "group": "Orb",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Amp Envelope Attack",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Envelopes",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Amp Envelope Release",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Envelopes",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "LFO 1 Rate",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-rate",
+    "group": "LFO",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Patch Level",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "cutoff",
+    "resonance",
+    "macro1",
+    "macro2",
+    "modulation",
+    "lfo-rate",
+    "attack",
+    "release"
+   ],
+   "faders": [
+    "expression",
+    "volume"
+   ],
+   "buttons": [
+    "sustain-pedal"
+   ]
+  },
+  "sources": [
+   "https://support.spectrasonics.net/manual/Omnisphere2/25/en/topic/layer-page-modulation-page04 — Omnisphere 2.5 manual, modulation sources: Wheel CC#1, Breath CC#2, Foot CC#4, Expression CC#11, Sustain CC#64, Sostenuto CC#66, Soft Pedal CC#67, Legato CC#68, User CC, Aftertouch (channel or poly), Pitch Bender, Velocity",
+   "https://support.spectrasonics.net/manual/Omnisphere2/concepts/automation/page02.html — MIDI Learn: 'MIDI Control Change, Note, and Program Change messages are supported'; 'Pitch Bend and Aftertouch messages are not currently supported in the MIDI Learn system'; stored with the MULTI / host project; MIDI Learn Templates",
+   "https://support.spectrasonics.net/manual/Omnisphere/system/modulation/page01.html — System page MODULATION column: remap the standard sources (Wheel, Expression, Soft Pedal...) to other CCs; use 'User CC' for non-standard controllers",
+   "https://support.spectrasonics.net/manual/Omnisphere/main/orb/index.html — the Orb (Angle/Radius, Depth, Inertia; host-automatable)",
+   "https://support.spectrasonics.net/manual/Omnisphere/main/controls/index.html — Main page: Master Filter (HPF/LPF cutoff and resonance), pitch bend, scale"
+  ],
+  "notes": "The fixed CCs are the standard modulation-matrix sources: what they do depends on each patch's modulation routing (most factory patches route Wheel CC1; Expression CC11 and Sustain CC64 are used widely). Sources can be remapped globally on the System page MODULATION column ('User CC' is the free source). Everything else (Master Filter, Orb, envelopes, FX) uses right-click > MIDI CC Learn; the MIDI Learn system takes CC, notes and program change but not pitch bend or aftertouch. Assignments are stored with the MULTI / host project and can be saved as MIDI Learn Templates; no factory default template is documented. Omnisphere 2.6+/3 add Hardware Synth Integration (profiles for specific hardware synths/controllers, per the Omnisphere3HW manual pages) and MPE sources when MPE is on. Quotes are from the Omnisphere 2.5 manual; Omnisphere 3 keeps the same source list per its manual structure (not re-read)."
+ },
+ {
+  "catalog_id": 2347,
+  "vendor": "Spectrasonics",
+  "product": "Trilian",
+  "category": "Bass",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Sustain (Sustain Pedal Icon on)",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://support.spectrasonics.net/manual/Trilian/1.5/en/topic/sustain-pitch-bend",
+    "quote": "'When the Sustain Pedal Icon is on, the Sustain pedal will always affect Sustain (CC#64)' (default); Sustain Mode 1 Standard / Mode 2 Alternate."
+   },
+   {
+    "name": "Expression (Expression Pedal Icon on)",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://support.spectrasonics.net/manual/Trilian/1.5/en/topic/sustain-pitch-bend",
+    "quote": "With the Expression Pedal Icon on (default), the pedal always controls Expression (CC#11); with it off, CC#11 can be learned to FX, filter or Layer Mix."
+   },
+   {
+    "name": "Wheel",
+    "message": "cc",
+    "number": 1,
+    "role": "mod-wheel-target",
+    "group": "Modulation sources",
+    "evidence": "manual",
+    "source": "https://support.spectrasonics.net/manual/Trilian/1.5/en/topic/modulation-sources",
+    "quote": "Trilian manual, Modulation Sources: 'Wheel: The value from Modulation wheel MIDI controller (MIDI CC#1)'"
+   },
+   {
+    "name": "Breath Controller",
+    "message": "cc",
+    "number": 2,
+    "role": "expression",
+    "group": "Modulation sources",
+    "evidence": "manual",
+    "source": "https://support.spectrasonics.net/manual/Trilian/1.5/en/topic/modulation-sources",
+    "quote": "Trilian manual, Modulation Sources: 'Breath Controller: The value of a breath controller MIDI device (MIDI CC#2)'"
+   },
+   {
+    "name": "Foot Controller",
+    "message": "cc",
+    "number": 4,
+    "role": "expression",
+    "group": "Modulation sources",
+    "evidence": "manual",
+    "source": "https://support.spectrasonics.net/manual/Trilian/1.5/en/topic/modulation-sources",
+    "quote": "Trilian manual, Modulation Sources: 'Foot Controller: The value of a MIDI Foot Controller (MIDI CC#4)'"
+   },
+   {
+    "name": "Sostenuto",
+    "message": "cc",
+    "number": 66,
+    "role": "sustain-pedal",
+    "group": "Modulation sources",
+    "evidence": "manual",
+    "source": "https://support.spectrasonics.net/manual/Trilian/1.5/en/topic/modulation-sources",
+    "quote": "Trilian manual, Modulation Sources: 'Sostenuto: The value from a MIDI Sostenuto pedal (MIDI CC#66)'"
+   },
+   {
+    "name": "Soft Pedal",
+    "message": "cc",
+    "number": 67,
+    "role": "soft-pedal",
+    "group": "Modulation sources",
+    "evidence": "manual",
+    "source": "https://support.spectrasonics.net/manual/Trilian/1.5/en/topic/modulation-sources",
+    "quote": "Trilian manual, Modulation Sources: 'Soft Pedal: The value from a MIDI Soft Pedal (MIDI CC#67)'"
+   },
+   {
+    "name": "Legato",
+    "message": "cc",
+    "number": 68,
+    "role": "legato",
+    "group": "Modulation sources",
+    "evidence": "manual",
+    "source": "https://support.spectrasonics.net/manual/Trilian/1.5/en/topic/modulation-sources",
+    "quote": "Trilian manual, Modulation Sources: 'Legato: The value from a MIDI Legato Pedal (MIDI CC#68)'"
+   },
+   {
+    "name": "Pitch Bender",
+    "message": "pitchbend",
+    "number": null,
+    "role": "tune",
+    "group": "Modulation sources",
+    "evidence": "manual",
+    "source": "https://support.spectrasonics.net/manual/Trilian/1.5/en/topic/modulation-sources",
+    "quote": "'Pitch Bender: The value from the Pitch Bend MIDI controller'"
+   },
+   {
+    "name": "Aftertouch",
+    "message": "aftertouch",
+    "number": null,
+    "role": "expression",
+    "group": "Modulation sources",
+    "evidence": "manual",
+    "source": "https://support.spectrasonics.net/manual/Trilian/1.5/en/topic/modulation-sources",
+    "quote": "'Aftertouch: The MIDI note pressure value (Channel or Polyphonic Aftertouch)'"
+   },
+   {
+    "name": "Filter Cutoff",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Filter Resonance",
+    "message": "learn",
+    "number": null,
+    "role": "resonance",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Amp Envelope Attack",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Envelopes",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Amp Envelope Release",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Envelopes",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Release Noise level",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "Soundsource Zoom",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Glide Time",
+    "message": "learn",
+    "number": null,
+    "role": "glide",
+    "group": "Voicing",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Patch Level",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "cutoff",
+    "resonance",
+    "attack",
+    "release",
+    "tone",
+    "glide"
+   ],
+   "faders": [
+    "expression",
+    "volume"
+   ],
+   "buttons": [
+    "sustain-pedal",
+    "soft-pedal",
+    "legato"
+   ]
+  },
+  "sources": [
+   "https://support.spectrasonics.net/manual/Trilian/1.5/en/topic/modulation-sources — Trilian manual: modulation sources Wheel CC#1, Breath CC#2, Foot CC#4, Expression CC#11, Sustain CC#64, Sostenuto CC#66, Soft Pedal CC#67, Legato CC#68, User CC, Aftertouch, Pitch Bender, Velocity",
+   "https://support.spectrasonics.net/manual/Trilian/1.5/en/topic/sustain-pitch-bend — Sustain and Expression: Sustain Pedal Icon (CC#64 always sustains, default on) and Expression Pedal Icon (CC#11 always controls Expression, default on)",
+   "https://support.spectrasonics.net/manual/Trilian/1.5/en/topic/midi-learn-concepts — MIDI Learn: CC, notes and program change supported; 'Pitch Bend and Aftertouch messages are not currently supported in the MIDI Learn system'",
+   "https://support.spectrasonics.net/manual/Trilian/1.5/en/topic/soundsource-zoom-articulations — Release Noise / special articulations"
+  ],
+  "notes": "Trilian uses the same engine conventions as Omnisphere: CC64 sustain and CC11 expression are hard-wired by default (switchable with the Sustain/Expression Pedal icons), the other standard CCs are modulation-matrix sources whose effect depends on the patch, and everything else is right-click > MIDI Learn (CC, notes, program change; no pitch bend/aftertouch in MIDI Learn). Articulations are mostly velocity/legato driven within the patches (keyswitch maps not researched). Parameter names below the fixed messages are generic layer controls (not checked one by one against the Trilian UI). Manual pages are labelled 1.5/1.6."
+ },
+ {
+  "catalog_id": 2348,
+  "vendor": "Spectrasonics",
+  "product": "Keyscape (Creative patches)",
+  "category": "Keys",
+  "host": "standalone plug-in (also loads in Omnisphere 2.5+)",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Mod Wheel",
+    "message": "cc",
+    "number": 1,
+    "role": "mod-wheel-target",
+    "group": "MIDI",
+    "evidence": "manual",
+    "source": "https://support.spectrasonics.net/manual/Keyscape/11/en/topic/midi",
+    "quote": "'Some Patches in Keyscape have the Mod Wheel (CC#1) programmed to modulate specific parameters' (e.g. wah on Clavinet C patches); can be remapped to another controller, 'Reset to Wheel' restores it."
+   },
+   {
+    "name": "Expression",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "MIDI",
+    "evidence": "manual",
+    "source": "https://support.spectrasonics.net/manual/Keyscape/11/en/topic/midi",
+    "quote": "'The default setting for Expression is ON' (CC#11 controls the sound's volume, scaled by the Master output; set Expression OFF to MIDI-learn CC#11 elsewhere)."
+   },
+   {
+    "name": "Master output",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "MIDI",
+    "evidence": "manual",
+    "source": "https://support.spectrasonics.net/manual/Keyscape/11/en/topic/midi",
+    "quote": "Expression 'is scaled by the Master output, which is controlled by CC#7'."
+   },
+   {
+    "name": "Sustain pedal",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Performance",
+    "evidence": "community",
+    "source": "https://forum.ableton.com/viewtopic.php?p=1807685",
+    "quote": "Ableton forum user: after mapping CC64 (sustain pedal) to another parameter, 'my Keyscape sustain stop[s] working' — i.e. Keyscape sustains on CC64. Manual pages read (Sustain, Pedal, Performance) mention the sustain pedal but not the CC number."
+   },
+   {
+    "name": "Dynamics",
+    "message": "learn",
+    "number": null,
+    "role": "dynamics",
+    "group": "Performance",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Rel Noise",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Performance",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Attack",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Performance",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Pedal Noise",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "Performance",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Tone",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Chorus",
+    "message": "learn",
+    "number": null,
+    "role": "chorus",
+    "group": "Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Tremolo",
+    "message": "learn",
+    "number": null,
+    "role": "modulation",
+    "group": "Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Distortion",
+    "message": "learn",
+    "number": null,
+    "role": "drive",
+    "group": "Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Reverb",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "dynamics",
+    "release",
+    "attack",
+    "tone",
+    "chorus",
+    "modulation",
+    "drive",
+    "reverb"
+   ],
+   "faders": [
+    "expression",
+    "volume"
+   ],
+   "buttons": [
+    "sustain-pedal"
+   ]
+  },
+  "sources": [
+   "https://support.spectrasonics.net/manual/Keyscape/11/en/topic/midi — Keyscape manual, MIDI: Mod Wheel CC#1 (patch-programmed, remappable), Expression CC#11 default ON, Master output CC#7",
+   "https://support.spectrasonics.net/manual/Keyscape/11/en/topic/performance — Performance controls: Rel Noise, Dynamics, Pedal Noise, Rel Time, Attack, model-specific buttons; sidebar Controls list Chorus, Tremolo, Distortion, Reverb",
+   "https://support.spectrasonics.net/manual/Keyscape/11/en/topic/sustain — Sustain section (Realism: pedal-up/pedal-down layers), no CC number given",
+   "https://forum.ableton.com/viewtopic.php?p=1807685 — user report: CC64 drives Keyscape sustain",
+   "https://discuss.cakewalk.com/topic/49412-sustain-pedal-trouble-with-keyscape — user report: no separate sustain control to learn; pedal must arrive as CC64"
+  ],
+  "notes": "'Keyscape Creative' is the category of hybrid/synth-layered patches inside Keyscape, not a separate plug-in; it shares Keyscape's MIDI behaviour. Fixed: CC1 mod wheel (does something only in patches that program it; remappable on the MIDI page), CC11 expression (default ON), CC7 master output. CC64 sustain is confirmed only by user reports (the manual's sustain pages do not state the number). The Controls (Tone, Chorus, Tremolo, Distortion, Reverb, Dynamics...) differ per instrument model and are reached with MIDI Learn (Spectrasonics MIDI Learn: CC/notes/program change, not pitch bend or aftertouch, per the Omnisphere/Trilian manuals; Keyscape's own MIDI Learn page not read). Pitch bend and aftertouch behaviour not documented in the pages read."
+ },
+ {
+  "catalog_id": 2349,
+  "vendor": "Native Instruments",
+  "product": "KONTAKT Factory Library",
+  "category": "Collection",
+  "host": "Kontakt",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "MIDI Controller #64 (Sustain Pedal)",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Instrument Options > Controller",
+    "evidence": "manual",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/KONTAKT_5_6_8_Manual_English.pdf",
+    "quote": "KONTAKT manual 7.1.4 Controller Tab: 'MIDI Controller #64 (Sustain Pedal) acts as: Pedal + CC / Sustain Pedal without Controller / Controller Only'."
+   },
+   {
+    "name": "Instrument Volume (Accept standard controllers for Volume and Pan)",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Instrument Options > Controller",
+    "evidence": "manual",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/KONTAKT_5_6_8_Manual_English.pdf",
+    "quote": "'Accept standard controllers for Volume and Pan: When activated, you can change the output volume and pan settings of an Instrument by sending MIDI CCs #7 and #10'; CC#7 range default '-inf .. 0dB'."
+   },
+   {
+    "name": "Instrument Pan (Accept standard controllers for Volume and Pan)",
+    "message": "cc",
+    "number": 10,
+    "role": "pan",
+    "group": "Instrument Options > Controller",
+    "evidence": "manual",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/KONTAKT_5_6_8_Manual_English.pdf",
+    "quote": "Same option: '... by sending MIDI CCs #7 and #10, respectively.' NI support: disable it in Instrument Options > Controller if the DAW resets volume on play/stop."
+   },
+   {
+    "name": "Performance View knob 1",
+    "message": "learn",
+    "number": null,
+    "role": "macro1",
+    "group": "Performance View",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Performance View knob 2",
+    "message": "learn",
+    "number": null,
+    "role": "macro2",
+    "group": "Performance View",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Performance View knob 3",
+    "message": "learn",
+    "number": null,
+    "role": "macro3",
+    "group": "Performance View",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Performance View knob 4",
+    "message": "learn",
+    "number": null,
+    "role": "macro4",
+    "group": "Performance View",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Performance View knob 5",
+    "message": "learn",
+    "number": null,
+    "role": "macro5",
+    "group": "Performance View",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Performance View knob 6",
+    "message": "learn",
+    "number": null,
+    "role": "macro6",
+    "group": "Performance View",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Performance View knob 7",
+    "message": "learn",
+    "number": null,
+    "role": "macro7",
+    "group": "Performance View",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Performance View knob 8",
+    "message": "learn",
+    "number": null,
+    "role": "macro8",
+    "group": "Performance View",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Instrument Tune",
+    "message": "learn",
+    "number": null,
+    "role": "tune",
+    "group": "Instrument header",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Instrument Volume (learned)",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Instrument header",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "macro1",
+    "macro2",
+    "macro3",
+    "macro4",
+    "macro5",
+    "macro6",
+    "macro7",
+    "macro8"
+   ],
+   "faders": [
+    "volume",
+    "pan",
+    "tune"
+   ],
+   "buttons": [
+    "sustain-pedal"
+   ]
+  },
+  "sources": [
+   "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/KONTAKT_5_6_8_Manual_English.pdf — KONTAKT 5/6/8 manual: 3.8 MIDI Learn ('Learn MIDI CC# Automation' on right-click, several CCs per knob); 7.1.4 Controller tab (CC#64 handling, 'Accept standard controllers for Volume and Pan' = CC#7/#10, CC#7 range); modulation sources (Pitch Bend, Poly/Mono Aftertouch, MIDI CC 0-121; 'Some controller numbers are assigned to standard devices (#1 = modulation wheel ...), but KONTAKT doesn't take that into account')",
+   "https://support.native-instruments.com/support/solutions/articles/69000879764-kontakt-s-volume-resets-when-i-press-play-in-my-daw — NI support: Instrument Options > Controller > 'Accept Standard Controllers for Volume and Pan' (CC7/CC10)",
+   "https://community.native-instruments.com/discussion/20144/sustain-pedal-just-works-but-volume-slider-doesnt-unless-configured — NI community: sustain works out of the box, CC7 volume only if the option is enabled (default state reported differently by users)"
+  ],
+  "notes": "Host/collection entry: the Factory Library's instruments are Kontakt patches, and each one's scripts decide what the mod wheel, pitch bend, aftertouch and CC11 do (Kontakt itself ignores CC meanings: modulation sources are generic Pitch Bend, Mono/Poly Aftertouch and MIDI CC 0-121, assigned per patch). Kontakt-level fixed behaviour: CC64 sustain (Pedal + CC / pedal only / controller only per instrument) and, when 'Accept standard controllers for Volume and Pan' is on, CC7 instrument volume and CC10 pan; the default state of that checkbox is per-instrument and users report it differently. Knobs: right-click > 'Learn MIDI CC# Automation' on any Performance View control or the instrument header; in Komplete Kontrol / NKS the Factory Library 2 (Kontakt 7) instruments expose pages of 8 knobs matching their Performance View. Mod wheel CC1 behaviour is instrument-specific (not researched per patch)."
+ },
+ {
+  "catalog_id": 2350,
+  "vendor": "Native Instruments",
+  "product": "KOMPLETE (bundle; hosted in Komplete Kontrol / Kontakt / Reaktor)",
+  "category": "Collection",
+  "host": "Komplete Kontrol (NKS) / Kontakt / standalone plug-ins",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Kontakt instruments: Sustain Pedal (CC#64)",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Kontakt host",
+    "evidence": "manual",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/KONTAKT_5_6_8_Manual_English.pdf",
+    "quote": "KONTAKT manual 7.1.4: 'MIDI Controller #64 (Sustain Pedal) acts as: Pedal + CC / Sustain Pedal without Controller / Controller Only'."
+   },
+   {
+    "name": "Kontakt instruments: Volume (CC#7, option)",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Kontakt host",
+    "evidence": "manual",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/KONTAKT_5_6_8_Manual_English.pdf",
+    "quote": "'Accept standard controllers for Volume and Pan: When activated, you can change the output volume and pan settings of an Instrument by sending MIDI CCs #7 and #10'."
+   },
+   {
+    "name": "Kontakt instruments: Pan (CC#10, option)",
+    "message": "cc",
+    "number": 10,
+    "role": "pan",
+    "group": "Kontakt host",
+    "evidence": "manual",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/KONTAKT_5_6_8_Manual_English.pdf",
+    "quote": "Same Instrument Options > Controller option: '... MIDI CCs #7 and #10, respectively.'"
+   },
+   {
+    "name": "Perform panel / NKS page knob 1",
+    "message": "learn",
+    "number": null,
+    "role": "macro1",
+    "group": "Komplete Kontrol (8 knobs per page)",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Perform panel / NKS page knob 2",
+    "message": "learn",
+    "number": null,
+    "role": "macro2",
+    "group": "Komplete Kontrol (8 knobs per page)",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Perform panel / NKS page knob 3",
+    "message": "learn",
+    "number": null,
+    "role": "macro3",
+    "group": "Komplete Kontrol (8 knobs per page)",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Perform panel / NKS page knob 4",
+    "message": "learn",
+    "number": null,
+    "role": "macro4",
+    "group": "Komplete Kontrol (8 knobs per page)",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Perform panel / NKS page knob 5",
+    "message": "learn",
+    "number": null,
+    "role": "macro5",
+    "group": "Komplete Kontrol (8 knobs per page)",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Perform panel / NKS page knob 6",
+    "message": "learn",
+    "number": null,
+    "role": "macro6",
+    "group": "Komplete Kontrol (8 knobs per page)",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Perform panel / NKS page knob 7",
+    "message": "learn",
+    "number": null,
+    "role": "macro7",
+    "group": "Komplete Kontrol (8 knobs per page)",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Perform panel / NKS page knob 8",
+    "message": "learn",
+    "number": null,
+    "role": "macro8",
+    "group": "Komplete Kontrol (8 knobs per page)",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Previous parameter page / previous preset (button)",
+    "message": "learn",
+    "number": null,
+    "role": "preset-prev",
+    "group": "Komplete Kontrol buttons",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Next parameter page / next preset (button)",
+    "message": "learn",
+    "number": null,
+    "role": "preset-next",
+    "group": "Komplete Kontrol buttons",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "macro1",
+    "macro2",
+    "macro3",
+    "macro4",
+    "macro5",
+    "macro6",
+    "macro7",
+    "macro8"
+   ],
+   "faders": [
+    "volume",
+    "pan"
+   ],
+   "buttons": [
+    "preset-prev",
+    "preset-next",
+    "sustain-pedal"
+   ]
+  },
+  "sources": [
+   "https://docs.native-instruments.com/online-guides/komplete-kontrol-manual/en/automation-and-midi-control — Komplete Kontrol manual, Automation and MIDI Control: 'A Page contains eight knobs and eight buttons'; third-party controllers: enable in Preferences, then MIDI Learn knobs ('Select a MIDI Learn knob in the software and then turn a knob on your keyboard') and buttons ('assign MIDI CCs to move between parameter pages and switch between presets'); 'Komplete Kontrol keyboards are ready-mapped'; MIDI Assignment editor message types: Control Change, Program Change, Note, Pitchbend",
+   "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/KONTAKT_5_6_8_Manual_English.pdf — KONTAKT manual: Kontakt-level CC#64 handling and CC#7/#10 option; MIDI Learn via 'Learn MIDI CC# Automation'",
+   "https://docs.native-instruments.com/online-guides/massive-x-manual/en/macros — example of a Komplete synth: PB/M/AT sources and 16 macros, no internal CC map"
+  ],
+  "notes": "Bundle/host entry: Komplete contains Kontakt libraries, Reaktor ensembles and standalone synths (Massive X, FM8, Monark, ...), each with its own MIDI behaviour; describe them per product. Common ground: (1) loaded in Komplete Kontrol, every NKS instrument exposes its parameters in pages of 8 knobs (the Perform panel); a third-party keyboard gets no default map: its 8 knobs and page/preset buttons are assigned once with Komplete Kontrol's MIDI Learn (optionally shared across instances), while Komplete Kontrol/Kontrol S-series keyboards are pre-mapped. (2) Kontakt-based instruments follow Kontakt's Instrument Options > Controller rules: CC64 sustain, CC7/CC10 volume/pan only if 'Accept standard controllers for Volume and Pan' is on. Mod wheel, pitch bend and aftertouch are passed to the hosted instrument and their effect is instrument-specific (not documented at the bundle level)."
+ }
+]

@@ -3,4 +3,6 @@
 # moment, the welcome page says so).
 /usr/sbin/chown -R root:wheel /Library/Audio/Plug-Ins/HAL/OpenAudioGlue.driver "/Applications/OpenAudio Glue.app"
 /usr/bin/killall coreaudiod 2>/dev/null
+# Launchpad for the logged-in user (user, 2026-12-15, main R160)
+"$(dirname "$0")/launchpad.sh" add "/Applications/OpenAudio Glue.app" || true
 exit 0

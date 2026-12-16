@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>library</key>
+	<dict>
+		<key>name</key>
+		<string>Hollywood Brass Opus Edition</string>
+		<key>short name</key>
+		<string>Hollywood Brass Opus Edi</string>
+		<key>description</key>
+		<string>EastWest Brass (Opus (EastWest; older editions: Play))</string>
+		<key>unique id</key>
+		<integer>21085</integer>
+		<key>priority</key>
+		<integer>450</integer>
+		<key>editors</key>
+		<array>
+			<dict>
+				<key>name</key>
+				<string>EastWest default toggle</string>
+				<key>values</key>
+				<array>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 1</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>msb:0-7</string>
+					</dict>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 2</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>lsb:0-7</string>
+					</dict>
+				</array>
+			</dict>
+		</array>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>MIDICC</key>
+				<integer>11</integer>
+				<key>name</key>
+				<string>Expression (overall volume; crossfades dynamic layers)</string>
+				<key>desc</key>
+				<string>manual: Hollywood Orchestra Opus Edition User Manual, 2.1.2: 'EXPRESSION (CC 11) controls overall volume, and where more than one dynamic exists, crossfades between multiple dynamic layers.'</string>
+				<key>control</key>
+				<string>midicc=11 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>1</integer>
+				<key>name</key>
+				<string>Mod Wheel (vibrato; articulation select in MOD instruments)</string>
+				<key>desc</key>
+				<string>manual: Hollywood Orchestra Opus Edition User Manual, 2.1.2: 'MOD WHEEL (CC 01) controls varying levels of vibrato levels, when available, and in MOD instruments it is also used to select between articulations, or performances.'</string>
+				<key>control</key>
+				<string>midicc=1 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Velocity (dynamics on shorts; legato transition speed on Legato instruments)</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>5</integer>
+				<key>name</key>
+				<string>Legato / Portamento Time</string>
+				<key>desc</key>
+				<string>manual: Hollywood Orchestra Opus Edition User Manual, 2.1.5 Performance, CC table: '5 Legato / Portamento Time CONTINUOUSLY VARIABLE (0-127)'</string>
+				<key>control</key>
+				<string>midicc=5 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>22</integer>
+				<key>name</key>
+				<string>True Legato (polyphonic 0-63 / monophonic 64-127)</string>
+				<key>desc</key>
+				<string>manual: Hollywood Orchestra Opus Edition User Manual: 'The forced monophonic behavior can be turned on and off by sending values to MIDI CC 22 between 0 and 63 to enable polyphony, and between values 64 and 127 to enable monophonic behavior</string>
+				<key>control</key>
+				<string>midicc=22 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>65</integer>
+				<key>name</key>
+				<string>Portamento Script (on/off)</string>
+				<key>desc</key>
+				<string>manual: Hollywood Orchestra Opus Edition User Manual, CC table: '65 Portamento Script OFF ON'</string>
+				<key>control</key>
+				<string>midicc=65 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>68</integer>
+				<key>name</key>
+				<string>Legato Script (on/off)</string>
+				<key>desc</key>
+				<string>manual: Hollywood Orchestra Opus Edition User Manual, CC table: '68 Legato Script OFF ON'</string>
+				<key>control</key>
+				<string>midicc=68 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>69</integer>
+				<key>name</key>
+				<string>Repetitions Script (on/off)</string>
+				<key>desc</key>
+				<string>manual: Hollywood Orchestra Opus Edition User Manual, CC table: '69 Repetitions Script OFF ON'</string>
+				<key>control</key>
+				<string>midicc=69 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>36</integer>
+				<key>name</key>
+				<string>Round Robin Reset (any value 1-127)</string>
+				<key>desc</key>
+				<string>manual: Hollywood Orchestra Opus Edition User Manual, CC table: '36 Round Robin Reset Any Value Triggers Reset (1-127)' (the text also says the reset CC is set under Preferences / MIDI / Round Robin)</string>
+				<key>control</key>
+				<string>midicc=36 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Keyswitches (KS instruments, blue keys outside the playing range)</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>144</integer>
+				<key>name</key>
+				<string>Pitch wheel</string>
+				<key>desc</key>
+				<string>manual: Hollywood Orchestra Opus Edition User Manual: 'The VIRTUAL KEYBOARD AREA shows the selected instrument's sampled key range, pitch wheel, modulation wheel (CC 1), and expression wheel (CC 11).' (pitch-bend response depends on the ins</string>
+				<key>control</key>
+				<string>midicc=144</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Mic: Close</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Mic: Mid</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Mic: Main</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Mic: Surround</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Mic: Vintage</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Instrument Volume (rack)</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Instrument Pan (rack)</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Reverb (send / amount)</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>EastWest default toggle</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

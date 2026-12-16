@@ -1,7 +1,10 @@
 # Changelog — OpenAudio Glue
 
+## 1.0.2 — 2026-12-15 (published with OpenAudio BeBoB MAFW v0.7.1)
+The new app icon (the user's `glue.png`), also on the Uninstall app and the disk image. Installer: the app always appears in Launchpad; before installing, it checks that no earlier Glue (or a copy of the app under another name) is left and stops if one is; the package carries its own copy of the uninstall list (main R160). Same driver, plug-in and app code as 1.0.0. Disk images `OpenAudio-Glue-1.0.2-classic.dmg` and `-modern.dmg`.
+
 ## 1.0.0 — 2026-11-09 (published with OpenAudio BeBoB MAFW v0.6.0)
-Disk images `OpenAudio-Glue-1.0.0-classic.dmg` (macOS 10.13 to 10.15) and `-modern.dmg` (macOS 11 to 15, Intel). FireWire 1814 only. Needs the main package 0.6.0 (driver 0.4.0). The Modern edition has not been run. History of the development:
+Disk images `OpenAudio-Glue-1.0.0-classic.dmg` (macOS 10.13 to 10.15) and `-modern.dmg` (macOS 11 to 15, Intel). FireWire 1814 only. Needs the main package 0.6.0 (driver 0.4.0). History of the development:
 - 2026-10-28: project started on branch `glue`; plan v1 approved (`docs/GLUE_PLAN_v1.md`).
 - 2026-10-28: phase 0 (G1–G6); phase 1: DSP chain in `dsp/` (Airwindows Interstage/Tube2/Channel9/ToTape9 mono ports, verified equal to the originals; RBJ 4-band EQ with proportional Q; threshold-only compressor; Off/Soft/Medium/High/Full presets with level matching), host tests, `tools/glue-bench`, `tools/port-diff`.
 - 2026-10-28: Desk options are now Off + Neve/API/SSL × Medium/High (user); `glue-listen` (plays a file through the chain, live keys; threshold `,` `.`, volume `'` `¡` for a Spanish keyboard).

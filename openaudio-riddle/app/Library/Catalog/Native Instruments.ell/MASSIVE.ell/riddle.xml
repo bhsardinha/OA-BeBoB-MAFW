@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>riddle</key>
+	<dict>
+		<key>vendor</key>
+		<string>Native Instruments</string>
+		<key>category</key>
+		<string>Synth</string>
+		<key>provenance</key>
+		<string>manual</string>
+		<key>catalog id</key>
+		<integer>2353</integer>
+		<key>host</key>
+		<string>standalone plug-in</string>
+		<key>kind</key>
+		<string>learn</string>
+		<key>notes</key>
+		<string>Classic MASSIVE (1.x, not Massive X). No fixed CC numbers: every CC is assigned by MIDI Learn (right-click any control or Macro), and the CC layer lives in a MIDI Setup (File &gt; Options &gt; MIDI) independent of the sounds — 'the sounds that are loaded by MASSIVE don't contain MIDI CC information'. The mod wheel does nothing until learned (community/tutorial). Fixed MIDI-driven sources: pitch bend (OSC page Pitchbend block), aftertouch (AT), velocity (Vel), key tracking (KTr), trigger random (TrR). Macro names show the factory-library convention (manual 3.9), the actual targets vary per preset. Sustain CC64 not documented in the manual.</string>
+		<key>sources</key>
+		<array>
+			<string>https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/MASSIVE_Manual_English_1_5_5.pdf — MASSIVE Manual 1.5.5 (NI): 3.2.5 Macro Controls Automation and MIDI (MIDI Learn; assignments stored in MIDI Setup files, not in sounds), 3.3.1 Options &gt; MIDI tab (MIDI Setups), 3.9 Macro Control Section (KTr/Vel/AT/TrR sources; factory macro scheme 1-2 Oscillator, 3-4 Spectrum, 5-6 FX with 5 = dry/wet, 7-8 Motion/Time)</string>
+			<string>https://docs.native-instruments.com/online-guides/massive-manual/en/the-center-window — Pitchbend block on the OSC page; Glide block</string>
+			<string>https://adsrsounds.com/ni-massive-tutorials/default-patch-tutorial — tutorial: no mod-wheel routing by default; learn Macro 1 to the wheel; that MIDI routing is not saved in the patch</string>
+			<string>https://community.native-instruments.com/discussion/comment/96955 — NI community: no predefined mod wheel (CC1) routing in Massive; MIDI-learn it</string>
+		</array>
+		<key>layout</key>
+		<dict>
+			<key>knobs</key>
+			<array>
+				<string>macro1</string>
+				<string>macro2</string>
+				<string>macro3</string>
+				<string>macro4</string>
+				<string>macro5</string>
+				<string>macro6</string>
+				<string>macro7</string>
+				<string>macro8</string>
+			</array>
+			<key>faders</key>
+			<array>
+				<string>volume</string>
+				<string>cutoff</string>
+				<string>resonance</string>
+				<string>glide</string>
+			</array>
+		</dict>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>role</key>
+				<string>pitch-bend</string>
+				<key>group</key>
+				<string>OSC page / Pitchbend</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://docs.native-instruments.com/online-guides/massive-manual/en/the-center-window</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>aftertouch</string>
+				<key>group</key>
+				<string>Macro Control Section (modulation source)</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/MASSIVE_Manual_English_1_5_5.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro1</string>
+				<key>group</key>
+				<string>Macro Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro2</string>
+				<key>group</key>
+				<string>Macro Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro3</string>
+				<key>group</key>
+				<string>Macro Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro4</string>
+				<key>group</key>
+				<string>Macro Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro5</string>
+				<key>group</key>
+				<string>Macro Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro6</string>
+				<key>group</key>
+				<string>Macro Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro7</string>
+				<key>group</key>
+				<string>Macro Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro8</string>
+				<key>group</key>
+				<string>Macro Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>cutoff</string>
+				<key>group</key>
+				<string>Filter 1</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>resonance</string>
+				<key>group</key>
+				<string>Filter 1</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>glide</string>
+				<key>group</key>
+				<string>OSC page / Glide</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>volume</string>
+				<key>group</key>
+				<string>Master</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

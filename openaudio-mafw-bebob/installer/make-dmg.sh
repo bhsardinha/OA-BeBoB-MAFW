@@ -17,7 +17,7 @@ installer/.venv/bin/python installer/make-art.py "$BAND"
 EDITION=$( [ "$BAND" = modern ] && echo Modern || echo Classic )
 
 echo "== uninstaller app (built on the build PC)"
-rsync -a installer/uninstaller installer/art/UninstallIcon.icns scripts/uninstall.sh "$HOST":oa-build-mafw/installer/
+rsync -a installer/uninstaller installer/art/UninstallIcon.icns scripts/uninstall.sh scripts/launchpad.sh "$HOST":oa-build-mafw/installer/
 rsync -a scripts/bundle-swift-runtime.sh "$HOST":oa-build-mafw/scripts/
 ssh "$HOST" 'cd ~/oa-build-mafw/installer && rm -rf uapp && mkdir -p "uapp/Uninstall OA BeBoB MAFW.app/Contents/MacOS" "uapp/Uninstall OA BeBoB MAFW.app/Contents/Resources" \
   && SDK=$(xcrun --sdk macosx --show-sdk-path) \
@@ -27,6 +27,7 @@ ssh "$HOST" 'cd ~/oa-build-mafw/installer && rm -rf uapp && mkdir -p "uapp/Unins
   && /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString '"$VERSION"'" "uapp/Uninstall OA BeBoB MAFW.app/Contents/Info.plist" \
   && cp UninstallIcon.icns "uapp/Uninstall OA BeBoB MAFW.app/Contents/Resources/UninstallIcon.icns" \
   && cp uninstall.sh "uapp/Uninstall OA BeBoB MAFW.app/Contents/Resources/uninstall.sh" && chmod 755 "uapp/Uninstall OA BeBoB MAFW.app/Contents/Resources/uninstall.sh" \
+  && install -m 755 launchpad.sh "uapp/Uninstall OA BeBoB MAFW.app/Contents/Resources/launchpad.sh" \
   && tar -C uapp -czf uapp.tgz "Uninstall OA BeBoB MAFW.app"'
 rm -rf "$STAGE"; mkdir -p "$STAGE"
 scp -q "$HOST":oa-build-mafw/installer/uapp.tgz "$STAGE/"

@@ -41,6 +41,10 @@ public:
                   FWChannelGroup *input, FWChannelGroup *headphone, FWChannelGroup *auxOut);
     virtual IOReturn SendToDevice() APPLE_KEXT_OVERRIDE;
     virtual IOReturn ResetToFactorySettings() APPLE_KEXT_OVERRIDE;
+    // Element writes without the per-element functor (ref FWBaseArrayProp::Set), for a model's factory override after the generic reset
+    // (ref Ozonic ResetToFactorySettings @0x16e3a sets MAInputPan2 [+0x10] and MAInputRoutingV2 [+0x990] directly). Ozonic plan v3 K-4.
+    void SetInputPanValue(UInt32 i, UInt32 v)     { if (fPan) fPan->Set(i, v); }
+    void SetInputRoutingValue(UInt32 i, UInt32 v) { if (fInputRouting) fInputRouting->Set(i, v); }
 
     // per-channel setters (group functors): AV/C feature block, control selector 2 (volume), map kinds 3 / 2 / 6 / 1
     IOReturn SetSWReturnLevel(UInt32 ch, UInt32 v);                             // ref @0x22396

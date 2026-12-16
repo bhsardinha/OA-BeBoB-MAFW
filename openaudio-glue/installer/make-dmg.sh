@@ -16,7 +16,7 @@ STAGE=$ROOT/installer/build/dmg
 
 echo "== uninstaller app (built on the build PC)"
 A="Uninstall OpenAudio Glue.app"
-rsync -a installer/uninstaller installer/art/UninstallIcon.icns installer/glue-uninstall.sh "$HOST":oa-glue/installer/
+rsync -a installer/uninstaller installer/art/UninstallIcon.icns installer/glue-uninstall.sh ../openaudio-mafw-bebob/scripts/launchpad.sh "$HOST":oa-glue/installer/
 ssh "$HOST" 'cd ~/oa-glue/installer && rm -rf uapp && mkdir -p "uapp/'"$A"'/Contents/MacOS" "uapp/'"$A"'/Contents/Resources" \
   && SDK=$(xcrun --sdk macosx --show-sdk-path) \
   && xcrun swiftc -sdk "$SDK" -target x86_64-apple-macosx10.13 -O -o "uapp/'"$A"'/Contents/MacOS/Uninstall OpenAudio Glue" uninstaller/Uninstaller.swift \
@@ -25,6 +25,7 @@ ssh "$HOST" 'cd ~/oa-glue/installer && rm -rf uapp && mkdir -p "uapp/'"$A"'/Cont
   && /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString '"$VERSION"'" "uapp/'"$A"'/Contents/Info.plist" \
   && cp UninstallIcon.icns "uapp/'"$A"'/Contents/Resources/UninstallIcon.icns" \
   && cp glue-uninstall.sh "uapp/'"$A"'/Contents/Resources/glue-uninstall.sh" && chmod 755 "uapp/'"$A"'/Contents/Resources/glue-uninstall.sh" \
+  && install -m 755 launchpad.sh "uapp/'"$A"'/Contents/Resources/launchpad.sh" \
   && ~/oa-build-mafw/scripts/check-self-contained.sh uapp \
   && tar -C uapp -czf uapp.tgz "'"$A"'"'
 rm -rf "$STAGE"; mkdir -p "$STAGE"

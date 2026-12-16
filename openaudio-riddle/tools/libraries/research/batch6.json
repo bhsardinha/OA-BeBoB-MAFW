@@ -1,0 +1,1962 @@
+[
+ {
+  "catalog_id": 2351,
+  "vendor": "Native Instruments",
+  "product": "ABSYNTH 5",
+  "category": "Synth",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Volume (MIDI Page > Volume > CC)",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Perform / MIDI page",
+    "evidence": "manual",
+    "source": "https://www.deepsonic.ch/deep/docs_manuals/native_instruments_absynth_v.5.0_reference_manual.pdf",
+    "quote": "Reference Manual 10.5.2 Volume: 'CC control: ... in the standard setting, ABSYNTH 5 reacts using Control Change #7' (number editable per preset)."
+   },
+   {
+    "name": "Sustain switch",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Virtual keyboard",
+    "evidence": "manual",
+    "source": "https://www.deepsonic.ch/deep/docs_manuals/native_instruments_absynth_v.5.0_reference_manual.pdf",
+    "quote": "12.1.2 Sustain Switch: 'Remote control of the Sustain switch is possible with MIDI CC #64, which is reserved for the Sustain Pedal.'"
+   },
+   {
+    "name": "Pitchbend",
+    "message": "pitchbend",
+    "number": null,
+    "role": "tune",
+    "group": "Perform / MIDI page",
+    "evidence": "manual",
+    "source": "https://www.deepsonic.ch/deep/docs_manuals/native_instruments_absynth_v.5.0_reference_manual.pdf",
+    "quote": "10.5.1 Pitchbend: 'In Depth control you can limit the region of upward and downward Pitchbendings on a set number of halftones.'"
+   },
+   {
+    "name": "Program Change (Program List on)",
+    "message": "program",
+    "number": null,
+    "role": "preset-next",
+    "group": "Browser",
+    "evidence": "manual",
+    "source": "https://www.deepsonic.ch/deep/docs_manuals/native_instruments_absynth_v.5.0_reference_manual.pdf",
+    "quote": "Program List: 'After you press the On button ... these presets become selectable by MIDI Program Change messages'."
+   },
+   {
+    "name": "Macro Control 1",
+    "message": "learn",
+    "number": null,
+    "role": "macro1",
+    "group": "Macro Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro Control 2",
+    "message": "learn",
+    "number": null,
+    "role": "macro2",
+    "group": "Macro Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro Control 3",
+    "message": "learn",
+    "number": null,
+    "role": "macro3",
+    "group": "Macro Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro Control 4",
+    "message": "learn",
+    "number": null,
+    "role": "macro4",
+    "group": "Macro Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro Control 5",
+    "message": "learn",
+    "number": null,
+    "role": "macro5",
+    "group": "Macro Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro Control 6",
+    "message": "learn",
+    "number": null,
+    "role": "macro6",
+    "group": "Macro Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro Control 7",
+    "message": "learn",
+    "number": null,
+    "role": "macro7",
+    "group": "Macro Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro Control 8",
+    "message": "learn",
+    "number": null,
+    "role": "macro8",
+    "group": "Macro Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro Control 15 (XY control X: pan left/right)",
+    "message": "learn",
+    "number": null,
+    "role": "x-axis",
+    "group": "Macro Controls / XY",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro Control 16 (XY control Y: pan front/back)",
+    "message": "learn",
+    "number": null,
+    "role": "y-axis",
+    "group": "Macro Controls / XY",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Master Envelope Knob 1 (Attack)",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Master Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Filter A1 Freq",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "Filter (Patch Window)",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Filter A1 Res",
+    "message": "learn",
+    "number": null,
+    "role": "resonance",
+    "group": "Filter (Patch Window)",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "macro1",
+    "macro2",
+    "macro3",
+    "macro4",
+    "macro5",
+    "macro6",
+    "macro7",
+    "macro8"
+   ],
+   "faders": [
+    "volume",
+    "attack"
+   ],
+   "buttons": [
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://www.deepsonic.ch/deep/docs_manuals/native_instruments_absynth_v.5.0_reference_manual.pdf — ABSYNTH 5 Reference Manual (NI, mirrored): 10.2-10.5 Macro Controls, Controllers/Assignments/MIDI pages; CC7 volume default; CC64 sustain; Program List",
+   "https://native-instruments.com/ni-tech-manuals/absynth-6-user-guide/en/assign-page — Absynth 6 Assign page (16 macros, MIDI CC# field + Learn), for comparison only"
+  ],
+  "notes": "Absynth 5 has no fixed CC-to-parameter map: all MIDI control goes through 16 per-preset Macro Controls (Perform > Controllers), assigned by MIDI Learn or by typing a MIDI CC# on the Assignments page; factory presets may carry their own macro CC numbers (not checked). Manual: 'The Pitch Bend and the Modulation Wheel are also Standard Controllers ... which ABSYNTH 5 utilizes' — but the mod wheel acts only where a preset's macro is learned to it (manual example: Macro Control 1 learned to the mod wheel). Macros 15/16 default to an XY control for global surround pan (x = left/right, y = front/back), learn required. Master Envelope knobs 1-4 are also MIDI-learnable (manual, Envelope Window: 'teaching the Master Envelope Knobs to work with a MIDI controller'). Volume CC number is editable per preset (default 7). Velocity routing on the MIDI page. Aftertouch: not mentioned in the Absynth 5 manual text (Absynth 6 lists Aftertouch on its Assign page). Master Envelope knob labels Attack/Release here are the common use, the knobs move user-chosen breakpoints."
+ },
+ {
+  "catalog_id": 2352,
+  "vendor": "Native Instruments",
+  "product": "FM8",
+  "category": "Synth",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Mod (Modulation wheel)",
+    "message": "cc",
+    "number": 1,
+    "role": "mod-wheel-target",
+    "group": "Modulation Matrix source",
+    "evidence": "manual",
+    "source": "https://www.deepsonic.ch/deep/docs_manuals/native_instruments_fm8_v.1.0_manual.pdf",
+    "quote": "Manual 4.x Modulation Matrix sources: 'Mod Modulation wheel (MIDI controller #1)'; also 'LFO 1 Mod LFO1 output controlled by mod wheel'. Destination set per sound in the matrix."
+   },
+   {
+    "name": "Breath (Breath controller)",
+    "message": "cc",
+    "number": 2,
+    "role": "expression",
+    "group": "Modulation Matrix source",
+    "evidence": "manual",
+    "source": "https://www.deepsonic.ch/deep/docs_manuals/native_instruments_fm8_v.1.0_manual.pdf",
+    "quote": "Modulation Matrix sources: 'Breath Breath controller (MIDI controller #2)'."
+   },
+   {
+    "name": "AT (Aftertouch)",
+    "message": "aftertouch",
+    "number": null,
+    "role": "vibrato",
+    "group": "Modulation Matrix source",
+    "evidence": "manual",
+    "source": "https://www.deepsonic.ch/deep/docs_manuals/native_instruments_fm8_v.1.0_manual.pdf",
+    "quote": "Modulation Matrix sources: 'AT Aftertouch (channel pressure)'; 'LFO 1 AT LFO1 output controlled by aftertouch'."
+   },
+   {
+    "name": "PB Up / PB Dn (Pitch bend)",
+    "message": "pitchbend",
+    "number": null,
+    "role": "tune",
+    "group": "Modulation Matrix source",
+    "evidence": "manual",
+    "source": "https://www.deepsonic.ch/deep/docs_manuals/native_instruments_fm8_v.1.0_manual.pdf",
+    "quote": "Modulation Matrix sources: 'PB Up Pitch bend up range', 'PB Dn Pitch bend down range'."
+   },
+   {
+    "name": "Data Entry (selected knob, Options > MIDI Assign)",
+    "message": "cc",
+    "number": 6,
+    "role": "timbre",
+    "group": "Options / MIDI Assign",
+    "evidence": "unverified",
+    "source": "https://www.deepsonic.ch/deep/docs_manuals/native_instruments_fm8_v.1.0_manual.pdf",
+    "quote": "Options > MIDI Assign: 'When Data Entry is activated, selected parameters ... can be controlled ... Data Entry Controller sets the number of the MIDI controller to be used ... The Data Entry knob on a DX7 is CC6.' Default number of the setting not stated; off unless Data Entry is enabled."
+   },
+   {
+    "name": "MIDI Controller Assignment list entry CC7",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Master / MIDI Controls",
+    "evidence": "unverified",
+    "source": "https://community.native-instruments.com/discussion/6030/fm8-midi-cc-7-and-10-are-assigned-after-reloading",
+    "quote": "NI forum thread title/report: 'FM8 MIDI CC 7 and 10 are assigned after reloading' (user removed CC7/CC10 from the MIDI Controller Assignment list, they come back). Target parameter not confirmed (volume assumed by convention)."
+   },
+   {
+    "name": "Morph X",
+    "message": "learn",
+    "number": null,
+    "role": "x-axis",
+    "group": "Morph Square",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Morph Y",
+    "message": "learn",
+    "number": null,
+    "role": "y-axis",
+    "group": "Morph Square",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Harmonic",
+    "message": "learn",
+    "number": null,
+    "role": "timbre",
+    "group": "Easy page / Timbre",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Brightness",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "Easy page / Timbre",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Envelope Amount",
+    "message": "learn",
+    "number": null,
+    "role": "env-amount",
+    "group": "Easy page / Timbre",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "LFO Rate",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-rate",
+    "group": "Easy page / LFO",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Vibrato",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-amount",
+    "group": "Easy page / LFO",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Amplitude Envelope Attack",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Easy page / Amplitude Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Amplitude Envelope Decay",
+    "message": "learn",
+    "number": null,
+    "role": "decay",
+    "group": "Easy page / Amplitude Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Amplitude Envelope Sustain",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "Easy page / Amplitude Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Amplitude Envelope Release",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Easy page / Amplitude Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "timbre",
+    "cutoff",
+    "tune",
+    "env-amount",
+    "lfo-rate",
+    "lfo-amount"
+   ],
+   "faders": [
+    "attack",
+    "decay",
+    "sustain",
+    "release",
+    "volume"
+   ],
+   "buttons": []
+  },
+  "sources": [
+   "https://www.deepsonic.ch/deep/docs_manuals/native_instruments_fm8_v.1.0_manual.pdf — FM8 v1.0 manual (NI, mirrored): Modulation Matrix sources (Mod = CC1, Breath = CC2, AT, PB), Options > MIDI Assign (Data Entry CC, controller range 0..100, button thresholds), MIDI Learn, Master > MIDI Controls list, Easy/Morph page parameters",
+   "https://modeaudio.com/magazine/fm8-tutorial-midi-setup-in-fm8 — tutorial: MIDI Learn button in the Application Control Bar; CC 0-127 mapped to 0-100 by default",
+   "https://community.native-instruments.com/discussion/6030/fm8-midi-cc-7-and-10-are-assigned-after-reloading — NI community report: CC7 and CC10 reappear in the MIDI Controller Assignment list after reload"
+  ],
+  "notes": "FM8 has fixed modulation SOURCES (mod wheel CC1, breath CC2, aftertouch, pitch bend, plus 'Ctrl 1'/'Ctrl 2' whose CC numbers are set on the Master page; defaults for Ctrl 1/2 not found) routed per sound in the Modulation Matrix — what the mod wheel does depends on the preset. Any other knob is assigned with MIDI Learn (Application Control Bar) and listed in Master > MIDI Controls; the list is saved as .f8c. Easy-page controls are bipolar meta-parameters. The CC7/CC10 default-list entries come from one forum report (title only readable) and their targets are not confirmed. Sustain pedal (CC64) not mentioned in the v1.0 manual text. Manual used is v1.0; later versions (1.4.x) may differ."
+ },
+ {
+  "catalog_id": 2353,
+  "vendor": "Native Instruments",
+  "product": "MASSIVE",
+  "category": "Synth",
+  "host": "standalone plug-in",
+  "kind": "learn",
+  "parameters": [
+   {
+    "name": "Pitchbend (Up / Down)",
+    "message": "pitchbend",
+    "number": null,
+    "role": "tune",
+    "group": "OSC page / Pitchbend",
+    "evidence": "manual",
+    "source": "https://docs.native-instruments.com/online-guides/massive-manual/en/the-center-window",
+    "quote": "'The Pitchbend block controls MASSIVE's response to your master keyboard's pitch bend wheel'; Up and Down fields set the range."
+   },
+   {
+    "name": "AT (Aftertouch)",
+    "message": "aftertouch",
+    "number": null,
+    "role": "expression",
+    "group": "Macro Control Section (modulation source)",
+    "evidence": "manual",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/MASSIVE_Manual_English_1_5_5.pdf",
+    "quote": "3.9: 'AT (Aftertouch): The modulation source provides the aftertouch value of your MIDI messages.' Routed per sound via its modulation handle."
+   },
+   {
+    "name": "Macro Control 1 (Oscillator: e.g. WT-position)",
+    "message": "learn",
+    "number": null,
+    "role": "macro1",
+    "group": "Macro Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro Control 2 (Oscillator: e.g. Intensity)",
+    "message": "learn",
+    "number": null,
+    "role": "macro2",
+    "group": "Macro Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro Control 3 (Spectrum: e.g. Filter Cutoff)",
+    "message": "learn",
+    "number": null,
+    "role": "macro3",
+    "group": "Macro Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro Control 4 (Spectrum: e.g. Phase distortion)",
+    "message": "learn",
+    "number": null,
+    "role": "macro4",
+    "group": "Macro Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro Control 5 (FX dry/wet)",
+    "message": "learn",
+    "number": null,
+    "role": "macro5",
+    "group": "Macro Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro Control 6 (FX: time / feedback)",
+    "message": "learn",
+    "number": null,
+    "role": "macro6",
+    "group": "Macro Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro Control 7 (Motion: LFO/Stepper rate)",
+    "message": "learn",
+    "number": null,
+    "role": "macro7",
+    "group": "Macro Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Macro Control 8 (Motion: modulation amount)",
+    "message": "learn",
+    "number": null,
+    "role": "macro8",
+    "group": "Macro Controls",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Filter 1 Cutoff",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "Filter 1",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Filter 1 Resonance",
+    "message": "learn",
+    "number": null,
+    "role": "resonance",
+    "group": "Filter 1",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Glide Time",
+    "message": "learn",
+    "number": null,
+    "role": "glide",
+    "group": "OSC page / Glide",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Master Volume",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Master",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "macro1",
+    "macro2",
+    "macro3",
+    "macro4",
+    "macro5",
+    "macro6",
+    "macro7",
+    "macro8"
+   ],
+   "faders": [
+    "volume",
+    "cutoff",
+    "resonance",
+    "glide"
+   ],
+   "buttons": []
+  },
+  "sources": [
+   "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/MASSIVE_Manual_English_1_5_5.pdf — MASSIVE Manual 1.5.5 (NI): 3.2.5 Macro Controls Automation and MIDI (MIDI Learn; assignments stored in MIDI Setup files, not in sounds), 3.3.1 Options > MIDI tab (MIDI Setups), 3.9 Macro Control Section (KTr/Vel/AT/TrR sources; factory macro scheme 1-2 Oscillator, 3-4 Spectrum, 5-6 FX with 5 = dry/wet, 7-8 Motion/Time)",
+   "https://docs.native-instruments.com/online-guides/massive-manual/en/the-center-window — Pitchbend block on the OSC page; Glide block",
+   "https://adsrsounds.com/ni-massive-tutorials/default-patch-tutorial — tutorial: no mod-wheel routing by default; learn Macro 1 to the wheel; that MIDI routing is not saved in the patch",
+   "https://community.native-instruments.com/discussion/comment/96955 — NI community: no predefined mod wheel (CC1) routing in Massive; MIDI-learn it"
+  ],
+  "notes": "Classic MASSIVE (1.x, not Massive X). No fixed CC numbers: every CC is assigned by MIDI Learn (right-click any control or Macro), and the CC layer lives in a MIDI Setup (File > Options > MIDI) independent of the sounds — 'the sounds that are loaded by MASSIVE don't contain MIDI CC information'. The mod wheel does nothing until learned (community/tutorial). Fixed MIDI-driven sources: pitch bend (OSC page Pitchbend block), aftertouch (AT), velocity (Vel), key tracking (KTr), trigger random (TrR). Macro names show the factory-library convention (manual 3.9), the actual targets vary per preset. Sustain CC64 not documented in the manual."
+ },
+ {
+  "catalog_id": 2354,
+  "vendor": "Native Instruments",
+  "product": "REAKTOR 6",
+  "category": "Modular environment",
+  "host": "standalone plug-in (hosts Ensembles; also REAKTOR Player)",
+  "kind": "learn",
+  "parameters": [
+   {
+    "name": "Sustain Ctrl (Ensemble/Instrument MIDI In)",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Host / Connect properties (MIDI In)",
+    "evidence": "manual",
+    "source": "https://www.deepsonic.ch/deep/docs_manuals/native_instruments_reaktor_v.6.0_diving_deeper_manual.pdf",
+    "quote": "Diving Deeper 3.x MIDI In Settings: 'Sustain Ctrl: Selects which MIDI CC messages will be used to control sustain pedal behavior. The General MIDI standard for this is MIDI CC 64.' plus 'Sustain Ctrl Active' toggle."
+   },
+   {
+    "name": "Hold Ctrl (Ensemble/Instrument MIDI In)",
+    "message": "cc",
+    "number": 66,
+    "role": "articulation",
+    "group": "Host / Connect properties (MIDI In)",
+    "evidence": "manual",
+    "source": "https://www.deepsonic.ch/deep/docs_manuals/native_instruments_reaktor_v.6.0_diving_deeper_manual.pdf",
+    "quote": "'Hold Ctrl: Selects which MIDI CC messages will be used to control hold pedal behavior. The General MIDI standard for this is MIDI CC 66.' plus 'Hold Ctrl Active'."
+   },
+   {
+    "name": "Snapshot recall (Program Change)",
+    "message": "program",
+    "number": null,
+    "role": "preset-next",
+    "group": "Host / Snapshots",
+    "evidence": "manual",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/REAKTOR_6_Getting_Started_English_122016.pdf",
+    "quote": "Getting Started 7.1: 'Snapshots can be recalled using MIDI Program Change messages.' 16 banks x 128 snapshots per Instrument."
+   },
+   {
+    "name": "PitchBend (MIDI In module, ensemble-dependent)",
+    "message": "pitchbend",
+    "number": null,
+    "role": "tune",
+    "group": "Ensemble structure (MIDI In modules)",
+    "evidence": "manual",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/REAKTOR_6_Building_in_Primary_English_0419.pdf",
+    "quote": "Building in Primary 18.2.1: 'PitchBend: Outputs the value of the PitchBend controller. The range of the output is set in the Properties.' Present only if the ensemble uses the module."
+   },
+   {
+    "name": "Chan. AT (MIDI In module, ensemble-dependent)",
+    "message": "aftertouch",
+    "number": null,
+    "role": "expression",
+    "group": "Ensemble structure (MIDI In modules)",
+    "evidence": "manual",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/REAKTOR_6_Building_in_Primary_English_0419.pdf",
+    "quote": "18.2.3 Controllers: 'Chan. AT (Ch. Aftertouch): Outputs the channel aftertouch value.' Only where the ensemble uses it."
+   },
+   {
+    "name": "Morph Ctrl (Snapshot Morph slider)",
+    "message": "learn",
+    "number": null,
+    "role": "macro1",
+    "group": "Host / Snapshot Morph",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Panel control 1 (e.g. Cutoff)",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "Ensemble panel",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Panel control 2 (e.g. Resonance)",
+    "message": "learn",
+    "number": null,
+    "role": "resonance",
+    "group": "Ensemble panel",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Panel control 3 (e.g. Env Attack)",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Ensemble panel",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Panel control 4 (e.g. Env Decay)",
+    "message": "learn",
+    "number": null,
+    "role": "decay",
+    "group": "Ensemble panel",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Panel control 5 (e.g. Env Sustain)",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "Ensemble panel",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Panel control 6 (e.g. Env Release)",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Ensemble panel",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Panel control 7 (e.g. LFO Rate)",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-rate",
+    "group": "Ensemble panel",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Panel control 8 (e.g. FX Mix)",
+    "message": "learn",
+    "number": null,
+    "role": "fx-mix",
+    "group": "Ensemble panel",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Ensemble Master Level",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Ensemble panel",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "cutoff",
+    "resonance",
+    "lfo-rate",
+    "fx-mix",
+    "macro1"
+   ],
+   "faders": [
+    "attack",
+    "decay",
+    "sustain",
+    "release",
+    "volume"
+   ],
+   "buttons": [
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/REAKTOR_6_Getting_Started_English_122016.pdf — REAKTOR 6 Getting Started: 8.1 MIDI Learn (right-click Panel control > MIDI & OSC Learn), 8.2 Connection Manager; 7.1 Snapshots recalled by Program Change",
+   "https://www.deepsonic.ch/deep/docs_manuals/native_instruments_reaktor_v.6.0_diving_deeper_manual.pdf — REAKTOR 6 Diving Deeper (NI, mirrored): 3.3.1 per-control MIDI properties (Type, Note/CC Number, MIDI In On, Soft Takeover, Incremental); Ensemble/Instrument MIDI In settings (Sustain Ctrl CC64, Hold Ctrl CC66, Morph Ctrl)",
+   "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/REAKTOR_6_Building_in_Primary_English_0419.pdf — REAKTOR 6 Building in Primary 18.2: MIDI In modules (PitchBend, Controller with selectable CC number, Chan. AT, Poly AT)",
+   "https://support.native-instruments.com/support/solutions/articles/69000879928-how-to-map-midi-and-osc-controllers-in-reaktor-5-8-or-higher — NI support: MIDI & OSC Learn, save the ensemble to keep assignments"
+  ],
+  "notes": "Host behaviour only: REAKTOR itself has no fixed CC map. Each Ensemble's author decides which messages it reads: Panel controls carry their own MIDI CC/Note number in Properties > Connect (can be pre-set in factory ensembles and changed there), and structure modules (PitchBend, Controller with a chosen CC, Chan. AT, Poly AT) read MIDI directly — so mod wheel, pitch bend and aftertouch work only where the ensemble wires them. User mappings: MIDI & OSC Learn on any Panel control; assignments are stored in the ensemble (save it). Host-level fixed items: Sustain Ctrl (GM CC64) and Hold Ctrl (GM CC66) with 'Active' toggles, and Snapshot recall by Program Change; whether the Sustain/Hold defaults are 64/66 in every ensemble is stated only as 'The General MIDI standard' — the field is editable per ensemble/instrument. Morph Ctrl CC has no stated default. Panel-control rows are placeholders for a typical synth ensemble. Blocks ensembles: per-instrument behaviour not researched."
+ },
+ {
+  "catalog_id": 2355,
+  "vendor": "Roland",
+  "product": "JUPITER-8 (Roland Cloud / PLUG-OUT Software Synthesizer)",
+  "category": "Synth",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "BEND RANGE / BEND SENS (pitch bend)",
+    "message": "pitchbend",
+    "number": null,
+    "role": "tune",
+    "group": "PORTAMENTO/PITCH BEND/MODULATION",
+    "evidence": "manual",
+    "source": "https://web.archive.org/web/20240718170159id_/https://www.rolandcloud.com/getmedia/84b61e6e-2308-4783-b72a-31fdb8a06dfe/JUPITER-8-Manual-E.pdf?ext=.pdf",
+    "quote": "Plug-out manual: 'BEND RANGE Specifies the amount of pitch bend range.' 'BEND SENS VCO Specifies the amount of the pitch change produced by pitch bend operations.'"
+   },
+   {
+    "name": "MOD SENS VCO / VCF (modulation)",
+    "message": "cc",
+    "number": 1,
+    "role": "vibrato",
+    "group": "PORTAMENTO/PITCH BEND/MODULATION",
+    "evidence": "unverified",
+    "source": "https://static.roland.com/manuals/jupiter-08_reference_v100/en-US/581830795601006731.html",
+    "quote": "Plug-out manual: 'MOD SENS VCO Specifies the amount of the pitch change produced by modulation operations' (no CC number given); JP-08 chart: 'Control Change 1 (Modulation Wheel)' recognized."
+   },
+   {
+    "name": "Hold",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Performance",
+    "evidence": "unverified",
+    "source": "https://static.roland.com/manuals/jupiter-08_reference_v100/en-US/581830795601006731.html",
+    "quote": "JP-08 (Roland Boutique) MIDI Implementation Chart (Part): CC64 = 'Hold Pedal', recognized. Hardware JP-08, not confirmed for the Roland Cloud plug-in."
+   },
+   {
+    "name": "VCF CUTOFF FREQ",
+    "message": "cc",
+    "number": 3,
+    "role": "cutoff",
+    "group": "VCF",
+    "evidence": "unverified",
+    "source": "https://static.roland.com/manuals/jupiter-08_reference_v100/en-US/581830795601006731.html",
+    "quote": "JP-08 (Roland Boutique) MIDI Implementation Chart (Part): CC3 = 'VCF CUTOFF', recognized. Hardware JP-08, not confirmed for the Roland Cloud plug-in."
+   },
+   {
+    "name": "VCF RES",
+    "message": "cc",
+    "number": 9,
+    "role": "resonance",
+    "group": "VCF",
+    "evidence": "unverified",
+    "source": "https://static.roland.com/manuals/jupiter-08_reference_v100/en-US/581830795601006731.html",
+    "quote": "JP-08 (Roland Boutique) MIDI Implementation Chart (Part): CC9 = 'VCF RESONANCE', recognized. Hardware JP-08, not confirmed for the Roland Cloud plug-in."
+   },
+   {
+    "name": "VCF ENV MOD",
+    "message": "cc",
+    "number": 81,
+    "role": "env-amount",
+    "group": "VCF",
+    "evidence": "unverified",
+    "source": "https://static.roland.com/manuals/jupiter-08_reference_v100/en-US/581830795601006731.html",
+    "quote": "JP-08 (Roland Boutique) MIDI Implementation Chart (Part): CC81 = 'VCF ENV', recognized. Hardware JP-08, not confirmed for the Roland Cloud plug-in."
+   },
+   {
+    "name": "VCF KEY FLW",
+    "message": "cc",
+    "number": 82,
+    "role": "key-follow",
+    "group": "VCF",
+    "evidence": "unverified",
+    "source": "https://static.roland.com/manuals/jupiter-08_reference_v100/en-US/581830795601006731.html",
+    "quote": "JP-08 (Roland Boutique) MIDI Implementation Chart (Part): CC82 = 'VCF KEY FOLLOW', recognized. Hardware JP-08, not confirmed for the Roland Cloud plug-in."
+   },
+   {
+    "name": "HPF CUTOFF FREQ",
+    "message": "cc",
+    "number": 79,
+    "role": "tone",
+    "group": "HPF",
+    "evidence": "unverified",
+    "source": "https://static.roland.com/manuals/jupiter-08_reference_v100/en-US/581830795601006731.html",
+    "quote": "JP-08 (Roland Boutique) MIDI Implementation Chart (Part): CC79 = 'FILTER HPF', recognized. Hardware JP-08, not confirmed for the Roland Cloud plug-in."
+   },
+   {
+    "name": "ENV-1 A",
+    "message": "cc",
+    "number": 83,
+    "role": "attack",
+    "group": "ENV-1",
+    "evidence": "unverified",
+    "source": "https://static.roland.com/manuals/jupiter-08_reference_v100/en-US/581830795601006731.html",
+    "quote": "JP-08 (Roland Boutique) MIDI Implementation Chart (Part): CC83 = 'ENVELOPE1 ATTACK', recognized. Hardware JP-08, not confirmed for the Roland Cloud plug-in."
+   },
+   {
+    "name": "ENV-1 D",
+    "message": "cc",
+    "number": 80,
+    "role": "decay",
+    "group": "ENV-1",
+    "evidence": "unverified",
+    "source": "https://static.roland.com/manuals/jupiter-08_reference_v100/en-US/581830795601006731.html",
+    "quote": "JP-08 (Roland Boutique) MIDI Implementation Chart (Part): CC80 = 'ENV1 DECAY', recognized. Hardware JP-08, not confirmed for the Roland Cloud plug-in."
+   },
+   {
+    "name": "ENV-1 S",
+    "message": "cc",
+    "number": 85,
+    "role": "sustain",
+    "group": "ENV-1",
+    "evidence": "unverified",
+    "source": "https://static.roland.com/manuals/jupiter-08_reference_v100/en-US/581830795601006731.html",
+    "quote": "JP-08 (Roland Boutique) MIDI Implementation Chart (Part): CC85 = 'ENVELOPE1 SUSTAIN', recognized. Hardware JP-08, not confirmed for the Roland Cloud plug-in."
+   },
+   {
+    "name": "ENV-1 R",
+    "message": "cc",
+    "number": 86,
+    "role": "release",
+    "group": "ENV-1",
+    "evidence": "unverified",
+    "source": "https://static.roland.com/manuals/jupiter-08_reference_v100/en-US/581830795601006731.html",
+    "quote": "JP-08 (Roland Boutique) MIDI Implementation Chart (Part): CC86 = 'ENVELOPE1 RELEASE', recognized. Hardware JP-08, not confirmed for the Roland Cloud plug-in."
+   },
+   {
+    "name": "LFO RATE",
+    "message": "cc",
+    "number": 29,
+    "role": "lfo-rate",
+    "group": "LFO",
+    "evidence": "unverified",
+    "source": "https://static.roland.com/manuals/jupiter-08_reference_v100/en-US/581830795601006731.html",
+    "quote": "JP-08 (Roland Boutique) MIDI Implementation Chart (Part): CC29 = 'LFO RATE', recognized. Hardware JP-08, not confirmed for the Roland Cloud plug-in."
+   },
+   {
+    "name": "LFO DELAY TIME",
+    "message": "cc",
+    "number": 27,
+    "role": "lfo-delay",
+    "group": "LFO",
+    "evidence": "unverified",
+    "source": "https://static.roland.com/manuals/jupiter-08_reference_v100/en-US/581830795601006731.html",
+    "quote": "JP-08 (Roland Boutique) MIDI Implementation Chart (Part): CC27 = 'LFO DELAY TIME', recognized. Hardware JP-08, not confirmed for the Roland Cloud plug-in."
+   },
+   {
+    "name": "VCA LEVEL",
+    "message": "cc",
+    "number": 110,
+    "role": "volume",
+    "group": "VCA",
+    "evidence": "unverified",
+    "source": "https://static.roland.com/manuals/jupiter-08_reference_v100/en-US/581830795601006731.html",
+    "quote": "JP-08 (Roland Boutique) MIDI Implementation Chart (Part): CC110 = 'AMP LEVEL', recognized. Hardware JP-08, not confirmed for the Roland Cloud plug-in."
+   },
+   {
+    "name": "PORTAMENTO",
+    "message": "learn",
+    "number": null,
+    "role": "glide",
+    "group": "PORTAMENTO/PITCH BEND/MODULATION",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "EFFECT DEPTH",
+    "message": "learn",
+    "number": null,
+    "role": "fx-mix",
+    "group": "EFFECT/DELAY/REVERB",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "cutoff",
+    "resonance",
+    "env-amount",
+    "key-follow",
+    "tone",
+    "lfo-rate",
+    "lfo-delay",
+    "fx-mix"
+   ],
+   "faders": [
+    "attack",
+    "decay",
+    "sustain",
+    "release",
+    "volume",
+    "glide"
+   ],
+   "buttons": []
+  },
+  "sources": [
+   "https://web.archive.org/web/20240718170159id_/https://www.rolandcloud.com/getmedia/84b61e6e-2308-4783-b72a-31fdb8a06dfe/JUPITER-8-Manual-E.pdf?ext=.pdf — JUPITER-8 PLUG-OUT Software Synthesizer Owner's Manual (Roland, 2017, archived copy of the rolandcloud.com PDF): panel parameter names; pitch bend / modulation sensitivity; [OPTION] 'Set MIDI Control Mapping for SYSTEM-8' (SYSTEM-8 as control surface); no general CC table",
+   "https://static.roland.com/manuals/jupiter-08_reference_v100/en-US/581830795601006731.html — Roland JP-08 (Boutique) MIDI Implementation Chart (Part): CC list (1 mod, 3 cutoff, 9 resonance, 64 hold, 79-86 HPF/filter/envelope, 110 amp level, ...) — hardware JP-08, used here only as an unverified hint",
+   "https://kentonuk.com/?p=1055 — Kenton: the original 1981 Jupiter-8 has no MIDI (retrofit needed), so no original hardware CC chart exists",
+   "https://www.roland.com/global/support/by_product/rc_jupiter-8/owners_manuals/ — Roland support page listing the owner's manual"
+  ],
+  "notes": "The 2017 plug-out manual documents no CC table and no general MIDI Learn: its only mapping feature is [OPTION] > 'Set MIDI Control Mapping for SYSTEM-8' (use a SYSTEM-8 as control surface; 'MIDI mapping settings for the buttons and sliders'), MIDI CTRL Input = 'SYSTEM-8 CTRL'. The original Jupiter-8 had no MIDI, so no hardware chart applies. The CC numbers listed are from Roland's JP-08 Boutique chart (same Roland ACB Jupiter-8 model family; the same numbers 3/9/79/83-86/110 appear in the JU-06A 'Control Surface Mode' chart, which suggests a common Roland surface CC map) — all UNVERIFIED for this plug-in: test by sending CC3 / CC74 and watching VCF CUTOFF. Newer Roland Cloud builds (Legendary series) may add MIDI Learn; not checked. Patch select via DEC/INC buttons in the plug-in; MIDI Program Change not documented. Effects section: EFFECT TYPE/TONE/DEPTH, DELAY TYPE/TIME/LEVEL (no reverb-level parameter named separately in the manual's EFFECT/DELAY/REVERB block)."
+ },
+ {
+  "catalog_id": 2356,
+  "vendor": "Roland",
+  "product": "JUNO-106 (Roland Cloud / PLUG-OUT Software Synthesizer)",
+  "category": "Synth",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "BEND RANGE / BEND SENS (pitch bend)",
+    "message": "pitchbend",
+    "number": null,
+    "role": "tune",
+    "group": "PORTAMENTO/PITCH BEND/MODULATION",
+    "evidence": "manual",
+    "source": "https://web.archive.org/web/20190531020227id_/https://www.rolandcloud.com/getmedia/3d48e0af-afa3-4368-a68b-6d297cab4625/JUNO-106-Manual-E.pdf?ext=.pdf",
+    "quote": "Plug-out manual: 'BEND RANGE Specifies the amount of pitch bend range'; BEND SENS DCO/VCF set the change 'produced by pitch bend operations'."
+   },
+   {
+    "name": "MOD SENS DCO / VCF (modulation)",
+    "message": "cc",
+    "number": 1,
+    "role": "vibrato",
+    "group": "PORTAMENTO/PITCH BEND/MODULATION",
+    "evidence": "unverified",
+    "source": "https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf",
+    "quote": "Plug-out manual: MOD SENS sets the change 'produced by modulation operations' (no CC number); JU-06A sound-module chart: CC1 'MODULATION' recognized."
+   },
+   {
+    "name": "Hold",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Performance",
+    "evidence": "unverified",
+    "source": "https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf",
+    "quote": "JU-06A sound-module chart: CC64 'HOLD' recognized. Not confirmed for the plug-in."
+   },
+   {
+    "name": "VCF FREQ",
+    "message": "cc",
+    "number": 3,
+    "role": "cutoff",
+    "group": "VCF",
+    "evidence": "unverified",
+    "source": "https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf",
+    "quote": "Roland JU-06A MIDI Implementation Chart, 'JU-06A (Control Surface Mode)': CC3 = 'VCF FREQ' (transmitted). Boutique hardware chart, not confirmed for the Roland Cloud plug-in."
+   },
+   {
+    "name": "VCF RES",
+    "message": "cc",
+    "number": 9,
+    "role": "resonance",
+    "group": "VCF",
+    "evidence": "unverified",
+    "source": "https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf",
+    "quote": "Roland JU-06A MIDI Implementation Chart, 'JU-06A (Control Surface Mode)': CC9 = 'VCF RES' (transmitted). Boutique hardware chart, not confirmed for the Roland Cloud plug-in."
+   },
+   {
+    "name": "VCF ENV-1",
+    "message": "cc",
+    "number": 81,
+    "role": "env-amount",
+    "group": "VCF",
+    "evidence": "unverified",
+    "source": "https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf",
+    "quote": "Roland JU-06A MIDI Implementation Chart, 'JU-06A (Control Surface Mode)': CC81 = 'VCF ENV' (transmitted). Boutique hardware chart, not confirmed for the Roland Cloud plug-in."
+   },
+   {
+    "name": "VCF KYBD",
+    "message": "cc",
+    "number": 82,
+    "role": "key-follow",
+    "group": "VCF",
+    "evidence": "unverified",
+    "source": "https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf",
+    "quote": "Roland JU-06A MIDI Implementation Chart, 'JU-06A (Control Surface Mode)': CC82 = 'VCF KYBD' (transmitted). Boutique hardware chart, not confirmed for the Roland Cloud plug-in."
+   },
+   {
+    "name": "HPF FREQ",
+    "message": "cc",
+    "number": 79,
+    "role": "tone",
+    "group": "HPF",
+    "evidence": "unverified",
+    "source": "https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf",
+    "quote": "Roland JU-06A MIDI Implementation Chart, 'JU-06A (Control Surface Mode)': CC79 = 'HPF FREQ' (transmitted). Boutique hardware chart, not confirmed for the Roland Cloud plug-in."
+   },
+   {
+    "name": "ENV A",
+    "message": "cc",
+    "number": 83,
+    "role": "attack",
+    "group": "ENV",
+    "evidence": "unverified",
+    "source": "https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf",
+    "quote": "Roland JU-06A MIDI Implementation Chart, 'JU-06A (Control Surface Mode)': CC83 = 'ENV A' (transmitted). Boutique hardware chart, not confirmed for the Roland Cloud plug-in."
+   },
+   {
+    "name": "ENV D",
+    "message": "cc",
+    "number": 84,
+    "role": "decay",
+    "group": "ENV",
+    "evidence": "unverified",
+    "source": "https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf",
+    "quote": "Roland JU-06A MIDI Implementation Chart, 'JU-06A (Control Surface Mode)': CC84 = 'ENV D' (transmitted). Boutique hardware chart, not confirmed for the Roland Cloud plug-in."
+   },
+   {
+    "name": "ENV S",
+    "message": "cc",
+    "number": 85,
+    "role": "sustain",
+    "group": "ENV",
+    "evidence": "unverified",
+    "source": "https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf",
+    "quote": "Roland JU-06A MIDI Implementation Chart, 'JU-06A (Control Surface Mode)': CC85 = 'ENV S' (transmitted). Boutique hardware chart, not confirmed for the Roland Cloud plug-in."
+   },
+   {
+    "name": "ENV R",
+    "message": "cc",
+    "number": 86,
+    "role": "release",
+    "group": "ENV",
+    "evidence": "unverified",
+    "source": "https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf",
+    "quote": "Roland JU-06A MIDI Implementation Chart, 'JU-06A (Control Surface Mode)': CC86 = 'ENV R' (transmitted). Boutique hardware chart, not confirmed for the Roland Cloud plug-in."
+   },
+   {
+    "name": "LFO RATE",
+    "message": "cc",
+    "number": 29,
+    "role": "lfo-rate",
+    "group": "LFO",
+    "evidence": "unverified",
+    "source": "https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf",
+    "quote": "Roland JU-06A MIDI Implementation Chart, 'JU-06A (Control Surface Mode)': CC29 = 'LFO RATE' (transmitted). Boutique hardware chart, not confirmed for the Roland Cloud plug-in."
+   },
+   {
+    "name": "LFO DELAY TIME",
+    "message": "cc",
+    "number": 27,
+    "role": "lfo-delay",
+    "group": "LFO",
+    "evidence": "unverified",
+    "source": "https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf",
+    "quote": "Roland JU-06A MIDI Implementation Chart, 'JU-06A (Control Surface Mode)': CC27 = 'LFO DELAY' (transmitted). Boutique hardware chart, not confirmed for the Roland Cloud plug-in."
+   },
+   {
+    "name": "VCA LEVEL",
+    "message": "cc",
+    "number": 110,
+    "role": "volume",
+    "group": "VCA",
+    "evidence": "unverified",
+    "source": "https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf",
+    "quote": "Roland JU-06A MIDI Implementation Chart, 'JU-06A (Control Surface Mode)': CC110 = 'VCA LEVEL' (transmitted). Boutique hardware chart, not confirmed for the Roland Cloud plug-in."
+   },
+   {
+    "name": "CHORUS I / II",
+    "message": "cc",
+    "number": 70,
+    "role": "chorus",
+    "group": "CHORUS",
+    "evidence": "unverified",
+    "source": "https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf",
+    "quote": "Roland JU-06A MIDI Implementation Chart, 'JU-06A (Control Surface Mode)': CC70 = 'CHORUS I / II' (transmitted). Boutique hardware chart, not confirmed for the Roland Cloud plug-in."
+   },
+   {
+    "name": "PORTAMENTO",
+    "message": "learn",
+    "number": null,
+    "role": "glide",
+    "group": "PORTAMENTO/PITCH BEND/MODULATION",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "cutoff",
+    "resonance",
+    "env-amount",
+    "key-follow",
+    "tone",
+    "lfo-rate",
+    "lfo-delay"
+   ],
+   "faders": [
+    "attack",
+    "decay",
+    "sustain",
+    "release",
+    "volume",
+    "glide"
+   ],
+   "buttons": [
+    "chorus"
+   ]
+  },
+  "sources": [
+   "https://web.archive.org/web/20190531020227id_/https://www.rolandcloud.com/getmedia/3d48e0af-afa3-4368-a68b-6d297cab4625/JUNO-106-Manual-E.pdf?ext=.pdf — JUNO-106 PLUG-OUT Software Synthesizer Owner's Manual (Roland, 2017, archived rolandcloud.com PDF): panel names (LFO, HPF, VCF, DCO, VCA, CHORUS, ENV, PORTAMENTO/PITCH BEND/MODULATION); [OPTION] 'Set MIDI Control Mapping for SYSTEM-8'; no CC table",
+   "https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf — Roland JU-06A MIDI Implementation Chart (2019): sound-module CC map (1 MODULATION, 64 HOLD, 74 VCF FREQ, 71 VCF RES, 73/75/27/72 ENV ADSR ...) and a separate 'Control Surface Mode' CC map (3 VCF FREQ, 9 VCF RES, 83-86 ENV ADSR, 110 VCA LEVEL ...) — hardware Boutique, unverified for the plug-in",
+   "https://docs.cherryaudio.com/cherry-audio/instruments/dco-106/roland-juno-106-control — the original Juno-106 sends/receives panel moves as SysEx (Function III), not CCs"
+  ],
+  "notes": "The plug-out manual (2017) gives no CC list and no general MIDI Learn; only [OPTION] > 'Set MIDI Control Mapping for SYSTEM-8' (SYSTEM-8 as control surface, 'MIDI mapping settings for the buttons and sliders'). The original 1984 Juno-106 controls its panel by SysEx (Function III), not CCs, so its hardware chart gives no knob CCs (only bender/modulation/hold/program at most; chart not retrieved). The CC numbers listed are the JU-06A 'Control Surface Mode' set (same numbering as Roland's JP-08 chart: 3 cutoff, 9 resonance, 79 HPF, 83-86 envelope, 110 level), chosen because the surface mode is meant to drive other gear; the JU-06A's own sound-module set differs (74 VCF FREQ, 71 VCF RES, 73 ENV A, 75 ENV D, 27 ENV S, 72 ENV R, 3 LFO RATE, 9 LFO DELAY, 26 VCA LEVEL, 93 chorus). Which set (if either) the Roland Cloud plug-in honours is UNVERIFIED: test CC3 vs CC74 on VCF FREQ. Newer Roland Cloud builds may add MIDI Learn; not checked."
+ },
+ {
+  "catalog_id": 2357,
+  "vendor": "Roland",
+  "product": "XV-5080 Software Synthesizer (Roland Cloud)",
+  "category": "Rompler",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Hold 1 (RCV HOLD-1)",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Patch / CONTROL SW",
+    "evidence": "manual",
+    "source": "https://static.roland.com/assets/media/pdf/XV-5080_Manual_eng02_W.pdf",
+    "quote": "Software manual (Multi-Effect Control): 'A patch or rhythm set contains parameters that specify whether pitch bend, controller number 11 (expression), and controller number 64 (hold 1) will be received for each tone'."
+   },
+   {
+    "name": "Expression (RCV EXP)",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Patch / CONTROL SW",
+    "evidence": "manual",
+    "source": "https://static.roland.com/assets/media/pdf/XV-5080_Manual_eng02_W.pdf",
+    "quote": "Same passage: 'controller number 11 (expression)'; RCV EXP: 'specify whether MIDI Expression messages will be received (ON), or not (OFF)'."
+   },
+   {
+    "name": "Pitch Bend (RCV BENDER, PITCH BEND range)",
+    "message": "pitchbend",
+    "number": null,
+    "role": "tune",
+    "group": "Patch / CONTROL SW",
+    "evidence": "manual",
+    "source": "https://static.roland.com/assets/media/pdf/XV-5080_Manual_eng02_W.pdf",
+    "quote": "RCV BENDER: 'For each tone, specify whether MIDI Pitch Bend messages will be received (ON), or not (OFF).'"
+   },
+   {
+    "name": "Aftertouch (Matrix Control / MFX Control source)",
+    "message": "aftertouch",
+    "number": null,
+    "role": "vibrato",
+    "group": "Patch / MATRIX CONTROL",
+    "evidence": "manual",
+    "source": "https://static.roland.com/assets/media/pdf/XV-5080_Manual_eng02_W.pdf",
+    "quote": "MATRIX CONTROL SOURCE 1-4: 'CC01-31, 33-95 ... PITCH BEND ... AFTERTOUCH'. Effect depends on the patch's destination."
+   },
+   {
+    "name": "Pan (RCV PAN MODE)",
+    "message": "cc",
+    "number": 10,
+    "role": "pan",
+    "group": "Patch / CONTROL SW",
+    "evidence": "unverified",
+    "source": "https://www.manualsdir.com/manuals/196380/roland-xv-5080.html?page=282",
+    "quote": "Software manual: 'The channels cannot be set so as not to receive Pan messages' (no number); hardware MIDI Implementation: 'Panpot (Controller number 10)'."
+   },
+   {
+    "name": "Modulation",
+    "message": "cc",
+    "number": 1,
+    "role": "vibrato",
+    "group": "Controllers",
+    "evidence": "unverified",
+    "source": "https://www.manualsdir.com/manuals/196380/roland-xv-5080.html?page=282",
+    "quote": "Hardware XV-5080 Owner's Manual, MIDI Implementation (recognized): 'Modulation (Controller number 1)'. Not stated in the software manual."
+   },
+   {
+    "name": "Volume",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Controllers",
+    "evidence": "unverified",
+    "source": "https://www.manualsdir.com/manuals/196380/roland-xv-5080.html?page=282",
+    "quote": "Hardware XV-5080 Owner's Manual, MIDI Implementation (recognized): 'Volume (Controller number 7)'. Not stated in the software manual."
+   },
+   {
+    "name": "Cutoff",
+    "message": "cc",
+    "number": 74,
+    "role": "cutoff",
+    "group": "Sound controllers",
+    "evidence": "unverified",
+    "source": "https://www.manualsdir.com/manuals/196380/roland-xv-5080.html?page=283",
+    "quote": "Hardware XV-5080 Owner's Manual, MIDI Implementation (recognized): 'Cutoff (Controller number 74)'. Not stated in the software manual."
+   },
+   {
+    "name": "Resonance",
+    "message": "cc",
+    "number": 71,
+    "role": "resonance",
+    "group": "Sound controllers",
+    "evidence": "unverified",
+    "source": "https://www.manualsdir.com/manuals/196380/roland-xv-5080.html?page=283",
+    "quote": "Hardware XV-5080 Owner's Manual, MIDI Implementation (recognized): 'Resonance (Controller number 71)'. Not stated in the software manual."
+   },
+   {
+    "name": "Attack Time",
+    "message": "cc",
+    "number": 73,
+    "role": "attack",
+    "group": "Sound controllers",
+    "evidence": "unverified",
+    "source": "https://www.manualsdir.com/manuals/196380/roland-xv-5080.html?page=283",
+    "quote": "Hardware XV-5080 Owner's Manual, MIDI Implementation (recognized): 'Attack time (Controller number 73)'. Not stated in the software manual."
+   },
+   {
+    "name": "Release Time",
+    "message": "cc",
+    "number": 72,
+    "role": "release",
+    "group": "Sound controllers",
+    "evidence": "unverified",
+    "source": "https://www.manualsdir.com/manuals/196380/roland-xv-5080.html?page=283",
+    "quote": "Hardware XV-5080 Owner's Manual, MIDI Implementation (recognized): 'Release Time (Controller number 72)'. Not stated in the software manual."
+   },
+   {
+    "name": "Vibrato Rate",
+    "message": "cc",
+    "number": 76,
+    "role": "lfo-rate",
+    "group": "Sound controllers",
+    "evidence": "unverified",
+    "source": "https://www.manualsdir.com/manuals/196380/roland-xv-5080.html?page=283",
+    "quote": "Hardware XV-5080 Owner's Manual, MIDI Implementation (recognized): 'Vibrato Rate (Controller number 76)'. Not stated in the software manual."
+   },
+   {
+    "name": "Reverb Send Level",
+    "message": "cc",
+    "number": 91,
+    "role": "reverb",
+    "group": "Effects",
+    "evidence": "unverified",
+    "source": "https://www.manualsdir.com/manuals/196380/roland-xv-5080.html?page=284",
+    "quote": "Hardware XV-5080 Owner's Manual, MIDI Implementation (recognized): 'Effect 1 (Reverb Send Level) (Controller number 91)'. Not stated in the software manual."
+   },
+   {
+    "name": "Chorus Send Level",
+    "message": "cc",
+    "number": 93,
+    "role": "chorus",
+    "group": "Effects",
+    "evidence": "unverified",
+    "source": "https://www.manualsdir.com/manuals/196380/roland-xv-5080.html?page=284",
+    "quote": "Hardware XV-5080 Owner's Manual, MIDI Implementation (recognized): 'Effect 3 (Chorus Send Level) (Controller number 93)'. Not stated in the software manual."
+   },
+   {
+    "name": "MATRIX CONTROL 1 (SOURCE = any CC01-95, per patch)",
+    "message": "learn",
+    "number": null,
+    "role": "macro1",
+    "group": "Patch / MATRIX CONTROL",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "MATRIX CONTROL 2 (SOURCE = any CC01-95, per patch)",
+    "message": "learn",
+    "number": null,
+    "role": "macro2",
+    "group": "Patch / MATRIX CONTROL",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "MASTER LEVEL",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Main window",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "cutoff",
+    "resonance",
+    "lfo-rate",
+    "reverb",
+    "chorus",
+    "macro1",
+    "macro2"
+   ],
+   "faders": [
+    "attack",
+    "release",
+    "volume",
+    "expression"
+   ],
+   "buttons": [
+    "sustain-pedal"
+   ]
+  },
+  "sources": [
+   "https://static.roland.com/assets/media/pdf/XV-5080_Manual_eng02_W.pdf — XV-5080 Software Synthesizer Owner's Manual (Roland 2019, eng02): MATRIX CONTROL (4 per patch; SOURCE CC01-31/33-95, PITCH BEND, AFTERTOUCH ...; DESTINATION CUTOFF, RESONANCE, LEVEL, LFO, ENV times, MFX-CTRL...), CONTROL SW (RCV BENDER / RCV EXP / RCV HOLD-1 / RCV PAN MODE), MFX control; explicit 'controller number 11 (expression)' and 'controller number 64 (hold 1)'",
+   "https://www.manualsdir.com/manuals/196380/roland-xv-5080.html?page=282 — hardware XV-5080 Owner's Manual, MIDI Implementation: CC0/32 bank, 1 modulation, 2 breath, 4 foot, 5 portamento time, 6/38 data entry, 7 volume, 8 balance, 10 panpot",
+   "https://www.manualsdir.com/manuals/196380/roland-xv-5080.html?page=283 — hardware MIDI Implementation: 11 expression, 64 hold 1, 65 portamento, 66 sostenuto, 67 soft, 68 legato, 69 hold-2, 71 resonance, 72 release, 73 attack, 74 cutoff, 75 decay, 76-78 vibrato rate/depth/delay, 80-82 GP5-7",
+   "https://www.manualsdir.com/manuals/196380/roland-xv-5080.html?page=284 — hardware MIDI Implementation: 83 GP8, 84 portamento control, 91 reverb send, 93 chorus send, RPN 100/101 (pitch bend sensitivity), program change and channel pressure"
+  ],
+  "notes": "The software manual has no MIDI implementation chart and no MIDI Learn: real-time control is per patch through MATRIX CONTROL (4 slots, each a chosen CC01-31/33-95, pitch bend or aftertouch, up to 4 destinations) and MFX CONTROL (4 slots), plus the fixed receive switches RCV BENDER / RCV EXP (CC11) / RCV HOLD-1 (CC64) / pan. What CC1 (mod wheel) does therefore depends on each factory patch's Matrix Control source (commonly CC1 to LFO pitch depth on the hardware patches — not checked). The CC 1/5/7/10/71-77/91/93 rows come from the HARDWARE XV-5080 MIDI implementation (on the hardware several of them depend on Performance/GM2 receive switches) and are unverified for the software, which is a single patch/rhythm-set instrument. Patch selection in the plug-in uses [H][I] buttons and the bank list; MIDI Program Change is not documented in the software manual (the hardware receives it)."
+ },
+ {
+  "catalog_id": 2358,
+  "vendor": "Korg",
+  "product": "wavestate native",
+  "category": "Synth",
+  "host": "standalone plug-in",
+  "kind": "fixed",
+  "parameters": [
+   {
+    "name": "Vector Joystick X (VectrJSX)",
+    "message": "cc",
+    "number": 16,
+    "role": "x-axis",
+    "group": "Vector",
+    "evidence": "manual",
+    "source": "https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf",
+    "quote": "Mod Sources: 'VectrJSX CC 16 and VectrJSY CC 17 These are the X- and Y-axis, respectively, of the Vector Joystick (bipolar MIDI CCs #16 and 17).'"
+   },
+   {
+    "name": "Vector Joystick Y (VectrJSY)",
+    "message": "cc",
+    "number": 17,
+    "role": "y-axis",
+    "group": "Vector",
+    "evidence": "manual",
+    "source": "https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf",
+    "quote": "Same: 'VectrJSY CC 17' = Y axis of the Vector Joystick (bipolar)."
+   },
+   {
+    "name": "Mod Wheel",
+    "message": "cc",
+    "number": 1,
+    "role": "mod-wheel-target",
+    "group": "Controllers",
+    "evidence": "manual",
+    "source": "https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf",
+    "quote": "Mod Sources: 'Mod Wheel CC 1 This is the standard Mod Wheel (unipolar MIDI CC#1).'"
+   },
+   {
+    "name": "Damper",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Controllers",
+    "evidence": "manual",
+    "source": "https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf",
+    "quote": "'Damper CC 64 This is the damper or sustain pedal (unipolar MIDI CC#64).' Layer 'Rx Damper On: This is the default. The Layer will respond to MIDI CC#64.'"
+   },
+   {
+    "name": "Pitch Bend",
+    "message": "pitchbend",
+    "number": null,
+    "role": "tune",
+    "group": "Controllers",
+    "evidence": "manual",
+    "source": "https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf",
+    "quote": "'Pitch Bend This is the Pitch Bend wheel (MIDI Pitch Bend).' Range set per Program (Pitch Bend Range Up/Down)."
+   },
+   {
+    "name": "Aftertouch",
+    "message": "aftertouch",
+    "number": null,
+    "role": "expression",
+    "group": "Controllers",
+    "evidence": "manual",
+    "source": "https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf",
+    "quote": "'Aftertouch and Poly Aftertouch ... MIDI Channel Aftertouch and Poly Aftertouch'; global Aftertouch Source: Off / Channel / Poly / Channel+Poly."
+   },
+   {
+    "name": "Scale Select",
+    "message": "cc",
+    "number": 9,
+    "role": "articulation",
+    "group": "CC Assign",
+    "evidence": "manual",
+    "source": "https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf",
+    "quote": "CC Assign table: 'Function Default CC assignment / Scale Select 9'."
+   },
+   {
+    "name": "Performance Mod Knob 1",
+    "message": "cc",
+    "number": 24,
+    "role": "macro1",
+    "group": "Performance Mod Knobs",
+    "evidence": "manual",
+    "source": "https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf",
+    "quote": "CC Assign table: 'Performance Mod Knobs 1…8 24…31' (default; editable / MIDI Learn)."
+   },
+   {
+    "name": "Performance Mod Knob 2",
+    "message": "cc",
+    "number": 25,
+    "role": "macro2",
+    "group": "Performance Mod Knobs",
+    "evidence": "manual",
+    "source": "https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf",
+    "quote": "CC Assign table: 'Performance Mod Knobs 1…8 24…31' (default; editable / MIDI Learn)."
+   },
+   {
+    "name": "Performance Mod Knob 3",
+    "message": "cc",
+    "number": 26,
+    "role": "macro3",
+    "group": "Performance Mod Knobs",
+    "evidence": "manual",
+    "source": "https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf",
+    "quote": "CC Assign table: 'Performance Mod Knobs 1…8 24…31' (default; editable / MIDI Learn)."
+   },
+   {
+    "name": "Performance Mod Knob 4",
+    "message": "cc",
+    "number": 27,
+    "role": "macro4",
+    "group": "Performance Mod Knobs",
+    "evidence": "manual",
+    "source": "https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf",
+    "quote": "CC Assign table: 'Performance Mod Knobs 1…8 24…31' (default; editable / MIDI Learn)."
+   },
+   {
+    "name": "Performance Mod Knob 5",
+    "message": "cc",
+    "number": 28,
+    "role": "macro5",
+    "group": "Performance Mod Knobs",
+    "evidence": "manual",
+    "source": "https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf",
+    "quote": "CC Assign table: 'Performance Mod Knobs 1…8 24…31' (default; editable / MIDI Learn)."
+   },
+   {
+    "name": "Performance Mod Knob 6",
+    "message": "cc",
+    "number": 29,
+    "role": "macro6",
+    "group": "Performance Mod Knobs",
+    "evidence": "manual",
+    "source": "https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf",
+    "quote": "CC Assign table: 'Performance Mod Knobs 1…8 24…31' (default; editable / MIDI Learn)."
+   },
+   {
+    "name": "Performance Mod Knob 7",
+    "message": "cc",
+    "number": 30,
+    "role": "macro7",
+    "group": "Performance Mod Knobs",
+    "evidence": "manual",
+    "source": "https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf",
+    "quote": "CC Assign table: 'Performance Mod Knobs 1…8 24…31' (default; editable / MIDI Learn)."
+   },
+   {
+    "name": "Performance Mod Knob 8",
+    "message": "cc",
+    "number": 31,
+    "role": "macro8",
+    "group": "Performance Mod Knobs",
+    "evidence": "manual",
+    "source": "https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf",
+    "quote": "CC Assign table: 'Performance Mod Knobs 1…8 24…31' (default; editable / MIDI Learn)."
+   },
+   {
+    "name": "Layer A Mod Knob 1",
+    "message": "cc",
+    "number": 80,
+    "role": "timbre",
+    "group": "Layer Mod Knobs",
+    "evidence": "manual",
+    "source": "https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf",
+    "quote": "CC Assign table: 'Layer A Mod Knobs 1…8 80…87', 'Layer B ... 88…95', 'Layer C ... 102…109', 'Layer D ... 110…117'."
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "macro1",
+    "macro2",
+    "macro3",
+    "macro4",
+    "macro5",
+    "macro6",
+    "macro7",
+    "macro8"
+   ],
+   "faders": [
+    "timbre",
+    "expression"
+   ],
+   "buttons": [
+    "sustain-pedal",
+    "articulation"
+   ]
+  },
+  "sources": [
+   "https://storage.korg.com/korgms/support/wavestate_native/wavestate_native_OM_E.pdf — wavestate native Owner's Manual (Korg): Global > CC Assign table (Scale Select CC9, Performance Mod Knobs 1-8 CC24-31, Layer A 80-87, B 88-95, C 102-109, D 110-117); MIDI Learn for Mod Knobs; Modulation Sources list (Mod Wheel CC1, Vector Joystick X/Y CC16/17, Damper CC64, Pitch Bend, Aftertouch/Poly AT, CC+ / CC+/- 1-119); Rx Damper; Global MIDI Channel",
+   "https://manualshive.com/en/manual/korg/wavestate-native/1998655?page=54 — mirror page of the same manual showing the Layer C/D Mod Knob CC table"
+  ],
+  "notes": "Fully documented default map. Mod Knob CCs (Performance 24-31, Layer A 80-87, B 88-95, C 102-109, D 110-117) directly edit the knob values (changes are saved with the sound) and are re-assignable via right-click > MIDI Learn / CC Assign; fixed controller CCs (CC1 mod wheel, CC16/17 vector joystick, CC64 damper) keep working regardless. Program Mod Knob CCs are received/sent on the Global MIDI Channel (Global page, 1-16) for Layers with 'Use Global MIDI Channel' on; Layers can use their own channels. Layer Rx Damper (default On) and Rx Other (CCs, aftertouch, pitch bend) can be switched off per Layer. Any CC 1-119 can also be a modulation source (CC+ unipolar, CC+/- bipolar) routed per sound. Program Change is handled via Set Lists (Global). What the 8 Performance Mod Knobs do is per Performance. Only Layer A Mod Knob 1 is listed as an example; the other Layer knobs follow the table above."
+ },
+ {
+  "catalog_id": 2359,
+  "vendor": "Korg",
+  "product": "KORG Collection M1",
+  "category": "Rompler",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Pan",
+    "message": "cc",
+    "number": 10,
+    "role": "pan",
+    "group": "Program / Mixer",
+    "evidence": "manual",
+    "source": "https://web.archive.org/web/2024id_/https://support.korguser.net/hc/en-us/articles/4403869885081-M1",
+    "quote": "KORG support, M1 version history (v1.6.0): '[Enhancement] Panning (CC#10) and expression (CC#11) can be controlled via MIDI control change messages.'"
+   },
+   {
+    "name": "Expression",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Program / Mixer",
+    "evidence": "manual",
+    "source": "https://web.archive.org/web/2024id_/https://support.korguser.net/hc/en-us/articles/4403869885081-M1",
+    "quote": "Same entry: 'expression (CC#11) can be controlled via MIDI control change messages.'"
+   },
+   {
+    "name": "OSC BAL (oscillator balance)",
+    "message": "cc",
+    "number": 8,
+    "role": "timbre",
+    "group": "Performance knobs",
+    "evidence": "unverified",
+    "source": "https://www.manualsdir.com/manuals/156191/korg-microstation-klc-m1.html?page=2",
+    "quote": "Korg controller-setup table for KORG Legacy Collection M1 (scene 0 'KLC M1', loaded via KORG logo > Load Controller Map > Presets/M1.cmap): 'OSC BAL (CC#8)'. A preset map, not confirmed as the plug-in's power-on default."
+   },
+   {
+    "name": "RESO (VDF resonance)",
+    "message": "cc",
+    "number": 71,
+    "role": "resonance",
+    "group": "Performance knobs",
+    "evidence": "unverified",
+    "source": "https://www.manualsdir.com/manuals/156191/korg-microstation-klc-m1.html?page=2",
+    "quote": "Korg controller-setup table for KORG Legacy Collection M1 (scene 0 'KLC M1', loaded via KORG logo > Load Controller Map > Presets/M1.cmap): 'RESO (CC#71)'. A preset map, not confirmed as the plug-in's power-on default."
+   },
+   {
+    "name": "CUTOFF (VDF cutoff)",
+    "message": "cc",
+    "number": 74,
+    "role": "cutoff",
+    "group": "Performance knobs",
+    "evidence": "unverified",
+    "source": "https://www.manualsdir.com/manuals/156191/korg-microstation-klc-m1.html?page=2",
+    "quote": "Korg controller-setup table for KORG Legacy Collection M1 (scene 0 'KLC M1', loaded via KORG logo > Load Controller Map > Presets/M1.cmap): 'CUTOFF (CC#74)'. A preset map, not confirmed as the plug-in's power-on default."
+   },
+   {
+    "name": "EG INT (VDF EG intensity)",
+    "message": "cc",
+    "number": 79,
+    "role": "env-amount",
+    "group": "Performance knobs",
+    "evidence": "unverified",
+    "source": "https://www.manualsdir.com/manuals/156191/korg-microstation-klc-m1.html?page=2",
+    "quote": "Korg controller-setup table for KORG Legacy Collection M1 (scene 0 'KLC M1', loaded via KORG logo > Load Controller Map > Presets/M1.cmap): 'EG INT (CC#79)'. A preset map, not confirmed as the plug-in's power-on default."
+   },
+   {
+    "name": "VDA EG Attack",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "VDA EG",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "VDA EG Decay",
+    "message": "learn",
+    "number": null,
+    "role": "decay",
+    "group": "VDA EG",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "VDA EG Sustain",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "VDA EG",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "VDA EG Release",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "VDA EG",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "VDF EG Attack",
+    "message": "learn",
+    "number": null,
+    "role": "env-amount",
+    "group": "VDF EG",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "IFX balance (effect dry/wet)",
+    "message": "learn",
+    "number": null,
+    "role": "fx-mix",
+    "group": "Effects",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Master volume",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Global",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "timbre",
+    "resonance",
+    "cutoff",
+    "env-amount",
+    "pan",
+    "fx-mix"
+   ],
+   "faders": [
+    "attack",
+    "decay",
+    "sustain",
+    "release",
+    "volume",
+    "expression"
+   ],
+   "buttons": []
+  },
+  "sources": [
+   "https://web.archive.org/web/2024id_/https://support.korguser.net/hc/en-us/articles/4403869885081-M1 — KORG support article 'M1' (archived): version history; CC#10 pan and CC#11 expression (v1.6.0); custom CC# assignments saved as a controller map that becomes the default if named 'M1.cmap'; 'All contents in the original M1 manual aren't applicable for the M1 software synthesizer; e.g. MIDI implementation.'",
+   "https://www.manualsdir.com/manuals/156191/korg-microstation-klc-m1.html?page=2 — Korg controller-setup document (mirror): KLC M1 scene = OSC BAL CC#8, RESO CC#71, CUTOFF CC#74, EG INT CC#79 via Presets/M1.cmap ('These operations will overwrite the previous MIDI Control settings')",
+   "https://www.manualslib.com/manual/819462/Korg-M1.html — KORG Legacy Collection M1 owner's manual (82 pp., mirror; page text not retrievable here): MIDI page with CC# assignment of the PERFORMANCE parameters and a Learn mode, CC 01-95 (per search excerpt, not read directly)",
+   "https://www.korg.com/us/support/download/manual/1/139/1685/ — M1 Original (hardware) Owner's Manual; per Korg its MIDI implementation does not apply to the software"
+  ],
+  "notes": "Korg says the hardware M1 MIDI implementation does NOT apply to the software, so the hardware chart is not used. Confirmed fixed CCs: CC10 pan, CC11 expression (since v1.6.0). Other control goes through the controller map: CC# assignments per parameter (Learn mode / CC# selection on the MIDI page, CC 01-95 per the Legacy manual excerpt), savable as a .cmap; naming it 'M1.cmap' makes it the default. The 4 knob CCs listed (8/71/74/79) are Korg's preset M1.cmap for the KORG controller scene — UNVERIFIED as the factory default of KORG Collection M1 (2.x). Pitch bend, mod/joystick, damper and aftertouch handling of the software were not found in an accessible source (the KORG Collection M1 2.x manual could not be downloaded); learn-only rows are named after M1 program parameters (VDF/VDA EG, IFX)."
+ },
+ {
+  "catalog_id": 2360,
+  "vendor": "Korg",
+  "product": "KORG Collection TRITON",
+  "category": "Workstation",
+  "host": "standalone plug-in",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Joystick X (BEND RANGE +X/-X)",
+    "message": "pitchbend",
+    "number": null,
+    "role": "x-axis",
+    "group": "Controllers",
+    "evidence": "manual",
+    "source": "https://www.korguser.net/collection/manual/TRITON/KC_TRITON_OM.pdf/KC2_TRITON_OM_E1.pdf",
+    "quote": "KC TRITON manual: 'BEND RANGE ... how much the pitch will change (in semitones) when the pitch bend or joystick is used'; '+X ... when the joystick is moved all the way to the right'."
+   },
+   {
+    "name": "Joystick +Y (JS+Y, Modulation 1)",
+    "message": "cc",
+    "number": 1,
+    "role": "y-axis",
+    "group": "Controllers",
+    "evidence": "unverified",
+    "source": "https://www.manualsdir.com/manuals/162161/korg-triton-studio.html?page=264",
+    "quote": "TRITON Studio (hardware) MIDI implementation, control change list: '1 Modulation 1 # (+Y)'. KC TRITON sets these in Global > CONTROL ASSIGN; its defaults are not printed in the KC manual."
+   },
+   {
+    "name": "Joystick -Y (JS-Y, Modulation 2)",
+    "message": "cc",
+    "number": 2,
+    "role": "modulation",
+    "group": "Controllers",
+    "evidence": "unverified",
+    "source": "https://www.manualsdir.com/manuals/162161/korg-triton-studio.html?page=264",
+    "quote": "TRITON Studio (hardware) MIDI implementation, control change list: '2 Modulation 2 # (-Y)'. KC TRITON sets these in Global > CONTROL ASSIGN; its defaults are not printed in the KC manual."
+   },
+   {
+    "name": "Ribbon",
+    "message": "cc",
+    "number": 16,
+    "role": "modulation",
+    "group": "Controllers",
+    "evidence": "unverified",
+    "source": "https://www.manualsdir.com/manuals/162161/korg-triton-studio.html?page=264",
+    "quote": "TRITON Studio (hardware) MIDI implementation, control change list: '16 Ribbon controller'. KC TRITON sets these in Global > CONTROL ASSIGN; its defaults are not printed in the KC manual."
+   },
+   {
+    "name": "Damper",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Controllers",
+    "evidence": "unverified",
+    "source": "https://www.manualsdir.com/manuals/162161/korg-triton-studio.html?page=264",
+    "quote": "TRITON Studio (hardware) MIDI implementation, control change list: '64 Damper'. KC TRITON sets these in Global > CONTROL ASSIGN; its defaults are not printed in the KC manual."
+   },
+   {
+    "name": "Knob 1: Low pass filter cutoff",
+    "message": "cc",
+    "number": 74,
+    "role": "cutoff",
+    "group": "Realtime knobs",
+    "evidence": "unverified",
+    "source": "https://www.manualsdir.com/manuals/162161/korg-triton-studio.html?page=264",
+    "quote": "TRITON Studio (hardware) MIDI implementation, control change list: '74 Low pass filter cutoff frequency * (Knob1)'. KC TRITON sets these in Global > CONTROL ASSIGN; its defaults are not printed in the KC manual."
+   },
+   {
+    "name": "Knob 2: Filter resonance / HPF cutoff",
+    "message": "cc",
+    "number": 71,
+    "role": "resonance",
+    "group": "Realtime knobs",
+    "evidence": "unverified",
+    "source": "https://www.manualsdir.com/manuals/162161/korg-triton-studio.html?page=264",
+    "quote": "TRITON Studio (hardware) MIDI implementation, control change list: '71 Filter resonance level/High pass filter cutoff frequency * (Knob2)'. KC TRITON sets these in Global > CONTROL ASSIGN; its defaults are not printed in the KC manual."
+   },
+   {
+    "name": "Knob 3: Filter EG intensity",
+    "message": "cc",
+    "number": 79,
+    "role": "env-amount",
+    "group": "Realtime knobs",
+    "evidence": "unverified",
+    "source": "https://www.manualsdir.com/manuals/162161/korg-triton-studio.html?page=264",
+    "quote": "TRITON Studio (hardware) MIDI implementation, control change list: '79 Filter EG intensity * (Knob3)'. KC TRITON sets these in Global > CONTROL ASSIGN; its defaults are not printed in the KC manual."
+   },
+   {
+    "name": "Knob 4: Release time",
+    "message": "cc",
+    "number": 72,
+    "role": "release",
+    "group": "Realtime knobs",
+    "evidence": "unverified",
+    "source": "https://www.manualsdir.com/manuals/162161/korg-triton-studio.html?page=264",
+    "quote": "TRITON Studio (hardware) MIDI implementation, control change list: '72 Release time * (Knob4)'. KC TRITON sets these in Global > CONTROL ASSIGN; its defaults are not printed in the KC manual."
+   },
+   {
+    "name": "Volume",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Program / Mixer",
+    "evidence": "manual",
+    "source": "https://www.korguser.net/collection/manual/TRITON/KC_TRITON_OM.pdf/KC2_TRITON_OM_E1.pdf",
+    "quote": "'The volume of a program can be controlled by CC#7 (volume) and #11 (expression) ... The Global MIDI channel \"GLOBAL CH\" is used for control.'"
+   },
+   {
+    "name": "Expression",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Program / Mixer",
+    "evidence": "manual",
+    "source": "https://www.korguser.net/collection/manual/TRITON/KC_TRITON_OM.pdf/KC2_TRITON_OM_E1.pdf",
+    "quote": "Same TIP: 'CC#7 (volume) and #11 (expression). The resulting level is determined by multiplying the values of CC#7 and #11.'"
+   },
+   {
+    "name": "Pan",
+    "message": "cc",
+    "number": 10,
+    "role": "pan",
+    "group": "Program / Mixer",
+    "evidence": "manual",
+    "source": "https://www.korguser.net/collection/manual/TRITON/KC_TRITON_OM.pdf/KC2_TRITON_OM_E1.pdf",
+    "quote": "'This can be controlled by CC#10 (panpot) ... controlled on the global MIDI channel'."
+   },
+   {
+    "name": "MFX Send 1",
+    "message": "cc",
+    "number": 93,
+    "role": "chorus",
+    "group": "Effects",
+    "evidence": "manual",
+    "source": "https://www.korguser.net/collection/manual/TRITON/KC_TRITON_OM.pdf/KC2_TRITON_OM_E1.pdf",
+    "quote": "'control change CC#93 will control the Send 1 level, and control change CC#91 will control the Send 2 level ... received on the global MIDI channel'."
+   },
+   {
+    "name": "MFX Send 2",
+    "message": "cc",
+    "number": 91,
+    "role": "reverb",
+    "group": "Effects",
+    "evidence": "manual",
+    "source": "https://www.korguser.net/collection/manual/TRITON/KC_TRITON_OM.pdf/KC2_TRITON_OM_E1.pdf",
+    "quote": "Same: 'CC#91 will control the Send 2 level'."
+   },
+   {
+    "name": "Portamento SW",
+    "message": "cc",
+    "number": 65,
+    "role": "glide",
+    "group": "Pitch / Portamento",
+    "evidence": "manual",
+    "source": "https://www.korguser.net/collection/manual/TRITON/KC_TRITON_OM.pdf/KC2_TRITON_OM_E1.pdf",
+    "quote": "'Portamento will also be switched when CC#65 (Portamento SW) is received.'"
+   },
+   {
+    "name": "Program / Combination change",
+    "message": "program",
+    "number": null,
+    "role": "preset-next",
+    "group": "Global / MIDI FILTER",
+    "evidence": "manual",
+    "source": "https://www.korguser.net/collection/manual/TRITON/KC_TRITON_OM.pdf/KC2_TRITON_OM_E1.pdf",
+    "quote": "Global MIDI FILTER 'ENABLE COMBI/PROG CHANGE ... Off (unchecked): Receive'; 'combinations are changed using the program change messages received through the global MIDI channel'."
+   },
+   {
+    "name": "Aftertouch",
+    "message": "aftertouch",
+    "number": null,
+    "role": "vibrato",
+    "group": "Global / MIDI FILTER",
+    "evidence": "manual",
+    "source": "https://www.korguser.net/collection/manual/TRITON/KC_TRITON_OM.pdf/KC2_TRITON_OM_E1.pdf",
+    "quote": "'ENABLE AFTER TOUCH Specifies whether aftertouch will be received'; A TOUCH CURVE for 'After Touch (MIDI In -> TG)'."
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "cutoff",
+    "resonance",
+    "env-amount",
+    "pan",
+    "chorus",
+    "reverb",
+    "modulation"
+   ],
+   "faders": [
+    "volume",
+    "expression",
+    "release",
+    "glide"
+   ],
+   "buttons": [
+    "sustain-pedal",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://www.korguser.net/collection/manual/TRITON/KC_TRITON_OM.pdf/KC2_TRITON_OM_E1.pdf — KORG Collection TRITON Owner's Manual (KC2, E1): fixed CCs 7/11 (volume x expression), 10 pan, 93/91 MFX sends, 92 IFX off, 94 MFX on/off, 8 post-IFX pan, 65 portamento SW, 05 portamento time; BEND RANGE / joystick; Global GLOBAL CH, CONTROL ASSIGN (CC numbers for the controllers), MIDI FILTER (CC/PB, prog change, aftertouch)",
+   "https://www.manualsdir.com/manuals/162161/korg-triton-studio.html?page=264 — TRITON Studio hardware MIDI implementation: 1 Modulation 1 (+Y), 2 Modulation 2 (-Y), 16 ribbon, 64 damper, knobs 1-4 = 74/71/79/72 (hardware hint for the CONTROL ASSIGN defaults)"
+  ],
+  "notes": "KC TRITON is modelled on the TRITON Extreme. Its manual states the fixed mixer/effect CCs (7, 11, 10, 8, 91, 92, 93, 94, 65, 5) but only says Global > CONTROL ASSIGN 'Sets the MIDI CC number used by the combination or program to control the controllers' (joystick, ribbon, SW1/SW2, the 4 assignable knobs) without printing the defaults — the joystick +Y/-Y (CC1/CC2), ribbon (CC16), damper (CC64) and knob 1-4 (CC74/71/79/72) numbers are the TRITON hardware map, UNVERIFIED for the plug-in (check the CONTROL ASSIGN page). Joystick: X = pitch bend (role x-axis), +Y = CC1 (role y-axis; -Y = CC2 is a separate message). Most CCs are received on the Global MIDI channel (GLOBAL CH) in PROG mode; in COMBI each timbre uses its own channel, effects use their 'Ctrl Ch'. MIDI FILTER can block CC/pitch bend, program changes or aftertouch. SW1/SW2 functions are set in CONTROL ASSIGN."
+ }
+]

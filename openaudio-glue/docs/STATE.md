@@ -17,9 +17,8 @@ report on the build PC (10.13.6, two FW1814s). No capture of it is recorded.
 | 5 — installer + docs | **released**: Classic and Modern packages, a disk image with an Uninstall app (G13) |
 
 ## Open
-1. **Modern edition** (macOS 11–15 Intel): built from the same binaries, **never run**. On demand.
-2. **Core Audio SIGILL at restarts** (G11): unverified whether Glue adds to it (Apple code, also seen without Glue). On demand.
-3. **A unit switched on or off while Glue is in use:** the main driver's bus-reset fix (main R144) was tried by the user with the
+1. **Core Audio SIGILL at restarts** (G11): unverified whether Glue adds to it (Apple code, also seen without Glue). On demand.
+2. **A unit switched on or off while Glue is in use:** the main driver's bus-reset fix (main R144) was tried by the user with the
    Glue setup on 2026-11-09 (audio pauses and comes back, no panic); no capture of the Glue device across it is recorded.
 
 ## Dual (G9, G10)

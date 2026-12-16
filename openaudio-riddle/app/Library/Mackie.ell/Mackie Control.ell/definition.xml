@@ -1,0 +1,648 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>library</key>
+	<dict>
+		<key>name</key>
+		<string>Mackie Control</string>
+		<key>short name</key>
+		<string>MCU</string>
+		<key>description</key>
+		<string>Mackie DAW</string>
+		<key>unique id</key>
+		<integer>20002</integer>
+		<key>priority</key>
+		<integer>400</integer>
+		<key>editors</key>
+		<array>
+			<dict>
+				<key>name</key>
+				<string>Mackie default toggle</string>
+				<key>values</key>
+				<array>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 1</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>msb:0-7</string>
+					</dict>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 2</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>lsb:0-7</string>
+					</dict>
+				</array>
+			</dict>
+		</array>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>MIDICC</key>
+				<integer>144</integer>
+				<key>name</key>
+				<string>Fader 1</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=144 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>144</integer>
+				<key>name</key>
+				<string>Fader 2</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=144 channel=2</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>144</integer>
+				<key>name</key>
+				<string>Fader 3</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=144 channel=3</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>144</integer>
+				<key>name</key>
+				<string>Fader 4</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=144 channel=4</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>144</integer>
+				<key>name</key>
+				<string>Fader 5</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=144 channel=5</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>144</integer>
+				<key>name</key>
+				<string>Fader 6</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=144 channel=6</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>144</integer>
+				<key>name</key>
+				<string>Fader 7</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=144 channel=7</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>144</integer>
+				<key>name</key>
+				<string>Fader 8</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=144 channel=8</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>144</integer>
+				<key>name</key>
+				<string>Master Fader</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=144 channel=9</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Rewind</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=91 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Fast Forward</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=92 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Stop</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=93 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Play</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=94 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Record</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=95 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Rec 1</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=0 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Rec 2</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=1 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Rec 3</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=2 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Rec 4</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=3 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Rec 5</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=4 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Rec 6</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=5 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Rec 7</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=6 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Rec 8</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=7 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Solo 1</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=8 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Solo 2</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=9 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Solo 3</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=10 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Solo 4</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=11 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Solo 5</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=12 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Solo 6</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=13 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Solo 7</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=14 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Solo 8</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=15 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Mute 1</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=16 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Mute 2</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=17 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Mute 3</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=18 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Mute 4</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=19 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Mute 5</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=20 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Mute 6</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=21 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Mute 7</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=22 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Mute 8</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=23 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Select 1</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=24 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Select 2</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=25 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Select 3</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=26 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Select 4</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=27 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Select 5</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=28 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Select 6</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=29 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Select 7</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=30 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Select 8</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=31 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Bank Left</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=46 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Bank Right</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=47 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Channel Left</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=48 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>147</integer>
+				<key>name</key>
+				<string>Channel Right</string>
+				<key>desc</key>
+				<string>manual</string>
+				<key>control</key>
+				<string>midicc=147 program=49 msb=127 lsb=0 channel=1</string>
+				<key>Button</key>
+				<string>Mackie default toggle</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

@@ -223,6 +223,50 @@ if os.path.isdir(f4_dir):
     check("var peakSWReturnsFirst: Bool { return true }" in pf and i4 == first == lo[0] and i4 + (m4 - i4) == hwout and m4 - i4 == lo[2] and o4 == nout,
           "FW410 panel profile: inputs %d = kext first SW-return slot %d; SW returns %d (mixer %d - inputs) end at the kext's first output slot %d; outputs %d = kext hardware output peaks" % (i4, first, m4 - i4, m4, hwout, o4))
 
+# ---- Ozonic module (plan BUILD_OZONIC_PLAN_v3 K-1..K-5; Q-OZ-0 and its update block, R146/R149) -------------------------------------
+oz_dir = os.path.join(ROOT, "kext/src/models/Ozonic")
+if os.path.isdir(oz_dir):
+    oz_t = read("kext/src/models/Ozonic/OzonicTables.h"); oz_h = read("kext/src/models/Ozonic/OzonicDevice.h"); oz_c = read("kext/src/models/Ozonic/OzonicDevice.cpp")
+    oz_m = read("kext/src/models/Ozonic/OzonicMixerMap.h")
+    oz_rates = [int(x) for x in re.findall(r"\{ (\d+), 0 \}", oz_t.split("kOzonicRates[5] = {")[1].split("};")[0])]
+    om = re.search(r"kOzonicChannels = \{\s*(\d+), (\d+), (\d+), (\d+), (\d+), 0, \{ ([^}]*) \}, kOzonicRates, kOzonicRates,\s*\{(.*?)\}\s*\};", oz_t, re.S)
+    oz_cnt = tuple(int(x) for x in om.group(1, 2, 3, 4, 5)); oz_maps = [x.strip() for x in om.group(6).split(",")]
+    oz_groups = [tuple(int(v) for v in g.split(",")) for g in re.findall(r"\{ ([\d, ]+) \}", om.group(7))]
+    oz_map = [int(x) for x in re.search(r"kOzonicChannelMap\[4\] = \{ ([\d, ]+) \};", oz_t).group(1).split(",")]
+    oz_routes = [tuple(int(v) for v in r.split(",")) for r in re.findall(r"\{ (\d, \d, \d, \d, \d) \}", oz_m)]
+    if os.path.exists(slice):
+        rr = [struct.unpack_from("<Q", b, 0x2faa0 + 8 * i)[0] for i in range(5)]
+        check(oz_rates == rr, "Ozonic rates equal kSupportedInputRatesArray @0x2faa0 %s" % rr)
+        w = struct.unpack_from("<6I3Q2Q20I", b, 0x4af00)
+        ok = oz_cnt == w[:5] and w[9] == w[10] == 0x2faa0 and oz_groups == [tuple(w[11 + 4 * i: 15 + 4 * i]) for i in range(len(oz_groups))]
+        ok = ok and w[6] == w[7] == 0x2fa90 and w[8] == 0 and oz_maps == ["kOzonicChannelMap", "kOzonicChannelMap", "0"]
+        check(ok, "Ozonic channel row equals sDeviceChannels @0x4af00 (in/inS/out/outS/m %s, maps %s, groups %s)" % (w[:5], [hex(x) for x in w[6:9]], oz_groups))
+        check(oz_map == list(struct.unpack_from("<4I", b, 0x2fa90)), "Ozonic channel map equals kInputChannelMap @0x2fa90 %s" % oz_map)
+        tbl = [struct.unpack_from("<3I2B", b, 0x2fad0 + 16 * i) for i in range(8)]
+        check(oz_routes == [tuple(t) for t in tbl], "Ozonic route table equals _kRouteTable.34909 @0x2fad0 (kind, pair, mixer, fb, plug)")
+        p0, p1 = struct.unpack_from("<2Q", b, 0x4afe0)
+        names = [b[p:b.index(b"\0", p)].decode() for p in (p0, p1)]
+        check(names == ["Keyboard", "External"] and '"Keyboard", "External"' in oz_t, "Ozonic MIDI port names equal kPortNames @0x4afe0 %s" % names)
+    oz_lat = {int(k): int(v, 16) for k, v in re.findall(r"case (\d): return (0x[0-9a-f]+);", oz_t)}
+    check(oz_lat == {2: 0xd0, 3: 0x156, 4: 0x172} and "default: return 0xc2" in oz_t, "Ozonic latency table equals the decompile (2:0xd0 3:0x156 4:0x172 else 0xc2)")
+    first = int(re.search(r"GetFirstSWReturnPeakMeterIndex\(\) const APPLE_KEXT_OVERRIDE \{ return (\d+)", oz_h).group(1))
+    pkt = int(re.search(r"GetControlPacketSize\(\) const APPLE_KEXT_OVERRIDE \{ return (0x[0-9a-f]+)", oz_h).group(1), 16)
+    check(first == 4 and pkt == 0x30 and pkt // 4 <= peak_count,
+          "Ozonic meter page: %d hardware peaks (packet 0x%x) = inputs 0-3, SW returns %d-%d, outputs 8-11, inside the %d-slot page" % (pkt // 4, pkt, first, first + 3, peak_count))
+    check("fLevels->Init(this, &fSWReturn, 0, &fInput, 0, 0)" in oz_c, "Ozonic settings: FWSettingsLevels::Init(swReturn, output 0, input, headphone 0, auxOut 0) (asm 0x16c36-0x16c5a)")
+    check("SetMIDIInputPorts(this, 2," in oz_c and "SetMIDIOutputPorts(this, 2," in oz_c and "SetChannelMaps(kOzonicChannelMap, kOzonicChannelMap, 0)" in oz_c,
+          "Ozonic engine setup: 2 MIDI ports each way, channel maps in and out (SetupAudioEngine @0x16f7e)")
+    check(re.search(r"<key>FireWire Product Name</key>\s*<string>Ozonic</string>", plist) is not None and "com_openaudio_FWOzonicDevice" in plist,
+          "Ozonic personality: product name \"Ozonic\" -> com_openaudio_FWOzonicDevice (reference personality)")
+    ozp = "control-panel/Sources/Models/Ozonic/OzonicProfile.swift"
+    if os.path.exists(os.path.join(ROOT, ozp)):
+        oo, om_, oi, oh = profile_counts(ozp); pf = read(ozp)
+        check("var peakSWReturnsFirst: Bool { return true }" in pf and oi == first == oz_cnt[0] and om_ - oi == oz_cnt[2] and oo == oz_cnt[2] and oi + (om_ - oi) + oo == pkt // 4,
+              "Ozonic panel profile: inputs %d = kext first SW-return slot %d; SW returns %d; outputs %d; %d slots = the kext's %d hardware peaks [in | sw | out]" % (oi, first, om_ - oi, oo, oi + (om_ - oi) + oo, pkt // 4))
+        check("hasOutputPage: Bool { return false }" in pf and "levelControllerTargets: [MARotaryMask.Group] { return [] }" in pf and "mixerAuxSends: Bool { return false }" in pf
+              and "mainOutputMuteDim: Bool { return false }" in pf,
+              "Ozonic panel profile: no Output tab, level controller, aux sends or main mute/dim (the driver publishes none of their keys, Q-OZ-0 §4)")
+
 # ---- modular / generic first (plan v4 AP-2.5 g, h) ------------------------------------------------------------------------------------
 # base/ must not include a model header, and holds no model name in code (comments are provenance and stay). The one exception is the
 # reference's own device table kDeviceSpecs in FWMetaNub.cpp (@0x46450 lists every model by name in the base nub).

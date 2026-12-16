@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>riddle</key>
+	<dict>
+		<key>vendor</key>
+		<string>Cinematic Studio</string>
+		<key>category</key>
+		<string>Orchestral</string>
+		<key>provenance</key>
+		<string>community</string>
+		<key>sources</key>
+		<array>
+			<string>Sound On Sound (CSS): mod wheel = dynamics of long notes; Cinematic Studio Solo Strings manual: vibrato CC2 by default (to 0 = non-vibrato), same design in CSS (SOS);</string>
+			<string>Cinematic Studio Series manual: articulation key switch CC58 by default; CC11 not confirmed (learn)</string>
+		</array>
+		<key>layout</key>
+		<dict>
+			<key>faders</key>
+			<array>
+				<string>dynamics</string>
+				<string>vibrato</string>
+				<string>expression</string>
+			</array>
+			<key>knobs</key>
+			<array>
+				<string>articulation</string>
+			</array>
+		</dict>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>role</key>
+				<string>dynamics</string>
+				<key>evidence</key>
+				<string>community</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>vibrato</string>
+				<key>evidence</key>
+				<string>community</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>articulation</string>
+				<key>evidence</key>
+				<string>community</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>expression</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

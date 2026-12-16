@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>riddle</key>
+	<dict>
+		<key>vendor</key>
+		<string>Orchestral Tools</string>
+		<key>category</key>
+		<string>Orchestral</string>
+		<key>provenance</key>
+		<string>manual</string>
+		<key>sources</key>
+		<array>
+			<string>Orchestral Tools help (Controller Table / Common MIDI CCs): Dynamic XFade CC1, Expression CC11, vibrato mode CC3 (patches with vibrato styles)</string>
+		</array>
+		<key>layout</key>
+		<dict>
+			<key>faders</key>
+			<array>
+				<string>dynamics</string>
+				<string>expression</string>
+				<string>vibrato</string>
+			</array>
+		</dict>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>role</key>
+				<string>dynamics</string>
+				<key>evidence</key>
+				<string>manual</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>expression</string>
+				<key>evidence</key>
+				<string>manual</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>vibrato</string>
+				<key>evidence</key>
+				<string>manual</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>library</key>
+	<dict>
+		<key>name</key>
+		<string>VB3-II</string>
+		<key>short name</key>
+		<string>VB3-II</string>
+		<key>description</key>
+		<string>GSi (Genuine Soundware) Organ (standalone plug-in (VST/VST3/AU) and iOS app)</string>
+		<key>unique id</key>
+		<integer>21065</integer>
+		<key>priority</key>
+		<integer>450</integer>
+		<key>editors</key>
+		<array>
+			<dict>
+				<key>name</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+				<key>values</key>
+				<array>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 1</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>msb:0-7</string>
+					</dict>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 2</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>lsb:0-7</string>
+					</dict>
+				</array>
+			</dict>
+		</array>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>MIDICC</key>
+				<integer>12</integer>
+				<key>name</key>
+				<string>Drawbar Upper SET B 16'</string>
+				<key>desc</key>
+				<string>manual: Default MIDI Map: 'Drawbars Upper SET B 12 ~ 20' (all OMNI, 0-127)</string>
+				<key>control</key>
+				<string>midicc=12 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>13</integer>
+				<key>name</key>
+				<string>Drawbar Upper SET B 5 1/3'</string>
+				<key>desc</key>
+				<string>manual: Default MIDI Map: 'Drawbars Upper SET B 12 ~ 20' (all OMNI, 0-127)</string>
+				<key>control</key>
+				<string>midicc=13 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>14</integer>
+				<key>name</key>
+				<string>Drawbar Upper SET B 8'</string>
+				<key>desc</key>
+				<string>manual: Default MIDI Map: 'Drawbars Upper SET B 12 ~ 20' (all OMNI, 0-127)</string>
+				<key>control</key>
+				<string>midicc=14 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>15</integer>
+				<key>name</key>
+				<string>Drawbar Upper SET B 4'</string>
+				<key>desc</key>
+				<string>manual: Default MIDI Map: 'Drawbars Upper SET B 12 ~ 20' (all OMNI, 0-127)</string>
+				<key>control</key>
+				<string>midicc=15 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>16</integer>
+				<key>name</key>
+				<string>Drawbar Upper SET B 2 2/3'</string>
+				<key>desc</key>
+				<string>manual: Default MIDI Map: 'Drawbars Upper SET B 12 ~ 20' (all OMNI, 0-127)</string>
+				<key>control</key>
+				<string>midicc=16 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>17</integer>
+				<key>name</key>
+				<string>Drawbar Upper SET B 2'</string>
+				<key>desc</key>
+				<string>manual: Default MIDI Map: 'Drawbars Upper SET B 12 ~ 20' (all OMNI, 0-127)</string>
+				<key>control</key>
+				<string>midicc=17 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>18</integer>
+				<key>name</key>
+				<string>Drawbar Upper SET B 1 3/5'</string>
+				<key>desc</key>
+				<string>manual: Default MIDI Map: 'Drawbars Upper SET B 12 ~ 20' (all OMNI, 0-127)</string>
+				<key>control</key>
+				<string>midicc=18 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>19</integer>
+				<key>name</key>
+				<string>Drawbar Upper SET B 1 1/3'</string>
+				<key>desc</key>
+				<string>manual: Default MIDI Map: 'Drawbars Upper SET B 12 ~ 20' (all OMNI, 0-127)</string>
+				<key>control</key>
+				<string>midicc=19 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>20</integer>
+				<key>name</key>
+				<string>Drawbar Upper SET B 1'</string>
+				<key>desc</key>
+				<string>manual: Default MIDI Map: 'Drawbars Upper SET B 12 ~ 20' (all OMNI, 0-127)</string>
+				<key>control</key>
+				<string>midicc=20 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>40</integer>
+				<key>name</key>
+				<string>Drawbars Upper SET A (16'..1')</string>
+				<key>desc</key>
+				<string>manual: 'Drawbars Upper SET A 40 ~ 48'</string>
+				<key>control</key>
+				<string>midicc=40 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>21</integer>
+				<key>name</key>
+				<string>Drawbars Lower SET B (16'..1')</string>
+				<key>desc</key>
+				<string>manual: 'Drawbars Lower SET B 21 ~ 29' (SET A 50 ~ 58)</string>
+				<key>control</key>
+				<string>midicc=21 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>33</integer>
+				<key>name</key>
+				<string>Drawbar Pedals 16'</string>
+				<key>desc</key>
+				<string>manual: 'Drawbar Pedals 16' 33'</string>
+				<key>control</key>
+				<string>midicc=33 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>35</integer>
+				<key>name</key>
+				<string>Drawbar Pedals 8'</string>
+				<key>desc</key>
+				<string>manual: 'Drawbar Pedals 8' 35'</string>
+				<key>control</key>
+				<string>midicc=35 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>1</integer>
+				<key>name</key>
+				<string>Rotary Effect Slow/Fast</string>
+				<key>desc</key>
+				<string>manual: 'Rotary Effect Slow/Fast 1 — Values: &lt;32 = slow, &gt;95 = fast, middle = stop'</string>
+				<key>control</key>
+				<string>midicc=1 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>85</integer>
+				<key>name</key>
+				<string>Rotary Effect Switch</string>
+				<key>desc</key>
+				<string>manual: 'Rotary Effect Switch 85'</string>
+				<key>control</key>
+				<string>midicc=85 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>68</integer>
+				<key>name</key>
+				<string>Rotary Effect Run/Stop</string>
+				<key>desc</key>
+				<string>manual: 'Rotary Effect Run/Stop 68 — Values: 0 = stop, 127 = run'</string>
+				<key>control</key>
+				<string>midicc=68 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>66</integer>
+				<key>name</key>
+				<string>Percussion On</string>
+				<key>desc</key>
+				<string>manual: 'Percussion On 66'</string>
+				<key>control</key>
+				<string>midicc=66 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>70</integer>
+				<key>name</key>
+				<string>Percussion Soft</string>
+				<key>desc</key>
+				<string>manual: 'Percussion Soft 70'</string>
+				<key>control</key>
+				<string>midicc=70 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>71</integer>
+				<key>name</key>
+				<string>Percussion Fast</string>
+				<key>desc</key>
+				<string>manual: 'Percussion Fast 71'</string>
+				<key>control</key>
+				<string>midicc=71 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>72</integer>
+				<key>name</key>
+				<string>Percussion Third</string>
+				<key>desc</key>
+				<string>manual: 'Percussion Third 72'</string>
+				<key>control</key>
+				<string>midicc=72 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>73</integer>
+				<key>name</key>
+				<string>Vibrato Type</string>
+				<key>desc</key>
+				<string>manual: 'Vibrato Type 73 — Values: 0, 27, 52, 78, 102, 127' (V1 V2 V3 C1 C2 C3)</string>
+				<key>control</key>
+				<string>midicc=73 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>31</integer>
+				<key>name</key>
+				<string>Vibrato Upper Switch</string>
+				<key>desc</key>
+				<string>manual: 'Vibrato Upper Switch 31'</string>
+				<key>control</key>
+				<string>midicc=31 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>30</integer>
+				<key>name</key>
+				<string>Vibrato Lower Switch</string>
+				<key>desc</key>
+				<string>manual: 'Vibrato Lower Switch 30'</string>
+				<key>control</key>
+				<string>midicc=30 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>11</integer>
+				<key>name</key>
+				<string>Swell Pedal</string>
+				<key>desc</key>
+				<string>manual: 'Swell Pedal 11'</string>
+				<key>control</key>
+				<string>midicc=11 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>7</integer>
+				<key>name</key>
+				<string>Volume</string>
+				<key>desc</key>
+				<string>manual: 'Volume 7'</string>
+				<key>control</key>
+				<string>midicc=7 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>76</integer>
+				<key>name</key>
+				<string>Drive</string>
+				<key>desc</key>
+				<string>manual: 'Drive 76'</string>
+				<key>control</key>
+				<string>midicc=76 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>91</integer>
+				<key>name</key>
+				<string>Reverb</string>
+				<key>desc</key>
+				<string>manual: 'Reverb 91'</string>
+				<key>control</key>
+				<string>midicc=91 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>75</integer>
+				<key>name</key>
+				<string>Key-click</string>
+				<key>desc</key>
+				<string>manual: 'Key-click 75'</string>
+				<key>control</key>
+				<string>midicc=75 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>8</integer>
+				<key>name</key>
+				<string>Bass (EQ)</string>
+				<key>desc</key>
+				<string>manual: 'Bass 8'</string>
+				<key>control</key>
+				<string>midicc=8 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>10</integer>
+				<key>name</key>
+				<string>Treble (EQ)</string>
+				<key>desc</key>
+				<string>manual: 'Treble 10'</string>
+				<key>control</key>
+				<string>midicc=10 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>146</integer>
+				<key>name</key>
+				<string>Sustain Pedal Function (rotary latch/momentary or sustain)</string>
+				<key>desc</key>
+				<string>manual: 2023 help: 'Sustain Pedal Function: decide what to do when a MIDI CC #64 event (Sustain Pedal) is received: OFF (default): ignore the messages; Rotary Slow/Fast (Latch)...; Rotary Slow/Fast (Momentary)...'</string>
+				<key>control</key>
+				<string>midicc=146 program=64</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Program select</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>GSi (Genuine Soundware) default toggle</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

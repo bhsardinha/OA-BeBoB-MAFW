@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>riddle</key>
+	<dict>
+		<key>vendor</key>
+		<string>Korg</string>
+		<key>category</key>
+		<string>Collection</string>
+		<key>provenance</key>
+		<string>manual</string>
+		<key>catalog id</key>
+		<integer>2345</integer>
+		<key>host</key>
+		<string>standalone plug-ins (one per instrument: M1, WAVESTATION, TRITON, MS-20, Polysix, Mono/Poly, ARP ODYSSEY, Prophecy, microKORG, EP-1, ELECTRIBE-R, ...)</string>
+		<key>kind</key>
+		<string>mixed</string>
+		<key>notes</key>
+		<string>Collection entry: describes the shared behaviour, not every instrument. Common: Mod Wheel = CC1, Damper = CC64, pitch bend and aftertouch are standard sources (confirmed in the KORG Collection EP-1 and microKORG manuals). Knobs are assigned by right-clicking a control and choosing MIDI CC# Learn / MIDI Map Learn (newer plug-ins keep a global MIDI Map with Min/Max, save/load and 'Reset MIDI Map To Default'; the factory default map contents of EP-1 are not listed in the manual). The MS-20 CCs come from the 2004 Legacy Collection MS-20 controller chart (also: VCO1 WAVE 77, PW 14, VCO2 PITCH 19, EG1 ATTACK 23 / RELEASE 26, MG WAVE 76, LPF mod 85/79, HPF PEAK 29, ESP 11/88-91); whether the current KORG Collection MS-20 still ships this default map is not verified. Legacy M1 had 8 PERFORMANCE-page knobs with assignable CC# and Learn mode (ManualsLib, page not retrievable). Instruments differ: check each plug-in's manual for its default map.</string>
+		<key>sources</key>
+		<array>
+			<string>https://www.korguser.net/collection/manual/EP-1/KC_EP-1_OM.pdf/EP-1_OM_E.pdf — KORG Collection EP-1 Owner's Manual: Mod Wheel CC#1, Damper CC#64, Pitch Bend, Channel/Poly Aftertouch; MIDI Map (right-click &gt; 'MIDI Map Learn' / 'Assign MIDI Map'), one assignment per CC, global map, 'Reset MIDI Map To Default'</string>
+			<string>https://www.korguser.net/collection/manual/microKORG/KC_microKORG_OM.pdf/KC4_microKORG_OM_E1.pdf — KORG Collection microKORG Owner's Manual: 'right-click to use the MIDI CC# Learn function'; MOD wheel = CC#1 (e.g. cutoff / LFO2 frequency)</string>
+			<string>https://cdn.korg.com/us/support/download/files/feef2bca9a4f84c86ca0224cee8d7c6f.pdf — KORG Legacy Collection MS-20 Controller manual (2004): full default CC chart of the MS-20 software</string>
+			<string>https://www.korguser.net/ — KORG Collection manuals host (KORG)</string>
+			<string>http://www.korgforums.com/forum/phpBB3/viewtopic.php?t=129719 — Korg Forums: ELECTRIBE-R plug-in, right-click 'Learn' assigns a CC (user report)</string>
+		</array>
+		<key>layout</key>
+		<dict>
+			<key>knobs</key>
+			<array>
+				<string>cutoff</string>
+				<string>resonance</string>
+				<string>tone</string>
+				<string>lfo-rate</string>
+				<string>glide</string>
+				<string>macro1</string>
+			</array>
+			<key>faders</key>
+			<array>
+				<string>attack</string>
+				<string>decay</string>
+				<string>sustain</string>
+				<string>release</string>
+				<string>volume</string>
+			</array>
+			<key>buttons</key>
+			<array>
+				<string>sustain-pedal</string>
+			</array>
+		</dict>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>role</key>
+				<string>mod-wheel-target</string>
+				<key>group</key>
+				<string>Common (wheels)</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.korguser.net/collection/manual/EP-1/KC_EP-1_OM.pdf/EP-1_OM_E.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>sustain-pedal</string>
+				<key>group</key>
+				<string>Common (pedal)</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.korguser.net/collection/manual/EP-1/KC_EP-1_OM.pdf/EP-1_OM_E.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>pitch-bend</string>
+				<key>group</key>
+				<string>Common (wheels)</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.korguser.net/collection/manual/EP-1/KC_EP-1_OM.pdf/EP-1_OM_E.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>aftertouch</string>
+				<key>group</key>
+				<string>Common</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.korguser.net/collection/manual/EP-1/KC_EP-1_OM.pdf/EP-1_OM_E.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>cutoff</string>
+				<key>group</key>
+				<string>MS-20 (Legacy default map)</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://cdn.korg.com/us/support/download/files/feef2bca9a4f84c86ca0224cee8d7c6f.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>resonance</string>
+				<key>group</key>
+				<string>MS-20 (Legacy default map)</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://cdn.korg.com/us/support/download/files/feef2bca9a4f84c86ca0224cee8d7c6f.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>tone</string>
+				<key>group</key>
+				<string>MS-20 (Legacy default map)</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://cdn.korg.com/us/support/download/files/feef2bca9a4f84c86ca0224cee8d7c6f.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>attack</string>
+				<key>group</key>
+				<string>MS-20 (Legacy default map)</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://cdn.korg.com/us/support/download/files/feef2bca9a4f84c86ca0224cee8d7c6f.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>decay</string>
+				<key>group</key>
+				<string>MS-20 (Legacy default map)</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://cdn.korg.com/us/support/download/files/feef2bca9a4f84c86ca0224cee8d7c6f.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>sustain</string>
+				<key>group</key>
+				<string>MS-20 (Legacy default map)</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://cdn.korg.com/us/support/download/files/feef2bca9a4f84c86ca0224cee8d7c6f.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>release</string>
+				<key>group</key>
+				<string>MS-20 (Legacy default map)</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://cdn.korg.com/us/support/download/files/feef2bca9a4f84c86ca0224cee8d7c6f.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>lfo-rate</string>
+				<key>group</key>
+				<string>MS-20 (Legacy default map)</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://cdn.korg.com/us/support/download/files/feef2bca9a4f84c86ca0224cee8d7c6f.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>glide</string>
+				<key>group</key>
+				<string>MS-20 (Legacy default map)</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://cdn.korg.com/us/support/download/files/feef2bca9a4f84c86ca0224cee8d7c6f.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>volume</string>
+				<key>group</key>
+				<string>MS-20 (Legacy default map)</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://cdn.korg.com/us/support/download/files/feef2bca9a4f84c86ca0224cee8d7c6f.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro1</string>
+				<key>group</key>
+				<string>Common (learn)</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

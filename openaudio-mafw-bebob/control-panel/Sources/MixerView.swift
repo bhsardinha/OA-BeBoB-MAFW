@@ -18,6 +18,7 @@ class StripPage: FlippedView {
         scroll.drawsBackground = false
         scroll.contentView.drawsBackground = false
         scroll.borderType = .noBorder
+        scroll.verticalScrollElasticity = .none; scroll.horizontalScrollElasticity = .none   // no rubber band: the wheel is for the controls
         scroll.frame = bounds
         scroll.autoresizingMask = [.width, .height]
         holder.addSubview(page)
@@ -110,14 +111,20 @@ final class MixerTab: StripPage, PanelTab {
         // Software returns + the model's digital return bus
         let routes = ctx.profile.routeLabels
         let routeRows = routes.count > 3 ? (routes.count + 1) / 2 : 1                 // FW410: five destinations, 3 rows of the 2-column grid
+        // aux knobs only with an aux bus, ctrl buttons only with a level controller (the Ozonic has neither: plan BUILD_OZONIC_PLAN_v3 P-2)
+        var swFeatures: StripFeatures = [.solo, .linkMute, .route, .faders]
+        if ctx.profile.mixerAuxSends { swFeatures.insert(.aux) }
+        let topKnobs = ctx.profile.mixerAuxSends                                      // no aux bus: no empty knob band above the faders
+        if !ctx.profile.levelControllerTargets.isEmpty { swFeatures.insert(.ctrl) }
+        var inFeatures = swFeatures; inFeatures.insert(.pan)
         let s1 = x
         for r in plan.returns {
-            let s = StripView(title: r.title, features: [.aux, .ctrl, .solo, .linkMute, .route, .faders], kind: .mixer, routeLabels: routes, bottomRows: routeRows)
+            let s = StripView(title: r.title, features: swFeatures, kind: .mixer, routeLabels: routes, bottomRows: routeRows, topKnobs: topKnobs)
             wireSW(s, pair: r.pair)
             swStrips.append((s, r.pair)); put(s)
         }
         if let b = plan.returnBus {
-            let v = BusStripView(title: b.title, channels: b.slots.count, kind: .mixer, numbers: b.numbers); busStrip = v; put(v)
+            let v = BusStripView(title: b.title, channels: b.slots.count, kind: .mixer, numbers: b.numbers, topKnobs: topKnobs); busStrip = v; put(v)
         }
         views.append(StripPage.section("Software Returns", x: s1, width: x - s1))
         x += Theme.sectionGap - Theme.stripGap
@@ -125,13 +132,13 @@ final class MixerTab: StripPage, PanelTab {
         // Inputs
         let s2 = x
         for info in plan.inputs {
-            let s = StripView(title: info.title, features: [.aux, .pan, .ctrl, .solo, .linkMute, .route, .faders], kind: .mixer, routeLabels: routes, bottomRows: routeRows)
+            let s = StripView(title: info.title, features: inFeatures, kind: .mixer, routeLabels: routes, bottomRows: routeRows, topKnobs: topKnobs)
             wireInput(s, pair: info.pair)
             inputStrips.append((s, info.pair)); put(s)
         }
         if let note = plan.inputsNote {
             let n = NoteView(note)
-            n.frame = NSRect(x: x, y: top, width: 3 * Theme.stripWidth + 2 * Theme.stripGap, height: StripView.Geometry(.mixer, bottomRows: routeRows).height)
+            n.frame = NSRect(x: x, y: top, width: 3 * Theme.stripWidth + 2 * Theme.stripGap, height: StripView.Geometry(.mixer, bottomRows: routeRows, topKnobs: topKnobs).height)
             views.append(n); x += n.frame.width + Theme.stripGap
         }
         views.append(StripPage.section("Inputs", x: s2, width: x - s2))
@@ -139,7 +146,7 @@ final class MixerTab: StripPage, PanelTab {
 
         // Bus meters under the strips, spanning their width
         let bridge = MeterBridge(axis: .row, groups: plan.bus.map { MeterBridge.Group(title: $0.title, labels: $0.labels) })
-        let by = top + StripView.Geometry(.mixer, bottomRows: routeRows).height + 16
+        let by = top + StripView.Geometry(.mixer, bottomRows: routeRows, topKnobs: topKnobs).height + 16
         bridge.layout(width: right - Theme.pad, height: MeterBridge.rowHeight)
         bridge.setFrameOrigin(NSPoint(x: Theme.pad, y: by))
         buses = bridge

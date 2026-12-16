@@ -1,0 +1,60 @@
+# Ozonic panel simulator (capture 109): every mixer control once, then the hardware checkbox and reset.
+# Coordinates relative to the 694x489 panel window (02-mixer.png). Each action is logged with wall ms; ozsim.log uses
+# the same clock, so every SETPROPS line follows the action that caused it.
+click tab-mixer 30 67
+sleep 1
+drag swrtn12-fader-L 65 170 65 230
+sleep 1
+drag swrtn12-fader-R 98 170 98 200
+sleep 1
+click swrtn12-link 83 298
+sleep 1
+click swrtn12-solo 60 316
+sleep 1
+click swrtn12-mute 100 316
+sleep 1
+click swrtn12-out34 83 361
+sleep 1
+click swrtn12-out12 83 342
+sleep 1
+drag swrtn34-fader-L 205 170 205 230
+sleep 1
+click swrtn34-link 222 298
+sleep 1
+click swrtn34-out12 222 342
+sleep 1
+drag in12-fader-L 343 170 343 230
+sleep 1
+drag in12-pan-L 341 320 341 290
+sleep 1
+drag in12-pan-R 380 320 380 350
+sleep 1
+click in12-link 361 358
+sleep 1
+click in12-solo 339 377
+sleep 1
+click in12-mute 379 377
+sleep 1
+click in12-out34 361 422
+sleep 1
+drag in34-fader-L 482 170 482 230
+sleep 1
+drag in34-pan-L 479 320 479 350
+sleep 1
+click in34-link 499 358
+sleep 1
+click in34-out34 499 422
+sleep 1
+shot 10-mixer-after-sweep
+click tab-hardware 92 67
+sleep 1
+click hw-stereo-pairs 325 161
+sleep 1.5
+shot 11-hardware-pairs-on
+click hw-stereo-pairs 325 161
+sleep 1
+click tab-mixer 30 67
+sleep 1
+click settings-reset 606 126
+sleep 2
+shot 12-after-reset

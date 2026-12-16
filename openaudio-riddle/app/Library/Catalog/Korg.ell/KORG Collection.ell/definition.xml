@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>library</key>
+	<dict>
+		<key>name</key>
+		<string>KORG Collection</string>
+		<key>short name</key>
+		<string>KORG Collection</string>
+		<key>description</key>
+		<string>Korg Collection (standalone plug-ins (one per instrument: M1, WAVESTATION, TRITON, MS-20, Polysix, Mono/Poly, ARP ODYSSEY, Prophecy, microKORG, EP-1, ELECTRIBE-R, ...))</string>
+		<key>unique id</key>
+		<integer>21045</integer>
+		<key>priority</key>
+		<integer>450</integer>
+		<key>editors</key>
+		<array>
+			<dict>
+				<key>name</key>
+				<string>Korg default toggle</string>
+				<key>values</key>
+				<array>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 1</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>msb:0-7</string>
+					</dict>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 2</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>lsb:0-7</string>
+					</dict>
+				</array>
+			</dict>
+		</array>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>MIDICC</key>
+				<integer>1</integer>
+				<key>name</key>
+				<string>Mod Wheel</string>
+				<key>desc</key>
+				<string>manual: KORG Collection EP-1 manual (Mod sources): 'Mod Wheel CC 1 - This is the standard Mod Wheel (unipolar MIDI CC#1).' microKORG (KORG Collection) manual: 'MOD wheel operations or CC#1 will vary the cutoff frequency.'</string>
+				<key>control</key>
+				<string>midicc=1 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>146</integer>
+				<key>name</key>
+				<string>Damper</string>
+				<key>desc</key>
+				<string>manual: EP-1 manual: 'Damper CC 64 - This is the damper or sustain pedal (unipolar MIDI CC#64).'</string>
+				<key>control</key>
+				<string>midicc=146 program=64</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>144</integer>
+				<key>name</key>
+				<string>Pitch Bend</string>
+				<key>desc</key>
+				<string>manual: EP-1 manual: 'This is the Pitch Bend wheel (MIDI Pitch Bend) ... in addition to its hard-wired control of pitch.' microKORG manual: pitch bend range parameter in semitones.</string>
+				<key>control</key>
+				<string>midicc=144</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>131</integer>
+				<key>name</key>
+				<string>Aftertouch</string>
+				<key>desc</key>
+				<string>manual: EP-1 manual: 'Aftertouch and Poly Aftertouch: These are MIDI Channel Aftertouch and Poly Aftertouch'; Settings &gt; Aftertouch Source (Off/Channel/Poly/Channel+Poly).</string>
+				<key>control</key>
+				<string>midicc=131</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>74</integer>
+				<key>name</key>
+				<string>MS-20: LPF CUTOFF FREQENCY</string>
+				<key>desc</key>
+				<string>manual: KORG Legacy Collection MS-20 Controller Owner's manual (2004), 'MIDI controller chart: The following CC#s are assigned to the parameters of the MS-20 software': 'LPF CUTOFF FREQENCY 74'</string>
+				<key>control</key>
+				<string>midicc=74 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>71</integer>
+				<key>name</key>
+				<string>MS-20: LPF PEAK</string>
+				<key>desc</key>
+				<string>manual: KORG Legacy Collection MS-20 Controller Owner's manual (2004), 'MIDI controller chart: The following CC#s are assigned to the parameters of the MS-20 software': 'LPF PEAK 71'</string>
+				<key>control</key>
+				<string>midicc=71 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>28</integer>
+				<key>name</key>
+				<string>MS-20: HPF CUTOFF FREQENCY</string>
+				<key>desc</key>
+				<string>manual: KORG Legacy Collection MS-20 Controller Owner's manual (2004), 'MIDI controller chart: The following CC#s are assigned to the parameters of the MS-20 software': 'HPF CUTOFF FREQENCY 28'</string>
+				<key>control</key>
+				<string>midicc=28 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>73</integer>
+				<key>name</key>
+				<string>MS-20: EG2 ATTACK TIME</string>
+				<key>desc</key>
+				<string>manual: KORG Legacy Collection MS-20 Controller Owner's manual (2004), 'MIDI controller chart: The following CC#s are assigned to the parameters of the MS-20 software': 'EG2 ATTACK TIME 73'</string>
+				<key>control</key>
+				<string>midicc=73 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>75</integer>
+				<key>name</key>
+				<string>MS-20: EG2 DECAY TIME</string>
+				<key>desc</key>
+				<string>manual: KORG Legacy Collection MS-20 Controller Owner's manual (2004), 'MIDI controller chart: The following CC#s are assigned to the parameters of the MS-20 software': 'EG2 DECAY TIME 75'</string>
+				<key>control</key>
+				<string>midicc=75 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>70</integer>
+				<key>name</key>
+				<string>MS-20: EG2 SUSTAIN LEVEL</string>
+				<key>desc</key>
+				<string>manual: KORG Legacy Collection MS-20 Controller Owner's manual (2004), 'MIDI controller chart: The following CC#s are assigned to the parameters of the MS-20 software': 'EG2 SUSTAIN LEVEL 70'</string>
+				<key>control</key>
+				<string>midicc=70 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>72</integer>
+				<key>name</key>
+				<string>MS-20: EG2 RELEASE TIME</string>
+				<key>desc</key>
+				<string>manual: KORG Legacy Collection MS-20 Controller Owner's manual (2004), 'MIDI controller chart: The following CC#s are assigned to the parameters of the MS-20 software': 'EG2 RELEASE TIME 72'</string>
+				<key>control</key>
+				<string>midicc=72 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>27</integer>
+				<key>name</key>
+				<string>MS-20: MG FREQENCY</string>
+				<key>desc</key>
+				<string>manual: KORG Legacy Collection MS-20 Controller Owner's manual (2004), 'MIDI controller chart: The following CC#s are assigned to the parameters of the MS-20 software': 'MG FREQENCY 27'</string>
+				<key>control</key>
+				<string>midicc=27 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>5</integer>
+				<key>name</key>
+				<string>MS-20: VCO MASTER PORTAMENTO</string>
+				<key>desc</key>
+				<string>manual: KORG Legacy Collection MS-20 Controller Owner's manual (2004), 'MIDI controller chart: The following CC#s are assigned to the parameters of the MS-20 software': 'VCO MASTER PORTAMENTO 5'</string>
+				<key>control</key>
+				<string>midicc=5 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>7</integer>
+				<key>name</key>
+				<string>MS-20: OUTPUT VOLUME</string>
+				<key>desc</key>
+				<string>manual: KORG Legacy Collection MS-20 Controller Owner's manual (2004), 'MIDI controller chart: The following CC#s are assigned to the parameters of the MS-20 software': 'OUTPUT VOLUME 7'</string>
+				<key>control</key>
+				<string>midicc=7 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Edit-page knobs (right-click &gt; MIDI CC# Learn / MIDI Map Learn)</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

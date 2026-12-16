@@ -376,6 +376,8 @@ bool com_openaudio_FWPropertyDict::InitWithDevice(IOService *device)
 {
     if (!device || !super::init(this, 0)) return false;
     fDevice = device; fImmediate = 0; fQueue = 0; fProps = 0; fAudioUpdates = 0; fBusy = 0;
+    fQueueLock = IOLockAlloc();                                              // R161
+    if (!fQueueLock) return false;
     fLoop = device->getWorkLoop();
     if (!fLoop) return false;
     fLoop->retain();
@@ -394,6 +396,7 @@ void com_openaudio_FWPropertyDict::free()
     if (fQueue)        { fQueue->release();        fQueue = 0; }
     if (fImmediate)    { fImmediate->release();    fImmediate = 0; }
     if (fAudioUpdates) { fAudioUpdates->release(); fAudioUpdates = 0; }
+    if (fQueueLock)    { IOLockFree(fQueueLock);   fQueueLock = 0; }
     super::free();
 }
 
@@ -497,9 +500,20 @@ IOReturn com_openaudio_FWPropertyDict::SetOneProperty(const OSSymbol *key, OSObj
 
 void com_openaudio_FWPropertyDict::ModifyProperty(const OSSymbol *key, OSObject *value)
 {
+    if (!value || !fQueueLock) return;
+    IOLockLock(fQueueLock);                                                  // R161: any thread may queue (setProperties runs on the caller's)
     if (!fQueue) fQueue = OSDictionary::withCapacity(10);
-    if (!fQueue || !value) return;
-    fQueue->setObject(key, value);
+    if (fQueue) fQueue->setObject(key, value);
+    IOLockUnlock(fQueueLock);
+}
+
+UInt32 com_openaudio_FWPropertyDict::queuedCount() const
+{
+    if (!fQueueLock) return 0;
+    IOLockLock(fQueueLock);
+    const UInt32 n = fQueue ? fQueue->getCount() : 0;
+    IOLockUnlock(fQueueLock);
+    return n;
 }
 
 void com_openaudio_FWPropertyDict::InjectModifiedProperty(const OSSymbol *key, OSObject *value, bool notify)
@@ -566,21 +580,30 @@ void com_openaudio_FWPropertyDict::CopyAllPropertiesToDictionary(OSDictionary *d
 
 void com_openaudio_FWPropertyDict::AddUpdateForAudioControl(com_openaudio_FWBaseProp *p)
 {
-    if (!fAudioUpdates) { fAudioUpdates = OSSet::withCapacity(10); if (!fAudioUpdates) return; }
-    fAudioUpdates->setObject(p);
+    if (!fQueueLock) return;
+    IOLockLock(fQueueLock);                                                  // R161
+    if (!fAudioUpdates) fAudioUpdates = OSSet::withCapacity(10);
+    if (fAudioUpdates) fAudioUpdates->setObject(p);
+    IOLockUnlock(fQueueLock);
     signalWorkAvailable();
 }
 
 void com_openaudio_FWPropertyDict::CheckAudioControlUpdates()
 {
-    if (!fAudioUpdates || fAudioUpdates->getCount() == 0) return;
-    // ref CheckAudioControlUpdates: push every pending property to its controls, then flush the set
-    OSCollectionIterator *it = OSCollectionIterator::withCollection(fAudioUpdates);
+    // ref CheckAudioControlUpdates: push every pending property to its controls, then flush the set. R161: the set is taken out under the lock
+    // and the controls are notified from that copy (a property queued while they run waits for the next pass instead of being flushed unseen)
+    if (!fQueueLock) return;
+    IOLockLock(fQueueLock);
+    OSSet *pending = (fAudioUpdates && fAudioUpdates->getCount() != 0) ? OSSet::withSet(fAudioUpdates) : 0;
+    if (pending) fAudioUpdates->flushCollection();
+    IOLockUnlock(fQueueLock);
+    if (!pending) return;
+    OSCollectionIterator *it = OSCollectionIterator::withCollection(pending);
     if (it) {
         while (com_openaudio_FWBaseProp *p = OSDynamicCast(com_openaudio_FWBaseProp, it->getNextObject())) p->NotifyAudioControlsInWorkLoop();
         it->release();
     }
-    fAudioUpdates->flushCollection();
+    pending->release();
 }
 
 void com_openaudio_FWPropertyDict::CheckModifiedProperties(bool notify)
@@ -590,28 +613,37 @@ void com_openaudio_FWPropertyDict::CheckModifiedProperties(bool notify)
     SendPropertyChangedMessagesToUserClients();
 }
 
-// ref ApplyModifiedProperties: keys with no installed property are dropped; the rest are removed from the queue and applied in turn
-// (a setter may queue further keys, so the queue is re-examined until empty; the cap is a kernel safety valve, not reference behaviour)
+// ref ApplyModifiedProperties: every queued key is reported to the user clients, then applied through its property's setter; keys with no
+// installed property are dropped. A setter may queue further keys, so the queue is taken again until it is empty (the cap of 1024 rounds is a
+// kernel safety valve, not reference behaviour).
+// R161 (clone fix of a reference flaw): the queue is swapped out under fQueueLock (a fresh one takes its place), so writers on other threads
+// never touch the dictionary being iterated; the batch is private to this pass, reported and applied with the lock free. What the user clients
+// are told is exactly what is applied (the reference reported only the keys present when the pass started).
 void com_openaudio_FWPropertyDict::ApplyModifiedProperties(bool notify)
 {
-    if (!OSCompareAndSwap(0, 1, &fBusy) || !fQueue) return;
-    CacheModifiedPropertyDictionaryInUserClients(fQueue);
-    for (int guard = 0; guard < 1024 && fQueue->getCount() != 0; guard++) {
-        OSCollectionIterator *it = OSCollectionIterator::withCollection(fQueue);
-        if (!it) break;
-        OSSymbol *k = OSDynamicCast(OSSymbol, it->getNextObject());
-        if (k) k->retain();
-        it->release();
-        if (!k) break;
-        com_openaudio_FWBaseProp *p = OSDynamicCast(com_openaudio_FWBaseProp, fProps ? fProps->getObject(k) : 0);
-        OSObject *v = fQueue->getObject(k);
-        if (!p || !v) { fQueue->removeObject(k); k->release(); continue; }
-        v->retain();
-        fQueue->removeObject(k);
-        IOReturn r = p->CallSetter(k, v);
-        v->release();
-        k->release();
-        if (r == kIOReturnSuccess && notify) p->NotifyAudioControlsOfChange();
+    if (!fQueueLock || !OSCompareAndSwap(0, 1, &fBusy)) return;
+    for (int round = 0; round < 1024; round++) {
+        OSDictionary *batch = 0;
+        IOLockLock(fQueueLock);
+        if (fQueue && fQueue->getCount() != 0) {
+            batch = fQueue;
+            fQueue = OSDictionary::withCapacity(10);                         // NULL on allocation failure: ModifyProperty creates it again
+        }
+        IOLockUnlock(fQueueLock);
+        if (!batch) break;
+        CacheModifiedPropertyDictionaryInUserClients(batch);
+        OSCollectionIterator *it = OSCollectionIterator::withCollection(batch);
+        if (it) {
+            while (OSSymbol *k = OSDynamicCast(OSSymbol, it->getNextObject())) {
+                com_openaudio_FWBaseProp *p = OSDynamicCast(com_openaudio_FWBaseProp, fProps ? fProps->getObject(k) : 0);
+                OSObject *v = batch->getObject(k);
+                if (!p || !v) continue;
+                IOReturn r = p->CallSetter(k, v);
+                if (r == kIOReturnSuccess && notify) p->NotifyAudioControlsOfChange();
+            }
+            it->release();
+        }
+        batch->release();                                                    // keys and values go with it
     }
     OSCompareAndSwap(1, 0, &fBusy);
 }
@@ -620,7 +652,7 @@ bool com_openaudio_FWPropertyDict::checkForWork()
 {
     CheckAudioControlUpdates();
     CheckModifiedProperties(true);
-    if (fQueue && fQueue->getCount() != 0) signalWorkAvailable();
+    if (queuedCount() != 0) signalWorkAvailable();
     return false;
 }
 

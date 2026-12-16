@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>riddle</key>
+	<dict>
+		<key>vendor</key>
+		<string>Spitfire Audio</string>
+		<key>category</key>
+		<string>Orchestral</string>
+		<key>provenance</key>
+		<string>manual</string>
+		<key>sources</key>
+		<array>
+			<string>Spitfire Audio support: 'by default: Dynamics CC1, Vibrato CC21, Expression CC11' (BBC Symphony Orchestra and the Spitfire player libraries)</string>
+		</array>
+		<key>layout</key>
+		<dict>
+			<key>faders</key>
+			<array>
+				<string>dynamics</string>
+				<string>expression</string>
+				<string>vibrato</string>
+				<string>release</string>
+				<string>reverb</string>
+			</array>
+		</dict>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>role</key>
+				<string>dynamics</string>
+				<key>evidence</key>
+				<string>manual</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>expression</string>
+				<key>evidence</key>
+				<string>manual</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>vibrato</string>
+				<key>evidence</key>
+				<string>manual</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>release</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>reverb</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

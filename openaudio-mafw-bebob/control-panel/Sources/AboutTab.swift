@@ -153,7 +153,6 @@ final class AboutTab: FlippedView, PanelTab {
                 let m = Array(min)
                 fields["firmware"]?.textColor = Theme.red
                 fields["firmware"]?.stringValue += "  (below \(String(m[0..<4]))-\(String(m[4..<6]))-\(String(m[6..<8])))"
-                fields["firmware"]?.toolTip = "This unit's firmware is older than the official 1.11.2 build for this model (\(String(m[0..<4]))-\(String(m[4..<6]))-\(String(m[6..<8])) \(String(m[8..<10])):\(String(m[10..<12]))). This driver does not update firmware; connecting the unit once to a Mac with the official 1.11.2 driver does."
             }
             fields["hardware"]?.stringValue = "model \(info.hardwareModel) version \(info.hardwareRevision)"
             fields["GUID"]?.stringValue = ctx.device?.info.guid.isEmpty == false ? ctx.device!.info.guid : info.guid

@@ -109,6 +109,13 @@ protocol DeviceProfile: AnyObject {
     var glue: Bool { get }
     /// The Advanced window's meter channels for a layout (Core Audio order, jacks, peak slots)
     func advancedChannels(_ l: ChannelLayout) -> AdvancedChannels
+    /// The model has an Output tab (output, aux and phones controls in software). The Ozonic's output levels, phones level and phones source
+    /// are hardware sliders/knobs and its driver publishes no output keys (Q-OZ-0 §4; plan BUILD_OZONIC_PLAN_v3 P-1), so it has none.
+    var hasOutputPage: Bool { get }
+    /// Aux-send knobs on the mixer strips (MAAuxSendLevels); the Ozonic has no aux bus.
+    var mixerAuxSends: Bool { get }
+    /// Main-output mute / dim in the sidebar (MAGlobalMute / MAGlobalDim exist only with an output group in FWSettingsLevels::Init).
+    var mainOutputMuteDim: Bool { get }
 }
 
 extension DeviceProfile {
@@ -121,6 +128,9 @@ extension DeviceProfile {
     var advancedPanel: Bool { return false }
     var glue: Bool { return false }
     func advancedChannels(_ l: ChannelLayout) -> AdvancedChannels { return .none }
+    var hasOutputPage: Bool { return true }
+    var mixerAuxSends: Bool { return true }
+    var mainOutputMuteDim: Bool { return true }
     func phonesSource(mask: Int) -> PhonesSource? { return phonesSources.first { Int($0.mask) == mask } }
 }
 
@@ -130,6 +140,7 @@ enum DeviceProfiles {
         ("com_openaudio_FW1814Device", FW1814Profile.shared),
         ("com_openaudio_FWAudiophileDevice", AudiophileProfile.shared),
         ("com_openaudio_FW410Device", FW410Profile.shared),
+        ("com_openaudio_FWOzonicDevice", OzonicProfile.shared),
     ]
     static func profile(forClass cls: String) -> DeviceProfile? { return all.first { $0.cls == cls }?.profile }
     static func profile(named n: String) -> DeviceProfile? {
@@ -137,6 +148,7 @@ enum DeviceProfiles {
         case "1814", "fw1814": return FW1814Profile.shared
         case "audiophile", "ap": return AudiophileProfile.shared
         case "410", "fw410": return FW410Profile.shared
+        case "ozonic", "oz": return OzonicProfile.shared
         default: return nil
         }
     }

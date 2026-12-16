@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>riddle</key>
+	<dict>
+		<key>vendor</key>
+		<string>Roland</string>
+		<key>category</key>
+		<string>Rompler</string>
+		<key>provenance</key>
+		<string>manual</string>
+		<key>catalog id</key>
+		<integer>2357</integer>
+		<key>host</key>
+		<string>standalone plug-in</string>
+		<key>kind</key>
+		<string>mixed</string>
+		<key>notes</key>
+		<string>The software manual has no MIDI implementation chart and no MIDI Learn: real-time control is per patch through MATRIX CONTROL (4 slots, each a chosen CC01-31/33-95, pitch bend or aftertouch, up to 4 destinations) and MFX CONTROL (4 slots), plus the fixed receive switches RCV BENDER / RCV EXP (CC11) / RCV HOLD-1 (CC64) / pan. What CC1 (mod wheel) does therefore depends on each factory patch's Matrix Control source (commonly CC1 to LFO pitch depth on the hardware patches — not checked). The CC 1/5/7/10/71-77/91/93 rows come from the HARDWARE XV-5080 MIDI implementation (on the hardware several of them depend on Performance/GM2 receive switches) and are unverified for the software, which is a single patch/rhythm-set instrument. Patch selection in the plug-in uses [H][I] buttons and the bank list; MIDI Program Change is not documented in the software manual (the hardware receives it).</string>
+		<key>sources</key>
+		<array>
+			<string>https://static.roland.com/assets/media/pdf/XV-5080_Manual_eng02_W.pdf — XV-5080 Software Synthesizer Owner's Manual (Roland 2019, eng02): MATRIX CONTROL (4 per patch; SOURCE CC01-31/33-95, PITCH BEND, AFTERTOUCH ...; DESTINATION CUTOFF, RESONANCE, LEVEL, LFO, ENV times, MFX-CTRL...), CONTROL SW (RCV BENDER / RCV EXP / RCV HOLD-1 / RCV PAN MODE), MFX control; explicit 'controller number 11 (expression)' and 'controller number 64 (hold 1)'</string>
+			<string>https://www.manualsdir.com/manuals/196380/roland-xv-5080.html?page=282 — hardware XV-5080 Owner's Manual, MIDI Implementation: CC0/32 bank, 1 modulation, 2 breath, 4 foot, 5 portamento time, 6/38 data entry, 7 volume, 8 balance, 10 panpot</string>
+			<string>https://www.manualsdir.com/manuals/196380/roland-xv-5080.html?page=283 — hardware MIDI Implementation: 11 expression, 64 hold 1, 65 portamento, 66 sostenuto, 67 soft, 68 legato, 69 hold-2, 71 resonance, 72 release, 73 attack, 74 cutoff, 75 decay, 76-78 vibrato rate/depth/delay, 80-82 GP5-7</string>
+			<string>https://www.manualsdir.com/manuals/196380/roland-xv-5080.html?page=284 — hardware MIDI Implementation: 83 GP8, 84 portamento control, 91 reverb send, 93 chorus send, RPN 100/101 (pitch bend sensitivity), program change and channel pressure</string>
+		</array>
+		<key>layout</key>
+		<dict>
+			<key>knobs</key>
+			<array>
+				<string>cutoff</string>
+				<string>resonance</string>
+				<string>lfo-rate</string>
+				<string>reverb</string>
+				<string>chorus</string>
+				<string>macro1</string>
+				<string>macro2</string>
+			</array>
+			<key>faders</key>
+			<array>
+				<string>attack</string>
+				<string>release</string>
+				<string>volume</string>
+				<string>expression</string>
+			</array>
+			<key>buttons</key>
+			<array>
+				<string>sustain-pedal</string>
+			</array>
+		</dict>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>role</key>
+				<string>sustain-pedal</string>
+				<key>group</key>
+				<string>Patch / CONTROL SW</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://static.roland.com/assets/media/pdf/XV-5080_Manual_eng02_W.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>expression</string>
+				<key>group</key>
+				<string>Patch / CONTROL SW</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://static.roland.com/assets/media/pdf/XV-5080_Manual_eng02_W.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>pitch-bend</string>
+				<key>group</key>
+				<string>Patch / CONTROL SW</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://static.roland.com/assets/media/pdf/XV-5080_Manual_eng02_W.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>aftertouch</string>
+				<key>group</key>
+				<string>Patch / MATRIX CONTROL</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://static.roland.com/assets/media/pdf/XV-5080_Manual_eng02_W.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>pan</string>
+				<key>group</key>
+				<string>Patch / CONTROL SW</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>unverified</string>
+				<key>source</key>
+				<string>https://www.manualsdir.com/manuals/196380/roland-xv-5080.html?page=282</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>vibrato</string>
+				<key>group</key>
+				<string>Controllers</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>unverified</string>
+				<key>source</key>
+				<string>https://www.manualsdir.com/manuals/196380/roland-xv-5080.html?page=282</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>volume</string>
+				<key>group</key>
+				<string>Controllers</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>unverified</string>
+				<key>source</key>
+				<string>https://www.manualsdir.com/manuals/196380/roland-xv-5080.html?page=282</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>cutoff</string>
+				<key>group</key>
+				<string>Sound controllers</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>unverified</string>
+				<key>source</key>
+				<string>https://www.manualsdir.com/manuals/196380/roland-xv-5080.html?page=283</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>resonance</string>
+				<key>group</key>
+				<string>Sound controllers</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>unverified</string>
+				<key>source</key>
+				<string>https://www.manualsdir.com/manuals/196380/roland-xv-5080.html?page=283</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>attack</string>
+				<key>group</key>
+				<string>Sound controllers</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>unverified</string>
+				<key>source</key>
+				<string>https://www.manualsdir.com/manuals/196380/roland-xv-5080.html?page=283</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>release</string>
+				<key>group</key>
+				<string>Sound controllers</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>unverified</string>
+				<key>source</key>
+				<string>https://www.manualsdir.com/manuals/196380/roland-xv-5080.html?page=283</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>lfo-rate</string>
+				<key>group</key>
+				<string>Sound controllers</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>unverified</string>
+				<key>source</key>
+				<string>https://www.manualsdir.com/manuals/196380/roland-xv-5080.html?page=283</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>reverb</string>
+				<key>group</key>
+				<string>Effects</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>unverified</string>
+				<key>source</key>
+				<string>https://www.manualsdir.com/manuals/196380/roland-xv-5080.html?page=284</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>chorus</string>
+				<key>group</key>
+				<string>Effects</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>unverified</string>
+				<key>source</key>
+				<string>https://www.manualsdir.com/manuals/196380/roland-xv-5080.html?page=284</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro1</string>
+				<key>group</key>
+				<string>Patch / MATRIX CONTROL</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro2</string>
+				<key>group</key>
+				<string>Patch / MATRIX CONTROL</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>volume</string>
+				<key>group</key>
+				<string>Main window</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

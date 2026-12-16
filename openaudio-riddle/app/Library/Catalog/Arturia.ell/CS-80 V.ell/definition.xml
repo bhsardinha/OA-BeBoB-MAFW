@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>library</key>
+	<dict>
+		<key>name</key>
+		<string>CS-80 V</string>
+		<key>short name</key>
+		<string>CS-80 V</string>
+		<key>description</key>
+		<string>Arturia Synth (standalone plug-in)</string>
+		<key>unique id</key>
+		<integer>21027</integer>
+		<key>priority</key>
+		<integer>450</integer>
+		<key>editors</key>
+		<array>
+			<dict>
+				<key>name</key>
+				<string>Arturia default toggle</string>
+				<key>values</key>
+				<array>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 1</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>msb:0-7</string>
+					</dict>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 2</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>lsb:0-7</string>
+					</dict>
+				</array>
+			</dict>
+		</array>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>MIDICC</key>
+				<integer>144</integer>
+				<key>name</key>
+				<string>Ribbon (pitch bend)</string>
+				<key>desc</key>
+				<string>manual: The ribbon is hard mapped to the pitchbend (5.2.3.3); Pitch Bend is reserved (3.4.2.6)</string>
+				<key>control</key>
+				<string>midicc=144</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>1</integer>
+				<key>name</key>
+				<string>Mod Wheel</string>
+				<key>desc</key>
+				<string>manual: CS-80 V has MIDI mod wheel data (Control Change 1) as an assignable source (6.2.3)</string>
+				<key>control</key>
+				<string>midicc=1 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>131</integer>
+				<key>name</key>
+				<string>After Touch</string>
+				<key>desc</key>
+				<string>manual: Reserved: Aftertouch (Channel Pressure) (3.4.2.6); CS-80 V supports polyphonic aftertouch (6.2.2)</string>
+				<key>control</key>
+				<string>midicc=131</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>7</integer>
+				<key>name</key>
+				<string>Volume</string>
+				<key>desc</key>
+				<string>community: CS-80 column, CC7: 'Vol Ch3'</string>
+				<key>control</key>
+				<string>midicc=7 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>74</integer>
+				<key>name</key>
+				<string>LPF (cutoff)</string>
+				<key>desc</key>
+				<string>community: CS-80 column, CC74: 'VCF Fco'</string>
+				<key>control</key>
+				<string>midicc=74 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>71</integer>
+				<key>name</key>
+				<string>RESL (resonance)</string>
+				<key>desc</key>
+				<string>community: CS-80 column, CC71: 'VCF res'</string>
+				<key>control</key>
+				<string>midicc=71 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>16</integer>
+				<key>name</key>
+				<string>VCF envelope amount</string>
+				<key>desc</key>
+				<string>community: CS-80 column, CC16: 'VCF amnt'</string>
+				<key>control</key>
+				<string>midicc=16 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>73</integer>
+				<key>name</key>
+				<string>VCF Attack</string>
+				<key>desc</key>
+				<string>community: CS-80 column, CC73: 'VCF Tatt'</string>
+				<key>control</key>
+				<string>midicc=73 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>75</integer>
+				<key>name</key>
+				<string>VCF Decay</string>
+				<key>desc</key>
+				<string>community: CS-80 column, CC75: 'VCF Tdec'</string>
+				<key>control</key>
+				<string>midicc=75 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>72</integer>
+				<key>name</key>
+				<string>VCF Release</string>
+				<key>desc</key>
+				<string>community: CS-80 column, CC72: 'VCF Trel'</string>
+				<key>control</key>
+				<string>midicc=72 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>79</integer>
+				<key>name</key>
+				<string>VCF AL (Attack Level)</string>
+				<key>desc</key>
+				<string>community: CS-80 column, CC79: 'VCF ALvl'</string>
+				<key>control</key>
+				<string>midicc=79 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>17</integer>
+				<key>name</key>
+				<string>VCA amount</string>
+				<key>desc</key>
+				<string>community: CS-80 column, CC17: 'VCA amnt'</string>
+				<key>control</key>
+				<string>midicc=17 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>80</integer>
+				<key>name</key>
+				<string>VCA Attack</string>
+				<key>desc</key>
+				<string>community: CS-80 column, CC80: 'VCA Tatt'</string>
+				<key>control</key>
+				<string>midicc=80 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>81</integer>
+				<key>name</key>
+				<string>VCA Decay</string>
+				<key>desc</key>
+				<string>community: CS-80 column, CC81: 'VCA Tdec'</string>
+				<key>control</key>
+				<string>midicc=81 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>82</integer>
+				<key>name</key>
+				<string>VCA Sustain</string>
+				<key>desc</key>
+				<string>community: CS-80 column, CC82: 'VCA Lsus'</string>
+				<key>control</key>
+				<string>midicc=82 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>83</integer>
+				<key>name</key>
+				<string>VCA Release</string>
+				<key>desc</key>
+				<string>community: CS-80 column, CC83: 'VCA Trel'</string>
+				<key>control</key>
+				<string>midicc=83 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>18</integer>
+				<key>name</key>
+				<string>Vibrato rate</string>
+				<key>desc</key>
+				<string>community: CS-80 column, CC18: 'Vib rate'</string>
+				<key>control</key>
+				<string>midicc=18 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>19</integer>
+				<key>name</key>
+				<string>Vibrato amount</string>
+				<key>desc</key>
+				<string>community: CS-80 column, CC19: 'Vib amnt'</string>
+				<key>control</key>
+				<string>midicc=19 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>76</integer>
+				<key>name</key>
+				<string>LFO Speed</string>
+				<key>desc</key>
+				<string>community: CS-80 column, CC76: 'LFO1 speed'</string>
+				<key>control</key>
+				<string>midicc=76 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>77</integer>
+				<key>name</key>
+				<string>LFO Delay</string>
+				<key>desc</key>
+				<string>community: CS-80 column, CC77: 'LFO1 del'</string>
+				<key>control</key>
+				<string>midicc=77 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>85</integer>
+				<key>name</key>
+				<string>MIX (Channel I vs II)</string>
+				<key>desc</key>
+				<string>community: CS-80 column, CC85: 'Mix'</string>
+				<key>control</key>
+				<string>midicc=85 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>91</integer>
+				<key>name</key>
+				<string>Delay Dry/Wet</string>
+				<key>desc</key>
+				<string>community: CS-80 column, CC91: 'Del DW'</string>
+				<key>control</key>
+				<string>midicc=91 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>93</integer>
+				<key>name</key>
+				<string>Chorus Dry/Wet</string>
+				<key>desc</key>
+				<string>community: CS-80 column, CC93: 'Cho DW'</string>
+				<key>control</key>
+				<string>midicc=93 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>BRILLIANCE</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>HOLD</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

@@ -143,6 +143,10 @@ public:
     // ref SetMIDIInputPorts @0x5226 / SetMIDIOutputPorts @0x5160 / SetMIDIPortProperties @0x5028: "input" = MIDI sources (device -> host)
     void SetMIDIInputPorts(com_openaudio_FWAudioDevice *dev, UInt32 count, const char **names);
     void SetMIDIOutputPorts(com_openaudio_FWAudioDevice *dev, UInt32 count, const char **names);
+    // Engine channel maps [+0x320] input / [+0x328] output / [+0x330] output copy list. SetIOFormat reloads them from the channel table
+    // (+0x18/+0x20/+0x28); a model's SetupAudioEngine may also set them before the first format change (ref Ozonic SetupAudioEngine @0x16f7e,
+    // asm 0x16ff0-0x16ffe: [+0x320] = [+0x328] = kInputChannelMap). Ozonic plan v3 K-3.
+    void SetChannelMaps(const UInt32 *in, const UInt32 *out, const UInt32 *copy) { fChannelMap[0] = in; fChannelMap[1] = out; fChannelMap[2] = copy; }
     bool midiRunning() const { return fShared.midiInEnabled; }                      // ref [+0x298]
     // user-client entry points (ref FWUserClient::CoreStartMIDI @0x717c / CoreStopMIDI @0x714a, touching the engine's MIDI state)
     IOReturn UserStartMIDI();

@@ -23,6 +23,7 @@ install -d "$ROOT/Library/Audio/Plug-Ins/HAL" "$ROOT/Applications" "$ROOT/Librar
 cp -R driver/build/OpenAudioGlue.driver "$ROOT/Library/Audio/Plug-Ins/HAL/"
 cp -R "panel/build/OpenAudio Glue.app" "$ROOT/Applications/"
 install -m 755 installer/glue-uninstall.sh "$ROOT/Library/Application Support/OpenAudio Glue/glue-uninstall.sh"
+install -m 755 "$MAFW/scripts/launchpad.sh" "$ROOT/Library/Application Support/OpenAudio Glue/launchpad.sh"   # main R160
 for plist in "$ROOT/Applications/OpenAudio Glue.app/Contents/Info.plist" "$ROOT/Library/Audio/Plug-Ins/HAL/OpenAudioGlue.driver/Contents/Info.plist"; do
   $PB -c "Set :CFBundleShortVersionString $VERSION" -c "Set :CFBundleVersion $VERSION" "$plist"      # every bundle says the package's number
 done
@@ -37,6 +38,7 @@ SNAP=$(mktemp -d); "$ROOT/Applications/OpenAudio Glue.app/Contents/MacOS/OpenAud
 [ -f "$SNAP/glue-unit-a.png" ] || { echo "the staged app did not render"; exit 1; }; rm -rf "$SNAP"
 SCRIPTS=$OUT/scripts; mkdir -p "$SCRIPTS"
 cp installer/scripts/preinstall installer/scripts/postinstall "$SCRIPTS/"
+install -m 755 installer/glue-uninstall.sh "$MAFW/scripts/launchpad.sh" "$SCRIPTS/"   # the preinstall's list and check, the postinstall's Launchpad step
 echo "== pkgbuild / productbuild: OpenAudio Glue $VERSION $EDITION"
 pkgbuild --analyze --root "$ROOT" "$OUT/components.plist" >/dev/null
 N=$(grep -c RootRelativeBundlePath "$OUT/components.plist")

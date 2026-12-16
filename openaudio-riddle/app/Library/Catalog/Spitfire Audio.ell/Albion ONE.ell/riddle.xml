@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>riddle</key>
+	<dict>
+		<key>vendor</key>
+		<string>Spitfire Audio</string>
+		<key>category</key>
+		<string>Cinematic orchestra</string>
+		<key>provenance</key>
+		<string>manual</string>
+		<key>catalog id</key>
+		<integer>2377</integer>
+		<key>host</key>
+		<string>Kontakt / Kontakt Player</string>
+		<key>kind</key>
+		<string>mixed</string>
+		<key>notes</key>
+		<string>Orchestral patches: CC1 dynamics, CC21 vibrato, CC15 legato Intensity, CC16 legato Speed, CC17 Release, CC18 Tightness, CC11 expression, CC7 trim, CC32 UACC (manual). eDNA synth/loop patches: X-Fader on the mod wheel by default, volume/expression CC11; filters and envelopes are Kontakt-learn. Mic faders have no fixed CC in this manual. The older 'Albion v5 Redux' manual (the 2011 Albion, a different product) lists CC22-25 for its mic sliders - not applied here. Not checked whether a later Spitfire-plug-in edition of Albion ONE exists with different CCs.</string>
+		<key>sources</key>
+		<array>
+			<string>https://r2.gear4music.com/media/112/1129705/download_1129705.pdf — official Spitfire Albion ONE user manual (Kontakt Player edition, copy hosted by Gear4music): '5. Expression Controls' CC#1, 21, 15, 16, 17, 18, 11, CC#7; articulation locker (UACC default #32, keyswitch default); eDNA X-Fader on mod wheel, Volume/Expression default CC11; Kontakt 'Learn MIDI #CC Automation'; mics close/tree/outriggers/ambient</string>
+			<string>https://support.spitfireaudio.com/en/articles/11816113-midi-cc-chart-for-spitfire-audio-libraries — Spitfire generic CC chart (CC64 sustain)</string>
+		</array>
+		<key>layout</key>
+		<dict>
+			<key>knobs</key>
+			<array>
+				<string>legato-intensity</string>
+				<string>legato</string>
+				<string>release</string>
+				<string>tightness</string>
+				<string>mic-mix</string>
+				<string>cutoff</string>
+				<string>resonance</string>
+			</array>
+			<key>faders</key>
+			<array>
+				<string>dynamics</string>
+				<string>expression</string>
+				<string>vibrato</string>
+				<string>volume</string>
+			</array>
+			<key>buttons</key>
+			<array>
+				<string>articulation</string>
+				<string>sustain-pedal</string>
+			</array>
+		</dict>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>role</key>
+				<string>dynamics</string>
+				<key>group</key>
+				<string>Expression Controls</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://r2.gear4music.com/media/112/1129705/download_1129705.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>vibrato</string>
+				<key>group</key>
+				<string>Expression Controls</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://r2.gear4music.com/media/112/1129705/download_1129705.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>legato-intensity</string>
+				<key>group</key>
+				<string>Expression Controls</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://r2.gear4music.com/media/112/1129705/download_1129705.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>legato</string>
+				<key>group</key>
+				<string>Expression Controls</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://r2.gear4music.com/media/112/1129705/download_1129705.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>release</string>
+				<key>group</key>
+				<string>Expression Controls</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://r2.gear4music.com/media/112/1129705/download_1129705.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>tightness</string>
+				<key>group</key>
+				<string>Expression Controls</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://r2.gear4music.com/media/112/1129705/download_1129705.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>expression</string>
+				<key>group</key>
+				<string>Expression Controls</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://r2.gear4music.com/media/112/1129705/download_1129705.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>volume</string>
+				<key>group</key>
+				<string>Expression Controls</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://r2.gear4music.com/media/112/1129705/download_1129705.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>articulation</string>
+				<key>group</key>
+				<string>Articulations</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://r2.gear4music.com/media/112/1129705/download_1129705.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>articulation</string>
+				<key>group</key>
+				<string>Articulations</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>x-fade</string>
+				<key>group</key>
+				<string>eDNA (Brunel Loops / Stephenson's Steam Synth)</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://r2.gear4music.com/media/112/1129705/download_1129705.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>cutoff</string>
+				<key>group</key>
+				<string>eDNA</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>resonance</string>
+				<key>group</key>
+				<string>eDNA</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>edna-release</string>
+				<key>group</key>
+				<string>eDNA</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>mic-mix</string>
+				<key>group</key>
+				<string>Mic Mix</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>mic-mix</string>
+				<key>group</key>
+				<string>Mic Mix</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>mic-mix</string>
+				<key>group</key>
+				<string>Mic Mix</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>mic-mix</string>
+				<key>group</key>
+				<string>Mic Mix</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>sustain-pedal</string>
+				<key>group</key>
+				<string>Performance</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>unverified</string>
+				<key>source</key>
+				<string>https://support.spitfireaudio.com/en/articles/11816113-midi-cc-chart-for-spitfire-audio-libraries</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

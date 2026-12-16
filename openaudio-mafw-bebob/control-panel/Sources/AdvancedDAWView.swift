@@ -209,7 +209,12 @@ final class MonitorKnob: NSView {
         let steps = Int(acc / 2); if steps != 0 { acc -= CGFloat(steps) * 2; nudge(steps) }
     }
     override func mouseUp(with event: NSEvent) { onCommit?() }
-    override func scrollWheel(with event: NSEvent) { nudge(event.scrollingDeltaY > 0 ? 1 : (event.scrollingDeltaY < 0 ? -1 : 0)); onCommit?() }
+    private var scroll = ScrollSteps()
+    override func scrollWheel(with event: NSEvent) {
+        let before = value
+        nudge(scroll.take(event).up)                                       // half a dB per step, trackpad or wheel notch
+        if scroll.commit(event, changed: value != before) { onCommit?() }
+    }
 }
 
 /// Horizontal level fader with a stereo meter in its track (phones rows).
@@ -249,6 +254,16 @@ final class HMeterFader: FlippedView {
     override func mouseDown(with event: NSEvent) { set(convert(event.locationInWindow, from: nil).x) }
     override func mouseDragged(with event: NSEvent) { set(convert(event.locationInWindow, from: nil).x) }
     override func mouseUp(with event: NSEvent) { onCommit?() }
+    private var scroll = ScrollSteps()
+    override func scrollWheel(with event: NSEvent) {
+        let s = scroll.take(event)
+        // the cap follows the fingers sideways (right = towards the low end of this track); up = more level
+        let upDir: CGFloat = law.value(forFraction: 1) > law.value(forFraction: 0) ? 1 : -1
+        let v = ScrollSteps.step(law, from: value, df: (upDir * CGFloat(s.up) - CGFloat(s.right)) * 0.01)
+        let changed = v != value
+        if changed { value = v; placeCap(); onChange?(v) }
+        if scroll.commit(event, changed: changed) { onCommit?() }
+    }
 }
 
 final class AdvancedDAWView: FlippedView, AdvancedView {

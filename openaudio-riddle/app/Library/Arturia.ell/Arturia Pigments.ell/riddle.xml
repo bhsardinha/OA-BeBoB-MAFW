@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>riddle</key>
+	<dict>
+		<key>vendor</key>
+		<string>Arturia</string>
+		<key>category</key>
+		<string>Synth</string>
+		<key>provenance</key>
+		<string>community</string>
+		<key>sources</key>
+		<array>
+			<string>Arturia forum: Pigments reserves CC1 (mod wheel) and CC11 (expression); macros on CC16-19 in its default MIDI config</string>
+		</array>
+		<key>layout</key>
+		<dict>
+			<key>knobs</key>
+			<array>
+				<string>macro1</string>
+				<string>macro2</string>
+				<string>macro3</string>
+				<string>macro4</string>
+			</array>
+		</dict>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>role</key>
+				<string>macro1</string>
+				<key>group</key>
+				<string>Macros</string>
+				<key>evidence</key>
+				<string>community</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro2</string>
+				<key>group</key>
+				<string>Macros</string>
+				<key>evidence</key>
+				<string>community</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro3</string>
+				<key>group</key>
+				<string>Macros</string>
+				<key>evidence</key>
+				<string>community</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro4</string>
+				<key>group</key>
+				<string>Macros</string>
+				<key>evidence</key>
+				<string>community</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>modulation</string>
+				<key>evidence</key>
+				<string>community</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>expression</string>
+				<key>evidence</key>
+				<string>community</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

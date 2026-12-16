@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>library</key>
+	<dict>
+		<key>name</key>
+		<string>JUNO-106 (Roland Cloud / PLUG-OUT Software Synthesizer)</string>
+		<key>short name</key>
+		<string>JUNO-106 (Roland Cloud /</string>
+		<key>description</key>
+		<string>Roland Synth (standalone plug-in)</string>
+		<key>unique id</key>
+		<integer>21056</integer>
+		<key>priority</key>
+		<integer>450</integer>
+		<key>editors</key>
+		<array>
+			<dict>
+				<key>name</key>
+				<string>Roland default toggle</string>
+				<key>values</key>
+				<array>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 1</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>msb:0-7</string>
+					</dict>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 2</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>lsb:0-7</string>
+					</dict>
+				</array>
+			</dict>
+		</array>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>MIDICC</key>
+				<integer>144</integer>
+				<key>name</key>
+				<string>BEND RANGE / BEND SENS (pitch bend)</string>
+				<key>desc</key>
+				<string>manual: Plug-out manual: 'BEND RANGE Specifies the amount of pitch bend range'; BEND SENS DCO/VCF set the change 'produced by pitch bend operations'.</string>
+				<key>control</key>
+				<string>midicc=144</string>
+				<key>Button</key>
+				<string>Roland default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>MOD SENS DCO / VCF (modulation)</string>
+				<key>desc</key>
+				<string>hint: CC 1, unverified (https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf)</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Roland default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Hold</string>
+				<key>desc</key>
+				<string>hint: CC 64, unverified (https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf)</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Roland default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>VCF FREQ</string>
+				<key>desc</key>
+				<string>hint: CC 3, unverified (https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf)</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Roland default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>VCF RES</string>
+				<key>desc</key>
+				<string>hint: CC 9, unverified (https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf)</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Roland default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>VCF ENV-1</string>
+				<key>desc</key>
+				<string>hint: CC 81, unverified (https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf)</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Roland default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>VCF KYBD</string>
+				<key>desc</key>
+				<string>hint: CC 82, unverified (https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf)</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Roland default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>HPF FREQ</string>
+				<key>desc</key>
+				<string>hint: CC 79, unverified (https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf)</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Roland default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>ENV A</string>
+				<key>desc</key>
+				<string>hint: CC 83, unverified (https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf)</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Roland default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>ENV D</string>
+				<key>desc</key>
+				<string>hint: CC 84, unverified (https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf)</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Roland default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>ENV S</string>
+				<key>desc</key>
+				<string>hint: CC 85, unverified (https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf)</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Roland default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>ENV R</string>
+				<key>desc</key>
+				<string>hint: CC 86, unverified (https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf)</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Roland default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>LFO RATE</string>
+				<key>desc</key>
+				<string>hint: CC 29, unverified (https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf)</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Roland default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>LFO DELAY TIME</string>
+				<key>desc</key>
+				<string>hint: CC 27, unverified (https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf)</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Roland default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>VCA LEVEL</string>
+				<key>desc</key>
+				<string>hint: CC 110, unverified (https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf)</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Roland default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>CHORUS I / II</string>
+				<key>desc</key>
+				<string>hint: CC 70, unverified (https://files.kraftmusic.com/media/ownersmanual/Roland_JU-06A_MIDI_Implementation_Chart.pdf)</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Roland default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>PORTAMENTO</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Roland default toggle</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

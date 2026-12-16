@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>riddle</key>
+	<dict>
+		<key>vendor</key>
+		<string>Native Instruments</string>
+		<key>category</key>
+		<string>Modular environment</string>
+		<key>provenance</key>
+		<string>manual</string>
+		<key>catalog id</key>
+		<integer>2354</integer>
+		<key>host</key>
+		<string>standalone plug-in (hosts Ensembles; also REAKTOR Player)</string>
+		<key>kind</key>
+		<string>learn</string>
+		<key>notes</key>
+		<string>Host behaviour only: REAKTOR itself has no fixed CC map. Each Ensemble's author decides which messages it reads: Panel controls carry their own MIDI CC/Note number in Properties &gt; Connect (can be pre-set in factory ensembles and changed there), and structure modules (PitchBend, Controller with a chosen CC, Chan. AT, Poly AT) read MIDI directly — so mod wheel, pitch bend and aftertouch work only where the ensemble wires them. User mappings: MIDI &amp; OSC Learn on any Panel control; assignments are stored in the ensemble (save it). Host-level fixed items: Sustain Ctrl (GM CC64) and Hold Ctrl (GM CC66) with 'Active' toggles, and Snapshot recall by Program Change; whether the Sustain/Hold defaults are 64/66 in every ensemble is stated only as 'The General MIDI standard' — the field is editable per ensemble/instrument. Morph Ctrl CC has no stated default. Panel-control rows are placeholders for a typical synth ensemble. Blocks ensembles: per-instrument behaviour not researched.</string>
+		<key>sources</key>
+		<array>
+			<string>https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/REAKTOR_6_Getting_Started_English_122016.pdf — REAKTOR 6 Getting Started: 8.1 MIDI Learn (right-click Panel control &gt; MIDI &amp; OSC Learn), 8.2 Connection Manager; 7.1 Snapshots recalled by Program Change</string>
+			<string>https://www.deepsonic.ch/deep/docs_manuals/native_instruments_reaktor_v.6.0_diving_deeper_manual.pdf — REAKTOR 6 Diving Deeper (NI, mirrored): 3.3.1 per-control MIDI properties (Type, Note/CC Number, MIDI In On, Soft Takeover, Incremental); Ensemble/Instrument MIDI In settings (Sustain Ctrl CC64, Hold Ctrl CC66, Morph Ctrl)</string>
+			<string>https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/REAKTOR_6_Building_in_Primary_English_0419.pdf — REAKTOR 6 Building in Primary 18.2: MIDI In modules (PitchBend, Controller with selectable CC number, Chan. AT, Poly AT)</string>
+			<string>https://support.native-instruments.com/support/solutions/articles/69000879928-how-to-map-midi-and-osc-controllers-in-reaktor-5-8-or-higher — NI support: MIDI &amp; OSC Learn, save the ensemble to keep assignments</string>
+		</array>
+		<key>layout</key>
+		<dict>
+			<key>knobs</key>
+			<array>
+				<string>cutoff</string>
+				<string>resonance</string>
+				<string>lfo-rate</string>
+				<string>fx-mix</string>
+				<string>macro1</string>
+			</array>
+			<key>faders</key>
+			<array>
+				<string>attack</string>
+				<string>decay</string>
+				<string>sustain</string>
+				<string>release</string>
+				<string>volume</string>
+			</array>
+			<key>buttons</key>
+			<array>
+				<string>preset-next</string>
+			</array>
+		</dict>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>role</key>
+				<string>sustain-pedal</string>
+				<key>group</key>
+				<string>Host / Connect properties (MIDI In)</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.deepsonic.ch/deep/docs_manuals/native_instruments_reaktor_v.6.0_diving_deeper_manual.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>articulation</string>
+				<key>group</key>
+				<string>Host / Connect properties (MIDI In)</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.deepsonic.ch/deep/docs_manuals/native_instruments_reaktor_v.6.0_diving_deeper_manual.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>preset-next</string>
+				<key>group</key>
+				<string>Host / Snapshots</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>pitch-bend</string>
+				<key>group</key>
+				<string>Ensemble structure (MIDI In modules)</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/REAKTOR_6_Building_in_Primary_English_0419.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>aftertouch</string>
+				<key>group</key>
+				<string>Ensemble structure (MIDI In modules)</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/REAKTOR_6_Building_in_Primary_English_0419.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro1</string>
+				<key>group</key>
+				<string>Host / Snapshot Morph</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>cutoff</string>
+				<key>group</key>
+				<string>Ensemble panel</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>resonance</string>
+				<key>group</key>
+				<string>Ensemble panel</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>attack</string>
+				<key>group</key>
+				<string>Ensemble panel</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>decay</string>
+				<key>group</key>
+				<string>Ensemble panel</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>sustain</string>
+				<key>group</key>
+				<string>Ensemble panel</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>release</string>
+				<key>group</key>
+				<string>Ensemble panel</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>lfo-rate</string>
+				<key>group</key>
+				<string>Ensemble panel</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>fx-mix</string>
+				<key>group</key>
+				<string>Ensemble panel</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>volume</string>
+				<key>group</key>
+				<string>Ensemble panel</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

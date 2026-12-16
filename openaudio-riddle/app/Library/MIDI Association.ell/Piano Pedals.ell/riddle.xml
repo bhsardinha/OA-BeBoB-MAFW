@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>riddle</key>
+	<dict>
+		<key>vendor</key>
+		<string>MIDI Association</string>
+		<key>category</key>
+		<string>Keys</string>
+		<key>provenance</key>
+		<string>manual</string>
+		<key>sources</key>
+		<array>
+			<string>MIDI 1.0: CC64 damper, CC66 sostenuto, CC67 soft; Dorico pedal-line playback uses CC66 / CC67</string>
+		</array>
+		<key>layout</key>
+		<dict>
+			<key>buttons</key>
+			<array>
+				<string>sostenuto</string>
+				<string>soft</string>
+				<string>sustain-button</string>
+			</array>
+		</dict>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>role</key>
+				<string>sustain-pedal</string>
+				<key>group</key>
+				<string>Pedals</string>
+				<key>evidence</key>
+				<string>manual</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>sostenuto</string>
+				<key>group</key>
+				<string>Pedals</string>
+				<key>evidence</key>
+				<string>manual</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>soft</string>
+				<key>group</key>
+				<string>Pedals</string>
+				<key>evidence</key>
+				<string>manual</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>sustain-button</string>
+				<key>group</key>
+				<string>Pedals</string>
+				<key>evidence</key>
+				<string>manual</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>expression</string>
+				<key>evidence</key>
+				<string>manual</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

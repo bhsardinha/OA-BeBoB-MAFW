@@ -7,6 +7,13 @@ if [ -z "$V" ] || [ "$V" -lt 1 ]; then
   echo "OpenAudio Glue needs the OpenAudio BeBoB MAFW driver with the Glue tap (driver 0.4.0 or later). Install that package first." >&2
   exit 1
 fi
-# an earlier Glue: remove its files first (update in place)
+# an earlier Glue: remove its files first (update in place); this package's own copy of the list runs too, in case the installed one is missing
 [ -x "/Library/Application Support/OpenAudio Glue/glue-uninstall.sh" ] && "/Library/Application Support/OpenAudio Glue/glue-uninstall.sh" --update
+"$(dirname "$0")/glue-uninstall.sh" --update
+# then check (user, 2026-12-15, main R160) that nothing of an earlier Glue is left in /Applications or the plug-in folder, copies of the app under
+# another name included: if something is, stop before writing a file
+if ! LEFT=$("$(dirname "$0")/glue-uninstall.sh" --check); then
+  echo "An earlier OpenAudio Glue could not be removed: $LEFT. Remove it (or run its Uninstall app) and install again." >&2
+  exit 1
+fi
 exit 0

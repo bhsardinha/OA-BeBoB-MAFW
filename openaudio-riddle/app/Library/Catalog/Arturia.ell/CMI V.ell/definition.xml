@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>library</key>
+	<dict>
+		<key>name</key>
+		<string>CMI V</string>
+		<key>short name</key>
+		<string>CMI V</string>
+		<key>description</key>
+		<string>Arturia Synth (standalone plug-in)</string>
+		<key>unique id</key>
+		<integer>21031</integer>
+		<key>priority</key>
+		<integer>450</integer>
+		<key>editors</key>
+		<array>
+			<dict>
+				<key>name</key>
+				<string>Arturia default toggle</string>
+				<key>values</key>
+				<array>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 1</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>msb:0-7</string>
+					</dict>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 2</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>lsb:0-7</string>
+					</dict>
+				</array>
+			</dict>
+		</array>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>MIDICC</key>
+				<integer>144</integer>
+				<key>name</key>
+				<string>Pitch Bend</string>
+				<key>desc</key>
+				<string>manual: Reserved MIDI CC Numbers (3.3.9.1): PitchBend, Ctrl Mod Wheel (CC #1), Ctrl Expression (CC #11), AfterTouch, Ctrl Sustain On/Off (CC #64), CC #123, CC #120</string>
+				<key>control</key>
+				<string>midicc=144</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>1</integer>
+				<key>name</key>
+				<string>Mod Wheel (MW)</string>
+				<key>desc</key>
+				<string>manual: Reserved MIDI CC Numbers (3.3.9.1): PitchBend, Ctrl Mod Wheel (CC #1), Ctrl Expression (CC #11), AfterTouch, Ctrl Sustain On/Off (CC #64), CC #123, CC #120; MW (Modulation Wheel) is a source on the Assign page (5.4)</string>
+				<key>control</key>
+				<string>midicc=1 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>11</integer>
+				<key>name</key>
+				<string>Expression (EXP)</string>
+				<key>desc</key>
+				<string>manual: EXP (Expression): Controls a parameter offset with the MIDI Controller #11 which normally controls expression (5.4)</string>
+				<key>control</key>
+				<string>midicc=11 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>131</integer>
+				<key>name</key>
+				<string>Aftertouch (AT)</string>
+				<key>desc</key>
+				<string>manual: AT (Aftertouch): ... channel aftertouch. Polyphonic aftertouch is not supported (5.4)</string>
+				<key>control</key>
+				<string>midicc=131</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>146</integer>
+				<key>name</key>
+				<string>Sustain (SUS)</string>
+				<key>desc</key>
+				<string>manual: Reserved MIDI CC Numbers (3.3.9.1): PitchBend, Ctrl Mod Wheel (CC #1), Ctrl Expression (CC #11), AfterTouch, Ctrl Sustain On/Off (CC #64), CC #123, CC #120; SUS (Sustain) is an Assign-page source (5.4)</string>
+				<key>control</key>
+				<string>midicc=146 program=64</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>7</integer>
+				<key>name</key>
+				<string>Volume</string>
+				<key>desc</key>
+				<string>community: CMI column, CC7: 'Vol'</string>
+				<key>control</key>
+				<string>midicc=7 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>73</integer>
+				<key>name</key>
+				<string>Filter (macro slider)</string>
+				<key>desc</key>
+				<string>community: CMI column, CC73: 'Global Filter'</string>
+				<key>control</key>
+				<string>midicc=73 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>75</integer>
+				<key>name</key>
+				<string>Sample Start (macro slider)</string>
+				<key>desc</key>
+				<string>community: CMI column, CC75: 'Sample Start'</string>
+				<key>control</key>
+				<string>midicc=75 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>79</integer>
+				<key>name</key>
+				<string>Vibrato Speed (macro slider)</string>
+				<key>desc</key>
+				<string>community: CMI column, CC79: 'Glob Vib Speed'</string>
+				<key>control</key>
+				<string>midicc=79 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>72</integer>
+				<key>name</key>
+				<string>Vibrato Depth (macro slider)</string>
+				<key>desc</key>
+				<string>community: CMI column, CC72: 'Glob Vib Depth'</string>
+				<key>control</key>
+				<string>midicc=72 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>80</integer>
+				<key>name</key>
+				<string>Aux Level (macro slider)</string>
+				<key>desc</key>
+				<string>community: CMI column, CC80: 'Glob Aux Lvl'</string>
+				<key>control</key>
+				<string>midicc=80 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>81</integer>
+				<key>name</key>
+				<string>Attack (macro slider)</string>
+				<key>desc</key>
+				<string>community: CMI column, CC81: 'Glob Attack'</string>
+				<key>control</key>
+				<string>midicc=81 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>82</integer>
+				<key>name</key>
+				<string>Damping 1 (macro slider)</string>
+				<key>desc</key>
+				<string>community: CMI column, CC82: 'Glob Damping 1'</string>
+				<key>control</key>
+				<string>midicc=82 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>83</integer>
+				<key>name</key>
+				<string>Damping 2 (macro slider)</string>
+				<key>desc</key>
+				<string>community: CMI column, CC83: 'Glob Damping 2'</string>
+				<key>control</key>
+				<string>midicc=83 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>67</integer>
+				<key>name</key>
+				<string>Control C1</string>
+				<key>desc</key>
+				<string>community: CMI column, CC67: 'Cntrl1'</string>
+				<key>control</key>
+				<string>midicc=67 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>68</integer>
+				<key>name</key>
+				<string>Control C2</string>
+				<key>desc</key>
+				<string>community: CMI column, CC68: 'Cntrl2'</string>
+				<key>control</key>
+				<string>midicc=68 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>69</integer>
+				<key>name</key>
+				<string>Control C3</string>
+				<key>desc</key>
+				<string>community: CMI column, CC69: 'Cntrl3'</string>
+				<key>control</key>
+				<string>midicc=69 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>70</integer>
+				<key>name</key>
+				<string>Control C4</string>
+				<key>desc</key>
+				<string>community: CMI column, CC70: 'Cntrl4'</string>
+				<key>control</key>
+				<string>midicc=70 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>87</integer>
+				<key>name</key>
+				<string>Control C5</string>
+				<key>desc</key>
+				<string>community: CMI column, CC87: 'Cntrl5'</string>
+				<key>control</key>
+				<string>midicc=87 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>88</integer>
+				<key>name</key>
+				<string>Control C6</string>
+				<key>desc</key>
+				<string>community: CMI column, CC88: 'Cntrl6'</string>
+				<key>control</key>
+				<string>midicc=88 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>85</integer>
+				<key>name</key>
+				<string>Aux Return</string>
+				<key>desc</key>
+				<string>community: CMI column, CC85: 'Aux Return'</string>
+				<key>control</key>
+				<string>midicc=85 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>18</integer>
+				<key>name</key>
+				<string>Voice 1 Level</string>
+				<key>desc</key>
+				<string>community: CMI column, CC18: 'Voice1 Lvl'</string>
+				<key>control</key>
+				<string>midicc=18 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>74</integer>
+				<key>name</key>
+				<string>Voice 1 Pan</string>
+				<key>desc</key>
+				<string>community: CMI column, CC74: 'Voice1 Pan' (note: not the filter, despite CC74's usual brightness role)</string>
+				<key>control</key>
+				<string>midicc=74 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

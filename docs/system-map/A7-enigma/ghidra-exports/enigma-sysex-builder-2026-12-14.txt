@@ -1,0 +1,204 @@
+=== FUN_0003bb9a @ 0003bb9a ===
+
+void FUN_0003bb9a(undefined4 param_1,undefined4 param_2)
+
+{
+  FUN_0003b906(param_1,param_2,&stack0x0000000c);
+  return;
+}
+
+
+=== FUN_0003bbc0 @ 0003bbc0 ===
+
+int FUN_0003bbc0(byte *param_1,int param_2)
+
+{
+  byte bVar1;
+  int iVar2;
+  int iVar3;
+  
+  bVar1 = *param_1;
+  if ((char)bVar1 < '\0') {
+    if (*(int *)(&DAT_0005bac0 + ((int)(bVar1 & 0x70) >> 4) * 4) != 0) {
+      return *(int *)(&DAT_0005bac0 + ((int)(bVar1 & 0x70) >> 4) * 4);
+    }
+    if (*(int *)(&DAT_0005ba80 + (bVar1 & 0xf) * 4) != 0) {
+      return *(int *)(&DAT_0005ba80 + (bVar1 & 0xf) * 4);
+    }
+    if (param_2 != 1) {
+      if (param_1[1] == 0xf7) {
+        return 2;
+      }
+      iVar2 = 1;
+      do {
+        iVar3 = iVar2;
+        if (param_2 == iVar3 + 1) {
+          return param_2;
+        }
+        iVar2 = iVar3 + 1;
+      } while (param_1[iVar3 + 1] != 0xf7);
+      return iVar3 + 2;
+    }
+  }
+  return 1;
+}
+
+
+=== FUN_0003b906 @ 0003b906 ===
+
+int FUN_0003b906(byte *param_1,int param_2,uint *param_3)
+
+{
+  uint *puVar1;
+  byte *pbVar2;
+  int iVar3;
+  byte bVar4;
+  uint uVar5;
+  byte *pbVar6;
+  uint uVar7;
+  int iVar8;
+  uint uVar9;
+  byte *local_40;
+  byte local_2c;
+  uint local_28;
+  byte *local_24;
+  int local_20;
+  
+  pbVar6 = param_1;
+  do {
+    puVar1 = param_3 + 1;
+    uVar9 = *param_3;
+    if (uVar9 == 0xffffffff) {
+      return (int)pbVar6 - (int)param_1;
+    }
+    if ((int)uVar9 < 0) {
+      iVar3 = (int)pbVar6 - (int)param_1;
+      param_3 = puVar1;
+      if (iVar3 + 3 < param_2) {
+        iVar3 = 0x15;
+        local_28 = 0xfe00000;
+        uVar7 = 0;
+        local_20 = 0;
+        local_40 = pbVar6;
+        do {
+          while( true ) {
+            uVar5 = (uVar9 & 0xfffffff & local_28) >> ((byte)iVar3 & 0x1f);
+            if (((byte)uVar5 != 0) || (uVar7 != 0)) break;
+            uVar7 = uVar5 & 0xff;
+            local_28 = local_28 >> 7;
+            iVar3 = iVar3 + -7;
+            if (iVar3 == 0) goto LAB_0003bab7;
+          }
+          *local_40 = (byte)uVar5 | 0x80;
+          local_40 = local_40 + 1;
+          local_20 = local_20 + 1;
+          uVar7 = uVar7 << 7 | uVar5 & 0xff;
+          local_28 = local_28 >> 7;
+          iVar3 = iVar3 + -7;
+        } while (iVar3 != 0);
+LAB_0003bab7:
+        local_2c = (byte)(uVar9 & 0xfffffff);
+        *local_40 = local_2c & 0x7f;
+        pbVar6 = pbVar6 + (local_20 + 1U & 0xff);
+        iVar3 = (int)pbVar6 - (int)param_1;
+      }
+    }
+    else if ((uVar9 & 0x60000000) == 0) {
+      if ((uVar9 & 0x10000000) != 0) {
+        pbVar2 = pbVar6;
+        if (param_1 < pbVar6) {
+          if (*pbVar6 != 0xf0) {
+            do {
+              pbVar2 = pbVar2 + -1;
+              if (pbVar2 <= param_1) goto LAB_0003bb22;
+            } while (*pbVar2 != 0xf0);
+            goto joined_r0x0003bb32;
+          }
+        }
+        else {
+LAB_0003bb22:
+          if (*pbVar2 == 0xf0) {
+joined_r0x0003bb32:
+            if (5 < (int)pbVar6 - (int)pbVar2) {
+              pbVar2 = pbVar2 + 6;
+              if (pbVar2 < pbVar6) {
+                bVar4 = 0;
+                iVar3 = 0;
+                do {
+                  bVar4 = bVar4 + pbVar2[iVar3];
+                  iVar3 = iVar3 + 1;
+                } while ((int)pbVar6 - (int)pbVar2 != iVar3);
+                bVar4 = bVar4 & 0x7f;
+              }
+              else {
+                bVar4 = 0;
+              }
+              *pbVar6 = -bVar4 & 0x7f;
+              pbVar6 = pbVar6 + 1;
+            }
+          }
+        }
+        uVar9 = uVar9 & 0xefffffff;
+      }
+      iVar8 = 0;
+      iVar3 = 0x10;
+      do {
+        bVar4 = (byte)((0xff << ((byte)iVar3 & 0x1f) & uVar9) >> ((byte)iVar3 & 0x1f));
+        if ((bVar4 != 0) || (iVar8 != 0)) {
+          if ((int)pbVar6 - (int)param_1 < param_2) {
+            *pbVar6 = bVar4;
+            pbVar6 = pbVar6 + 1;
+          }
+          iVar8 = iVar8 + 1;
+        }
+        iVar3 = iVar3 + -8;
+      } while (iVar3 != -8);
+      param_3 = puVar1;
+      if (iVar8 == 0) {
+        *pbVar6 = 0;
+        pbVar6 = pbVar6 + 1;
+      }
+LAB_0003b9c0:
+      iVar3 = (int)pbVar6 - (int)param_1;
+    }
+    else {
+      param_3 = param_3 + 2;
+      local_24 = (byte *)*puVar1;
+      uVar7 = uVar9 & 0xffffff;
+      if ((uVar9 & 0x20000000) == 0) {
+        if (param_2 <= (int)(uVar7 + ((int)pbVar6 - (int)param_1))) {
+          uVar7 = param_2 - ((int)pbVar6 - (int)param_1);
+        }
+        if (uVar7 != 0) {
+          _memcpy(pbVar6,local_24,uVar7);
+        }
+        pbVar6 = pbVar6 + uVar7;
+        iVar3 = (int)pbVar6 - (int)param_1;
+      }
+      else {
+        iVar3 = (int)pbVar6 - (int)param_1;
+        uVar9 = uVar7 * 2;
+        if (param_2 <= (int)(uVar7 * 2 + iVar3)) {
+          uVar9 = param_2 - iVar3;
+        }
+        if (uVar9 != 0) {
+          uVar7 = 0;
+          do {
+            bVar4 = *local_24;
+            local_24 = local_24 + 1;
+            *pbVar6 = bVar4 >> 4;
+            pbVar6[1] = bVar4 & 0xf;
+            pbVar6 = pbVar6 + 2;
+            uVar7 = uVar7 + 2;
+          } while (uVar7 < uVar9);
+          goto LAB_0003b9c0;
+        }
+      }
+    }
+    if (param_2 <= iVar3) {
+      return iVar3;
+    }
+  } while( true );
+}
+
+

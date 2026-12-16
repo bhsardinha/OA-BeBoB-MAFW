@@ -1,0 +1,1909 @@
+[
+ {
+  "catalog_id": 2391,
+  "vendor": "Orchestral Tools",
+  "product": "Berlin Strings",
+  "category": "Strings",
+  "host": "SINE (earlier editions: Kontakt / Capsule)",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Dynamics (Dynamic XFade)",
+    "message": "cc",
+    "number": 1,
+    "role": "dynamics",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table: 'Dynamic XFade' - Used by: All \"Long\" articulations; but can be set and used for \"Shorts\", too - Default Value: CC1 (Modwheel). Common MIDI CCs: 'The modwheel controls morphing through the velocity layers'"
+   },
+   {
+    "name": "Expression (Instrument Vol.2)",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/85-common-midi-ccs",
+    "quote": "Common MIDI CCs: 'All patches have CC 11 (Expression) set to control the general patch volume'; Technical Terms: 'In all Orchestral Tools collections, it controls the patch volume in conjunction with the actual Volume CC'"
+   },
+   {
+    "name": "Volume (Instrument Vol.1)",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table (Capsule/Kontakt edition): 'Instrument Vol.1' - All patches in all collections - Default Value: CC7 (Volume); Common MIDI CCs: CC 7 'mapped to the Kontakt volume slider in all patches'"
+   },
+   {
+    "name": "Variations (vibrato styles)",
+    "message": "cc",
+    "number": 3,
+    "role": "vibrato",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table: 'Vibrato Slider' - All \"Long\" Single Articulations with multiple vibrato styles - Default Value: CC3; SINE: Steinberg forum user: 'The Sustains use CC3 \"Variations\" in SINE Player to switch vibrato on or off' (LA Studio Strings)"
+   },
+   {
+    "name": "Sustain Pedal",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table: 'Sustain Pedal' - All patches in all collections - Default Value: CC64; Common MIDI CCs: in Longs patches it holds playing notes after the keys are released"
+   },
+   {
+    "name": "Attack",
+    "message": "cc",
+    "number": 73,
+    "role": "attack",
+    "group": "Instrument options",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table (Capsule/Kontakt edition): 'Attack' - All patches in all collections - Default Value: CC73"
+   },
+   {
+    "name": "Release",
+    "message": "cc",
+    "number": 72,
+    "role": "release",
+    "group": "Instrument options",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table (Capsule/Kontakt edition): 'Release' - All patches in all collections - Default Value: CC72"
+   },
+   {
+    "name": "Soft Release",
+    "message": "cc",
+    "number": 15,
+    "role": "soft-release",
+    "group": "Dynamics",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table (Capsule/Kontakt edition): 'Soft Release' - All patches with mapped Sustains Soft in all collections - Default Value: CC15"
+   },
+   {
+    "name": "XFade/Velocity Mode",
+    "message": "cc",
+    "number": 14,
+    "role": "dynamics-mode",
+    "group": "Dynamics",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table (Capsule/Kontakt edition): 'XFade/Velocity Mode' - All Single Articulation patches in all collections - Default Value: CC14"
+   },
+   {
+    "name": "Multi-articulation X Fade/Switch",
+    "message": "cc",
+    "number": 22,
+    "role": "articulation",
+    "group": "Multi Artic",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table (Capsule/Kontakt edition): 'MI - X Fade/Switch' - All Multi Articulation patches - Default Value: CC22"
+   },
+   {
+    "name": "Legato On/Off",
+    "message": "cc",
+    "number": 30,
+    "role": "legato",
+    "group": "Multi Artic",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table (Capsule/Kontakt edition): 'Leg Artic <n> On/Off' - All Multi Articulation patches - Default Value: CC30"
+   },
+   {
+    "name": "Con Sordino",
+    "message": "cc",
+    "number": 24,
+    "role": "con-sordino",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table (Capsule/Kontakt edition): 'Con Sordino' - All Berlin Strings and Nocturne Series patches - Default Value: CC24"
+   },
+   {
+    "name": "Mic: Close",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "https://orchestraltools.helpscoutdocs.com/category/296-options-view",
+    "quote": "SINE Options View, Controller Map: 'Click any CC number to type your desired MIDI CC number' or use Learn; Capsule Controller Table: '<NAME> Fader' default 'Depends on Mic Position' (no number published)"
+   },
+   {
+    "name": "Mic: Tree",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "https://orchestraltools.helpscoutdocs.com/category/296-options-view",
+    "quote": "SINE Options View, Controller Map: 'Click any CC number to type your desired MIDI CC number' or use Learn; Capsule Controller Table: '<NAME> Fader' default 'Depends on Mic Position' (no number published)"
+   },
+   {
+    "name": "Mic: Surround",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "https://orchestraltools.helpscoutdocs.com/category/296-options-view",
+    "quote": "SINE Options View, Controller Map: 'Click any CC number to type your desired MIDI CC number' or use Learn; Capsule Controller Table: '<NAME> Fader' default 'Depends on Mic Position' (no number published)"
+   },
+   {
+    "name": "Mic: A/B",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "https://orchestraltools.helpscoutdocs.com/category/296-options-view",
+    "quote": "SINE Options View, Controller Map: 'Click any CC number to type your desired MIDI CC number' or use Learn; Capsule Controller Table: '<NAME> Fader' default 'Depends on Mic Position' (no number published)"
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "vibrato",
+    "attack",
+    "release",
+    "soft-release",
+    "con-sordino",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix"
+   ],
+   "faders": [
+    "dynamics",
+    "expression",
+    "volume",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix"
+   ],
+   "buttons": [
+    "sustain-pedal",
+    "legato",
+    "dynamics-mode",
+    "con-sordino"
+   ]
+  },
+  "sources": [
+   "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list \u2014 OT Controller Table (Capsule/Kontakt editions): defaults CC1 Dynamic XFade, CC7/CC11 instrument volume, CC3 vibrato slider, CC64 sustain, CC72 release, CC73 attack, CC15 soft release, CC14 XFade/Velocity mode, CC22 multi-artic X, CC30 legato on/off, CC24 con sordino, CC52 retongued legato",
+   "https://orchestraltools.helpscoutdocs.com/article/85-common-midi-ccs \u2014 OT 'Common MIDI CCs': CC1 modwheel morphs velocity layers, CC11 all patches, CC7, CC3 vibrato mode, CC64 sustain in Longs, CC115 reserved",
+   "https://orchestraltools.helpscoutdocs.com/article/167-technical-terms \u2014 OT Technical Terms: CC11 controls patch volume 'in all Orchestral Tools collections'",
+   "https://orchestraltools.helpscoutdocs.com/article/305-how-to-use-the-performance-view \u2014 SINE Performance View: Variations slider 'use the assigned MIDI CC'; articulations by keyswitch, CC or program change",
+   "https://orchestraltools.helpscoutdocs.com/category/296-options-view \u2014 SINE Options View: Controller Map, every CC editable / Learn",
+   "https://forums.steinberg.net/t/ex-map-conundrum-for-sine-player-library/767553.md \u2014 community: SINE sustains use CC3 'Variations' for vibrato (LA Studio Strings)",
+   "https://www.soundonsound.com/reviews/orchestral-tools-berlin-strings \u2014 SOS review: mic positions Close, Tree (Decca), Surround, A/B"
+  ],
+  "notes": "CC1 dynamics and CC11 expression are stated for all OT collections. The other numbers come from OT's Capsule (Kontakt) Controller Table, which says 'all patches in all collections'; the current SINE edition's Controller Map was not readable online, so the SINE defaults for CC72/73/15/14/22/30/24 are unverified there (CC3 'Variations' in SINE is confirmed only by a forum user). Every SINE assignment is editable in Options > Controller Map. Mic faders have no published default CC: learn. Articulations switch by keyswitch by default."
+ },
+ {
+  "catalog_id": 2392,
+  "vendor": "Orchestral Tools",
+  "product": "Berlin Brass",
+  "category": "Brass",
+  "host": "SINE (earlier editions: Kontakt / Capsule)",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Dynamics (Dynamic XFade)",
+    "message": "cc",
+    "number": 1,
+    "role": "dynamics",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table: 'Dynamic XFade' - Used by: All \"Long\" articulations; but can be set and used for \"Shorts\", too - Default Value: CC1 (Modwheel). Common MIDI CCs: 'The modwheel controls morphing through the velocity layers'"
+   },
+   {
+    "name": "Expression (Instrument Vol.2)",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/85-common-midi-ccs",
+    "quote": "Common MIDI CCs: 'All patches have CC 11 (Expression) set to control the general patch volume'; Technical Terms: 'In all Orchestral Tools collections, it controls the patch volume in conjunction with the actual Volume CC'"
+   },
+   {
+    "name": "Volume (Instrument Vol.1)",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table (Capsule/Kontakt edition): 'Instrument Vol.1' - All patches in all collections - Default Value: CC7 (Volume); Common MIDI CCs: CC 7 'mapped to the Kontakt volume slider in all patches'"
+   },
+   {
+    "name": "Variations (vibrato styles)",
+    "message": "cc",
+    "number": 3,
+    "role": "vibrato",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table: 'Vibrato Slider' - All \"Long\" Single Articulations with multiple vibrato styles - Default Value: CC3; SINE: Steinberg forum user: 'The Sustains use CC3 \"Variations\" in SINE Player to switch vibrato on or off' (LA Studio Strings)"
+   },
+   {
+    "name": "Sustain Pedal",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table: 'Sustain Pedal' - All patches in all collections - Default Value: CC64; Common MIDI CCs: in Longs patches it holds playing notes after the keys are released"
+   },
+   {
+    "name": "Attack",
+    "message": "cc",
+    "number": 73,
+    "role": "attack",
+    "group": "Instrument options",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table (Capsule/Kontakt edition): 'Attack' - All patches in all collections - Default Value: CC73"
+   },
+   {
+    "name": "Release",
+    "message": "cc",
+    "number": 72,
+    "role": "release",
+    "group": "Instrument options",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table (Capsule/Kontakt edition): 'Release' - All patches in all collections - Default Value: CC72"
+   },
+   {
+    "name": "Soft Release",
+    "message": "cc",
+    "number": 15,
+    "role": "soft-release",
+    "group": "Dynamics",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table (Capsule/Kontakt edition): 'Soft Release' - All patches with mapped Sustains Soft in all collections - Default Value: CC15"
+   },
+   {
+    "name": "XFade/Velocity Mode",
+    "message": "cc",
+    "number": 14,
+    "role": "dynamics-mode",
+    "group": "Dynamics",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table (Capsule/Kontakt edition): 'XFade/Velocity Mode' - All Single Articulation patches in all collections - Default Value: CC14"
+   },
+   {
+    "name": "Multi-articulation X Fade/Switch",
+    "message": "cc",
+    "number": 22,
+    "role": "articulation",
+    "group": "Multi Artic",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table (Capsule/Kontakt edition): 'MI - X Fade/Switch' - All Multi Articulation patches - Default Value: CC22"
+   },
+   {
+    "name": "Legato On/Off",
+    "message": "cc",
+    "number": 30,
+    "role": "legato",
+    "group": "Multi Artic",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table (Capsule/Kontakt edition): 'Leg Artic <n> On/Off' - All Multi Articulation patches - Default Value: CC30"
+   },
+   {
+    "name": "Retongued Legato (slurred/re-tongued)",
+    "message": "cc",
+    "number": 52,
+    "role": "legato-mode",
+    "group": "Performance",
+    "evidence": "community",
+    "source": "https://www.soundonsound.com/reviews/orchestral-tools-berlin-brass",
+    "quote": "SOS Berlin Brass review: 'CC52 value 0 selects slurred, CC52 value 127 selects re-tongued' (OT Controller Table lists 'Retongued Legato' CC52 for Berlin Woodwinds Soloists)"
+   },
+   {
+    "name": "Mic: Close",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "https://orchestraltools.helpscoutdocs.com/category/296-options-view",
+    "quote": "SINE Options View, Controller Map: 'Click any CC number to type your desired MIDI CC number' or use Learn; Capsule Controller Table: '<NAME> Fader' default 'Depends on Mic Position' (no number published)"
+   },
+   {
+    "name": "Mic: Tree",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "https://orchestraltools.helpscoutdocs.com/category/296-options-view",
+    "quote": "SINE Options View, Controller Map: 'Click any CC number to type your desired MIDI CC number' or use Learn; Capsule Controller Table: '<NAME> Fader' default 'Depends on Mic Position' (no number published)"
+   },
+   {
+    "name": "Mic: A/B",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "https://orchestraltools.helpscoutdocs.com/category/296-options-view",
+    "quote": "SINE Options View, Controller Map: 'Click any CC number to type your desired MIDI CC number' or use Learn; Capsule Controller Table: '<NAME> Fader' default 'Depends on Mic Position' (no number published)"
+   },
+   {
+    "name": "Mic: Surround",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "https://orchestraltools.helpscoutdocs.com/category/296-options-view",
+    "quote": "SINE Options View, Controller Map: 'Click any CC number to type your desired MIDI CC number' or use Learn; Capsule Controller Table: '<NAME> Fader' default 'Depends on Mic Position' (no number published)"
+   },
+   {
+    "name": "Mic: ORTF",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "https://orchestraltools.helpscoutdocs.com/category/296-options-view",
+    "quote": "SINE Options View, Controller Map: 'Click any CC number to type your desired MIDI CC number' or use Learn; Capsule Controller Table: '<NAME> Fader' default 'Depends on Mic Position' (no number published)"
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "vibrato",
+    "attack",
+    "release",
+    "soft-release",
+    "legato-mode",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix"
+   ],
+   "faders": [
+    "dynamics",
+    "expression",
+    "volume",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix"
+   ],
+   "buttons": [
+    "sustain-pedal",
+    "legato",
+    "dynamics-mode",
+    "legato-mode"
+   ]
+  },
+  "sources": [
+   "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list \u2014 OT Controller Table (Capsule/Kontakt editions): defaults CC1 Dynamic XFade, CC7/CC11 instrument volume, CC3 vibrato slider, CC64 sustain, CC72 release, CC73 attack, CC15 soft release, CC14 XFade/Velocity mode, CC22 multi-artic X, CC30 legato on/off, CC24 con sordino, CC52 retongued legato",
+   "https://orchestraltools.helpscoutdocs.com/article/85-common-midi-ccs \u2014 OT 'Common MIDI CCs': CC1 modwheel morphs velocity layers, CC11 all patches, CC7, CC3 vibrato mode, CC64 sustain in Longs, CC115 reserved",
+   "https://orchestraltools.helpscoutdocs.com/article/167-technical-terms \u2014 OT Technical Terms: CC11 controls patch volume 'in all Orchestral Tools collections'",
+   "https://orchestraltools.helpscoutdocs.com/article/305-how-to-use-the-performance-view \u2014 SINE Performance View: Variations slider 'use the assigned MIDI CC'; articulations by keyswitch, CC or program change",
+   "https://orchestraltools.helpscoutdocs.com/category/296-options-view \u2014 SINE Options View: Controller Map, every CC editable / Learn",
+   "https://forums.steinberg.net/t/ex-map-conundrum-for-sine-player-library/767553.md \u2014 community: SINE sustains use CC3 'Variations' for vibrato (LA Studio Strings)",
+   "https://www.soundonsound.com/reviews/orchestral-tools-berlin-brass \u2014 SOS review: CC52 slurred/re-tongued legato; mics Decca Tree, A/B, Surround, ORTF, close pairs; settings for dynamics, attack/release"
+  ],
+  "notes": "Same OT defaults as Berlin Strings (CC1/CC11 for all collections; other numbers from the Capsule Controller Table, SINE defaults unverified). CC52 re-tongued legato is from the SOS review (community grade). Vibrato slider CC3 applies only where a long articulation has several vibrato styles. Mic faders: learn."
+ },
+ {
+  "catalog_id": 2393,
+  "vendor": "Orchestral Tools",
+  "product": "Berlin Woodwinds",
+  "category": "Woodwinds",
+  "host": "SINE (earlier editions: Kontakt / Capsule)",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Dynamics (Dynamic XFade)",
+    "message": "cc",
+    "number": 1,
+    "role": "dynamics",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table: 'Dynamic XFade' - Used by: All \"Long\" articulations; but can be set and used for \"Shorts\", too - Default Value: CC1 (Modwheel). Common MIDI CCs: 'The modwheel controls morphing through the velocity layers'"
+   },
+   {
+    "name": "Expression (Instrument Vol.2)",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/85-common-midi-ccs",
+    "quote": "Common MIDI CCs: 'All patches have CC 11 (Expression) set to control the general patch volume'; Technical Terms: 'In all Orchestral Tools collections, it controls the patch volume in conjunction with the actual Volume CC'"
+   },
+   {
+    "name": "Volume (Instrument Vol.1)",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table (Capsule/Kontakt edition): 'Instrument Vol.1' - All patches in all collections - Default Value: CC7 (Volume); Common MIDI CCs: CC 7 'mapped to the Kontakt volume slider in all patches'"
+   },
+   {
+    "name": "Variations (vibrato styles)",
+    "message": "cc",
+    "number": 3,
+    "role": "vibrato",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table: 'Vibrato Slider' - All \"Long\" Single Articulations with multiple vibrato styles - Default Value: CC3; SINE: Steinberg forum user: 'The Sustains use CC3 \"Variations\" in SINE Player to switch vibrato on or off' (LA Studio Strings)"
+   },
+   {
+    "name": "Sustain Pedal",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table: 'Sustain Pedal' - All patches in all collections - Default Value: CC64; Common MIDI CCs: in Longs patches it holds playing notes after the keys are released"
+   },
+   {
+    "name": "Attack",
+    "message": "cc",
+    "number": 73,
+    "role": "attack",
+    "group": "Instrument options",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table (Capsule/Kontakt edition): 'Attack' - All patches in all collections - Default Value: CC73"
+   },
+   {
+    "name": "Release",
+    "message": "cc",
+    "number": 72,
+    "role": "release",
+    "group": "Instrument options",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table (Capsule/Kontakt edition): 'Release' - All patches in all collections - Default Value: CC72"
+   },
+   {
+    "name": "Soft Release",
+    "message": "cc",
+    "number": 15,
+    "role": "soft-release",
+    "group": "Dynamics",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table (Capsule/Kontakt edition): 'Soft Release' - All patches with mapped Sustains Soft in all collections - Default Value: CC15"
+   },
+   {
+    "name": "XFade/Velocity Mode",
+    "message": "cc",
+    "number": 14,
+    "role": "dynamics-mode",
+    "group": "Dynamics",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table (Capsule/Kontakt edition): 'XFade/Velocity Mode' - All Single Articulation patches in all collections - Default Value: CC14"
+   },
+   {
+    "name": "Multi-articulation X Fade/Switch",
+    "message": "cc",
+    "number": 22,
+    "role": "articulation",
+    "group": "Multi Artic",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table (Capsule/Kontakt edition): 'MI - X Fade/Switch' - All Multi Articulation patches - Default Value: CC22"
+   },
+   {
+    "name": "Legato On/Off",
+    "message": "cc",
+    "number": 30,
+    "role": "legato",
+    "group": "Multi Artic",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table (Capsule/Kontakt edition): 'Leg Artic <n> On/Off' - All Multi Articulation patches - Default Value: CC30"
+   },
+   {
+    "name": "Retongued Legato",
+    "message": "cc",
+    "number": 52,
+    "role": "legato-mode",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table (Capsule/Kontakt edition): 'Retongued Legato' - Selected Berlin Woodwinds Soloists Legato Single Articulations - Default Value: CC52"
+   },
+   {
+    "name": "Breath Noise",
+    "message": "note",
+    "number": null,
+    "role": "breath-noise",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list",
+    "quote": "Controller Table: 'Breath Noise' - Berlin Woodwinds Soloists Legato Single Articulations - Default Value: B-1 (note key; number depends on octave convention)"
+   },
+   {
+    "name": "Mic: Close",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "https://orchestraltools.helpscoutdocs.com/category/296-options-view",
+    "quote": "SINE Options View, Controller Map: 'Click any CC number to type your desired MIDI CC number' or use Learn; Capsule Controller Table: '<NAME> Fader' default 'Depends on Mic Position' (no number published)"
+   },
+   {
+    "name": "Mic: Tree",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "https://orchestraltools.helpscoutdocs.com/category/296-options-view",
+    "quote": "SINE Options View, Controller Map: 'Click any CC number to type your desired MIDI CC number' or use Learn; Capsule Controller Table: '<NAME> Fader' default 'Depends on Mic Position' (no number published)"
+   },
+   {
+    "name": "Mic: A/B",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "https://orchestraltools.helpscoutdocs.com/category/296-options-view",
+    "quote": "SINE Options View, Controller Map: 'Click any CC number to type your desired MIDI CC number' or use Learn; Capsule Controller Table: '<NAME> Fader' default 'Depends on Mic Position' (no number published)"
+   },
+   {
+    "name": "Mic: Surround",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "https://orchestraltools.helpscoutdocs.com/category/296-options-view",
+    "quote": "SINE Options View, Controller Map: 'Click any CC number to type your desired MIDI CC number' or use Learn; Capsule Controller Table: '<NAME> Fader' default 'Depends on Mic Position' (no number published)"
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "vibrato",
+    "attack",
+    "release",
+    "soft-release",
+    "legato-mode",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix"
+   ],
+   "faders": [
+    "dynamics",
+    "expression",
+    "volume",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix"
+   ],
+   "buttons": [
+    "sustain-pedal",
+    "legato",
+    "dynamics-mode",
+    "legato-mode",
+    "breath-noise"
+   ]
+  },
+  "sources": [
+   "https://orchestraltools.helpscoutdocs.com/article/199-controller-table-annotated-list \u2014 OT Controller Table (Capsule/Kontakt editions): defaults CC1 Dynamic XFade, CC7/CC11 instrument volume, CC3 vibrato slider, CC64 sustain, CC72 release, CC73 attack, CC15 soft release, CC14 XFade/Velocity mode, CC22 multi-artic X, CC30 legato on/off, CC24 con sordino, CC52 retongued legato",
+   "https://orchestraltools.helpscoutdocs.com/article/85-common-midi-ccs \u2014 OT 'Common MIDI CCs': CC1 modwheel morphs velocity layers, CC11 all patches, CC7, CC3 vibrato mode, CC64 sustain in Longs, CC115 reserved",
+   "https://orchestraltools.helpscoutdocs.com/article/167-technical-terms \u2014 OT Technical Terms: CC11 controls patch volume 'in all Orchestral Tools collections'",
+   "https://orchestraltools.helpscoutdocs.com/article/305-how-to-use-the-performance-view \u2014 SINE Performance View: Variations slider 'use the assigned MIDI CC'; articulations by keyswitch, CC or program change",
+   "https://orchestraltools.helpscoutdocs.com/category/296-options-view \u2014 SINE Options View: Controller Map, every CC editable / Learn",
+   "https://forums.steinberg.net/t/ex-map-conundrum-for-sine-player-library/767553.md \u2014 community: SINE sustains use CC3 'Variations' for vibrato (LA Studio Strings)",
+   "https://www.soundonsound.com/reviews/orchestral-tools-berlin-brass \u2014 SOS Berlin Brass review: Tree, A/B, Surround 'matching the other Berlin libraries'"
+  ],
+  "notes": "Same OT defaults as Berlin Strings. CC52 Retongued Legato and the B-1 Breath Noise key are listed for Berlin Woodwinds soloist legato patches in the Capsule Controller Table (SINE default unverified). Breath Noise is a key (B-1), number left null because OT's octave naming is not stated. Mic set for Berlin Woodwinds inferred from 'matching the other Berlin libraries' (unverified per position). Mic faders: learn."
+ },
+ {
+  "catalog_id": 2394,
+  "vendor": "Cinematic Studio Series",
+  "product": "Cinematic Studio Strings",
+  "category": "Strings",
+  "host": "Kontakt / Kontakt Player",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Dynamics (long articulations)",
+    "message": "cc",
+    "number": 1,
+    "role": "dynamics",
+    "group": "Performance",
+    "evidence": "community",
+    "source": "https://www.soundonsound.com/reviews/cinematic-studio-strings",
+    "quote": "SOS review: long-note dynamics 'are controlled by the mod wheel'; Orchestral Templates review: 'the four velocity layers are controlled by CC1 by default'"
+   },
+   {
+    "name": "Shorts variation select",
+    "message": "cc",
+    "number": 1,
+    "role": "shorts-length",
+    "group": "Performance",
+    "evidence": "community",
+    "source": "https://orchestraltemplates.com/reviews/css.html",
+    "quote": "Orchestral Templates review: shorts 'are chosen by CC1 and all react to keyboard velocity' (same CC1 as dynamics, used per articulation)"
+   },
+   {
+    "name": "Vibrato (XFade)",
+    "message": "cc",
+    "number": 2,
+    "role": "vibrato",
+    "group": "Performance",
+    "evidence": "community",
+    "source": "https://www.soundonsound.com/reviews/cinematic-studio-strings",
+    "quote": "SOS review: CC2 sets vibrato/non-vibrato, 'full vibrato being at 127, cross-fading to non-vibrato at 0'; Orchestral Templates: 'Vibrato XFade is CC2'"
+   },
+   {
+    "name": "Portamento Volume",
+    "message": "cc",
+    "number": 5,
+    "role": "portamento",
+    "group": "Performance",
+    "evidence": "community",
+    "source": "https://www.soundonsound.com/reviews/cinematic-studio-strings",
+    "quote": "SOS review: 'Portamento volume can be lowered using CC5'"
+   },
+   {
+    "name": "Articulation (Keyswitch CC)",
+    "message": "cc",
+    "number": 58,
+    "role": "articulation",
+    "group": "Articulations",
+    "evidence": "community",
+    "source": "https://www.soundonsound.com/reviews/cinematic-studio-strings",
+    "quote": "SOS review: 'MIDI CC58 can be used to step through every available articulation'; default CC changeable in the Config pane"
+   },
+   {
+    "name": "Sustain pedal (same-note re-bow)",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Performance",
+    "evidence": "community",
+    "source": "https://www.soundonsound.com/reviews/cinematic-studio-strings",
+    "quote": "SOS review: 'replaying the same note with the sustain pedal down produces a re-bowing effect' (pedal = CC64 by MIDI convention; number not printed in the review)"
+   },
+   {
+    "name": "Legato On/Off",
+    "message": "learn",
+    "number": null,
+    "role": "legato",
+    "group": "Articulations",
+    "evidence": "learn",
+    "source": "",
+    "quote": "Legato switch in the GUI / velocity-sensitive keyswitch; no fixed CC found (CC58 values also select legato vs sustain per VI-Control users)"
+   },
+   {
+    "name": "Con Sordino",
+    "message": "learn",
+    "number": null,
+    "role": "con-sordino",
+    "group": "Articulations",
+    "evidence": "learn",
+    "source": "",
+    "quote": "Orchestral Templates: features such as con sordino toggle by velocity-sensitive keyswitch ('pressing lightly turns the feature off, pressing hard turns it on'); no fixed CC"
+   },
+   {
+    "name": "Attack",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": "SOS: with legato off, 'the meters are replaced by an interactive envelope graphic' (attack/release); no CC published"
+   },
+   {
+    "name": "Release",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": "SOS: polyphonic envelope attack/release; no CC published"
+   },
+   {
+    "name": "Mic: Close",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": "SOS: 'three mixable mic perspectives: Close, Main and Room' plus Mix; no CC published"
+   },
+   {
+    "name": "Mic: Main",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": "SOS: Close, Main, Room + Mix"
+   },
+   {
+    "name": "Mic: Room",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": "SOS: Close, Main, Room + Mix"
+   },
+   {
+    "name": "Mic: Mix",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": "SOS: 'A ready-made Mix fader combines all three'"
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "portamento",
+    "attack",
+    "release",
+    "shorts-length",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix"
+   ],
+   "faders": [
+    "dynamics",
+    "vibrato",
+    "portamento",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix"
+   ],
+   "buttons": [
+    "sustain-pedal",
+    "legato",
+    "con-sordino",
+    "articulation"
+   ]
+  },
+  "sources": [
+   "https://www.soundonsound.com/reviews/cinematic-studio-strings \u2014 SOS review: mod wheel dynamics, CC2 vibrato, CC5 portamento volume, CC58 articulation stepping, sustain-pedal re-bow, mics Close/Main/Room/Mix, reverb and pan not MIDI-assignable",
+   "https://orchestraltemplates.com/reviews/css.html \u2014 Orchestral Templates review: CC1 dynamics layers and shorts selection, CC2 vibrato XFade, keyswitch CC assignable",
+   "https://vi-control.net/community/threads/cinematic-studio-strings-midi-keyswitches-and-cc58.172738/ \u2014 VI-Control thread on CC58 keyswitch values (403 to fetchers; search snippet only)",
+   "https://cinematicstudioseries.com/strings/ \u2014 product page (Kontakt 5.8.1+, keyboard with mod wheel required); manual is only in the download (not online)"
+  ],
+  "notes": "The official manual is not online (only Scribd copies, unreadable), so every CC is graded community from reviews. CC11 expression and CC7 are not confirmed by any CSS source: omitted. SOS: 'no MIDI is assignable to the panning controls or the reverb amount'. CC58 is the default keyswitch CC (values per articulation; changeable in Config). Legato and con sordino are velocity-sensitive keyswitches/GUI switches."
+ },
+ {
+  "catalog_id": 2395,
+  "vendor": "Cinematic Studio Series",
+  "product": "Cinematic Studio Brass",
+  "category": "Brass",
+  "host": "Kontakt / Kontakt Player",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Dynamics (long articulations)",
+    "message": "cc",
+    "number": 1,
+    "role": "dynamics",
+    "group": "Performance",
+    "evidence": "community",
+    "source": "https://www.soundonsound.com/reviews/cinematic-studio-brass",
+    "quote": "SOS review: 'the dynamics of the long articulations for all mics are controlled by the mod wheel'"
+   },
+   {
+    "name": "Staccato length / repetitions count",
+    "message": "cc",
+    "number": 1,
+    "role": "shorts-length",
+    "group": "Performance",
+    "evidence": "community",
+    "source": "https://www.soundonsound.com/reviews/cinematic-studio-brass",
+    "quote": "SOS review: staccato length 'initially selectable by the velocity at which you hit the F0 keyswitch, and subsequently via CC1'; Double Tongue 'up to nine tempo-sync'able repetitions (the number is controlled by CC1)'"
+   },
+   {
+    "name": "Articulation (Keyswitch CC)",
+    "message": "cc",
+    "number": 58,
+    "role": "articulation",
+    "group": "Articulations",
+    "evidence": "community",
+    "source": "https://vi-control.net/community/threads/cinematic-studio-brass-articulation-management.79186/",
+    "quote": "VI-Control CSB articulation thread: users send CC58 values for sustain/legato (expression maps); CC58 is the series' keyswitch CC (SOS CSS review)"
+   },
+   {
+    "name": "Legato On/Off",
+    "message": "learn",
+    "number": null,
+    "role": "legato",
+    "group": "Articulations",
+    "evidence": "learn",
+    "source": "",
+    "quote": "SOS: 'the legato can be disabled for polyphonic playing'; no fixed CC published"
+   },
+   {
+    "name": "Attack",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": "SOS caption: 'When Legato is off ... all long articulations present this Attack/Release envelope control'"
+   },
+   {
+    "name": "Release",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": "SOS: Attack/Release envelope with legato off"
+   },
+   {
+    "name": "Reverb",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": "SOS: 'Every CSB patch has its own adjustable reverb'; no CC published"
+   },
+   {
+    "name": "Mic: Close",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": "SOS: 'provided with Close, Main and Room mics, plus a stereo Mix of all three mics'"
+   },
+   {
+    "name": "Mic: Main",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": "SOS: Close, Main, Room + Mix"
+   },
+   {
+    "name": "Mic: Room",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": "SOS: Close, Main, Room + Mix"
+   },
+   {
+    "name": "Mic: Mix",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": "SOS: 'The stereo Mix provides a good, all-purpose balance' (default)"
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "attack",
+    "release",
+    "reverb",
+    "shorts-length",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix"
+   ],
+   "faders": [
+    "dynamics",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix"
+   ],
+   "buttons": [
+    "legato",
+    "articulation"
+   ]
+  },
+  "sources": [
+   "https://www.soundonsound.com/reviews/cinematic-studio-brass \u2014 SOS review: mod wheel/CC1 dynamics, CC1 staccato length and repetition count, legato off -> attack/release, Close/Main/Room/Mix, per-patch reverb",
+   "https://vi-control.net/community/threads/cinematic-studio-brass-articulation-management.79186/ \u2014 VI-Control: CC58 used for CSB articulation switching (search snippet; thread blocks fetchers)",
+   "https://www.soundonsound.com/reviews/cinematic-studio-strings \u2014 SOS CSS review: CC58 is the series' keyswitch CC"
+  ],
+  "notes": "Manual not online; all fixed CCs community-graded from reviews/forums. No vibrato CC reported for brass. CC11/CC7 not confirmed by any CSB source: omitted. CC58 for CSB is a forum usage report (community)."
+ },
+ {
+  "catalog_id": 2396,
+  "vendor": "Cinematic Studio Series",
+  "product": "Cinematic Studio Woodwinds",
+  "category": "Woodwinds",
+  "host": "Kontakt / Kontakt Player",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Dynamics",
+    "message": "cc",
+    "number": 1,
+    "role": "dynamics",
+    "group": "Performance",
+    "evidence": "community",
+    "source": "https://www.soundonsound.com/reviews/cinematic-studio-woodwinds",
+    "quote": "SOS review: 'A note about CC1 dynamic control' (Dynamic Matters section); mod wheel dynamics"
+   },
+   {
+    "name": "Shorts length select",
+    "message": "cc",
+    "number": 1,
+    "role": "shorts-length",
+    "group": "Performance",
+    "evidence": "community",
+    "source": "https://www.soundonsound.com/reviews/cinematic-studio-woodwinds",
+    "quote": "SOS caption: 'four lengths of shorts are revealed that can be selected using CC1'"
+   },
+   {
+    "name": "Vibrato / Non-vibrato",
+    "message": "cc",
+    "number": 2,
+    "role": "vibrato",
+    "group": "Performance",
+    "evidence": "community",
+    "source": "https://www.soundonsound.com/reviews/cinematic-studio-woodwinds",
+    "quote": "SOS review: 'The choice of vibrato/non-vibrato is controlled by CC2'"
+   },
+   {
+    "name": "Articulation (Keyswitch CC)",
+    "message": "cc",
+    "number": 58,
+    "role": "articulation",
+    "group": "Articulations",
+    "evidence": "unverified",
+    "source": "https://www.scribd.com/document/515992439/CSW-Manual",
+    "quote": "CSW manual (Scribd copy, search snippet only): key switch CC defaults to CC58, changeable in Config; values 0-10 sustain, 11-15 repetitions, 16-20 staccatissimo, 21-25 staccato, 26-30 sfz, 46-50 trills"
+   },
+   {
+    "name": "Sustain pedal (re-tongued repeats)",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Performance",
+    "evidence": "community",
+    "source": "https://www.soundonsound.com/reviews/cinematic-studio-woodwinds",
+    "quote": "SOS review: 'simply hold down the sustain pedal when replaying a note to trigger them' (pedal = CC64 by MIDI convention)"
+   },
+   {
+    "name": "Legato On/Off",
+    "message": "learn",
+    "number": null,
+    "role": "legato",
+    "group": "Articulations",
+    "evidence": "learn",
+    "source": "",
+    "quote": "SOS: 'Legato for all relevant articulations can be disabled for polyphonic playing'; no fixed CC"
+   },
+   {
+    "name": "Attack",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": "SOS: legato off -> 'gaining attack and release envelope controls'"
+   },
+   {
+    "name": "Release",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": "SOS: attack and release envelope controls"
+   },
+   {
+    "name": "Reverb",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": "SOS: 'a level control for the inbuilt reverb'; no CC published"
+   },
+   {
+    "name": "Mic: Close",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": "SOS: 'four mic positions: Close, Overheads, Main and Room' plus pre-baked mix"
+   },
+   {
+    "name": "Mic: Overheads",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": "SOS: Close, Overheads, Main, Room"
+   },
+   {
+    "name": "Mic: Main",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": "SOS: Close, Overheads, Main, Room"
+   },
+   {
+    "name": "Mic: Room",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "",
+    "quote": "SOS: Close, Overheads, Main, Room"
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "attack",
+    "release",
+    "reverb",
+    "shorts-length",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix"
+   ],
+   "faders": [
+    "dynamics",
+    "vibrato",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix"
+   ],
+   "buttons": [
+    "sustain-pedal",
+    "legato",
+    "articulation"
+   ]
+  },
+  "sources": [
+   "https://www.soundonsound.com/reviews/cinematic-studio-woodwinds \u2014 SOS review: CC1 dynamics and shorts selection, CC2 vibrato/non-vibrato, sustain pedal re-tongue, legato off -> attack/release, mics Close/Overheads/Main/Room, reverb level",
+   "https://www.scribd.com/document/515992439/CSW-Manual \u2014 CSW manual (Scribd copy; only a search snippet readable): keyswitch CC default CC58 with value ranges",
+   "https://www.soundonsound.com/reviews/cinematic-studio-strings \u2014 SOS CSS review: CC58 steps articulations (series behaviour)"
+  ],
+  "notes": "Manual not readable online; CC1/CC2/pedal from the SOS review (community). CC58 value ranges come from a search snippet of a Scribd manual copy (unverified). CC11/CC7 not confirmed: omitted. Vibrato is on/off per SOS (no depth control on Solo Flute)."
+ },
+ {
+  "catalog_id": 2397,
+  "vendor": "Native Instruments",
+  "product": "Session Strings Pro 2",
+  "category": "Strings",
+  "host": "Kontakt / Kontakt Player",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Dynamics (Dynamic Control: Modwheel)",
+    "message": "cc",
+    "number": 1,
+    "role": "dynamics",
+    "group": "Settings: Dynamic Control",
+    "evidence": "manual",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/SESSION_STRINGS_PRO_2_Manual_English_180516.pdf",
+    "quote": "Manual 4.5.2 Dynamic Control: 'Modwheel \u2013 the Modwheel will control the dynamics' (one of three options: Midi CC#, Modwheel, Velocity)"
+   },
+   {
+    "name": "Dynamics (Dynamic Control: Midi CC#, shown as 11)",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Settings: Dynamic Control",
+    "evidence": "community",
+    "source": "https://community.native-instruments.com/discussion/comment/134539",
+    "quote": "NI forum: 'In Settings - Dynamic Control, Midi CC is set to 11, which is expression'; manual: 'Midi CC# \u2013 a MIDI controller of your choice will control the dynamics'"
+   },
+   {
+    "name": "Pitch Wheel (Scoops and Falls / Range)",
+    "message": "pitchbend",
+    "number": null,
+    "role": "pitchbend",
+    "group": "Settings: Pitchbend Setup",
+    "evidence": "manual",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/SESSION_STRINGS_PRO_2_Manual_English_180516.pdf",
+    "quote": "Manual 4.5.3: 'Scoops and Falls \u2013 ... the Pitch Wheel will act as an articulation selector' or 'Range \u2013 ... the Pitch Wheel will perform in the traditional manner'"
+   },
+   {
+    "name": "Articulation slots (Key Switch mode)",
+    "message": "note",
+    "number": null,
+    "role": "articulation",
+    "group": "Main: Key Switch",
+    "evidence": "manual",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/SESSION_STRINGS_PRO_2_Manual_English_180516.pdf",
+    "quote": "Manual 4.2.3: 'There are nine slots ... Each slot is then assigned to a MIDI note or MIDI CC' (Key or CC buttons, Learn)"
+   },
+   {
+    "name": "Attack",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Effects: Shape",
+    "evidence": "learn",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/SESSION_STRINGS_PRO_2_Manual_English_180516.pdf",
+    "quote": "Manual 4.4.1: 'Attack \u2013 adjusts the volume envelope attack (fade-in) time'"
+   },
+   {
+    "name": "Release",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Effects: Shape",
+    "evidence": "learn",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/SESSION_STRINGS_PRO_2_Manual_English_180516.pdf",
+    "quote": "Manual 4.4.1: 'Release \u2013 adjusts the volume envelope release (fade-out) time'"
+   },
+   {
+    "name": "Rel Vol",
+    "message": "learn",
+    "number": null,
+    "role": "release-volume",
+    "group": "Effects: Shape",
+    "evidence": "learn",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/SESSION_STRINGS_PRO_2_Manual_English_180516.pdf",
+    "quote": "Manual 4.4.1: 'Rel Vol \u2013 controls the volume of the release samples'"
+   },
+   {
+    "name": "Bow Noise",
+    "message": "learn",
+    "number": null,
+    "role": "noise",
+    "group": "Effects: Shape",
+    "evidence": "learn",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/SESSION_STRINGS_PRO_2_Manual_English_180516.pdf",
+    "quote": "Manual 4.4.1: 'Bow Noise \u2013 controls the volume of the bowing noise samples'"
+   },
+   {
+    "name": "Stereo Width",
+    "message": "learn",
+    "number": null,
+    "role": "width",
+    "group": "Effects: Shape",
+    "evidence": "learn",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/SESSION_STRINGS_PRO_2_Manual_English_180516.pdf",
+    "quote": "Manual 4.4.1: 'Stereo Width \u2013 controls the width of the stereo image'"
+   },
+   {
+    "name": "Humanize Pitch",
+    "message": "learn",
+    "number": null,
+    "role": "humanize",
+    "group": "Effects: Humanize",
+    "evidence": "learn",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/SESSION_STRINGS_PRO_2_Manual_English_180516.pdf",
+    "quote": "Manual 4.4.2: 'Pitch \u2013 adds variation in tuning'"
+   },
+   {
+    "name": "Humanize Timing",
+    "message": "learn",
+    "number": null,
+    "role": "humanize",
+    "group": "Effects: Humanize",
+    "evidence": "learn",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/SESSION_STRINGS_PRO_2_Manual_English_180516.pdf",
+    "quote": "Manual 4.4.2: 'Timing \u2013 adds variation in note start and end timing'"
+   },
+   {
+    "name": "Compressor Amount",
+    "message": "learn",
+    "number": null,
+    "role": "compression",
+    "group": "Effects: Insert",
+    "evidence": "learn",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/SESSION_STRINGS_PRO_2_Manual_English_180516.pdf",
+    "quote": "Manual 4.4.3: 'Amount \u2013 controls the intensity of the compressor'"
+   },
+   {
+    "name": "Color Intensity",
+    "message": "learn",
+    "number": null,
+    "role": "drive",
+    "group": "Effects: Insert",
+    "evidence": "learn",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/SESSION_STRINGS_PRO_2_Manual_English_180516.pdf",
+    "quote": "Manual 4.4.3: Color effect 'all are controlled with a single Intensity knob'"
+   },
+   {
+    "name": "Reverb Rtn Level",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Effects: Send",
+    "evidence": "learn",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/SESSION_STRINGS_PRO_2_Manual_English_180516.pdf",
+    "quote": "Manual 4.4.4: Reverb 'Rtn Level \u2013 controls the return level (i.e. output volume) of the effect'"
+   },
+   {
+    "name": "Delay Rtn Level",
+    "message": "learn",
+    "number": null,
+    "role": "delay",
+    "group": "Effects: Send",
+    "evidence": "learn",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/SESSION_STRINGS_PRO_2_Manual_English_180516.pdf",
+    "quote": "Manual 4.4.4: Delay 'Rtn Level'"
+   },
+   {
+    "name": "Level: Violins",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/SESSION_STRINGS_PRO_2_Manual_English_180516.pdf",
+    "quote": "Manual 4.3.1 channel strip: 'Level \u2013 sets the output volume level of the channel' (Basses, Celli, Violas, Violins)"
+   },
+   {
+    "name": "Level: Violas",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/SESSION_STRINGS_PRO_2_Manual_English_180516.pdf",
+    "quote": "Manual 4.3.1 channel strip Level"
+   },
+   {
+    "name": "Level: Celli",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/SESSION_STRINGS_PRO_2_Manual_English_180516.pdf",
+    "quote": "Manual 4.3.1 channel strip Level"
+   },
+   {
+    "name": "Level: Basses",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Mixer",
+    "evidence": "learn",
+    "source": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/SESSION_STRINGS_PRO_2_Manual_English_180516.pdf",
+    "quote": "Manual 4.3.1 channel strip Level"
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "attack",
+    "release",
+    "release-volume",
+    "noise",
+    "width",
+    "reverb",
+    "delay",
+    "drive"
+   ],
+   "faders": [
+    "dynamics",
+    "volume",
+    "volume",
+    "volume",
+    "volume",
+    "expression"
+   ],
+   "buttons": [
+    "articulation"
+   ]
+  },
+  "sources": [
+   "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/SESSION_STRINGS_PRO_2_Manual_English_180516.pdf \u2014 official SSP2 manual: Dynamic Control (Midi CC# / Modwheel / Velocity), Pitchbend Setup, Key Switch slots (note or CC, Learn), Shape/Humanize/Insert/Send effects, mixer channel strips",
+   "https://community.native-instruments.com/discussion/36085/expression-vs-dynamics \u2014 NI forum: Dynamics 'By default it is set to velocity and can be switched to mod wheel'; CC field shows 11",
+   "https://community.native-instruments.com/discussion/comment/134539 \u2014 NI forum: 'Midi CC is set to 11' in Dynamic Control"
+  ],
+  "notes": "Catalog name 'Session Strings Pro' mapped to the current Session Strings Pro 2 (2018 manual); the original Session Strings Pro (2014) is discontinued and not covered. By default dynamics follow key velocity (community); the user can switch Dynamic Control to Modwheel (CC1) or a chosen CC (field preset 11 per forum). Pitch wheel = scoops/falls or pitch range (default option not stated). Articulation slot keys default not stated in the manual. Every knob is Kontakt MIDI learn."
+ },
+ {
+  "catalog_id": 2398,
+  "vendor": "Native Instruments",
+  "product": "Session Horns Pro",
+  "category": "Brass",
+  "host": "Kontakt / Kontakt Player",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Dynamics (Dynamic Control: MIDI CC11 Expression)",
+    "message": "cc",
+    "number": 11,
+    "role": "dynamics",
+    "group": "Control: Dynamic Control",
+    "evidence": "manual",
+    "source": "https://e-instruments.com/wp-content/uploads/2023/10/Session_Horns_Pro_Manual_English.pdf",
+    "quote": "Manual 5.7.1: 'You can select one of two available methods\u2014Velocity or Expression (MIDI Controller Change #11)\u2014to control the SESSION HORNS PRO dynamics'"
+   },
+   {
+    "name": "Animator Harmony/Unison",
+    "message": "cc",
+    "number": 1,
+    "role": "voicing",
+    "group": "Animator",
+    "evidence": "manual",
+    "source": "https://e-instruments.com/wp-content/uploads/2023/10/Session_Horns_Pro_Manual_English.pdf",
+    "quote": "Manual 5.3.8 Harmony or Unison Selector: 'Click to select the desired voicing. As an alternative, use the Modulation wheel on your external MIDI controller to achieve the same'"
+   },
+   {
+    "name": "Pitch Wheel (Normal / Doits & Falls)",
+    "message": "pitchbend",
+    "number": null,
+    "role": "pitchbend",
+    "group": "Control: Pitch Wheel",
+    "evidence": "manual",
+    "source": "https://e-instruments.com/wp-content/uploads/2023/10/Session_Horns_Pro_Manual_English.pdf",
+    "quote": "Manual 5.7.2: three options: Normal, Doits and Falls on note start, Doits and Falls on key release"
+   },
+   {
+    "name": "Sustain pedal (consistent section legato)",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://e-instruments.com/wp-content/uploads/2023/10/Session_Horns_Pro_Manual_English.pdf",
+    "quote": "Manual: 'If you use a sustain pedal, you will always get a consistent section sound ... dedicated legato transition samples'; Animator: 'If you use a sustain pedal, you can hold Animator playback' (CC64 by MIDI convention)"
+   },
+   {
+    "name": "Animator phrase selector / keyswitches",
+    "message": "note",
+    "number": null,
+    "role": "articulation",
+    "group": "Animator / Keyswitches",
+    "evidence": "manual",
+    "source": "https://e-instruments.com/wp-content/uploads/2023/10/Session_Horns_Pro_Manual_English.pdf",
+    "quote": "Manual: phrase selector keys 'C-1 to A-1'; Key Switch.nki: 'Each button displays the name of the key in the C-1 octave' (nine articulation slots)"
+   },
+   {
+    "name": "Animator Dynamic fader",
+    "message": "learn",
+    "number": null,
+    "role": "dynamics-mode",
+    "group": "Animator",
+    "evidence": "learn",
+    "source": "https://e-instruments.com/wp-content/uploads/2023/10/Session_Horns_Pro_Manual_English.pdf",
+    "quote": "Manual 5.3.6: Dynamic fader sets whether key velocity and/or preprogrammed phrase dynamics drive Animator phrases"
+   },
+   {
+    "name": "Humanize",
+    "message": "learn",
+    "number": null,
+    "role": "humanize",
+    "group": "Animator / Articulation",
+    "evidence": "learn",
+    "source": "https://e-instruments.com/wp-content/uploads/2023/10/Session_Horns_Pro_Manual_English.pdf",
+    "quote": "Manual 5.3.10 / 5.5.4 Humanize Knob"
+   },
+   {
+    "name": "Level faders (per instrument)",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Sound",
+    "evidence": "learn",
+    "source": "https://e-instruments.com/wp-content/uploads/2023/10/Session_Horns_Pro_Manual_English.pdf",
+    "quote": "Manual 5.6.1 Individual Level Faders"
+   },
+   {
+    "name": "Panning (per instrument)",
+    "message": "learn",
+    "number": null,
+    "role": "pan",
+    "group": "Sound",
+    "evidence": "learn",
+    "source": "https://e-instruments.com/wp-content/uploads/2023/10/Session_Horns_Pro_Manual_English.pdf",
+    "quote": "Manual 5.6.3 Panning Knob"
+   },
+   {
+    "name": "Reverb Send",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Sound",
+    "evidence": "learn",
+    "source": "https://e-instruments.com/wp-content/uploads/2023/10/Session_Horns_Pro_Manual_English.pdf",
+    "quote": "Manual 5.6.8 Reverb and Delay Send Knobs"
+   },
+   {
+    "name": "Delay Send",
+    "message": "learn",
+    "number": null,
+    "role": "delay",
+    "group": "Sound",
+    "evidence": "learn",
+    "source": "https://e-instruments.com/wp-content/uploads/2023/10/Session_Horns_Pro_Manual_English.pdf",
+    "quote": "Manual 5.6.8 Reverb and Delay Send Knobs"
+   },
+   {
+    "name": "Master Compressor",
+    "message": "learn",
+    "number": null,
+    "role": "compression",
+    "group": "Master FX",
+    "evidence": "learn",
+    "source": "https://e-instruments.com/wp-content/uploads/2023/10/Session_Horns_Pro_Manual_English.pdf",
+    "quote": "Manual 5.6.13 Master Compressor (Comp)"
+   },
+   {
+    "name": "Master EQ",
+    "message": "learn",
+    "number": null,
+    "role": "eq",
+    "group": "Master FX",
+    "evidence": "learn",
+    "source": "https://e-instruments.com/wp-content/uploads/2023/10/Session_Horns_Pro_Manual_English.pdf",
+    "quote": "Manual 5.6.14 Master Equalizer (EQ)"
+   },
+   {
+    "name": "Tape Saturation",
+    "message": "learn",
+    "number": null,
+    "role": "drive",
+    "group": "Master FX",
+    "evidence": "learn",
+    "source": "https://e-instruments.com/wp-content/uploads/2023/10/Session_Horns_Pro_Manual_English.pdf",
+    "quote": "Manual 5.6.15 Tape Saturation (Tape)"
+   },
+   {
+    "name": "LP2 filter",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "Master FX",
+    "evidence": "learn",
+    "source": "https://e-instruments.com/wp-content/uploads/2023/10/Session_Horns_Pro_Manual_English.pdf",
+    "quote": "Manual 5.6.17 LP2 (master chain filter)"
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "pan",
+    "reverb",
+    "delay",
+    "compression",
+    "eq",
+    "drive",
+    "cutoff",
+    "humanize"
+   ],
+   "faders": [
+    "dynamics",
+    "volume",
+    "volume",
+    "volume",
+    "volume",
+    "volume",
+    "volume",
+    "dynamics-mode"
+   ],
+   "buttons": [
+    "sustain-pedal",
+    "voicing",
+    "articulation"
+   ]
+  },
+  "sources": [
+   "https://e-instruments.com/wp-content/uploads/2023/10/Session_Horns_Pro_Manual_English.pdf \u2014 Session Horns Pro manual (NI, 2014; mirror on e-instruments.com): Dynamic Control Velocity or CC11, mod wheel = Animator Harmony/Unison, pitch wheel doits/falls, sustain pedal legato, C-1 octave keyswitches, Sound view mixer/FX"
+  ],
+  "notes": "Dynamics follow either Velocity or CC11 (user picks; default not stated in the manual). The mod wheel switches Animator harmony/unison (Performance.nki). Keyswitches/phrase keys sit in the C-1 octave (exact MIDI numbers not given; NI's C-1 octave naming). Sound-view controls (levels, pan, sends, master FX) are Kontakt MIDI learn. Manual read from a third-party mirror of NI's PDF."
+ },
+ {
+  "catalog_id": 2399,
+  "vendor": "Heavyocity",
+  "product": "Symphonic Destruction",
+  "category": "Hybrid cinematic",
+  "host": "Kontakt / Kontakt Player",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Dynamics (with Dynamics Control enabled)",
+    "message": "cc",
+    "number": 1,
+    "role": "dynamics",
+    "group": "Options",
+    "evidence": "community",
+    "source": "https://integraudio.com/symphonic-destruction-review/",
+    "quote": "Integraudio review: enabling Dynamics Control on the Options page lets you change a channel's dynamics with your modulation wheel (mod wheel = CC1)"
+   },
+   {
+    "name": "Keyswitches (instrument slots / designer keys)",
+    "message": "note",
+    "number": null,
+    "role": "articulation",
+    "group": "Performer / Designer",
+    "evidence": "community",
+    "source": "https://www.soundonsound.com/reviews/heavyocity-symphonic-destruction",
+    "quote": "SOS: keyswitches 'starting on C-1 (MIDI note 12)'; 'the keyswitch positions are fixed and can't be edited'; Performers: eight instruments selectable by key switch"
+   },
+   {
+    "name": "Macro",
+    "message": "learn",
+    "number": null,
+    "role": "macro1",
+    "group": "Designer: Main",
+    "evidence": "learn",
+    "source": "https://integraudio.com/symphonic-destruction-review/",
+    "quote": "Integraudio: the big central knob 'either controls macro parameters or the dynamics of the sound'"
+   },
+   {
+    "name": "Dynamics knob (Performers)",
+    "message": "learn",
+    "number": null,
+    "role": "dynamics",
+    "group": "Performer: Main",
+    "evidence": "learn",
+    "source": "https://integraudio.com/symphonic-destruction-review/",
+    "quote": "Integraudio: Performers have a dynamics knob that controls the expression, playing it 'softer or louder'"
+   },
+   {
+    "name": "Punish",
+    "message": "learn",
+    "number": null,
+    "role": "drive",
+    "group": "Master FX",
+    "evidence": "learn",
+    "source": "https://integraudio.com/symphonic-destruction-review/",
+    "quote": "Integraudio: 'Punish knob on the left' adds saturation and compression; SOS: 'the Punish knob has long been a trusty source of delightfully crushed timbres'"
+   },
+   {
+    "name": "Twist",
+    "message": "learn",
+    "number": null,
+    "role": "twist",
+    "group": "Master FX",
+    "evidence": "learn",
+    "source": "https://integraudio.com/symphonic-destruction-review/",
+    "quote": "Integraudio: a Twist knob on the right of Master FX adds modulation"
+   },
+   {
+    "name": "Attack",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Envelope",
+    "evidence": "learn",
+    "source": "https://integraudio.com/symphonic-destruction-review/",
+    "quote": "Integraudio: each Designer channel has ADSR controls; Attack can sync to host tempo"
+   },
+   {
+    "name": "Release",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Envelope",
+    "evidence": "learn",
+    "source": "https://www.soundonsound.com/reviews/heavyocity-symphonic-destruction",
+    "quote": "SOS: 'adjusting the release time in the interface's envelope settings'"
+   },
+   {
+    "name": "Filter Cutoff",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "https://integraudio.com/symphonic-destruction-review/",
+    "quote": "Integraudio: one filter per channel (LP, HP, BP, peak, notch, formant; 2 or 4 pole)"
+   },
+   {
+    "name": "Drive",
+    "message": "learn",
+    "number": null,
+    "role": "drive",
+    "group": "Drive",
+    "evidence": "learn",
+    "source": "https://integraudio.com/symphonic-destruction-review/",
+    "quote": "Integraudio: Drive page with saturation (tube, tape 1, tape 2) and distortion (stomp, amp, Lo-Fi)"
+   },
+   {
+    "name": "Gate",
+    "message": "learn",
+    "number": null,
+    "role": "gate",
+    "group": "Gate",
+    "evidence": "learn",
+    "source": "https://www.soundonsound.com/reviews/heavyocity-symphonic-destruction",
+    "quote": "SOS: 'The Gate modulates the output volume of an instrument over time to create rhythmic effects'"
+   },
+   {
+    "name": "Delay",
+    "message": "learn",
+    "number": null,
+    "role": "delay",
+    "group": "Space",
+    "evidence": "learn",
+    "source": "https://integraudio.com/symphonic-destruction-review/",
+    "quote": "Integraudio: ping-pong delay in Designers and Performers"
+   },
+   {
+    "name": "Reverb",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Space",
+    "evidence": "learn",
+    "source": "https://integraudio.com/symphonic-destruction-review/",
+    "quote": "Integraudio: reverb module in the Space panels"
+   },
+   {
+    "name": "Mic: Main",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Performer: Mix",
+    "evidence": "learn",
+    "source": "https://integraudio.com/symphonic-destruction-review/",
+    "quote": "Integraudio: Mix page 'the Main mic, the Hall mic, and the Reverse FX', each with volume, pan, solo, mute, purge"
+   },
+   {
+    "name": "Mic: Hall",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Performer: Mix",
+    "evidence": "learn",
+    "source": "https://integraudio.com/symphonic-destruction-review/",
+    "quote": "Integraudio: Hall mic"
+   },
+   {
+    "name": "Reverse FX",
+    "message": "learn",
+    "number": null,
+    "role": "mic-mix",
+    "group": "Performer: Mix",
+    "evidence": "learn",
+    "source": "https://integraudio.com/symphonic-destruction-review/",
+    "quote": "Integraudio: Reverse FX channel"
+   },
+   {
+    "name": "Loop bank levels (Loop Designer)",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Loop Designer",
+    "evidence": "learn",
+    "source": "https://www.soundonsound.com/reviews/heavyocity-symphonic-destruction",
+    "quote": "SOS: 'three banks of loops with their own three-channel mixer'"
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "macro1",
+    "drive",
+    "twist",
+    "attack",
+    "release",
+    "cutoff",
+    "delay",
+    "reverb"
+   ],
+   "faders": [
+    "dynamics",
+    "mic-mix",
+    "mic-mix",
+    "mic-mix",
+    "volume",
+    "volume",
+    "volume",
+    "gate"
+   ],
+   "buttons": [
+    "articulation"
+   ]
+  },
+  "sources": [
+   "https://www.soundonsound.com/reviews/heavyocity-symphonic-destruction \u2014 SOS review: Punish/Twist master FX, macro modulating envelope/EQ/filter/drive/gate/delay/reverb, fixed keyswitches from C-1 (MIDI note 12), Loop Designer 3-bank mixer, mic mixer",
+   "https://integraudio.com/symphonic-destruction-review/ \u2014 Integraudio review: Dynamics Control option = mod wheel dynamics, macro vs dynamics knob, Punish/Twist, ADSR, filter types, drive, gate, delay/reverb, Main/Hall/Reverse FX mixer",
+   "https://www.kvraudio.com/product/symphonic-destruction-by-heavyocity/reviews/7567 \u2014 KVR user review: Punish/Twist apparently cannot be modulated by the macro knob"
+  ],
+  "notes": "The official user manual could not be retrieved (heavyocity.com Downloads URL 404, product page rate-limited), so everything is graded from reviews. The only fixed MIDI response found: mod wheel dynamics once 'Dynamics Control' is enabled in Options (default on/off state not confirmed). Keyswitches are fixed note positions starting at C-1 (MIDI note 12) per SOS; which instrument type that list belongs to is not clear in the review, so no number is set. Macro, Punish, Twist and all module knobs are Kontakt MIDI learn. A 'Redux' edition exists (not covered)."
+ },
+ {
+  "catalog_id": 2400,
+  "vendor": "Output",
+  "product": "Arcade",
+  "category": "Cloud sample instrument",
+  "host": "standalone plug-in (VST/AU/AAX)",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Sample/loop voices (white keys C2-C4)",
+    "message": "note",
+    "number": null,
+    "role": "trigger",
+    "group": "Keyboard",
+    "evidence": "manual",
+    "source": "https://support.output.com/en/articles/10297585-the-keyboard-samplers",
+    "quote": "Output support: Sample Voices are mapped to the white keys between MIDI notes C2 and C4 (15 Samples per Kit); SOS: 'Two octaves of your MIDI keyboard are used to trigger the loops using the white notes'"
+   },
+   {
+    "name": "Modifiers (black keys C2-C4)",
+    "message": "note",
+    "number": null,
+    "role": "modifier",
+    "group": "Keyboard",
+    "evidence": "manual",
+    "source": "https://support.output.com/en/articles/10297585-the-keyboard-samplers",
+    "quote": "Output support: Modifiers are mapped to the black keys between MIDI notes C2 and C4; holding one affects Samples playing or triggered while held (SOS: Resequence, Playhead, Repeater types). Not present in Instrument kits"
+   },
+   {
+    "name": "Playable Pitch",
+    "message": "note",
+    "number": null,
+    "role": "pitch",
+    "group": "Keyboard",
+    "evidence": "manual",
+    "source": "https://support.output.com/en/articles/10297585-the-keyboard-samplers",
+    "quote": "Output support: Pitch button shows the Playable Pitch layout, which retunes actively playing Samples in real time (MIDI range not stated)"
+   },
+   {
+    "name": "Macro 1",
+    "message": "learn",
+    "number": null,
+    "role": "macro1",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "https://support.output.com/en/articles/10297645",
+    "quote": "Output support: 'ARCADE makes use of 4 Macro controls that are used to control multiple parameters at once'; MIDI by right-click 'LEARN MIDI'"
+   },
+   {
+    "name": "Macro 2",
+    "message": "learn",
+    "number": null,
+    "role": "macro2",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "https://support.output.com/en/articles/10297645",
+    "quote": "4 Macro controls; MIDI learn"
+   },
+   {
+    "name": "Macro 3",
+    "message": "learn",
+    "number": null,
+    "role": "macro3",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "https://support.output.com/en/articles/10297645",
+    "quote": "4 Macro controls; MIDI learn"
+   },
+   {
+    "name": "Macro 4",
+    "message": "learn",
+    "number": null,
+    "role": "macro4",
+    "group": "Macros",
+    "evidence": "learn",
+    "source": "https://support.output.com/en/articles/10297645",
+    "quote": "4 Macro controls; MIDI learn"
+   },
+   {
+    "name": "FX Send 1",
+    "message": "learn",
+    "number": null,
+    "role": "fx-mix",
+    "group": "FX",
+    "evidence": "learn",
+    "source": "https://www.soundonsound.com/reviews/output-arcade",
+    "quote": "SOS: 'up to four of the 11 available effects added via two send sliders'"
+   },
+   {
+    "name": "FX Send 2",
+    "message": "learn",
+    "number": null,
+    "role": "fx-mix",
+    "group": "FX",
+    "evidence": "learn",
+    "source": "https://www.soundonsound.com/reviews/output-arcade",
+    "quote": "SOS: two send sliders"
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "macro1",
+    "macro2",
+    "macro3",
+    "macro4",
+    "fx-mix",
+    "fx-mix"
+   ],
+   "faders": [
+    "macro1",
+    "macro2",
+    "macro3",
+    "macro4"
+   ],
+   "buttons": [
+    "modifier",
+    "modifier",
+    "modifier",
+    "modifier"
+   ]
+  },
+  "sources": [
+   "https://support.output.com/en/articles/10297604-how-to-midi-learn \u2014 Output support: MIDI learn by right-click 'LEARN MIDI'; 'MIDI CC assignments get saved with your DAW session, but not saved with the Kit'",
+   "https://support.output.com/en/articles/10297645 \u2014 Output support: 4 Macro controls, Assign Macro to parameters or modulation",
+   "https://support.output.com/en/articles/10297585-the-keyboard-samplers \u2014 Output support: Sampler kits: white keys C2-C4 = Sample Voices, black keys = Modifiers; Playable Pitch",
+   "https://support.output.com/en/articles/10297599-the-keyboard-instruments \u2014 Output support: Instrument kits have no modifiers; range follows the loaded source",
+   "https://www.soundonsound.com/reviews/output-arcade \u2014 SOS review: loops on white keys over two octaves, black-key modifiers (Resequence, Playhead, Repeater), four macro faders, two FX send sliders"
+  ],
+  "notes": "No fixed CC is documented: every knob/fader is MIDI learn, and assignments are stored in the DAW session, not the Kit. The fixed MIDI behaviour is note-based: white keys C2-C4 trigger loops/samples, black keys are modifiers (Output's C2/C4 naming; MIDI note numbers not given, so left null). Mod wheel and pitch bend behaviour not documented in the sources found. Macro names change per Kit."
+ }
+]

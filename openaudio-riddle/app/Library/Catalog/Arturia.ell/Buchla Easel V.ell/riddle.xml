@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>riddle</key>
+	<dict>
+		<key>vendor</key>
+		<string>Arturia</string>
+		<key>category</key>
+		<string>Synth</string>
+		<key>provenance</key>
+		<string>community</string>
+		<key>catalog id</key>
+		<integer>2336</integer>
+		<key>host</key>
+		<string>standalone plug-in</string>
+		<key>kind</key>
+		<string>mixed</string>
+		<key>notes</key>
+		<string>Pitch bend, mod wheel (CC1) and aftertouch are vendor-documented (reserved). All other CCs come from Absil's Dec 2021 table, where the Easel's Default config uses the same CC numbers on MIDI channel 1 and MIDI channel 2 with different targets; parameters marked '(MIDI ch 2)' respond only to CCs sent on channel 2. Because the Easel receives on all channels by default, a controller must send on the right channel. On channel 1, CC7 is Lo Pass Gate 2 mode, not volume (Master Volume is CC71 on channel 2). Many channel-1 entries are switches/triggers of the sequencer (CC72 Seq trig, CC73/75/79 Seq Pulses 2-4, CC77 Env trig, CC80 Random trig, CC16 Osc keyboard switch, CC18 ModOsc quantize): not listed as knob parameters. Other channel-2 entries: CC16 Channel A level, CC18 LPGate source, CC19 Pre-Amp source, CC73 ModOsc HF mod, CC74 Reverb On/Off, CC75 ModOsc HF level, CC76/77/93 Sequencer Levels 1-3, CC79 Osc quantize, CC80 Osc timbre waves, CC82 Osc timbre mod level, CC83 Osc timbre level, CC85 LPGate 1 mode. Absil's labels are abbreviated; the exact panel control behind each is interpreted (e.g. 'Osc pitch lvl'), unverified. Envelope Attack and Portamento have no default CC: MIDI Learn.</string>
+		<key>sources</key>
+		<array>
+			<string>https://dl.arturia.net/products/buchla-easel-v/manual/buchla-easel-v_Manual_1_0_1_EN.pdf — Buchla Easel V manual 1.0.1 (2017): Pitch Bend, Mod Wheel and Aftertouch reserved (3.5); receives on all 16 MIDI channels by default (3.6.1, 7.2); Wheel output patch point (7.2); pressure CV from channel/poly aftertouch (ch. 8); control names Complex Oscillator pitch/fine tune/timbre, Modulation Oscillator, Pulser period, Envelope Generator attack/sustain/decay and mode, Dual Lo Pass Gate, Channel A/B, Reverb, Master Volume, Portamento</string>
+			<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf — Frans Absil default MIDI CC table, Dec 2021, Buchla Easel column (third-party); entries suffixed 'Ch2' are on MIDI channel 2</string>
+			<string>https://fransabsil.nl/htm/midi_arturia_v_collection_default_configuration.htm — Absil: 'All instruments have Midi controller assignment for Channel 1 only, the exception being the Buchla Easel'; the Easel uses the same CC numbers on two channels</string>
+		</array>
+		<key>layout</key>
+		<dict>
+			<key>knobs</key>
+			<array>
+				<string>lfo-rate</string>
+				<string>modulation</string>
+				<string>tune</string>
+				<string>lfo-amount</string>
+				<string>timbre</string>
+				<string>reverb</string>
+				<string>glide</string>
+				<string>volume</string>
+			</array>
+			<key>faders</key>
+			<array>
+				<string>attack</string>
+				<string>sustain</string>
+				<string>decay</string>
+				<string>modulation</string>
+				<string>timbre</string>
+			</array>
+			<key>buttons</key>
+			<array>
+				<string>articulation</string>
+			</array>
+		</dict>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>role</key>
+				<string>pitch-bend</string>
+				<key>group</key>
+				<string>Keyboard</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://dl.arturia.net/products/buchla-easel-v/manual/buchla-easel-v_Manual_1_0_1_EN.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>mod-wheel-target</string>
+				<key>group</key>
+				<string>Keyboard / patch bay</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://dl.arturia.net/products/buchla-easel-v/manual/buchla-easel-v_Manual_1_0_1_EN.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>aftertouch</string>
+				<key>group</key>
+				<string>Keyboard / patch bay</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://dl.arturia.net/products/buchla-easel-v/manual/buchla-easel-v_Manual_1_0_1_EN.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>lfo-rate</string>
+				<key>group</key>
+				<string>Pulser</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>sustain</string>
+				<key>group</key>
+				<string>Envelope Generator</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>decay</string>
+				<key>group</key>
+				<string>Envelope Generator</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>articulation</string>
+				<key>group</key>
+				<string>Envelope Generator</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>modulation</string>
+				<key>group</key>
+				<string>Complex Oscillator</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>tune</string>
+				<key>group</key>
+				<string>Modulation Oscillator</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>lfo-amount</string>
+				<key>group</key>
+				<string>Modulation Oscillator</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>modulation</string>
+				<key>group</key>
+				<string>Modulation Oscillator</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>timbre</string>
+				<key>group</key>
+				<string>Dual Lo Pass Gate</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>volume</string>
+				<key>group</key>
+				<string>Output</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>timbre</string>
+				<key>group</key>
+				<string>Complex Oscillator</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>tune</string>
+				<key>group</key>
+				<string>Complex Oscillator</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>reverb</string>
+				<key>group</key>
+				<string>Output</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>attack</string>
+				<key>group</key>
+				<string>Envelope Generator</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>glide</string>
+				<key>group</key>
+				<string>Keyboard</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

@@ -17,7 +17,7 @@ final class FW410SpdifCard: HardwareCard {
         coax.onAction = { [weak self] in m.updateClock { $0.spdifCoaxial = true }; self?.changed() }
         optical.onAction = { [weak self] in m.updateClock { $0.spdifCoaxial = false }; self?.changed() }
         note.maximumNumberOfLines = 3
-        [coax, optical, note].forEach { card.addSubview($0) }
+        [coax, optical].forEach { card.addSubview($0) }   // the note is manual text (user rule 2026-12-14)
     }
 
     private func changed() { if let c = onChange { c() } else { refresh() } }

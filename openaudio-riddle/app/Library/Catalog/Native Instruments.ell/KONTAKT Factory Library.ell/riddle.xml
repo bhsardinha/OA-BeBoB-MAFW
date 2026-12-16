@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>riddle</key>
+	<dict>
+		<key>vendor</key>
+		<string>Native Instruments</string>
+		<key>category</key>
+		<string>Collection</string>
+		<key>provenance</key>
+		<string>manual</string>
+		<key>catalog id</key>
+		<integer>2349</integer>
+		<key>host</key>
+		<string>Kontakt</string>
+		<key>kind</key>
+		<string>mixed</string>
+		<key>notes</key>
+		<string>Host/collection entry: the Factory Library's instruments are Kontakt patches, and each one's scripts decide what the mod wheel, pitch bend, aftertouch and CC11 do (Kontakt itself ignores CC meanings: modulation sources are generic Pitch Bend, Mono/Poly Aftertouch and MIDI CC 0-121, assigned per patch). Kontakt-level fixed behaviour: CC64 sustain (Pedal + CC / pedal only / controller only per instrument) and, when 'Accept standard controllers for Volume and Pan' is on, CC7 instrument volume and CC10 pan; the default state of that checkbox is per-instrument and users report it differently. Knobs: right-click &gt; 'Learn MIDI CC# Automation' on any Performance View control or the instrument header; in Komplete Kontrol / NKS the Factory Library 2 (Kontakt 7) instruments expose pages of 8 knobs matching their Performance View. Mod wheel CC1 behaviour is instrument-specific (not researched per patch).</string>
+		<key>sources</key>
+		<array>
+			<string>https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/KONTAKT_5_6_8_Manual_English.pdf — KONTAKT 5/6/8 manual: 3.8 MIDI Learn ('Learn MIDI CC# Automation' on right-click, several CCs per knob); 7.1.4 Controller tab (CC#64 handling, 'Accept standard controllers for Volume and Pan' = CC#7/#10, CC#7 range); modulation sources (Pitch Bend, Poly/Mono Aftertouch, MIDI CC 0-121; 'Some controller numbers are assigned to standard devices (#1 = modulation wheel ...), but KONTAKT doesn't take that into account')</string>
+			<string>https://support.native-instruments.com/support/solutions/articles/69000879764-kontakt-s-volume-resets-when-i-press-play-in-my-daw — NI support: Instrument Options &gt; Controller &gt; 'Accept Standard Controllers for Volume and Pan' (CC7/CC10)</string>
+			<string>https://community.native-instruments.com/discussion/20144/sustain-pedal-just-works-but-volume-slider-doesnt-unless-configured — NI community: sustain works out of the box, CC7 volume only if the option is enabled (default state reported differently by users)</string>
+		</array>
+		<key>layout</key>
+		<dict>
+			<key>knobs</key>
+			<array>
+				<string>macro1</string>
+				<string>macro2</string>
+				<string>macro3</string>
+				<string>macro4</string>
+				<string>macro5</string>
+				<string>macro6</string>
+				<string>macro7</string>
+				<string>macro8</string>
+			</array>
+			<key>faders</key>
+			<array>
+				<string>volume</string>
+				<string>pan</string>
+				<string>tune</string>
+			</array>
+			<key>buttons</key>
+			<array>
+				<string>sustain-pedal</string>
+			</array>
+		</dict>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>role</key>
+				<string>sustain-pedal</string>
+				<key>group</key>
+				<string>Instrument Options &gt; Controller</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/KONTAKT_5_6_8_Manual_English.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>volume</string>
+				<key>group</key>
+				<string>Instrument Options &gt; Controller</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/KONTAKT_5_6_8_Manual_English.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>pan</string>
+				<key>group</key>
+				<string>Instrument Options &gt; Controller</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/KONTAKT_5_6_8_Manual_English.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro1</string>
+				<key>group</key>
+				<string>Performance View</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro2</string>
+				<key>group</key>
+				<string>Performance View</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro3</string>
+				<key>group</key>
+				<string>Performance View</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro4</string>
+				<key>group</key>
+				<string>Performance View</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro5</string>
+				<key>group</key>
+				<string>Performance View</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro6</string>
+				<key>group</key>
+				<string>Performance View</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro7</string>
+				<key>group</key>
+				<string>Performance View</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro8</string>
+				<key>group</key>
+				<string>Performance View</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>tune</string>
+				<key>group</key>
+				<string>Instrument header</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>volume</string>
+				<key>group</key>
+				<string>Instrument header</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

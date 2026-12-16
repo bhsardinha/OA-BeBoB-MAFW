@@ -12,6 +12,31 @@ The M-Audio CoreMIDI plug-in is shipped unmodified (1.11.2). Each entry lists th
 
 ---
 
+## Package 0.7.1 — 2026-12-15 (release v0.7.1: Ozonic support; OpenAudio Riddle 0.1.0; OpenAudio Glue 1.0.2)
+
+| Driver | Panel | MIDI plug-in | Editions |
+|---|---|---|---|
+| **0.5.1** | **2.3** | 1.11.2 | Classic and Modern |
+
+**Driver 0.5.1** — the **M-Audio Ozonic**, and a startup crash fixed (plan `docs/BUILD_OZONIC_PLAN_v3.md`, R146-R150)
+- A model module for the Ozonic (`kext/src/models/Ozonic/`): 4 in / 4 out at 44.1 to 96 kHz, the official driver's channel map (wire order 1, 3, 2, 4 in both directions), MIDI ports "Keyboard" and "External", its mixer (software returns 1/2 and 3/4, inputs 1/2 and 3/4, each routable to outputs 1/2 or 3/4), meters, factory reset, the direct-monitoring setting. Every table is taken from the official 1.11.2 kext and checked byte for byte against it (host tests).
+- **Fixed: a panic at startup** (R159, R161): `setProperties` (the helper restoring saved settings, the panel) wrote the property queue on its own thread while the work loop iterated it; a flaw of the 2014 driver, reproduced on 0.5.0. The queue is now guarded by a lock (never held while a setter, notifier or user client runs); the device keeps its property dictionary, and the user client its lock and buffers, until they are freed, so a unit switched off or unplugged while settings arrive cannot leave them in use.
+- **Not tested on a real Ozonic** (none available): built for both editions, `kextutil -t -n` passes on macOS 10.13.6, never loaded with the unit. A volunteer run on macOS 15 is planned.
+
+**Panel 2.3**
+- The Ozonic's panel: its mixer (two software-return pairs and two input pairs), its hardware card and About page; the stereo pairs as separate CoreAudio devices, as for the other models.
+- Explanatory sentences removed from the standard window (they are in the README); the Ozonic's direct-monitoring setting is not shown (see README).
+- No empty aux-knob band in the mixer strips of a model without an aux bus (Ozonic).
+- The trackpad and the scroll wheel move faders, knobs and pan bars (every model, standard and Advanced windows): up or right = more, natural scrolling honoured, one undo step per gesture; the pages no longer rubber-band.
+
+**Installer** (R160): the panel always appears in Launchpad (registered for the logged-in user; entries of its old names removed; an update keeps the icon's place; a full uninstall removes it); before installing, the package checks that nothing of an earlier install is left (Applications, Application Support and the other install places, panel copies under another name included) and stops if something is.
+
+**Volunteer kit** (`volunteer/ozonic/`, `make-kit.sh` → `dist/ozonic-volunteer-kit.zip`): check / install / collect / uninstall for the first run with a real Ozonic; the report is scrubbed of user and computer names.
+
+**OpenAudio Riddle 0.1.0** (new, its own disk image, no installer): the editor for the Ozonic's keyboard (presets, zones, controller assignments), a modern replacement for M-Audio's Enigma. See `openaudio-riddle/README.md` and `openaudio-riddle/CHANGELOG.md`.
+
+---
+
 ## Package 0.6.0 — 2026-11-09 (release v0.6.0, with OpenAudio Glue 1.0.0)
 
 | Driver | Panel | MIDI plug-in | Editions |

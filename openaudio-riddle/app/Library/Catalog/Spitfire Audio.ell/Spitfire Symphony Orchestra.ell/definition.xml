@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>library</key>
+	<dict>
+		<key>name</key>
+		<string>Spitfire Symphony Orchestra</string>
+		<key>short name</key>
+		<string>Spitfire Symphony Orches</string>
+		<key>description</key>
+		<string>Spitfire Audio Orchestral (Kontakt / Kontakt Player)</string>
+		<key>unique id</key>
+		<integer>21078</integer>
+		<key>priority</key>
+		<integer>450</integer>
+		<key>editors</key>
+		<array>
+			<dict>
+				<key>name</key>
+				<string>Spitfire Audio default toggle</string>
+				<key>values</key>
+				<array>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 1</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>msb:0-7</string>
+					</dict>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 2</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>lsb:0-7</string>
+					</dict>
+				</array>
+			</dict>
+		</array>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>MIDICC</key>
+				<integer>1</integer>
+				<key>name</key>
+				<string>Dynamics</string>
+				<key>desc</key>
+				<string>manual: Normale: 'You can use the Modwheel, or a slider set to CC1, to control the dynamic of the sound'</string>
+				<key>control</key>
+				<string>midicc=1 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Spitfire Audio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>21</integer>
+				<key>name</key>
+				<string>Vibrato</string>
+				<key>desc</key>
+				<string>manual: 'you can use a slider set to CC21 to control the amount of vibrato'</string>
+				<key>control</key>
+				<string>midicc=21 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Spitfire Audio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>11</integer>
+				<key>name</key>
+				<string>Expression</string>
+				<key>desc</key>
+				<string>manual: 'Expression - ostensibly instrument trim (CC11), so this adjusts the volume within the instrument volume (CC7)'</string>
+				<key>control</key>
+				<string>midicc=11 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Spitfire Audio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>7</integer>
+				<key>name</key>
+				<string>Volume (instrument)</string>
+				<key>desc</key>
+				<string>manual: same passage: 'instrument volume (CC7)'</string>
+				<key>control</key>
+				<string>midicc=7 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Spitfire Audio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>16</integer>
+				<key>name</key>
+				<string>Speed (legato speed)</string>
+				<key>desc</key>
+				<string>manual: Spitfire support MIDI CC chart: CC 16 'Speed / Tightness' controls legato intervals, with Spitfire Symphony Orchestra as the example (vendor support page, paraphrased)</string>
+				<key>control</key>
+				<string>midicc=16 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Spitfire Audio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Release</string>
+				<key>desc</key>
+				<string>hint: CC 17, unverified (https://support.spitfireaudio.com/en/articles/11816113-midi-cc-chart-for-spitfire-audio-libraries)</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Spitfire Audio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Tightness</string>
+				<key>desc</key>
+				<string>hint: CC 18, unverified (https://support.spitfireaudio.com/en/articles/11816113-midi-cc-chart-for-spitfire-audio-libraries)</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Spitfire Audio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>32</integer>
+				<key>name</key>
+				<string>Articulation (UACC / CC Range)</string>
+				<key>desc</key>
+				<string>manual: 'By CC Range ... Our default setting CC used is CC#32 as per our UACC protocol'; Appendix C: 'change articulation by setting CC32 to specific values' (UACC must be enabled)</string>
+				<key>control</key>
+				<string>midicc=32 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Spitfire Audio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Articulation keyswitches (red key range)</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Spitfire Audio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>40</integer>
+				<key>name</key>
+				<string>Harp pedals D, C, B, E, F, G, A</string>
+				<key>desc</key>
+				<string>manual: Harp: 'The pedals are also mapped to CC40-46' (CC 40 = first pedal; harp patches only)</string>
+				<key>control</key>
+				<string>midicc=40 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Spitfire Audio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Mic: Close</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Spitfire Audio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Mic: Tree</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Spitfire Audio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Mic: Ambient</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Spitfire Audio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Mic: Outriggers</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Spitfire Audio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Mic: Leader</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Spitfire Audio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Sustain pedal</string>
+				<key>desc</key>
+				<string>hint: CC 64, unverified (https://support.spitfireaudio.com/en/articles/11816113-midi-cc-chart-for-spitfire-audio-libraries)</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Spitfire Audio default toggle</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

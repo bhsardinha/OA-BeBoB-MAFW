@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>library</key>
+	<dict>
+		<key>name</key>
+		<string>KORG Collection TRITON</string>
+		<key>short name</key>
+		<string>KORG Collection TRITON</string>
+		<key>description</key>
+		<string>Korg Workstation (standalone plug-in)</string>
+		<key>unique id</key>
+		<integer>21060</integer>
+		<key>priority</key>
+		<integer>450</integer>
+		<key>editors</key>
+		<array>
+			<dict>
+				<key>name</key>
+				<string>Korg default toggle</string>
+				<key>values</key>
+				<array>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 1</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>msb:0-7</string>
+					</dict>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 2</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>lsb:0-7</string>
+					</dict>
+				</array>
+			</dict>
+		</array>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>MIDICC</key>
+				<integer>144</integer>
+				<key>name</key>
+				<string>Joystick X (BEND RANGE +X/-X)</string>
+				<key>desc</key>
+				<string>manual: KC TRITON manual: 'BEND RANGE ... how much the pitch will change (in semitones) when the pitch bend or joystick is used'; '+X ... when the joystick is moved all the way to the right'.</string>
+				<key>control</key>
+				<string>midicc=144</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Joystick +Y (JS+Y, Modulation 1)</string>
+				<key>desc</key>
+				<string>hint: CC 1, unverified (https://www.manualsdir.com/manuals/162161/korg-triton-studio.html?page=264)</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Joystick -Y (JS-Y, Modulation 2)</string>
+				<key>desc</key>
+				<string>hint: CC 2, unverified (https://www.manualsdir.com/manuals/162161/korg-triton-studio.html?page=264)</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Ribbon</string>
+				<key>desc</key>
+				<string>hint: CC 16, unverified (https://www.manualsdir.com/manuals/162161/korg-triton-studio.html?page=264)</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Damper</string>
+				<key>desc</key>
+				<string>hint: CC 64, unverified (https://www.manualsdir.com/manuals/162161/korg-triton-studio.html?page=264)</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Knob 1: Low pass filter cutoff</string>
+				<key>desc</key>
+				<string>hint: CC 74, unverified (https://www.manualsdir.com/manuals/162161/korg-triton-studio.html?page=264)</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Knob 2: Filter resonance / HPF cutoff</string>
+				<key>desc</key>
+				<string>hint: CC 71, unverified (https://www.manualsdir.com/manuals/162161/korg-triton-studio.html?page=264)</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Knob 3: Filter EG intensity</string>
+				<key>desc</key>
+				<string>hint: CC 79, unverified (https://www.manualsdir.com/manuals/162161/korg-triton-studio.html?page=264)</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Knob 4: Release time</string>
+				<key>desc</key>
+				<string>hint: CC 72, unverified (https://www.manualsdir.com/manuals/162161/korg-triton-studio.html?page=264)</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>7</integer>
+				<key>name</key>
+				<string>Volume</string>
+				<key>desc</key>
+				<string>manual: 'The volume of a program can be controlled by CC#7 (volume) and #11 (expression) ... The Global MIDI channel "GLOBAL CH" is used for control.'</string>
+				<key>control</key>
+				<string>midicc=7 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>11</integer>
+				<key>name</key>
+				<string>Expression</string>
+				<key>desc</key>
+				<string>manual: Same TIP: 'CC#7 (volume) and #11 (expression). The resulting level is determined by multiplying the values of CC#7 and #11.'</string>
+				<key>control</key>
+				<string>midicc=11 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>10</integer>
+				<key>name</key>
+				<string>Pan</string>
+				<key>desc</key>
+				<string>manual: 'This can be controlled by CC#10 (panpot) ... controlled on the global MIDI channel'.</string>
+				<key>control</key>
+				<string>midicc=10 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>93</integer>
+				<key>name</key>
+				<string>MFX Send 1</string>
+				<key>desc</key>
+				<string>manual: 'control change CC#93 will control the Send 1 level, and control change CC#91 will control the Send 2 level ... received on the global MIDI channel'.</string>
+				<key>control</key>
+				<string>midicc=93 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>91</integer>
+				<key>name</key>
+				<string>MFX Send 2</string>
+				<key>desc</key>
+				<string>manual: Same: 'CC#91 will control the Send 2 level'.</string>
+				<key>control</key>
+				<string>midicc=91 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>65</integer>
+				<key>name</key>
+				<string>Portamento SW</string>
+				<key>desc</key>
+				<string>manual: 'Portamento will also be switched when CC#65 (Portamento SW) is received.'</string>
+				<key>control</key>
+				<string>midicc=65 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Program / Combination change</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>131</integer>
+				<key>name</key>
+				<string>Aftertouch</string>
+				<key>desc</key>
+				<string>manual: 'ENABLE AFTER TOUCH Specifies whether aftertouch will be received'; A TOUCH CURVE for 'After Touch (MIDI In -&gt; TG)'.</string>
+				<key>control</key>
+				<string>midicc=131</string>
+				<key>Button</key>
+				<string>Korg default toggle</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

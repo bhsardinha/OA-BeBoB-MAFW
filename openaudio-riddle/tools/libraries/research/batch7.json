@@ -1,0 +1,2910 @@
+[
+ {
+  "catalog_id": 2361,
+  "vendor": "IK Multimedia",
+  "product": "Hammond B-3X",
+  "category": "Organ",
+  "host": "standalone plug-in (AU/VST3/AAX)",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Leslie Speed (half-moon slow/fast)",
+    "message": "cc",
+    "number": 1,
+    "role": "rotary-speed",
+    "group": "Rotary",
+    "evidence": "community",
+    "source": "https://community.cantabilesoftware.com/t/ik-b3-x-and-leslie-midi-implementation-chart/6753",
+    "quote": "the slow/fast switch \"is defaulted to Mod Wheel at CC#1\" (Corky, Cantabile forum); also listed as CC 1 Leslie speed in the IK forum 'B-3X Default MIDI CC# Parameter' list"
+   },
+   {
+    "name": "Master Volume",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Output",
+    "evidence": "community",
+    "source": "https://cgi.ikmultimedia.com/ikforum/viewtopic.php?t=25675",
+    "quote": "IK forum user list 'B-3X Default MIDI CC# Parameter': master volume CC 7 (thread seen via search excerpt; page not fetchable after the forum migration)"
+   },
+   {
+    "name": "Expression",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Organ",
+    "evidence": "community",
+    "source": "https://cgi.ikmultimedia.com/ikforum/viewtopic.php?t=25675",
+    "quote": "same list: expression/swell CC 11"
+   },
+   {
+    "name": "Upper Drawbar 16'",
+    "message": "cc",
+    "number": 12,
+    "role": "drawbar1",
+    "group": "Drawbars (Upper)",
+    "evidence": "community",
+    "source": "https://cgi.ikmultimedia.com/ikforum/viewtopic.php?t=25675",
+    "quote": "same list: Upper manual drawbars CC 12-20 (another poster reported 16-24)"
+   },
+   {
+    "name": "Upper Drawbar 5 1/3'",
+    "message": "cc",
+    "number": 13,
+    "role": "drawbar2",
+    "group": "Drawbars (Upper)",
+    "evidence": "community",
+    "source": "https://cgi.ikmultimedia.com/ikforum/viewtopic.php?t=25675",
+    "quote": "same list: Upper manual drawbars CC 12-20 (another poster reported 16-24)"
+   },
+   {
+    "name": "Upper Drawbar 8'",
+    "message": "cc",
+    "number": 14,
+    "role": "drawbar3",
+    "group": "Drawbars (Upper)",
+    "evidence": "community",
+    "source": "https://cgi.ikmultimedia.com/ikforum/viewtopic.php?t=25675",
+    "quote": "same list: Upper manual drawbars CC 12-20 (another poster reported 16-24)"
+   },
+   {
+    "name": "Upper Drawbar 4'",
+    "message": "cc",
+    "number": 15,
+    "role": "drawbar4",
+    "group": "Drawbars (Upper)",
+    "evidence": "community",
+    "source": "https://cgi.ikmultimedia.com/ikforum/viewtopic.php?t=25675",
+    "quote": "same list: Upper manual drawbars CC 12-20 (another poster reported 16-24)"
+   },
+   {
+    "name": "Upper Drawbar 2 2/3'",
+    "message": "cc",
+    "number": 16,
+    "role": "drawbar5",
+    "group": "Drawbars (Upper)",
+    "evidence": "community",
+    "source": "https://cgi.ikmultimedia.com/ikforum/viewtopic.php?t=25675",
+    "quote": "same list: Upper manual drawbars CC 12-20 (another poster reported 16-24)"
+   },
+   {
+    "name": "Upper Drawbar 2'",
+    "message": "cc",
+    "number": 17,
+    "role": "drawbar6",
+    "group": "Drawbars (Upper)",
+    "evidence": "community",
+    "source": "https://cgi.ikmultimedia.com/ikforum/viewtopic.php?t=25675",
+    "quote": "same list: Upper manual drawbars CC 12-20 (another poster reported 16-24)"
+   },
+   {
+    "name": "Upper Drawbar 1 3/5'",
+    "message": "cc",
+    "number": 18,
+    "role": "drawbar7",
+    "group": "Drawbars (Upper)",
+    "evidence": "community",
+    "source": "https://cgi.ikmultimedia.com/ikforum/viewtopic.php?t=25675",
+    "quote": "same list: Upper manual drawbars CC 12-20 (another poster reported 16-24)"
+   },
+   {
+    "name": "Upper Drawbar 1 1/3'",
+    "message": "cc",
+    "number": 19,
+    "role": "drawbar8",
+    "group": "Drawbars (Upper)",
+    "evidence": "community",
+    "source": "https://cgi.ikmultimedia.com/ikforum/viewtopic.php?t=25675",
+    "quote": "same list: Upper manual drawbars CC 12-20 (another poster reported 16-24)"
+   },
+   {
+    "name": "Upper Drawbar 1'",
+    "message": "cc",
+    "number": 20,
+    "role": "drawbar9",
+    "group": "Drawbars (Upper)",
+    "evidence": "community",
+    "source": "https://cgi.ikmultimedia.com/ikforum/viewtopic.php?t=25675",
+    "quote": "same list: Upper manual drawbars CC 12-20 (another poster reported 16-24)"
+   },
+   {
+    "name": "Lower Drawbars 16'..1'",
+    "message": "cc",
+    "number": 21,
+    "role": "lower-drawbar1",
+    "group": "Drawbars (Lower)",
+    "evidence": "community",
+    "source": "https://cgi.ikmultimedia.com/ikforum/viewtopic.php?t=25675",
+    "quote": "same list: Lower manual drawbars CC 21-29 (CC 21 = first lower drawbar, 16')"
+   },
+   {
+    "name": "Pedal Drawbar 16'",
+    "message": "cc",
+    "number": 33,
+    "role": "pedal-drawbar1",
+    "group": "Drawbars (Pedal)",
+    "evidence": "community",
+    "source": "https://cgi.ikmultimedia.com/ikforum/viewtopic.php?t=25675",
+    "quote": "same list: pedal drawbars CC 33 and 35"
+   },
+   {
+    "name": "Pedal Drawbar 8'",
+    "message": "cc",
+    "number": 35,
+    "role": "pedal-drawbar2",
+    "group": "Drawbars (Pedal)",
+    "evidence": "community",
+    "source": "https://cgi.ikmultimedia.com/ikforum/viewtopic.php?t=25675",
+    "quote": "same list: pedal drawbars CC 33 and 35"
+   },
+   {
+    "name": "PERC (Percussion On/Off)",
+    "message": "cc",
+    "number": 36,
+    "role": "percussion",
+    "group": "Percussion",
+    "evidence": "community",
+    "source": "https://cgi.ikmultimedia.com/ikforum/viewtopic.php?t=25675",
+    "quote": "same list: percussion switch CC 36"
+   },
+   {
+    "name": "PERC VOLUME (Soft/Normal)",
+    "message": "learn",
+    "number": null,
+    "role": "percussion-volume",
+    "group": "Percussion",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "PERC DECAY (Fast/Slow)",
+    "message": "learn",
+    "number": null,
+    "role": "percussion-decay",
+    "group": "Percussion",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "PERC HARM SEL (2nd/3rd)",
+    "message": "learn",
+    "number": null,
+    "role": "percussion-harmonic",
+    "group": "Percussion",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "VIBRATO AND CHORUS selector",
+    "message": "learn",
+    "number": null,
+    "role": "vibrato-chorus",
+    "group": "Chorus-Vibrato",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "VIBRATO SWELL",
+    "message": "learn",
+    "number": null,
+    "role": "vibrato-upper",
+    "group": "Chorus-Vibrato",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Overscream (drive)",
+    "message": "learn",
+    "number": null,
+    "role": "drive",
+    "group": "Effects",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Reverb (Post FX)",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Effects",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Preset recall",
+    "message": "program",
+    "number": null,
+    "role": "preset-select",
+    "group": "Presets",
+    "evidence": "manual",
+    "source": "https://pdfcoffee.com/hammond-b-3x-user-manual-pdf-free.html",
+    "quote": "\"Here you can also assign Hammond B-3X presets to MIDI program change numbers for remote recall\" (2.5.4 / 4.1.7: PC channel set in Settings)"
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "vibrato-chorus",
+    "drive",
+    "reverb",
+    "percussion-volume",
+    "percussion-decay",
+    "volume"
+   ],
+   "faders": [
+    "drawbar1",
+    "drawbar2",
+    "drawbar3",
+    "drawbar4",
+    "drawbar5",
+    "drawbar6",
+    "drawbar7",
+    "drawbar8",
+    "drawbar9"
+   ],
+   "buttons": [
+    "rotary-speed",
+    "percussion",
+    "percussion-harmonic",
+    "percussion-decay",
+    "percussion-volume",
+    "vibrato-upper",
+    "preset-prev",
+    "preset-next"
+   ]
+  },
+  "sources": [
+   "https://pdfcoffee.com/hammond-b-3x-user-manual-pdf-free.html — official B-3X user manual text: 2.6 MIDI Controllers (CC assignable per parameter, Learn, reset to factory), 2.6.2 Hammond Profile, 1.8 says additional fixed CCs are in an appendix that this copy does not contain",
+   "https://cgi.ikmultimedia.com/ikforum/viewtopic.php?t=25675 — IK forum thread 'Hammond B-3x Midi Control CC# List' with a user-compiled 'B-3X Default MIDI CC# Parameter' list (CC1 Leslie, 7 vol, 11 expr, 12-20 upper, 21-29 lower, 33/35 pedal, 36 perc); read through search excerpts only, the old forum no longer serves the page",
+   "https://community.cantabilesoftware.com/t/ik-b3-x-and-leslie-midi-implementation-chart/6753 — Cantabile forum: drawbars fixed CCs listed under the cog/Settings; Leslie slow/fast defaults to CC#1"
+  ],
+  "notes": "All fixed CCs here are community-grade: IK's manual says the factory CC table is in the Settings window and an appendix, but the copy found has no appendix. The forum list (CC 12-20 upper drawbars) conflicts with one poster's 'DB 1 thru 9 CC # 16 thru 24' — verify in B-3X Settings > MIDI Controllers before shipping. The forum also reports MIDI CC control ignores the MIDI channel (upper and lower must use different CC ranges, as the default list does). The 'Hammond Profile' switch makes B-3X follow Hammond-Suzuki (SK/XK) panel CCs instead; off by default per manual wording. Lower drawbars 2-9 continue at CC 22-29 (roles lower-drawbar2..9). CC 64 as Leslie brake and CC 108 rotary speed were also mentioned in forum posts but not confirmed."
+ },
+ {
+  "catalog_id": 2362,
+  "vendor": "Arturia",
+  "product": "B-3 V",
+  "category": "Organ",
+  "host": "standalone plug-in (VST/AU/AAX) and Analog Lab",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Volume",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Output",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), B-3 column: CC7 'Vol'"
+   },
+   {
+    "name": "Drawbar 16' (Upper)",
+    "message": "cc",
+    "number": 73,
+    "role": "drawbar1",
+    "group": "Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, B-3 column: CC73 'Bar 1'"
+   },
+   {
+    "name": "Drawbar 5 1/3' (Upper)",
+    "message": "cc",
+    "number": 75,
+    "role": "drawbar2",
+    "group": "Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, B-3 column: CC75 'Bar 2'"
+   },
+   {
+    "name": "Drawbar 8' (Upper)",
+    "message": "cc",
+    "number": 79,
+    "role": "drawbar3",
+    "group": "Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, B-3 column: CC79 'Bar 3'"
+   },
+   {
+    "name": "Drawbar 4' (Upper)",
+    "message": "cc",
+    "number": 72,
+    "role": "drawbar4",
+    "group": "Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, B-3 column: CC72 'Bar 4'"
+   },
+   {
+    "name": "Drawbar 2 2/3' (Upper)",
+    "message": "cc",
+    "number": 80,
+    "role": "drawbar5",
+    "group": "Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, B-3 column: CC80 'Bar 5'"
+   },
+   {
+    "name": "Drawbar 2' (Upper)",
+    "message": "cc",
+    "number": 81,
+    "role": "drawbar6",
+    "group": "Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, B-3 column: CC81 'Bar 6'"
+   },
+   {
+    "name": "Drawbar 1 3/5' (Upper)",
+    "message": "cc",
+    "number": 82,
+    "role": "drawbar7",
+    "group": "Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, B-3 column: CC82 'Bar 7'"
+   },
+   {
+    "name": "Drawbar 1 1/3' (Upper)",
+    "message": "cc",
+    "number": 83,
+    "role": "drawbar8",
+    "group": "Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, B-3 column: CC83 'Bar 8'"
+   },
+   {
+    "name": "Drawbar 1' (Upper)",
+    "message": "cc",
+    "number": 85,
+    "role": "drawbar9",
+    "group": "Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, B-3 column: CC85 'Bar 9'"
+   },
+   {
+    "name": "Leslie On/Off",
+    "message": "cc",
+    "number": 19,
+    "role": "rotary-on",
+    "group": "Rotary",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, B-3 column: CC19 'Leslie On/Off'"
+   },
+   {
+    "name": "Chorus/Vibrato type (V1-C3)",
+    "message": "cc",
+    "number": 76,
+    "role": "vibrato-chorus",
+    "group": "Vibrato/Chorus",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, B-3 column: CC76 'Cho type'"
+   },
+   {
+    "name": "Vibrato/Chorus Lower on/off",
+    "message": "cc",
+    "number": 91,
+    "role": "vibrato-lower",
+    "group": "Vibrato/Chorus",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, B-3 column: CC91 'Cho lo'"
+   },
+   {
+    "name": "Vibrato/Chorus Upper on/off",
+    "message": "cc",
+    "number": 93,
+    "role": "vibrato-upper",
+    "group": "Vibrato/Chorus",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, B-3 column: CC93 'Cho up'"
+   },
+   {
+    "name": "Brilliance",
+    "message": "cc",
+    "number": 74,
+    "role": "tone",
+    "group": "Organ",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, B-3 column: CC74 'Brilliance'"
+   },
+   {
+    "name": "Key Click Volume",
+    "message": "cc",
+    "number": 71,
+    "role": "key-click",
+    "group": "Organ",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, B-3 column: CC71 'Keycl vol'"
+   },
+   {
+    "name": "Drawbar Leakage",
+    "message": "cc",
+    "number": 16,
+    "role": "leakage",
+    "group": "Organ",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, B-3 column: CC16 'Drawb leak'"
+   },
+   {
+    "name": "Upper attack (Absil 'Upper att')",
+    "message": "cc",
+    "number": 17,
+    "role": "attack",
+    "group": "Organ",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, B-3 column: CC17 'Upper att'"
+   },
+   {
+    "name": "Lower release (Absil 'Lower rel')",
+    "message": "cc",
+    "number": 18,
+    "role": "release",
+    "group": "Organ",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil, B-3 column: CC18 'Lower rel'"
+   },
+   {
+    "name": "Rotary Speed (Slow/Fast)",
+    "message": "learn",
+    "number": null,
+    "role": "rotary-speed",
+    "group": "Rotary",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Percussion On/Off",
+    "message": "learn",
+    "number": null,
+    "role": "percussion",
+    "group": "Percussion",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Percussion Volume (Soft)",
+    "message": "learn",
+    "number": null,
+    "role": "percussion-volume",
+    "group": "Percussion",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Percussion Decay (Fast)",
+    "message": "learn",
+    "number": null,
+    "role": "percussion-decay",
+    "group": "Percussion",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Percussion Harmonic (Third)",
+    "message": "learn",
+    "number": null,
+    "role": "percussion-harmonic",
+    "group": "Percussion",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Overdrive / Drive",
+    "message": "learn",
+    "number": null,
+    "role": "drive",
+    "group": "Effects",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Reverb",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Effects",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "vibrato-chorus",
+    "tone",
+    "key-click",
+    "leakage",
+    "drive",
+    "reverb",
+    "volume"
+   ],
+   "faders": [
+    "drawbar1",
+    "drawbar2",
+    "drawbar3",
+    "drawbar4",
+    "drawbar5",
+    "drawbar6",
+    "drawbar7",
+    "drawbar8",
+    "drawbar9"
+   ],
+   "buttons": [
+    "rotary-speed",
+    "rotary-on",
+    "percussion",
+    "percussion-volume",
+    "percussion-decay",
+    "percussion-harmonic",
+    "vibrato-upper",
+    "vibrato-lower"
+   ]
+  },
+  "sources": [
+   "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf — Frans Absil 'Default MIDI CC Mapping for the instruments in the Arturia V Collection', Dec 2021 (third-party table): B-3 column (drawbars on the KeyLab-style slider CCs 73/75/79/72/80/81/82/83/85, effects on encoder CCs)",
+   "https://r2.gear4music.com/media/94/943431/download_943431.pdf — B-3 V2 user manual (Arturia, via a retailer mirror): §3.2.12 MIDI learn, only CC #123 reserved; §3.2.13 MIDI controller configurations; §3.2.15 Keyboard Preferences (Multi mode: upper/lower on separate channels, Split mode)"
+  ],
+  "notes": "Arturia's manual gives no default CC table: the defaults are the factory MIDI controller configuration, which Absil tabulated in Dec 2021 (V Collection 8, B-3 V2). The drawbar CCs are the upper-manual drawbars and follow Arturia's KeyLab slider CCs (slider 1..9 = CC 73, 75, 79, 72, 80, 81, 82, 83, 85), not the Hammond/Nord conventions. An Arturia forum thread (forum.arturia.com/t/7749) reports that with a KeyLab mk3 some B-3 V drawbars move in reverse under the 'Arturia' config — the shipped config may have changed since 2021; check the instrument's MIDI tab. Names for CC17/18 are Absil's abbreviations ('Upper att', 'Lower rel'); the exact panel parameter was not confirmed. Rotary slow/fast and the percussion switches have no default CC in the table: use MIDI Learn. In Multi mode the lower manual listens on its own channel (set in Keyboard Preferences)."
+ },
+ {
+  "catalog_id": 2363,
+  "vendor": "GG Audio",
+  "product": "Blue3 (now Cherry Audio Blue3)",
+  "category": "Organ",
+  "host": "standalone plug-in (VST/AU/AAX)",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Rotary speaker half-moon switch (Chorale/Stop/Tremolo) via Mod Wheel",
+    "message": "cc",
+    "number": 1,
+    "role": "rotary-speed",
+    "group": "Rotary",
+    "evidence": "manual",
+    "source": "https://docs.cherryaudio.com/cherry-audio/instruments/blue3/settings",
+    "quote": "Settings > Global: \"Mod Wheel Rotary Control - Defines how the mod wheel controls the 'half-moon' rotary speaker switch\"; \"Secondary Rotary Control - Defines an additional MIDI hardware controller for rotary speaker speed control\" (sustain pedal or aftertouch toggle/momentary offered)"
+   },
+   {
+    "name": "Pitch Bend",
+    "message": "pitchbend",
+    "number": null,
+    "role": "pitch-bend",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://docs.cherryaudio.com/pdf/Blue3%20User%20Guide.pdf",
+    "quote": "\"Pitchbend Range - Blue3 notes can be bent using a pitchbend wheel... from 0 to 12 steps\""
+   },
+   {
+    "name": "Sustain Pedal",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://docs.cherryaudio.com/pdf/Blue3%20User%20Guide.pdf",
+    "quote": "\"Sustain Pedal - Allows a hardware sustain pedal to be used to hold notes. The popup allows assignment to any of the manuals, all three, or none\" (disabled when the sustain pedal drives rotary speed)"
+   },
+   {
+    "name": "Upper Drawbar 16'",
+    "message": "learn",
+    "number": null,
+    "role": "drawbar1",
+    "group": "Drawbars",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Upper Drawbar 5 1/3'",
+    "message": "learn",
+    "number": null,
+    "role": "drawbar2",
+    "group": "Drawbars",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Upper Drawbar 8'",
+    "message": "learn",
+    "number": null,
+    "role": "drawbar3",
+    "group": "Drawbars",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Upper Drawbar 4'",
+    "message": "learn",
+    "number": null,
+    "role": "drawbar4",
+    "group": "Drawbars",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Upper Drawbar 2 2/3'",
+    "message": "learn",
+    "number": null,
+    "role": "drawbar5",
+    "group": "Drawbars",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Upper Drawbar 2'",
+    "message": "learn",
+    "number": null,
+    "role": "drawbar6",
+    "group": "Drawbars",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Upper Drawbar 1 3/5'",
+    "message": "learn",
+    "number": null,
+    "role": "drawbar7",
+    "group": "Drawbars",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Upper Drawbar 1 1/3'",
+    "message": "learn",
+    "number": null,
+    "role": "drawbar8",
+    "group": "Drawbars",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Upper Drawbar 1'",
+    "message": "learn",
+    "number": null,
+    "role": "drawbar9",
+    "group": "Drawbars",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Expression Pedal",
+    "message": "learn",
+    "number": null,
+    "role": "expression",
+    "group": "Organ",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Percussion",
+    "message": "learn",
+    "number": null,
+    "role": "percussion",
+    "group": "Percussion",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Percussion Volume",
+    "message": "learn",
+    "number": null,
+    "role": "percussion-volume",
+    "group": "Percussion",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Percussion Decay",
+    "message": "learn",
+    "number": null,
+    "role": "percussion-decay",
+    "group": "Percussion",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Percussion Harmonic Selector",
+    "message": "learn",
+    "number": null,
+    "role": "percussion-harmonic",
+    "group": "Percussion",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Vibrato and Chorus",
+    "message": "learn",
+    "number": null,
+    "role": "vibrato-chorus",
+    "group": "Vibrato/Chorus",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Vibrato Upper",
+    "message": "learn",
+    "number": null,
+    "role": "vibrato-upper",
+    "group": "Vibrato/Chorus",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Volume",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Output",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "vibrato-chorus",
+    "volume"
+   ],
+   "faders": [
+    "drawbar1",
+    "drawbar2",
+    "drawbar3",
+    "drawbar4",
+    "drawbar5",
+    "drawbar6",
+    "drawbar7",
+    "drawbar8",
+    "drawbar9"
+   ],
+   "buttons": [
+    "rotary-speed",
+    "percussion",
+    "percussion-volume",
+    "percussion-decay",
+    "percussion-harmonic",
+    "vibrato-upper"
+   ]
+  },
+  "sources": [
+   "https://docs.cherryaudio.com/pdf/Blue3%20User%20Guide.pdf — Cherry Audio Blue3 User Guide (2024-09-23): GG Audio's Blue3 taken over by Cherry Audio, sound engine unchanged; MIDI Learn per control; Settings>Global Mod Wheel Rotary Control / Secondary Rotary Control; Settings>Instrument pitchbend range and sustain pedal",
+   "https://docs.cherryaudio.com/cherry-audio/instruments/blue3/settings — Settings page (same text online): Upper/Lower/Pedal MIDI channels, mod-wheel rotary control",
+   "https://docs.cherryaudio.com/cherry-audio/instruments/blue3/midi-controllers — MIDI controllers page: assignments are by right-click MIDI Learn (Note, CC, etc.), with curves; no factory CC table",
+   "https://docs.cherryaudio.com/cherry-audio/instruments/blue3/main — Main page: expression pedal 'preferably by assigning a hardware volume pedal' via MIDI Learn; percussion/vibrato control names"
+  ],
+  "notes": "Blue3 was GG Audio's product; Cherry Audio took over development (current docs are Cherry Audio's). Neither the Cherry Audio guide nor any forum gives a factory CC map for drawbars, expression or switches: everything is MIDI Learn (expression too — the guide says to right-click the pedal and learn). Only the mod wheel (rotary half-moon, behaviour chosen in Settings>Global), pitch bend and sustain are documented without setup. The MTK section of the same guide says 'by default, the mod wheel controller doesn't do anything' — read as the general case; the rotary setting is the exception (unverified which option is the factory default). The GG Audio-era manual (scribd 403314367) mentions a 'Blue3 Controller Maps' folder but its contents could not be read. Lower/Pedal manuals listen on their own MIDI channels set in Settings>Global; Split uses the Upper channel (default channel 1)."
+ },
+ {
+  "catalog_id": 2364,
+  "vendor": "Native Instruments",
+  "product": "Vintage Organs",
+  "category": "Organ",
+  "host": "Kontakt (Player)",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Rotator speed (Slow/Fast) via Sustain Pedal",
+    "message": "cc",
+    "number": 64,
+    "role": "rotary-speed",
+    "group": "Rotator",
+    "evidence": "community",
+    "source": "https://community.native-instruments.com/discussion/comment/191619",
+    "quote": "NI staff (Nicki_NI, 2024-11-16): \"the sustain pedal (CC64) is per default mapped to control the speed of the rotor. You can change this mapping on the Settings page\""
+   },
+   {
+    "name": "Rotator speed via Modwheel",
+    "message": "cc",
+    "number": 1,
+    "role": "rotary-speed",
+    "group": "Rotator",
+    "evidence": "community",
+    "source": "https://community.native-instruments.com/discussion/comment/191499",
+    "quote": "DunedinDragon (2024-11-15): \"Normally that's mapped to the mod wheel so any value above halfway engages the faster speed\""
+   },
+   {
+    "name": "Volume (Kontakt instrument volume)",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Output",
+    "evidence": "community",
+    "source": "https://community.native-instruments.com/discussion/comment/3460",
+    "quote": "Blindeddie (NI forum, 2022-01-31): \"CC#7 as well as CC#10 are reserved for Instrument Volume and Pan (they are Global Default Parameters)\""
+   },
+   {
+    "name": "Pitchbend (Adjust Drawbars / rotor toggle, per Settings page)",
+    "message": "pitchbend",
+    "number": null,
+    "role": "pitch-bend",
+    "group": "Controllers",
+    "evidence": "manual",
+    "source": "https://www.native-instruments.com/en/products/komplete/keys/vintage-organs/feature-details/",
+    "quote": "\"The modwheel, pedal and aftertouch can be routed to various destinations selected from their respective drop-down menus. For example, you can use the pitch bend wheel for moving a set of drawbars... Or use aftertouch or the sustain pedal to activate the rotary\""
+   },
+   {
+    "name": "Aftertouch (assignable destination)",
+    "message": "aftertouch",
+    "number": null,
+    "role": "aftertouch",
+    "group": "Controllers",
+    "evidence": "manual",
+    "source": "https://www.native-instruments.com/en/products/komplete/keys/vintage-organs/feature-details/",
+    "quote": "same page: aftertouch routable from its drop-down menu (e.g. rotary speed); factory destination not stated"
+   },
+   {
+    "name": "Upper Drawbar 16'",
+    "message": "learn",
+    "number": null,
+    "role": "drawbar1",
+    "group": "Drawbars",
+    "evidence": "learn",
+    "source": "https://community.native-instruments.com/discussion/comment/21444",
+    "quote": "Blindeddie (2022-06-21): \"By default, the Tonebars are not mapped to any Midi CC's (in fact there is no pre-defined Midi CC mapping)\""
+   },
+   {
+    "name": "Upper Drawbar 5 1/3'",
+    "message": "learn",
+    "number": null,
+    "role": "drawbar2",
+    "group": "Drawbars",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Upper Drawbar 8'",
+    "message": "learn",
+    "number": null,
+    "role": "drawbar3",
+    "group": "Drawbars",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Upper Drawbar 4'",
+    "message": "learn",
+    "number": null,
+    "role": "drawbar4",
+    "group": "Drawbars",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Upper Drawbar 2 2/3'",
+    "message": "learn",
+    "number": null,
+    "role": "drawbar5",
+    "group": "Drawbars",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Upper Drawbar 2'",
+    "message": "learn",
+    "number": null,
+    "role": "drawbar6",
+    "group": "Drawbars",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Upper Drawbar 1 3/5'",
+    "message": "learn",
+    "number": null,
+    "role": "drawbar7",
+    "group": "Drawbars",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Upper Drawbar 1 1/3'",
+    "message": "learn",
+    "number": null,
+    "role": "drawbar8",
+    "group": "Drawbars",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Upper Drawbar 1'",
+    "message": "learn",
+    "number": null,
+    "role": "drawbar9",
+    "group": "Drawbars",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Percussion On",
+    "message": "learn",
+    "number": null,
+    "role": "percussion",
+    "group": "Percussion",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Percussion Soft",
+    "message": "learn",
+    "number": null,
+    "role": "percussion-volume",
+    "group": "Percussion",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Percussion Fast",
+    "message": "learn",
+    "number": null,
+    "role": "percussion-decay",
+    "group": "Percussion",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Percussion Third",
+    "message": "learn",
+    "number": null,
+    "role": "percussion-harmonic",
+    "group": "Percussion",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Vibrato/Chorus selector",
+    "message": "learn",
+    "number": null,
+    "role": "vibrato-chorus",
+    "group": "Vibrato/Chorus",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Drive",
+    "message": "learn",
+    "number": null,
+    "role": "drive",
+    "group": "Effects",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Reverb",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Effects",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Swell / Expression",
+    "message": "learn",
+    "number": null,
+    "role": "expression",
+    "group": "Organ",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "vibrato-chorus",
+    "drive",
+    "reverb",
+    "volume"
+   ],
+   "faders": [
+    "drawbar1",
+    "drawbar2",
+    "drawbar3",
+    "drawbar4",
+    "drawbar5",
+    "drawbar6",
+    "drawbar7",
+    "drawbar8",
+    "drawbar9"
+   ],
+   "buttons": [
+    "rotary-speed",
+    "percussion",
+    "percussion-volume",
+    "percussion-decay",
+    "percussion-harmonic"
+   ]
+  },
+  "sources": [
+   "https://community.native-instruments.com/discussion/comment/191619 — NI staff answer: sustain pedal CC64 controls rotor speed by default; change on the Settings page (invert with Kontakt 'Remap CCs' multi script)",
+   "https://community.native-instruments.com/discussion/comment/191499 — forum: rotor speed normally mapped to the mod wheel (above halfway = fast)",
+   "https://community.native-instruments.com/discussion/comment/21444 — NI forum: tonebars (drawbars) have no pre-defined MIDI CC mapping; host automation is pre-assigned",
+   "https://community.native-instruments.com/discussion/comment/3460 — NI forum: CC7/CC10 are Kontakt instrument volume/pan defaults",
+   "https://www.native-instruments.com/en/products/komplete/keys/vintage-organs/feature-details/ — NI product page: Settings page with MIDI channels/mapping, controller presets for Doepfer D3C and B4D drawbar controllers; modwheel/pedal/aftertouch routable; pitch bend can move a set of drawbars"
+  ],
+  "notes": "Vintage Organs has no default CC map for drawbars or switches (MIDI Learn per control in Kontakt, saved in the NKI). Rotor speed by default responds to the sustain pedal (NI staff) and, per user reports, the mod wheel; both are set on the Settings page drop-downs. The Settings page also offers controller presets for the Doepfer D3C and B4D drawbar controllers (their CC numbers were not found — the official PDF manual could not be downloaded; mirrors were blocked). Swell/expression CC not confirmed (CC11 not verified). Instruments: tonewheel organs (B3/C3/M3 type), plus transistor combo organs (Vox Continental and Farfisa type) whose controls differ from the drawbar layout above. Upper/lower manuals can listen on separate MIDI channels (Settings page); a user reported the pitchbend drawbar control ignores the channel (NI staff called it a bug, 2024)."
+ },
+ {
+  "catalog_id": 2365,
+  "vendor": "GSi (Genuine Soundware)",
+  "product": "VB3-II",
+  "category": "Organ",
+  "host": "standalone plug-in (VST/VST3/AU) and iOS app",
+  "kind": "fixed",
+  "parameters": [
+   {
+    "name": "Drawbar Upper SET B 16'",
+    "message": "cc",
+    "number": 12,
+    "role": "drawbar1",
+    "group": "Drawbars (Upper B)",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "Default MIDI Map: 'Drawbars Upper SET B 12 ~ 20' (all OMNI, 0-127)"
+   },
+   {
+    "name": "Drawbar Upper SET B 5 1/3'",
+    "message": "cc",
+    "number": 13,
+    "role": "drawbar2",
+    "group": "Drawbars (Upper B)",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "Default MIDI Map: 'Drawbars Upper SET B 12 ~ 20' (all OMNI, 0-127)"
+   },
+   {
+    "name": "Drawbar Upper SET B 8'",
+    "message": "cc",
+    "number": 14,
+    "role": "drawbar3",
+    "group": "Drawbars (Upper B)",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "Default MIDI Map: 'Drawbars Upper SET B 12 ~ 20' (all OMNI, 0-127)"
+   },
+   {
+    "name": "Drawbar Upper SET B 4'",
+    "message": "cc",
+    "number": 15,
+    "role": "drawbar4",
+    "group": "Drawbars (Upper B)",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "Default MIDI Map: 'Drawbars Upper SET B 12 ~ 20' (all OMNI, 0-127)"
+   },
+   {
+    "name": "Drawbar Upper SET B 2 2/3'",
+    "message": "cc",
+    "number": 16,
+    "role": "drawbar5",
+    "group": "Drawbars (Upper B)",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "Default MIDI Map: 'Drawbars Upper SET B 12 ~ 20' (all OMNI, 0-127)"
+   },
+   {
+    "name": "Drawbar Upper SET B 2'",
+    "message": "cc",
+    "number": 17,
+    "role": "drawbar6",
+    "group": "Drawbars (Upper B)",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "Default MIDI Map: 'Drawbars Upper SET B 12 ~ 20' (all OMNI, 0-127)"
+   },
+   {
+    "name": "Drawbar Upper SET B 1 3/5'",
+    "message": "cc",
+    "number": 18,
+    "role": "drawbar7",
+    "group": "Drawbars (Upper B)",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "Default MIDI Map: 'Drawbars Upper SET B 12 ~ 20' (all OMNI, 0-127)"
+   },
+   {
+    "name": "Drawbar Upper SET B 1 1/3'",
+    "message": "cc",
+    "number": 19,
+    "role": "drawbar8",
+    "group": "Drawbars (Upper B)",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "Default MIDI Map: 'Drawbars Upper SET B 12 ~ 20' (all OMNI, 0-127)"
+   },
+   {
+    "name": "Drawbar Upper SET B 1'",
+    "message": "cc",
+    "number": 20,
+    "role": "drawbar9",
+    "group": "Drawbars (Upper B)",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "Default MIDI Map: 'Drawbars Upper SET B 12 ~ 20' (all OMNI, 0-127)"
+   },
+   {
+    "name": "Drawbars Upper SET A (16'..1')",
+    "message": "cc",
+    "number": 40,
+    "role": "upper-a-drawbar1",
+    "group": "Drawbars (Upper A)",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "'Drawbars Upper SET A 40 ~ 48'"
+   },
+   {
+    "name": "Drawbars Lower SET B (16'..1')",
+    "message": "cc",
+    "number": 21,
+    "role": "lower-drawbar1",
+    "group": "Drawbars (Lower B)",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "'Drawbars Lower SET B 21 ~ 29' (SET A 50 ~ 58)"
+   },
+   {
+    "name": "Drawbar Pedals 16'",
+    "message": "cc",
+    "number": 33,
+    "role": "pedal-drawbar1",
+    "group": "Drawbars (Pedal)",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "'Drawbar Pedals 16' 33'"
+   },
+   {
+    "name": "Drawbar Pedals 8'",
+    "message": "cc",
+    "number": 35,
+    "role": "pedal-drawbar2",
+    "group": "Drawbars (Pedal)",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "'Drawbar Pedals 8' 35'"
+   },
+   {
+    "name": "Rotary Effect Slow/Fast",
+    "message": "cc",
+    "number": 1,
+    "role": "rotary-speed",
+    "group": "Rotary",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "'Rotary Effect Slow/Fast 1 — Values: <32 = slow, >95 = fast, middle = stop'"
+   },
+   {
+    "name": "Rotary Effect Switch",
+    "message": "cc",
+    "number": 85,
+    "role": "rotary-on",
+    "group": "Rotary",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "'Rotary Effect Switch 85'"
+   },
+   {
+    "name": "Rotary Effect Run/Stop",
+    "message": "cc",
+    "number": 68,
+    "role": "rotary-brake",
+    "group": "Rotary",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "'Rotary Effect Run/Stop 68 — Values: 0 = stop, 127 = run'"
+   },
+   {
+    "name": "Percussion On",
+    "message": "cc",
+    "number": 66,
+    "role": "percussion",
+    "group": "Percussion",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "'Percussion On 66'"
+   },
+   {
+    "name": "Percussion Soft",
+    "message": "cc",
+    "number": 70,
+    "role": "percussion-volume",
+    "group": "Percussion",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "'Percussion Soft 70'"
+   },
+   {
+    "name": "Percussion Fast",
+    "message": "cc",
+    "number": 71,
+    "role": "percussion-decay",
+    "group": "Percussion",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "'Percussion Fast 71'"
+   },
+   {
+    "name": "Percussion Third",
+    "message": "cc",
+    "number": 72,
+    "role": "percussion-harmonic",
+    "group": "Percussion",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "'Percussion Third 72'"
+   },
+   {
+    "name": "Vibrato Type",
+    "message": "cc",
+    "number": 73,
+    "role": "vibrato-chorus",
+    "group": "Vibrato/Chorus",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "'Vibrato Type 73 — Values: 0, 27, 52, 78, 102, 127' (V1 V2 V3 C1 C2 C3)"
+   },
+   {
+    "name": "Vibrato Upper Switch",
+    "message": "cc",
+    "number": 31,
+    "role": "vibrato-upper",
+    "group": "Vibrato/Chorus",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "'Vibrato Upper Switch 31'"
+   },
+   {
+    "name": "Vibrato Lower Switch",
+    "message": "cc",
+    "number": 30,
+    "role": "vibrato-lower",
+    "group": "Vibrato/Chorus",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "'Vibrato Lower Switch 30'"
+   },
+   {
+    "name": "Swell Pedal",
+    "message": "cc",
+    "number": 11,
+    "role": "expression",
+    "group": "Organ",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "'Swell Pedal 11'"
+   },
+   {
+    "name": "Volume",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Output",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "'Volume 7'"
+   },
+   {
+    "name": "Drive",
+    "message": "cc",
+    "number": 76,
+    "role": "drive",
+    "group": "Effects",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "'Drive 76'"
+   },
+   {
+    "name": "Reverb",
+    "message": "cc",
+    "number": 91,
+    "role": "reverb",
+    "group": "Effects",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "'Reverb 91'"
+   },
+   {
+    "name": "Key-click",
+    "message": "cc",
+    "number": 75,
+    "role": "key-click",
+    "group": "Organ",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "'Key-click 75'"
+   },
+   {
+    "name": "Bass (EQ)",
+    "message": "cc",
+    "number": 8,
+    "role": "eq-low",
+    "group": "EQ",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "'Bass 8'"
+   },
+   {
+    "name": "Treble (EQ)",
+    "message": "cc",
+    "number": 10,
+    "role": "eq-high",
+    "group": "EQ",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "'Treble 10'"
+   },
+   {
+    "name": "Sustain Pedal Function (rotary latch/momentary or sustain)",
+    "message": "cc",
+    "number": 64,
+    "role": "sustain-pedal",
+    "group": "Pedals",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/products/vb3-2/2023/Manual/help.htm",
+    "quote": "2023 help: 'Sustain Pedal Function: decide what to do when a MIDI CC #64 event (Sustain Pedal) is received: OFF (default): ignore the messages; Rotary Slow/Fast (Latch)...; Rotary Slow/Fast (Momentary)...'"
+   },
+   {
+    "name": "Program select",
+    "message": "program",
+    "number": null,
+    "role": "preset-select",
+    "group": "Programs",
+    "evidence": "manual",
+    "source": "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf",
+    "quote": "'Receive MIDI Program: check if you wish to switch between Programs by sending MIDI Program Change events'"
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "vibrato-chorus",
+    "drive",
+    "reverb",
+    "key-click",
+    "eq-low",
+    "eq-high",
+    "volume",
+    "expression"
+   ],
+   "faders": [
+    "drawbar1",
+    "drawbar2",
+    "drawbar3",
+    "drawbar4",
+    "drawbar5",
+    "drawbar6",
+    "drawbar7",
+    "drawbar8",
+    "drawbar9"
+   ],
+   "buttons": [
+    "rotary-speed",
+    "rotary-on",
+    "rotary-brake",
+    "percussion",
+    "percussion-volume",
+    "percussion-decay",
+    "percussion-harmonic",
+    "vibrato-upper",
+    "vibrato-lower"
+   ]
+  },
+  "sources": [
+   "https://www.genuinesoundware.com/Products/VB3-2/VB3-II_Manual.pdf — VB3-II User's Manual v1.1.1 (2018 edition), p.18 'DEFAULT MIDI MAP' table (all parameters 0-127, channel OMNI); CC64 function options; Receive MIDI Program",
+   "https://www.genuinesoundware.com/products/vb3-2/2023/Manual/help.htm — VB3-II 2023 edition online help: Midi Map page (edit/learn/reset to factory), VoMidiCoder 'CC events ... go from 12 to 20, corresponding to the default Midi Map for the upper manual'; manuals on MIDI channels 1/2/3 by default; CC64 OFF by default"
+  ],
+  "notes": "Vendor-documented default map (GSi's own numbering, compatible with the B4d/D3c/Nord style of drawbar CCs 12-20 for one manual). Upper SET B (12-20) is the set that carries percussion, so it is the natural target for nine faders; Upper SET A = CC 40-48, Lower SET A = 50-58, Lower SET B = 21-29 (roles lower-drawbar1..9 continue at 22-29). In the 2018 manual every mapped parameter is OMNI; the 2023 edition adds per-parameter channel, min/max, Rev/Latch/Lock columns and assigns the manuals to MIDI channels 1 (upper), 2 (lower), 3 (pedals) for notes. CC1 behaves as a 3-zone control (slow/stop/fast). The table is from the 2018 manual; the 2023 help confirms 12-20 for the upper manual but does not reprint the full table."
+ },
+ {
+  "catalog_id": 2366,
+  "vendor": "Arturia",
+  "product": "Farfisa V",
+  "category": "Organ",
+  "host": "standalone plug-in (VST/AU/AAX) and Analog Lab",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Master Volume",
+    "message": "cc",
+    "number": 7,
+    "role": "volume",
+    "group": "Output",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), Farfisa column: CC7 'Vol'"
+   },
+   {
+    "name": "BASS 16 (treble voice tab)",
+    "message": "cc",
+    "number": 73,
+    "role": "voice-1",
+    "group": "Treble Voices",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), Farfisa column: CC73 'Bass 16'"
+   },
+   {
+    "name": "STRINGS 16",
+    "message": "cc",
+    "number": 75,
+    "role": "voice-2",
+    "group": "Treble Voices",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), Farfisa column: CC75 'Strings 16'"
+   },
+   {
+    "name": "FLUTE 8",
+    "message": "cc",
+    "number": 79,
+    "role": "voice-3",
+    "group": "Treble Voices",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), Farfisa column: CC79 'Flute 8'"
+   },
+   {
+    "name": "OBOE 8",
+    "message": "cc",
+    "number": 72,
+    "role": "voice-4",
+    "group": "Treble Voices",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), Farfisa column: CC72 'Oboe 8'"
+   },
+   {
+    "name": "TRUMPET 8",
+    "message": "cc",
+    "number": 80,
+    "role": "voice-5",
+    "group": "Treble Voices",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), Farfisa column: CC80 'Trumpet 8'"
+   },
+   {
+    "name": "STRINGS 8",
+    "message": "cc",
+    "number": 81,
+    "role": "voice-6",
+    "group": "Treble Voices",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), Farfisa column: CC81 'Strings 8'"
+   },
+   {
+    "name": "FLUTE 4",
+    "message": "cc",
+    "number": 82,
+    "role": "voice-7",
+    "group": "Treble Voices",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), Farfisa column: CC82 'Flute 4'"
+   },
+   {
+    "name": "STRINGS 4",
+    "message": "cc",
+    "number": 83,
+    "role": "voice-8",
+    "group": "Treble Voices",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), Farfisa column: CC83 'Strings 4'"
+   },
+   {
+    "name": "2-2/3 (treble tab)",
+    "message": "cc",
+    "number": 85,
+    "role": "voice-9",
+    "group": "Treble Voices",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), Farfisa column: CC85 '2-2/3 switch'"
+   },
+   {
+    "name": "MT BOOST ON",
+    "message": "cc",
+    "number": 71,
+    "role": "mt-boost",
+    "group": "Multi-Tone Booster",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), Farfisa column: CC71 'MT boost'"
+   },
+   {
+    "name": "ALL BOOST ON",
+    "message": "cc",
+    "number": 74,
+    "role": "all-boost",
+    "group": "Multi-Tone Booster",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), Farfisa column: CC74 'All boost'"
+   },
+   {
+    "name": "TREMOLO Rate",
+    "message": "cc",
+    "number": 76,
+    "role": "tremolo-rate",
+    "group": "Tremolo",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), Farfisa column: CC76 'Trem rate'"
+   },
+   {
+    "name": "TREM ON/OFF",
+    "message": "cc",
+    "number": 77,
+    "role": "tremolo",
+    "group": "Tremolo",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), Farfisa column: CC77 'Trem On/Off'"
+   },
+   {
+    "name": "Reverb Dry/Wet",
+    "message": "cc",
+    "number": 91,
+    "role": "reverb",
+    "group": "Effects",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), Farfisa column: CC91 'Rev DW'"
+   },
+   {
+    "name": "Bass decay (Absil 'Bass Tdec')",
+    "message": "cc",
+    "number": 93,
+    "role": "bass-decay",
+    "group": "Bass Manual",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), Farfisa column: CC93 'Bass Tdec'"
+   },
+   {
+    "name": "Envelope Attack",
+    "message": "cc",
+    "number": 16,
+    "role": "attack",
+    "group": "Advanced: Envelope",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), Farfisa column: CC16 'ENV Tatt'"
+   },
+   {
+    "name": "Envelope Release",
+    "message": "cc",
+    "number": 17,
+    "role": "release",
+    "group": "Advanced: Envelope",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), Farfisa column: CC17 'ENV Trel'"
+   },
+   {
+    "name": "Envelope On/Off",
+    "message": "cc",
+    "number": 19,
+    "role": "envelope-on",
+    "group": "Advanced: Envelope",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), Farfisa column: CC19 'ENV On/Off'"
+   },
+   {
+    "name": "Noise Level",
+    "message": "cc",
+    "number": 18,
+    "role": "noise",
+    "group": "Advanced",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), Farfisa column: CC18 'Noise lvl'"
+   },
+   {
+    "name": "Knee Lever (PB or AT mode)",
+    "message": "pitchbend",
+    "number": null,
+    "role": "knee-lever",
+    "group": "Knee Lever",
+    "evidence": "manual",
+    "source": "https://r2.gear4music.com/media/94/943482/download_943482.pdf",
+    "quote": "§6.9: knee lever source 'MIDI CC', 'PB (Pitch Bend)... automatically returns to 0%', or 'AT (After Touch): ... MIDI Channel Aftertouch'; §3.4.2.2 reserved: 'Ctrl All Notes Off (CC #123) • PitchBend • AfterTouch'"
+   },
+   {
+    "name": "Knee Lever via Aftertouch",
+    "message": "aftertouch",
+    "number": null,
+    "role": "knee-lever",
+    "group": "Knee Lever",
+    "evidence": "manual",
+    "source": "https://r2.gear4music.com/media/94/943482/download_943482.pdf",
+    "quote": "§6.9 'AT (After Touch): The Knee Lever is controlled by MIDI Channel Aftertouch'"
+   },
+   {
+    "name": "Vibrato SLOW/FAST",
+    "message": "learn",
+    "number": null,
+    "role": "vibrato-rate",
+    "group": "Vibrato",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Vibrato LIGHT/HEAVY",
+    "message": "learn",
+    "number": null,
+    "role": "vibrato-depth",
+    "group": "Vibrato",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "VIB ON/OFF",
+    "message": "learn",
+    "number": null,
+    "role": "vibrato-chorus",
+    "group": "Vibrato",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "REPEAT-PERCUSS ON/OFF",
+    "message": "learn",
+    "number": null,
+    "role": "percussion",
+    "group": "Repeat/Percussion",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "PERCUSS decay",
+    "message": "learn",
+    "number": null,
+    "role": "percussion-decay",
+    "group": "Repeat/Percussion",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "BASS MANUAL volume",
+    "message": "learn",
+    "number": null,
+    "role": "bass-volume",
+    "group": "Bass Manual",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Swell pedal",
+    "message": "learn",
+    "number": null,
+    "role": "expression",
+    "group": "Amp",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "tremolo-rate",
+    "reverb",
+    "bass-decay",
+    "attack",
+    "release",
+    "noise",
+    "volume"
+   ],
+   "faders": [
+    "voice-1",
+    "voice-2",
+    "voice-3",
+    "voice-4",
+    "voice-5",
+    "voice-6",
+    "voice-7",
+    "voice-8",
+    "voice-9"
+   ],
+   "buttons": [
+    "mt-boost",
+    "all-boost",
+    "tremolo",
+    "vibrato-chorus",
+    "percussion",
+    "envelope-on"
+   ]
+  },
+  "sources": [
+   "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf — Frans Absil, 'Default Midi CC Mapping ... Arturia V Collection', Dec 2021: Farfisa column (read from the instrument's Default MIDI controller configuration)",
+   "https://r2.gear4music.com/media/94/943482/download_943482.pdf — Farfisa V user manual (Arturia 2022, retailer mirror): §3.4.2 MIDI tab/Learn, §3.4.2.2 reserved CC#123, PitchBend, AfterTouch; §3.4.2.5 'Default: ... predetermined controller assignments'; §5.1 panel names; §6.9 Knee Lever source MIDI CC/PB/AT"
+  ],
+  "notes": "Fixed CCs are community-grade: Arturia confirms a 'Default' MIDI config with predetermined assignments but does not publish it; Absil read it from the instrument (Dec 2021, Farfisa V 1.0). The nine treble voice tabs sit on Arturia's KeyLab slider CCs (73,75,79,72,80,81,82,83,85) — on/off tabs driven by faders (switch flips at mid-travel per manual §3.4.2.1); roles voice-1..9 follow the panel order BASS 16 … 2-2/3. Absil's 'Bass Tdec' (CC93) and 'ENV' rows (Advanced panel Envelope) are his abbreviations. Pitch bend and aftertouch are reserved and can drive the Knee Lever (selected on the Advanced panel). A KeyLab or other Arturia controller template in the MIDI tab overrides these defaults. Vibrato/percussion/swell have no default CC in the table — use MIDI Learn."
+ },
+ {
+  "catalog_id": 2367,
+  "vendor": "Arturia",
+  "product": "VOX Continental V",
+  "category": "Organ",
+  "host": "standalone plug-in (VST/AU/AAX) and Analog Lab",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Vib On/Off",
+    "message": "cc",
+    "number": 1,
+    "role": "vibrato-chorus",
+    "group": "Effects",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC1 'Vib On/Off'"
+   },
+   {
+    "name": "Swell pedal (volume pedal)",
+    "message": "cc",
+    "number": 7,
+    "role": "expression",
+    "group": "Swell",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC7 'Vol ped'"
+   },
+   {
+    "name": "Upper drawbar ft1",
+    "message": "cc",
+    "number": 73,
+    "role": "upper-ft1",
+    "group": "Upper Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC73 'Up ft1'"
+   },
+   {
+    "name": "Upper drawbar ft2",
+    "message": "cc",
+    "number": 75,
+    "role": "upper-ft2",
+    "group": "Upper Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC75 'Up ft2'"
+   },
+   {
+    "name": "Upper drawbar ft3",
+    "message": "cc",
+    "number": 79,
+    "role": "upper-ft3",
+    "group": "Upper Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC79 'Up ft3'"
+   },
+   {
+    "name": "Upper drawbar ft4",
+    "message": "cc",
+    "number": 72,
+    "role": "upper-ft4",
+    "group": "Upper Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC72 'Up ft4'"
+   },
+   {
+    "name": "Upper drawbar ft5",
+    "message": "cc",
+    "number": 80,
+    "role": "upper-ft5",
+    "group": "Upper Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC80 'Up ft5'"
+   },
+   {
+    "name": "Upper drawbar ft6",
+    "message": "cc",
+    "number": 81,
+    "role": "upper-ft6",
+    "group": "Upper Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC81 'Up ft6'"
+   },
+   {
+    "name": "Upper drawbar ft7",
+    "message": "cc",
+    "number": 82,
+    "role": "upper-ft7",
+    "group": "Upper Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC82 'Up ft7'"
+   },
+   {
+    "name": "Upper drawbar ft8",
+    "message": "cc",
+    "number": 83,
+    "role": "upper-ft8",
+    "group": "Upper Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC83 'Up ft8'"
+   },
+   {
+    "name": "Upper Flute (~) stop",
+    "message": "cc",
+    "number": 85,
+    "role": "upper-flute",
+    "group": "Upper Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC85 'Up Flt'"
+   },
+   {
+    "name": "Upper Reed (M) stop",
+    "message": "cc",
+    "number": 74,
+    "role": "upper-reed",
+    "group": "Upper Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC74 'Up reed'"
+   },
+   {
+    "name": "Upper String (S) stop",
+    "message": "cc",
+    "number": 71,
+    "role": "upper-string",
+    "group": "Upper Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC71 'Up Str'"
+   },
+   {
+    "name": "Lower drawbar ft1",
+    "message": "cc",
+    "number": 67,
+    "role": "lower-ft1",
+    "group": "Lower Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC67 'Lo ft1'"
+   },
+   {
+    "name": "Lower drawbar ft2",
+    "message": "cc",
+    "number": 68,
+    "role": "lower-ft2",
+    "group": "Lower Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC68 'Lo ft2'"
+   },
+   {
+    "name": "Lower drawbar ft3",
+    "message": "cc",
+    "number": 69,
+    "role": "lower-ft3",
+    "group": "Lower Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC69 'Lo ft3'"
+   },
+   {
+    "name": "Lower drawbar ft4",
+    "message": "cc",
+    "number": 70,
+    "role": "lower-ft4",
+    "group": "Lower Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC70 'Lo ft4'"
+   },
+   {
+    "name": "Lower drawbar ft5",
+    "message": "cc",
+    "number": 87,
+    "role": "lower-ft5",
+    "group": "Lower Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC87 'Lo ft5'"
+   },
+   {
+    "name": "Lower drawbar ft6",
+    "message": "cc",
+    "number": 88,
+    "role": "lower-ft6",
+    "group": "Lower Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC88 'Lo ft6'"
+   },
+   {
+    "name": "Lower drawbar ft7",
+    "message": "cc",
+    "number": 89,
+    "role": "lower-ft7",
+    "group": "Lower Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC89 'Lo ft7'"
+   },
+   {
+    "name": "Lower drawbar ft8",
+    "message": "cc",
+    "number": 90,
+    "role": "lower-ft8",
+    "group": "Lower Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC90 'Lo ft8'"
+   },
+   {
+    "name": "Lower Flute (~)",
+    "message": "cc",
+    "number": 35,
+    "role": "lower-flute",
+    "group": "Lower Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC35 'Lo flt'"
+   },
+   {
+    "name": "Lower Reed (M)",
+    "message": "cc",
+    "number": 36,
+    "role": "lower-reed",
+    "group": "Lower Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC36 'Lo reed'"
+   },
+   {
+    "name": "Lower String (S)",
+    "message": "cc",
+    "number": 37,
+    "role": "lower-string",
+    "group": "Lower Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC37 'Lo str'"
+   },
+   {
+    "name": "Bass Flute (~)",
+    "message": "cc",
+    "number": 40,
+    "role": "pedal-flute",
+    "group": "Pedal Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC40 'Bass flt'"
+   },
+   {
+    "name": "Bass Reed (M)",
+    "message": "cc",
+    "number": 41,
+    "role": "pedal-reed",
+    "group": "Pedal Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC41 'Bass reed'"
+   },
+   {
+    "name": "Bass String (S)",
+    "message": "cc",
+    "number": 42,
+    "role": "pedal-string",
+    "group": "Pedal Drawbars",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC42 'Bass str'"
+   },
+   {
+    "name": "Bass 8'/16' (Absil 'Bass On/Off')",
+    "message": "cc",
+    "number": 22,
+    "role": "bass-octave",
+    "group": "Bass/Effect switches",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC22 'Bass On/Off'"
+   },
+   {
+    "name": "Rev On/Off",
+    "message": "cc",
+    "number": 23,
+    "role": "reverb-on",
+    "group": "Bass/Effect switches",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC23 'Rev On/Off'"
+   },
+   {
+    "name": "Trem On/Off",
+    "message": "cc",
+    "number": 24,
+    "role": "tremolo",
+    "group": "Bass/Effect switches",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC24 'Trem On/Off'"
+   },
+   {
+    "name": "Reverb level",
+    "message": "cc",
+    "number": 93,
+    "role": "reverb",
+    "group": "Effects",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC93 'Rev lvl'"
+   },
+   {
+    "name": "Bass Decay",
+    "message": "cc",
+    "number": 91,
+    "role": "bass-decay",
+    "group": "Pedals",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC91 'Bass dec'"
+   },
+   {
+    "name": "Tremolo Depth",
+    "message": "cc",
+    "number": 16,
+    "role": "tremolo-depth",
+    "group": "Open mode",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC16 'Trem depth'"
+   },
+   {
+    "name": "Tremolo Rate",
+    "message": "cc",
+    "number": 17,
+    "role": "tremolo-rate",
+    "group": "Open mode",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC17 'Trem rate'"
+   },
+   {
+    "name": "Vibrato Depth",
+    "message": "cc",
+    "number": 76,
+    "role": "vibrato-depth",
+    "group": "Open mode",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC76 'Vib depth'"
+   },
+   {
+    "name": "Vibrato Rate",
+    "message": "cc",
+    "number": 77,
+    "role": "vibrato-rate",
+    "group": "Open mode",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC77 'Vib rate'"
+   },
+   {
+    "name": "Engine (VOX/Jennings)",
+    "message": "cc",
+    "number": 18,
+    "role": "engine",
+    "group": "Open mode",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC18 'Engine'"
+   },
+   {
+    "name": "Key Contact Age",
+    "message": "cc",
+    "number": 19,
+    "role": "key-age",
+    "group": "Open mode",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC19 'Key age'"
+   },
+   {
+    "name": "Percussion ft1",
+    "message": "cc",
+    "number": 27,
+    "role": "percussion",
+    "group": "Percussion",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC27 'Perc ft1'"
+   },
+   {
+    "name": "Percussion ft4",
+    "message": "cc",
+    "number": 30,
+    "role": "percussion-2",
+    "group": "Percussion",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC30 'Perc ft4'"
+   },
+   {
+    "name": "Percussion Short/Long",
+    "message": "cc",
+    "number": 31,
+    "role": "percussion-decay",
+    "group": "Percussion",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC31 'Perc Sh/Lng'"
+   },
+   {
+    "name": "MIDI Mode",
+    "message": "cc",
+    "number": 47,
+    "role": "midi-mode",
+    "group": "MIDI",
+    "evidence": "community",
+    "source": "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf",
+    "quote": "Absil table (Dec 2021), VOX column: CC47 'Midi mode'"
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "vibrato-depth",
+    "vibrato-rate",
+    "tremolo-depth",
+    "tremolo-rate",
+    "reverb",
+    "bass-decay",
+    "key-age",
+    "upper-string"
+   ],
+   "faders": [
+    "upper-ft1",
+    "upper-ft2",
+    "upper-ft3",
+    "upper-ft4",
+    "upper-ft5",
+    "upper-ft6",
+    "upper-ft7",
+    "upper-ft8",
+    "upper-flute"
+   ],
+   "buttons": [
+    "vibrato-chorus",
+    "tremolo",
+    "reverb-on",
+    "bass-octave",
+    "percussion",
+    "percussion-2",
+    "percussion-decay",
+    "engine"
+   ]
+  },
+  "sources": [
+   "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf — Frans Absil, 'Default Midi CC Mapping ... Arturia V Collection', Dec 2021: VOX column (read from the instrument's Default MIDI controller configuration, VOX Continental V2)",
+   "https://r2.gear4music.com/media/94/944283/download_944283.pdf — VOX Continental V user manual (v1, retailer mirror): §3.2.9.4 reserved CC#123 only; §3.4 MIDI Mode tabs (Multi/Split/Bass/Lower/Upper); §3.5 Extended-mode drawbars (upper/lower 16' 8' 5-1/3' 4' 2-2/3' 2' 1-3/5' 1' + ~ M S), percussion 8' 4' 2-2/3' 1' Short/Long; §3.6 Open mode (vibrato/tremolo depth+rate, Engine VOX/Jennings, Key Contact Age); §3.8 swell pedal assignable"
+  ],
+  "notes": "Community-grade: Arturia publishes no default CC list; Absil read the Default MIDI config (Dec 2021). The Vox footage drawbars are NOT Hammond footages, so roles are upper-ft1..8 / lower-ft1..8 (Absil's 'ft' index) rather than drawbar1..9; the order of ft1..ft8 against the panel footages (probably the Extended-mode order 16', 8', 5-1/3', 4', 2-2/3', 2', 1-3/5', 1') is unverified. Upper drawbars sit on the KeyLab slider CCs (73,75,79,72,80,81,82,83) with the Flute stop on CC85. 'Perc ft1/ft4' are Absil's labels (which percussion footages they mean is unverified); 'Bass On/Off' (CC22) is probably the 8'/16' bass switch (unverified). CC7 is the swell (volume) pedal. In Multi mode upper/lower/pedals listen on separate MIDI channels set in MIDI Preferences."
+ },
+ {
+  "catalog_id": 2368,
+  "vendor": "GForce Software",
+  "product": "M-Tron Pro IV (M-Tron Pro)",
+  "category": "Mellotron",
+  "host": "standalone plug-in (VST/VST3/AU/AAX)",
+  "kind": "learn",
+  "parameters": [
+   {
+    "name": "Brake (when Brake button on)",
+    "message": "cc",
+    "number": 1,
+    "role": "modulation",
+    "group": "Global",
+    "evidence": "manual",
+    "source": "https://gforcesoftware.notion.site/M-Tron-Pro-IV-Manual-63f41cc4579542cc9614e278c2383200",
+    "quote": "Global Controls & Top Bar: 'When activated this button assigns the Brake effect to your mod wheel (CC1). This will supersede any CC1 assignment elsewhere in the instrument.'"
+   },
+   {
+    "name": "Pitch bend (Bend Range per layer, 0-12 st)",
+    "message": "pitchbend",
+    "number": null,
+    "role": "pitch-bend",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://gforcesoftware.notion.site/M-Tron-Pro-IV-Manual-63f41cc4579542cc9614e278c2383200",
+    "quote": "Performance Section: 'Bend Range Window - This sets the pitchbend range for each layer from between 0 and 12 semitones'"
+   },
+   {
+    "name": "Aftertouch to Brake / to Filter",
+    "message": "aftertouch",
+    "number": null,
+    "role": "aftertouch",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://gforcesoftware.notion.site/M-Tron-Pro-IV-Manual-63f41cc4579542cc9614e278c2383200",
+    "quote": "'Aftertouch to Brake Knob - ... the amount of aftertouch or (channel pressure) in relation to the brake, and therefore pitch'; 'Aftertouch to Filter Knob'"
+   },
+   {
+    "name": "Master Pitch",
+    "message": "learn",
+    "number": null,
+    "role": "tune",
+    "group": "Global",
+    "evidence": "learn",
+    "source": "https://gforcesoftware.notion.site/MIDI-CCs-d320ab86992d45edbb52719a408db3dd",
+    "quote": "'To open the MIDI CC assignment view click the CC button in the top bar. There are no preset CC assignments.'"
+   },
+   {
+    "name": "Master Tone",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "Global",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Master Volume",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Global",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Layer Balance",
+    "message": "learn",
+    "number": null,
+    "role": "layer-balance",
+    "group": "Global",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Tape bank select (Layer A)",
+    "message": "learn",
+    "number": null,
+    "role": "tape-select",
+    "group": "Tape",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Half-speed",
+    "message": "learn",
+    "number": null,
+    "role": "half-speed",
+    "group": "Tape",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Reverse",
+    "message": "learn",
+    "number": null,
+    "role": "reverse",
+    "group": "Tape",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Wow",
+    "message": "learn",
+    "number": null,
+    "role": "wow",
+    "group": "Tape",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Flutter",
+    "message": "learn",
+    "number": null,
+    "role": "flutter",
+    "group": "Tape",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Attack Start",
+    "message": "learn",
+    "number": null,
+    "role": "sample-start",
+    "group": "Tape",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Cutoff",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Resonance",
+    "message": "learn",
+    "number": null,
+    "role": "resonance",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Amp Attack",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Amp Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Amp Release",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Amp Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "LFO Depth (mod wheel, manual assign)",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-amount",
+    "group": "LFO",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "LFO Rate",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-rate",
+    "group": "LFO",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Brake button",
+    "message": "learn",
+    "number": null,
+    "role": "brake",
+    "group": "Global",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "tune",
+    "tone",
+    "wow",
+    "flutter",
+    "cutoff",
+    "resonance",
+    "lfo-rate",
+    "layer-balance"
+   ],
+   "faders": [
+    "volume",
+    "attack",
+    "release",
+    "sample-start",
+    "lfo-amount"
+   ],
+   "buttons": [
+    "brake",
+    "half-speed",
+    "reverse",
+    "tape-select"
+   ]
+  },
+  "sources": [
+   "https://gforcesoftware.notion.site/MIDI-CCs-d320ab86992d45edbb52719a408db3dd — M-Tron Pro IV manual 'MIDI CCs': 'There are no preset CC assignments'; click a parameter's CC box and move a controller; layer A (green) / B (red) boxes",
+   "https://gforcesoftware.notion.site/M-Tron-Pro-IV-Manual-63f41cc4579542cc9614e278c2383200 — M-Tron Pro IV online manual: Global Controls (Brake button puts Brake on CC1), Performance (velocity/aftertouch amounts, per-layer bend range), Tape (Tune, Detune, Half-speed, Reverse, Wow, Flutter, Attack Start), Settings (layer MIDI channels; mod wheel must be assigned manually to LFO Depth)"
+  ],
+  "notes": "Vendor manual states there are no preset CC assignments: every knob is learn via the CC overlay (separate CC boxes for Layer A and Layer B). Only performance messages work by default: pitch bend (per-layer range), channel aftertouch (to Brake/Filter, amounts per patch), and CC1 drives the Brake when the Brake button is on. Tape bank selection is a browser choice, not a CC parameter (no tape-select CC documented; listed as learn only if exposed). The catalog name 'M-Tron Pro' may mean the 2014 M-Tron Pro; this entry follows the current M-Tron Pro IV manual (the older version's CC behaviour was not checked). Layers A and B can listen on separate MIDI channels (Settings)."
+ },
+ {
+  "catalog_id": 2369,
+  "vendor": "Arturia",
+  "product": "Mellotron V",
+  "category": "Mellotron",
+  "host": "standalone plug-in (VST/AU/AAX) and Analog Lab",
+  "kind": "mixed",
+  "parameters": [
+   {
+    "name": "Track Selector (tape track A / A-B mix / B / B-C mix / C)",
+    "message": "cc",
+    "number": 1,
+    "role": "tape-select",
+    "group": "Tape",
+    "evidence": "manual",
+    "source": "https://r2.gear4music.com/media/94/942290/download_942290.pdf",
+    "quote": "§3.2.5: 'the Track Selector control comes already assigned to the MIDI Controller #1. This last one is usually sent by the Modulation Wheel'; §6.1.2: 'By default, the Modulation Wheel is assigned to control this parameter' ('All' position not reachable by MIDI)"
+   },
+   {
+    "name": "Volume",
+    "message": "cc",
+    "number": 0,
+    "role": "volume",
+    "group": "Main",
+    "evidence": "unverified",
+    "source": "https://r2.gear4music.com/media/94/942290/download_942290.pdf",
+    "quote": "§3.2.5: 'Volume control comes already assigned to the MIDI Controller #0' (CC0 is Bank Select in the MIDI spec — possibly a typo for CC7; check the MIDI tab)"
+   },
+   {
+    "name": "Pitch Wheel",
+    "message": "pitchbend",
+    "number": null,
+    "role": "pitch-bend",
+    "group": "Performance",
+    "evidence": "manual",
+    "source": "https://r2.gear4music.com/media/94/942290/download_942290.pdf",
+    "quote": "§4.3.7: 'Pitch Bend, Mod Wheel and Aftertouch are reserved MIDI controllers'; §6.1.5: 'the Pitch Wheel can dynamically pitch the sound up or down any interval from one semitone up to one octave'"
+   },
+   {
+    "name": "AT > Flutter",
+    "message": "aftertouch",
+    "number": null,
+    "role": "aftertouch",
+    "group": "Advanced",
+    "evidence": "manual",
+    "source": "https://r2.gear4music.com/media/94/942290/download_942290.pdf",
+    "quote": "§6.2.7: 'the AT > Flutter parameter offers a way to control it directly from the keys' (amount 0.00 by default)"
+   },
+   {
+    "name": "Tone",
+    "message": "learn",
+    "number": null,
+    "role": "tone",
+    "group": "Main",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Pitch (tape speed, +/-2 semitones)",
+    "message": "learn",
+    "number": null,
+    "role": "tune",
+    "group": "Main",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Flutter",
+    "message": "learn",
+    "number": null,
+    "role": "flutter",
+    "group": "Advanced",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Tape Saturation",
+    "message": "learn",
+    "number": null,
+    "role": "drive",
+    "group": "Advanced",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Mechanics",
+    "message": "learn",
+    "number": null,
+    "role": "mechanics",
+    "group": "Advanced",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Noise Floor",
+    "message": "learn",
+    "number": null,
+    "role": "noise",
+    "group": "Advanced",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Vel > Volume",
+    "message": "learn",
+    "number": null,
+    "role": "velocity-volume",
+    "group": "Advanced",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Attack (macro envelope)",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Amplitude Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Decay (macro envelope)",
+    "message": "learn",
+    "number": null,
+    "role": "decay",
+    "group": "Amplitude Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Sustain (macro envelope)",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "Amplitude Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Release (macro envelope)",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Amplitude Envelope",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Room Simulator Dry/Wet",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Effects",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "tone",
+    "tune",
+    "flutter",
+    "drive",
+    "mechanics",
+    "noise",
+    "reverb",
+    "volume"
+   ],
+   "faders": [
+    "attack",
+    "decay",
+    "sustain",
+    "release",
+    "velocity-volume"
+   ],
+   "buttons": [
+    "tape-select"
+   ]
+  },
+  "sources": [
+   "https://r2.gear4music.com/media/94/942290/download_942290.pdf — Mellotron V user manual v1.0 (Arturia, May 2019; retailer mirror): §3.2.5 pre-assigned Volume and Track Selector; §4.3.7 reserved Pitch Bend/Mod Wheel/Aftertouch; §4.4.1 MIDI channel All by default; §6.1 main panel (Track Selector, Volume, Tone, Pitch); §6.2 Open Lid (envelope macro, Flutter, Tape Saturation, Mechanics, Noise Floor, Vel>Volume, AT>Flutter)",
+   "https://www.fransabsil.nl/archpdf/Arturia_V_Collection_Midi_CC_Mapping.pdf — Absil's Dec 2021 default-CC table has no Mellotron column (checked)"
+  ],
+  "notes": "Only two parameters come pre-assigned per Arturia's manual: Track Selector on CC1 (mod wheel; sweeps A, A/B mix, B, B/C mix, C) and Volume on 'MIDI Controller #0' — CC0 is Bank Select, so this may be a manual typo for CC7; graded unverified. Pitch bend and aftertouch are reserved (aftertouch drives Flutter via the AT > Flutter amount). Tape/sound choice per track is made in the Open Lid Tape Track page (library browser), not by a documented CC. Everything else is MIDI Learn. Manual v1.0 (2019); later versions not checked."
+ },
+ {
+  "catalog_id": 2370,
+  "vendor": "UVI",
+  "product": "Vintage Vault",
+  "category": "Collection",
+  "host": "UVI Workstation / Falcon",
+  "kind": "learn",
+  "parameters": [
+   {
+    "name": "Modwheel → Modulations (vibrato / tremolo / filter LFO, per 'Wheel' toggle)",
+    "message": "cc",
+    "number": 1,
+    "role": "modulation",
+    "group": "Modulations",
+    "evidence": "manual",
+    "source": "https://cdn.uvi.net/UVISC96_Emulation_ii+/manuals/20250520_142307/emulation-ii-plus_manual.pdf",
+    "quote": "Emulation II+ (a Vintage Vault title): 'vibrato, tremolo, and a filter LFO all controllable by modwheel'; Modulations: '3 per-layer audio effects set to respond to your MIDI keyboard's modwheel or note velocity ... Wheel - Toggle Modwheel control on/off'; Filter 'Wheel > Depth - Adjust the modwheel amount, route to the filter envelope depth'"
+   },
+   {
+    "name": "Cutoff",
+    "message": "learn",
+    "number": null,
+    "role": "cutoff",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "https://cdn.uvi.net/UVIWS_Uvi_workstation/manuals/UVI_Workstation_manual_en.pdf",
+    "quote": "UVI Workstation manual: 'Any FX tab parameter, Macro Knob or Slider in UVI instruments can use the MIDI Learn feature' (right-click > MIDI Learn, assignments saved per part / with the song)"
+   },
+   {
+    "name": "Resonance",
+    "message": "learn",
+    "number": null,
+    "role": "resonance",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "ADSR > Depth (filter env amount)",
+    "message": "learn",
+    "number": null,
+    "role": "filter-env",
+    "group": "Filter",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Attack",
+    "message": "learn",
+    "number": null,
+    "role": "attack",
+    "group": "Amplitude",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Decay",
+    "message": "learn",
+    "number": null,
+    "role": "decay",
+    "group": "Amplitude",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Sustain",
+    "message": "learn",
+    "number": null,
+    "role": "sustain",
+    "group": "Amplitude",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Release",
+    "message": "learn",
+    "number": null,
+    "role": "release",
+    "group": "Amplitude",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Vibrato Speed",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-rate",
+    "group": "Modulations",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Vibrato Depth",
+    "message": "learn",
+    "number": null,
+    "role": "lfo-amount",
+    "group": "Modulations",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Drive",
+    "message": "learn",
+    "number": null,
+    "role": "drive",
+    "group": "FX",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Chorus",
+    "message": "learn",
+    "number": null,
+    "role": "chorus",
+    "group": "FX",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Reverb send",
+    "message": "learn",
+    "number": null,
+    "role": "reverb",
+    "group": "Sends",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Delay send",
+    "message": "learn",
+    "number": null,
+    "role": "delay",
+    "group": "Sends",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Level",
+    "message": "learn",
+    "number": null,
+    "role": "volume",
+    "group": "Amplitude",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   },
+   {
+    "name": "Arpeggiator On",
+    "message": "learn",
+    "number": null,
+    "role": "arp-on",
+    "group": "Arpeggiator",
+    "evidence": "learn",
+    "source": "",
+    "quote": ""
+   }
+  ],
+  "layout": {
+   "knobs": [
+    "cutoff",
+    "resonance",
+    "filter-env",
+    "lfo-rate",
+    "lfo-amount",
+    "drive",
+    "chorus",
+    "reverb"
+   ],
+   "faders": [
+    "attack",
+    "decay",
+    "sustain",
+    "release",
+    "volume",
+    "delay"
+   ],
+   "buttons": [
+    "arp-on"
+   ]
+  },
+  "sources": [
+   "https://cdn.uvi.net/UVIWS_Uvi_workstation/manuals/UVI_Workstation_manual_en.pdf — UVI Workstation manual: MIDI Learn on any macro/FX parameter (right-click, learn or pick a CC; Alt+right-click to remap range), 128 host-automation slots; no factory CC list",
+   "https://cdn.uvi.net/UVISC96_Emulation_ii+/manuals/20250520_142307/emulation-ii-plus_manual.pdf — Emulation II+ soundbank manual (one of the Vintage Vault titles): common layout with modwheel-controllable vibrato/tremolo/filter LFO ('Wheel' toggles), Amplitude ADSR, Filter cutoff/resonance/drive, sends, arpeggiator",
+   "https://www.uvi.net/vintage-vault-4 — UVI Vintage Vault product page (now redirects to Vintage Vault 5): collection of 40+ vintage-synth titles (e.g. Emulation II+, Mello) hosted in UVI Workstation/Falcon"
+  ],
+  "notes": "Vintage Vault is a bundle of separate UVI instruments (Vintage Vault 4/5: 40+ products), each with its own front panel; there is no collection-wide CC map. UVI Workstation documents no factory CC assignments — all panel knobs are MIDI Learn (saved with the multi or host project). The mod wheel works out of the box on the titles checked (Emulation II+: vibrato/tremolo/filter-LFO and filter-env depth, per-preset 'Wheel' toggles); parameter names above are the common UVI vintage-synth layout taken from Emulation II+ and will differ per title (e.g. the Mello Mellotron title, organ titles). Pitch bend and velocity are handled per instrument; CC7/CC11 behaviour of UVI Workstation parts was not confirmed."
+ }
+]

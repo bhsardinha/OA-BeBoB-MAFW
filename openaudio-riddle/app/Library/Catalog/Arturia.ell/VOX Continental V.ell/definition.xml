@@ -1,0 +1,552 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>library</key>
+	<dict>
+		<key>name</key>
+		<string>VOX Continental V</string>
+		<key>short name</key>
+		<string>VOX Continental V</string>
+		<key>description</key>
+		<string>Arturia Organ (standalone plug-in (VST/AU/AAX) and Analog Lab)</string>
+		<key>unique id</key>
+		<integer>21067</integer>
+		<key>priority</key>
+		<integer>450</integer>
+		<key>editors</key>
+		<array>
+			<dict>
+				<key>name</key>
+				<string>Arturia default toggle</string>
+				<key>values</key>
+				<array>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 1</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>msb:0-7</string>
+					</dict>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 2</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>lsb:0-7</string>
+					</dict>
+				</array>
+			</dict>
+		</array>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>MIDICC</key>
+				<integer>1</integer>
+				<key>name</key>
+				<string>Vib On/Off</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC1 'Vib On/Off'</string>
+				<key>control</key>
+				<string>midicc=1 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>7</integer>
+				<key>name</key>
+				<string>Swell pedal (volume pedal)</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC7 'Vol ped'</string>
+				<key>control</key>
+				<string>midicc=7 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>73</integer>
+				<key>name</key>
+				<string>Upper drawbar ft1</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC73 'Up ft1'</string>
+				<key>control</key>
+				<string>midicc=73 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>75</integer>
+				<key>name</key>
+				<string>Upper drawbar ft2</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC75 'Up ft2'</string>
+				<key>control</key>
+				<string>midicc=75 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>79</integer>
+				<key>name</key>
+				<string>Upper drawbar ft3</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC79 'Up ft3'</string>
+				<key>control</key>
+				<string>midicc=79 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>72</integer>
+				<key>name</key>
+				<string>Upper drawbar ft4</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC72 'Up ft4'</string>
+				<key>control</key>
+				<string>midicc=72 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>80</integer>
+				<key>name</key>
+				<string>Upper drawbar ft5</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC80 'Up ft5'</string>
+				<key>control</key>
+				<string>midicc=80 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>81</integer>
+				<key>name</key>
+				<string>Upper drawbar ft6</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC81 'Up ft6'</string>
+				<key>control</key>
+				<string>midicc=81 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>82</integer>
+				<key>name</key>
+				<string>Upper drawbar ft7</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC82 'Up ft7'</string>
+				<key>control</key>
+				<string>midicc=82 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>83</integer>
+				<key>name</key>
+				<string>Upper drawbar ft8</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC83 'Up ft8'</string>
+				<key>control</key>
+				<string>midicc=83 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>85</integer>
+				<key>name</key>
+				<string>Upper Flute (~) stop</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC85 'Up Flt'</string>
+				<key>control</key>
+				<string>midicc=85 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>74</integer>
+				<key>name</key>
+				<string>Upper Reed (M) stop</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC74 'Up reed'</string>
+				<key>control</key>
+				<string>midicc=74 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>71</integer>
+				<key>name</key>
+				<string>Upper String (S) stop</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC71 'Up Str'</string>
+				<key>control</key>
+				<string>midicc=71 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>67</integer>
+				<key>name</key>
+				<string>Lower drawbar ft1</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC67 'Lo ft1'</string>
+				<key>control</key>
+				<string>midicc=67 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>68</integer>
+				<key>name</key>
+				<string>Lower drawbar ft2</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC68 'Lo ft2'</string>
+				<key>control</key>
+				<string>midicc=68 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>69</integer>
+				<key>name</key>
+				<string>Lower drawbar ft3</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC69 'Lo ft3'</string>
+				<key>control</key>
+				<string>midicc=69 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>70</integer>
+				<key>name</key>
+				<string>Lower drawbar ft4</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC70 'Lo ft4'</string>
+				<key>control</key>
+				<string>midicc=70 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>87</integer>
+				<key>name</key>
+				<string>Lower drawbar ft5</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC87 'Lo ft5'</string>
+				<key>control</key>
+				<string>midicc=87 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>88</integer>
+				<key>name</key>
+				<string>Lower drawbar ft6</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC88 'Lo ft6'</string>
+				<key>control</key>
+				<string>midicc=88 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>89</integer>
+				<key>name</key>
+				<string>Lower drawbar ft7</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC89 'Lo ft7'</string>
+				<key>control</key>
+				<string>midicc=89 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>90</integer>
+				<key>name</key>
+				<string>Lower drawbar ft8</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC90 'Lo ft8'</string>
+				<key>control</key>
+				<string>midicc=90 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>35</integer>
+				<key>name</key>
+				<string>Lower Flute (~)</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC35 'Lo flt'</string>
+				<key>control</key>
+				<string>midicc=35 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>36</integer>
+				<key>name</key>
+				<string>Lower Reed (M)</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC36 'Lo reed'</string>
+				<key>control</key>
+				<string>midicc=36 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>37</integer>
+				<key>name</key>
+				<string>Lower String (S)</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC37 'Lo str'</string>
+				<key>control</key>
+				<string>midicc=37 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>40</integer>
+				<key>name</key>
+				<string>Bass Flute (~)</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC40 'Bass flt'</string>
+				<key>control</key>
+				<string>midicc=40 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>41</integer>
+				<key>name</key>
+				<string>Bass Reed (M)</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC41 'Bass reed'</string>
+				<key>control</key>
+				<string>midicc=41 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>42</integer>
+				<key>name</key>
+				<string>Bass String (S)</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC42 'Bass str'</string>
+				<key>control</key>
+				<string>midicc=42 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>22</integer>
+				<key>name</key>
+				<string>Bass 8'/16' (Absil 'Bass On/Off')</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC22 'Bass On/Off'</string>
+				<key>control</key>
+				<string>midicc=22 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>23</integer>
+				<key>name</key>
+				<string>Rev On/Off</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC23 'Rev On/Off'</string>
+				<key>control</key>
+				<string>midicc=23 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>24</integer>
+				<key>name</key>
+				<string>Trem On/Off</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC24 'Trem On/Off'</string>
+				<key>control</key>
+				<string>midicc=24 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>93</integer>
+				<key>name</key>
+				<string>Reverb level</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC93 'Rev lvl'</string>
+				<key>control</key>
+				<string>midicc=93 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>91</integer>
+				<key>name</key>
+				<string>Bass Decay</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC91 'Bass dec'</string>
+				<key>control</key>
+				<string>midicc=91 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>16</integer>
+				<key>name</key>
+				<string>Tremolo Depth</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC16 'Trem depth'</string>
+				<key>control</key>
+				<string>midicc=16 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>17</integer>
+				<key>name</key>
+				<string>Tremolo Rate</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC17 'Trem rate'</string>
+				<key>control</key>
+				<string>midicc=17 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>76</integer>
+				<key>name</key>
+				<string>Vibrato Depth</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC76 'Vib depth'</string>
+				<key>control</key>
+				<string>midicc=76 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>77</integer>
+				<key>name</key>
+				<string>Vibrato Rate</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC77 'Vib rate'</string>
+				<key>control</key>
+				<string>midicc=77 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>18</integer>
+				<key>name</key>
+				<string>Engine (VOX/Jennings)</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC18 'Engine'</string>
+				<key>control</key>
+				<string>midicc=18 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>19</integer>
+				<key>name</key>
+				<string>Key Contact Age</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC19 'Key age'</string>
+				<key>control</key>
+				<string>midicc=19 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>27</integer>
+				<key>name</key>
+				<string>Percussion ft1</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC27 'Perc ft1'</string>
+				<key>control</key>
+				<string>midicc=27 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>30</integer>
+				<key>name</key>
+				<string>Percussion ft4</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC30 'Perc ft4'</string>
+				<key>control</key>
+				<string>midicc=30 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>31</integer>
+				<key>name</key>
+				<string>Percussion Short/Long</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC31 'Perc Sh/Lng'</string>
+				<key>control</key>
+				<string>midicc=31 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>47</integer>
+				<key>name</key>
+				<string>MIDI Mode</string>
+				<key>desc</key>
+				<string>community: Absil table (Dec 2021), VOX column: CC47 'Midi mode'</string>
+				<key>control</key>
+				<string>midicc=47 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Arturia default toggle</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

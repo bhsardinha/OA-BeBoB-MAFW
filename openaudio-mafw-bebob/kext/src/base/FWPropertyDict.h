@@ -11,6 +11,7 @@
 #define OA_FWPROPERTYDICT_H
 
 #include <IOKit/IOEventSource.h>
+#include <IOKit/IOLocks.h>
 #include <IOKit/audio/IOAudioControl.h>
 #include <IOKit/audio/IOAudioEngine.h>
 #include <IOKit/IOService.h>
@@ -189,8 +190,8 @@ public:
     void SendAllPropertiesToUserClients();
     void SendArbitraryPropertyToUserClients(const char *key, OSObject *value);
 
-    // Test-only access: the number of queued keys
-    UInt32 queuedCount() const { return fQueue ? fQueue->getCount() : 0; }
+    // The number of queued keys (taken under the queue lock)
+    UInt32 queuedCount() const;
 
 protected:
     virtual bool checkForWork() APPLE_KEXT_OVERRIDE;                            // ref @0x9...
@@ -205,6 +206,12 @@ private:
     IOWorkLoop   *fLoop;                    // [+0x68]
     volatile UInt32 fBusy;                  // [+0x70]
     OSSet        *fAudioUpdates;            // [+0x78]
+    // Clone fix (R161, user 2026-11-09 / 2026-12-15: a proven flaw of the reference is fixed, not mirrored): the reference writes the queue
+    // [+0x58] from the caller's thread (setProperties: ModifyProperty @0x9e28, setObject with no lock or gate) while the work loop iterates and
+    // removes from it (ApplyModifiedProperties @0x9b40). An OSDictionary is not thread-safe: a write that grows it frees the array the iterator
+    // reads, which gave the 2026-12-15 boot panic (garbage key in ApplyModifiedProperties, R159). This lock guards fQueue and fAudioUpdates; it is
+    // never held while a setter, a notifier or a user client runs (a setter may queue another key).
+    IOLock       *fQueueLock;
 };
 
 #endif

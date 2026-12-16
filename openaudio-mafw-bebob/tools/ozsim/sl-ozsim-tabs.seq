@@ -1,0 +1,18 @@
+# Ozonic panel simulator (capture 109): the three tabs and the view buttons. Coordinates relative to the panel window.
+click mixer 30 67
+sleep 1.5
+shot 02-mixer
+click hardware 92 67
+sleep 1.5
+shot 03-hardware
+click mixer 30 67
+sleep 1
+click view-mini 643 61
+sleep 1.5
+shot 04-view-mini
+click view-meters 667 61
+sleep 1.5
+shot 05-view-meters
+click view-full 622 61
+sleep 1.5
+shot 06-view-full

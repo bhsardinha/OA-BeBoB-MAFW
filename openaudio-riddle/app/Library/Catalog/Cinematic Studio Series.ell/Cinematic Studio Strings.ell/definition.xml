@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>library</key>
+	<dict>
+		<key>name</key>
+		<string>Cinematic Studio Strings</string>
+		<key>short name</key>
+		<string>Cinematic Studio Strings</string>
+		<key>description</key>
+		<string>Cinematic Studio Series Strings (Kontakt / Kontakt Player)</string>
+		<key>unique id</key>
+		<integer>21094</integer>
+		<key>priority</key>
+		<integer>450</integer>
+		<key>editors</key>
+		<array>
+			<dict>
+				<key>name</key>
+				<string>Cinematic Studio Series default toggle</string>
+				<key>values</key>
+				<array>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 1</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>msb:0-7</string>
+					</dict>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 2</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>lsb:0-7</string>
+					</dict>
+				</array>
+			</dict>
+		</array>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>MIDICC</key>
+				<integer>1</integer>
+				<key>name</key>
+				<string>Dynamics (long articulations)</string>
+				<key>desc</key>
+				<string>community: SOS review: long-note dynamics 'are controlled by the mod wheel'; Orchestral Templates review: 'the four velocity layers are controlled by CC1 by default'</string>
+				<key>control</key>
+				<string>midicc=1 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Cinematic Studio Series default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>1</integer>
+				<key>name</key>
+				<string>Shorts variation select</string>
+				<key>desc</key>
+				<string>community: Orchestral Templates review: shorts 'are chosen by CC1 and all react to keyboard velocity' (same CC1 as dynamics, used per articulation)</string>
+				<key>control</key>
+				<string>midicc=1 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Cinematic Studio Series default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>2</integer>
+				<key>name</key>
+				<string>Vibrato (XFade)</string>
+				<key>desc</key>
+				<string>community: SOS review: CC2 sets vibrato/non-vibrato, 'full vibrato being at 127, cross-fading to non-vibrato at 0'; Orchestral Templates: 'Vibrato XFade is CC2'</string>
+				<key>control</key>
+				<string>midicc=2 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Cinematic Studio Series default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>5</integer>
+				<key>name</key>
+				<string>Portamento Volume</string>
+				<key>desc</key>
+				<string>community: SOS review: 'Portamento volume can be lowered using CC5'</string>
+				<key>control</key>
+				<string>midicc=5 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Cinematic Studio Series default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>58</integer>
+				<key>name</key>
+				<string>Articulation (Keyswitch CC)</string>
+				<key>desc</key>
+				<string>community: SOS review: 'MIDI CC58 can be used to step through every available articulation'; default CC changeable in the Config pane</string>
+				<key>control</key>
+				<string>midicc=58 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Cinematic Studio Series default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>146</integer>
+				<key>name</key>
+				<string>Sustain pedal (same-note re-bow)</string>
+				<key>desc</key>
+				<string>community: SOS review: 'replaying the same note with the sustain pedal down produces a re-bowing effect' (pedal = CC64 by MIDI convention; number not printed in the review)</string>
+				<key>control</key>
+				<string>midicc=146 program=64</string>
+				<key>Button</key>
+				<string>Cinematic Studio Series default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Legato On/Off</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Cinematic Studio Series default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Con Sordino</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Cinematic Studio Series default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Attack</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Cinematic Studio Series default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Release</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Cinematic Studio Series default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Mic: Close</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Cinematic Studio Series default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Mic: Main</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Cinematic Studio Series default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Mic: Room</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Cinematic Studio Series default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Mic: Mix</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Cinematic Studio Series default toggle</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

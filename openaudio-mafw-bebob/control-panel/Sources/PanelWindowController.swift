@@ -8,7 +8,7 @@ import AppKit
 /// Header band: device name (a menu of the connected interfaces when there are several) with the current rate, the tab bar in the
 /// middle, the view switch on the right.
 final class HeaderView: FlippedView {
-    let tabs = SegmentedBar(items: [.text("Mixer"), .text("Output"), .text("Hardware"), .text("About")], segmentWidth: 92)
+    private(set) var tabs = SegmentedBar(items: [.text("Mixer"), .text("Output"), .text("Hardware"), .text("About")], segmentWidth: 92)
     let modes = SegmentedBar(items: [.icon(.full), .icon(.wide), .icon(.narrow)], segmentWidth: 34,
                              tooltips: ["Full panel", "Wide meters", "Narrow meters"])
     var name = "" { didSet { relayout() } }
@@ -29,6 +29,14 @@ final class HeaderView: FlippedView {
         addSubview(tabs); addSubview(modes)
     }
     required init?(coder: NSCoder) { fatalError("unused") }
+
+    /// The tab bar for the model's tabs (a model without an Output tab, the Ozonic, shows three). Set before `tabs.onSelect`.
+    func setTabs(_ titles: [String]) {
+        tabs.removeFromSuperview()
+        tabs = SegmentedBar(items: titles.map { .text($0) }, segmentWidth: 92)
+        addSubview(tabs)
+        relayout()
+    }
 
     /// Width of the name, switcher chevron and rate chip.
     var leftWidth: CGFloat {
@@ -189,8 +197,11 @@ final class PanelWindowController: NSObject, NSWindowDelegate {
     }
 
     private func build() {
-        tabs = [("mixer", MixerTab(context: ctx)), ("output", OutputTab(context: ctx)),
-                ("hardware", HardwareTab(context: ctx)), ("about", AboutTab(context: ctx))]
+        tabs = [("mixer", MixerTab(context: ctx))]
+        if ctx.profile.hasOutputPage { tabs.append(("output", OutputTab(context: ctx))) }
+        tabs.append(("hardware", HardwareTab(context: ctx)))
+        tabs.append(("about", AboutTab(context: ctx)))
+        if !ctx.profile.hasOutputPage { header.setTabs(tabs.map { $0.name.capitalized }) }
         tabView.tabViewType = .noTabsNoBorder
         tabView.drawsBackground = false
         for (name, v) in tabs {
@@ -351,6 +362,8 @@ final class PanelWindowController: NSObject, NSWindowDelegate {
     }
     func miniWindow(narrow isNarrow: Bool) -> NSWindow? { return (isNarrow ? narrow : wide)?.window }
     func turnLevelKnob(_ n: Int) { sidebar.turnLevelKnob(n) }
+    /// the model's tabs in order (the demo snapshots walk these)
+    var tabNames: [String] { return tabs.map { $0.name } }
     func hardwareTab() -> HardwareTab? { return tabs.first(where: { $0.name == "hardware" })?.view as? HardwareTab }
 
     func close() {

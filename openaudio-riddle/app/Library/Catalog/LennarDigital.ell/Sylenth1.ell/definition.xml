@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>library</key>
+	<dict>
+		<key>name</key>
+		<string>Sylenth1</string>
+		<key>short name</key>
+		<string>Sylenth1</string>
+		<key>description</key>
+		<string>LennarDigital Synth (standalone plug-in)</string>
+		<key>unique id</key>
+		<integer>21044</integer>
+		<key>priority</key>
+		<integer>450</integer>
+		<key>editors</key>
+		<array>
+			<dict>
+				<key>name</key>
+				<string>LennarDigital default toggle</string>
+				<key>values</key>
+				<array>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 1</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>msb:0-7</string>
+					</dict>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 2</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>lsb:0-7</string>
+					</dict>
+				</array>
+			</dict>
+		</array>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>MIDICC</key>
+				<integer>1</integer>
+				<key>name</key>
+				<string>Modwheel</string>
+				<key>desc</key>
+				<string>manual: Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Modwheel 1'</string>
+				<key>control</key>
+				<string>midicc=1 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>LennarDigital default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>144</integer>
+				<key>name</key>
+				<string>Pitchbend</string>
+				<key>desc</key>
+				<string>manual: 'The leftmost wheel is the pitch bender. It can be controlled by MIDI ... You can specify the bending range in half notes using the BendRange control.'</string>
+				<key>control</key>
+				<string>midicc=144</string>
+				<key>Button</key>
+				<string>LennarDigital default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>5</integer>
+				<key>name</key>
+				<string>Portamento</string>
+				<key>desc</key>
+				<string>manual: Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Portamento 5'</string>
+				<key>control</key>
+				<string>midicc=5 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>LennarDigital default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>7</integer>
+				<key>name</key>
+				<string>Main Volume</string>
+				<key>desc</key>
+				<string>manual: Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Main Volume 7'</string>
+				<key>control</key>
+				<string>midicc=7 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>LennarDigital default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>146</integer>
+				<key>name</key>
+				<string>Hold Pedal</string>
+				<key>desc</key>
+				<string>manual: Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Hold Pedal 64'</string>
+				<key>control</key>
+				<string>midicc=146 program=64</string>
+				<key>Button</key>
+				<string>LennarDigital default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>74</integer>
+				<key>name</key>
+				<string>Filter Ctrl Cutoff</string>
+				<key>desc</key>
+				<string>manual: Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Filter Ctrl Cutoff 74'</string>
+				<key>control</key>
+				<string>midicc=74 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>LennarDigital default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>71</integer>
+				<key>name</key>
+				<string>Filter Ctrl Resonance</string>
+				<key>desc</key>
+				<string>manual: Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Filter Ctrl Resonance 71'</string>
+				<key>control</key>
+				<string>midicc=71 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>LennarDigital default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>75</integer>
+				<key>name</key>
+				<string>Filter Ctrl Keytrack</string>
+				<key>desc</key>
+				<string>manual: Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Filter Ctrl Keytrack 75'</string>
+				<key>control</key>
+				<string>midicc=75 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>LennarDigital default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>67</integer>
+				<key>name</key>
+				<string>Filter A Drive</string>
+				<key>desc</key>
+				<string>manual: Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Filter A Drive 67'</string>
+				<key>control</key>
+				<string>midicc=67 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>LennarDigital default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>72</integer>
+				<key>name</key>
+				<string>Filter A Cutoff</string>
+				<key>desc</key>
+				<string>manual: Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Filter A Cutoff 72'</string>
+				<key>control</key>
+				<string>midicc=72 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>LennarDigital default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>69</integer>
+				<key>name</key>
+				<string>Filter A Resonance</string>
+				<key>desc</key>
+				<string>manual: Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Filter A Resonance 69'</string>
+				<key>control</key>
+				<string>midicc=69 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>LennarDigital default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>76</integer>
+				<key>name</key>
+				<string>AmpEnv A Attack</string>
+				<key>desc</key>
+				<string>manual: Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'AmpEnv A Attack 76'</string>
+				<key>control</key>
+				<string>midicc=76 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>LennarDigital default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>77</integer>
+				<key>name</key>
+				<string>AmpEnv A Decay</string>
+				<key>desc</key>
+				<string>manual: Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'AmpEnv A Decay 77'</string>
+				<key>control</key>
+				<string>midicc=77 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>LennarDigital default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>78</integer>
+				<key>name</key>
+				<string>AmpEnv A Sustain</string>
+				<key>desc</key>
+				<string>manual: Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'AmpEnv A Sustain 78'</string>
+				<key>control</key>
+				<string>midicc=78 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>LennarDigital default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>79</integer>
+				<key>name</key>
+				<string>AmpEnv A Release</string>
+				<key>desc</key>
+				<string>manual: Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'AmpEnv A Release 79'</string>
+				<key>control</key>
+				<string>midicc=79 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>LennarDigital default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>84</integer>
+				<key>name</key>
+				<string>LFO 1 Rate</string>
+				<key>desc</key>
+				<string>manual: Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'LFO 1 Rate 84'</string>
+				<key>control</key>
+				<string>midicc=84 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>LennarDigital default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>85</integer>
+				<key>name</key>
+				<string>LFO 1 Gain</string>
+				<key>desc</key>
+				<string>manual: Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'LFO 1 Gain 85'</string>
+				<key>control</key>
+				<string>midicc=85 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>LennarDigital default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>8</integer>
+				<key>name</key>
+				<string>Mix A</string>
+				<key>desc</key>
+				<string>manual: Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Mix A 8'</string>
+				<key>control</key>
+				<string>midicc=8 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>LennarDigital default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>9</integer>
+				<key>name</key>
+				<string>Mix B</string>
+				<key>desc</key>
+				<string>manual: Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Mix B 9'</string>
+				<key>control</key>
+				<string>midicc=9 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>LennarDigital default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>91</integer>
+				<key>name</key>
+				<string>Reverb Dry/Wet</string>
+				<key>desc</key>
+				<string>manual: Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Reverb Dry/Wet 91'</string>
+				<key>control</key>
+				<string>midicc=91 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>LennarDigital default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>92</integer>
+				<key>name</key>
+				<string>Delay Dry/Wet</string>
+				<key>desc</key>
+				<string>manual: Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Delay Dry/Wet 92'</string>
+				<key>control</key>
+				<string>midicc=92 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>LennarDigital default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>66</integer>
+				<key>name</key>
+				<string>Chorus Dry/Wet</string>
+				<key>desc</key>
+				<string>manual: Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Chorus Dry/Wet 66'</string>
+				<key>control</key>
+				<string>midicc=66 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>LennarDigital default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>95</integer>
+				<key>name</key>
+				<string>Phaser Dry/Wet</string>
+				<key>desc</key>
+				<string>manual: Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Phaser Dry/Wet 95'</string>
+				<key>control</key>
+				<string>midicc=95 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>LennarDigital default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>93</integer>
+				<key>name</key>
+				<string>Distortion Amount</string>
+				<key>desc</key>
+				<string>manual: Sylenth1 User Manual (v2.5), 6.1 MIDI Control Changes: 'Distortion Amount 93'</string>
+				<key>control</key>
+				<string>midicc=93 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>LennarDigital default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Program change (first 128 programs of the bank)</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>LennarDigital default toggle</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

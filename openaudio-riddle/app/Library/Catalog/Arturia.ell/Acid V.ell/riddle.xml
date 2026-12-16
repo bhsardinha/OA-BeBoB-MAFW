@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>riddle</key>
+	<dict>
+		<key>vendor</key>
+		<string>Arturia</string>
+		<key>category</key>
+		<string>Bass</string>
+		<key>provenance</key>
+		<string>community</string>
+		<key>catalog id</key>
+		<integer>2335</integer>
+		<key>host</key>
+		<string>standalone plug-in</string>
+		<key>kind</key>
+		<string>mixed</string>
+		<key>notes</key>
+		<string>Pitch bend is vendor-documented (reserved); the manual has no mod wheel section and aftertouch is only listed as reserved, not as a modulation source. Accent is triggered by note velocity above the Accent Velocity Threshold (Ext mode), not by a CC. Resonance = CC71 comes from one forum user (community); the rest of the Default config (likely cutoff etc.) is not documented anywhere found: MIDI Learn, and check the MIDI tab where defaults show red. In Ext mode, legato playing gives the 303 slide (no CC). Hold works like a sustain pedal but no CC64 response is documented.</string>
+		<key>sources</key>
+		<array>
+			<string>https://dl.arturia.net/products/acid-v/manual/acid-v_Manual_1_1_1_EN.pdf — Acid V manual 1.1.1 (2023): reserved Pitch Bend, Aftertouch, CC123 (7.3.2.6); Default MIDI configuration exists, assigned controls shown red (numbers not printed) (7.3.2); accent by MIDI velocity with Accent Velocity Threshold (3.2.7, 7.3.1.3); four Macros Brightness/Timbre/Time/Movement (7.3.3); control names Waveform, Pitch, Cutoff, Resonance, Env Mod, Decay, Accent, Drive, Bass Boost, Accent Attack, Cutoff Range</string>
+			<string>https://forum.arturia.com/t/mapping-acid-v-with-moog-mother-32/1654 — Arturia forum user post (Aug 2023): Resonance mapped to CC71 by default</string>
+			<string>https://fransabsil.nl/htm/midi_arturia_v_collection_default_configuration.htm — Absil's Dec 2021 table has no Acid V column (product released 2023)</string>
+		</array>
+		<key>layout</key>
+		<dict>
+			<key>knobs</key>
+			<array>
+				<string>cutoff</string>
+				<string>resonance</string>
+				<string>env-amount</string>
+				<string>decay</string>
+				<string>dynamics</string>
+				<string>drive</string>
+				<string>tune</string>
+				<string>tone</string>
+			</array>
+			<key>faders</key>
+			<array>
+				<string>macro1</string>
+				<string>macro2</string>
+				<string>macro3</string>
+				<string>macro4</string>
+				<string>attack</string>
+			</array>
+			<key>buttons</key>
+			<array>
+				<string>timbre</string>
+			</array>
+		</dict>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>role</key>
+				<string>pitch-bend</string>
+				<key>group</key>
+				<string>Performance</string>
+				<key>evidence</key>
+				<string>manual</string>
+				<key>source</key>
+				<string>https://dl.arturia.net/products/acid-v/manual/acid-v_Manual_1_1_1_EN.pdf</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>dynamics</string>
+				<key>group</key>
+				<string>Core Sound Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>resonance</string>
+				<key>group</key>
+				<string>Core Sound Controls</string>
+				<key>evidence</key>
+				<string>community</string>
+				<key>source</key>
+				<string>https://forum.arturia.com/t/mapping-acid-v-with-moog-mother-32/1654</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>cutoff</string>
+				<key>group</key>
+				<string>Core Sound Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>env-amount</string>
+				<key>group</key>
+				<string>Core Sound Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>decay</string>
+				<key>group</key>
+				<string>Core Sound Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>dynamics</string>
+				<key>group</key>
+				<string>Core Sound Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>tune</string>
+				<key>group</key>
+				<string>Core Sound Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>timbre</string>
+				<key>group</key>
+				<string>Core Sound Controls</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>drive</string>
+				<key>group</key>
+				<string>Distortion</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>attack</string>
+				<key>group</key>
+				<string>Advanced voice parameters</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>key-follow</string>
+				<key>group</key>
+				<string>Advanced voice parameters</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>tone</string>
+				<key>group</key>
+				<string>Advanced voice parameters</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro1</string>
+				<key>group</key>
+				<string>Macros</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro2</string>
+				<key>group</key>
+				<string>Macros</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro3</string>
+				<key>group</key>
+				<string>Macros</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>macro4</string>
+				<key>group</key>
+				<string>Macros</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

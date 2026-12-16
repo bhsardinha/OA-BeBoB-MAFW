@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>library</key>
+	<dict>
+		<key>name</key>
+		<string>Cinematic Studio Series</string>
+		<key>short name</key>
+		<string>CSS</string>
+		<key>description</key>
+		<string>Cinematic Studio Orchestral</string>
+		<key>unique id</key>
+		<integer>20021</integer>
+		<key>priority</key>
+		<integer>400</integer>
+		<key>editors</key>
+		<array>
+			<dict>
+				<key>name</key>
+				<string>Cinematic Studio default toggle</string>
+				<key>values</key>
+				<array>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 1</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>msb:0-7</string>
+					</dict>
+					<dict>
+						<key>name</key>
+						<string>Toggle Value 2</string>
+						<key>type</key>
+						<string>unsigned7</string>
+						<key>control</key>
+						<string>lsb:0-7</string>
+					</dict>
+				</array>
+			</dict>
+		</array>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>MIDICC</key>
+				<integer>1</integer>
+				<key>name</key>
+				<string>Dynamics</string>
+				<key>desc</key>
+				<string>community</string>
+				<key>control</key>
+				<string>midicc=1 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Cinematic Studio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>2</integer>
+				<key>name</key>
+				<string>Vibrato</string>
+				<key>desc</key>
+				<string>community</string>
+				<key>control</key>
+				<string>midicc=2 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Cinematic Studio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>58</integer>
+				<key>name</key>
+				<string>Articulation</string>
+				<key>desc</key>
+				<string>community</string>
+				<key>control</key>
+				<string>midicc=58 msb=127 lsb=0</string>
+				<key>Button</key>
+				<string>Cinematic Studio default toggle</string>
+			</dict>
+			<dict>
+				<key>MIDICC</key>
+				<integer>255</integer>
+				<key>name</key>
+				<string>Expression</string>
+				<key>desc</key>
+				<string>learn</string>
+				<key>control</key>
+				<string>midicc=255</string>
+				<key>Button</key>
+				<string>Cinematic Studio default toggle</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

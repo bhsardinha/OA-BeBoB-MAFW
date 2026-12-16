@@ -70,6 +70,9 @@ bool com_openaudio_FWKIPCUserClient::initWithTask(task_t owningTask, void *secur
     bzero(&fNote, sizeof(fNote));
     fGeneration = 0; fPending = 0; fLock = 0; fSendBuf = 0; fSerializer = 0; fProvider = 0;
     fTask = owningTask;
+    // R161: the lock exists for the client's whole life (the reference creates it on first use, unguarded: two first callers could each create one)
+    fLock = IORecursiveLockAlloc();
+    if (!fLock) return false;
     return super::initWithTask(owningTask, securityToken, type);
 }
 
@@ -87,10 +90,10 @@ void com_openaudio_FWKIPCUserClient::stop(IOService *provider)
 {
     fNote.remote = 0;
     Unregister(this);
-    if (fPending)    { fPending->release();    fPending = 0; }
-    if (fLock)       { IORecursiveLockFree(fLock); fLock = 0; }
-    if (fSendBuf)    { fSendBuf->release();    fSendBuf = 0; }
-    if (fSerializer) { fSerializer->release(); fSerializer = 0; }
+    // R161: only the pending changes are dropped here; the dictionary and its lock stay until free(). The work loop may be handing this client
+    // a change right now (ForEachClient works on a retained copy of the client list), and freeing the lock under it was a use-after-free.
+    // The send buffer and the serializer stay too: SerializeModifiedProperties on the work loop may be using them (released in free()).
+    if (fLock) { IORecursiveLockLock(fLock); if (fPending) fPending->flushCollection(); IORecursiveLockUnlock(fLock); }
     super::stop(provider);
 }
 
@@ -138,18 +141,14 @@ IOReturn com_openaudio_FWKIPCUserClient::message(UInt32 type, IOService *provide
     return super::message(type, provider, argument);
 }
 
-// ref AddModifiedProperties @0x15e04: the pending dictionary (and its lock) is created on first use; entries replace older ones
+// ref AddModifiedProperties @0x15e04: the pending dictionary is created on first use; entries replace older ones
 void com_openaudio_FWKIPCUserClient::AddModifiedProperties(OSDictionary *d)
 {
-    if (!d) return;
-    if (!fPending) {
-        fPending = OSDictionary::withCapacity(d->getCount());
-        if (!fPending) return;
-        fLock = IORecursiveLockAlloc();
-        if (!fLock) return;
-    }
+    if (!d || !fLock) return;
+    IORecursiveLockLock(fLock);                                              // R161: the dictionary is created under the lock
+    if (!fPending) fPending = OSDictionary::withCapacity(d->getCount());
+    if (!fPending) { IORecursiveLockUnlock(fLock); return; }
     OSIncrementAtomic(&fGeneration);
-    IORecursiveLockLock(fLock);
     OSCollectionIterator *it = OSCollectionIterator::withCollection(d);
     if (it) {
         while (OSSymbol *k = OSDynamicCast(OSSymbol, it->getNextObject())) fPending->setObject(k, d->getObject(k));
