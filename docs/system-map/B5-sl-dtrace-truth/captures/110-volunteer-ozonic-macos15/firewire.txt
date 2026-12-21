@@ -1,0 +1,23 @@
+FireWire:
+
+    FireWire Bus:
+
+      Maximum Speed: Up to 400 Mb/sec
+
+        Unknown Device:
+
+          Maximum Speed: Up to 400 Mb/sec
+          Connection Speed: Unknown
+
+        Ozonic:
+
+          Manufacturer: M-Audio
+          Model: 0xA
+          GUID: 0xD6C0A00752A98
+          Maximum Speed: Up to 400 Mb/sec
+          Connection Speed: Up to 400 Mb/sec
+          Sub-units:
+            Ozonic Unit:
+              Unit Software Version: 0x14001
+              Unit Spec ID: 0xA02D
+

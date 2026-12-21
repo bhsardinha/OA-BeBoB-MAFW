@@ -1,0 +1,51 @@
+== volunteer script
+ozonic-volunteer.sh collect --loopback
+Ven 18 Dic 2026 15:03:42 UTC
+== system
+ProductName:		macOS
+ProductVersion:		15.8.2
+BuildVersion:		24H232
+x86_64
+iMac11,1
+System Integrity Protection status: unknown (Custom Configuration).
+
+Configuration:
+	Apple Internal: disabled
+	Kext Signing: disabled
+	Filesystem Protections: disabled
+	Debugging Restrictions: disabled
+	DTrace Restrictions: disabled
+	NVRAM Protections: disabled
+	BaseSystem Verification: disabled
+
+This is an unsupported configuration, likely to break in the future and leave your machine in an unknown state.
+== driver loaded
+  187    0 0xffffff7f99306000 0x2e000    0x2e000    com.openaudio.OpenAudioBeBoBMAFW (0.5.1) 49438061-E05E-30A6-82B8-CD9CAB115869 <186 139 131 7 6 3>
+== installed
+total 16
+drwxr-xr-x  4 root  wheel   128 16 Dic 01:58 .
+drwxr-xr-x  3 root  wheel    96 16 Dic 01:58 ..
+-rw-r--r--  1 root  wheel  4250 16 Dic 01:58 Info.plist
+drwxr-xr-x  3 root  wheel    96 16 Dic 01:58 MacOS
+0.5.1
+== helper
+system/com.openaudio.bebobmafw.helper = {
+	active count = 1
+	path = /Library/LaunchDaemons/com.openaudio.bebobmafw.helper.plist
+	type = LaunchDaemon
+	state = running
+
+	program = /Library/PrivilegedHelperTools/com.openaudio.bebobmafw.helper
+	arguments = {
+		/Library/PrivilegedHelperTools/com.openaudio.bebobmafw.helper
+	}
+
+	stdout path = /var/log/com.openaudio.bebobmafw.helper.log
+	stderr path = /var/log/com.openaudio.bebobmafw.helper.log
+	default environment = {
+		PATH => /usr/bin:/bin:/usr/sbin:/sbin
+	}
+
+	environment = {
+		XPC_SERVICE_NAME => com.openaudio.bebobmafw.helper
+	}

@@ -1,0 +1,8 @@
+== midiprobe list
+devices 9, sources 3, destinations 3
+device 8 "Ozonic" manufacturer "M-Audio" driver "com.m-audio.midiplug.fw410" image "/Library/Application Support/M-Audio/DeviceIcons/Ozonic.tif"
+   entity "Ozonic": 2 in-sources, 2 out-destinations
+source 1 "Keyboard"
+source 2 "External"
+destination 1 "Keyboard"
+destination 2 "External"

@@ -45,6 +45,10 @@ def control_(p):
 
 def safe(s): return re.sub(r'[/:\\]', '-', s).strip()
 
+# no ready-made preset (user, 2026-12-20): host / collection tables, whose controls drive the host app (pages, macros, snapshots) rather than
+# one instrument: KORG Collection, KONTAKT Factory Library, KOMPLETE, REAKTOR 6, SampleTank 4. They stay in the drawer for single controls.
+NO_PRESET = {21045, 21049, 21050, 21054, 21071}
+
 def main():
     items = []
     for f in sorted(glob.glob(os.path.join(RES, "batch*.json"))):
@@ -87,7 +91,8 @@ def main():
         write_ell(OUT, vendor=it["vendor"], name=it["product"], short=short, uid=uid, priority=450, controls=controls,
                   description="%s %s (%s)" % (it["vendor"], it.get("category", ""), it.get("host", "")),
                   extra={"vendor": it["vendor"], "category": it.get("category", "Collection"), "provenance": prov, "catalog id": int(it["catalog_id"]),
-                         "host": it.get("host", ""), "kind": it.get("kind", ""), "notes": it.get("notes", ""), "sources": it.get("sources", []), "layout": layout})
+                         "host": it.get("host", ""), "kind": it.get("kind", ""), "notes": it.get("notes", ""), "sources": it.get("sources", []), "layout": layout,
+                         **({"preset": False} if uid in NO_PRESET else {})})
     print(len(items), "products;", stats)
 
 if __name__ == "__main__":

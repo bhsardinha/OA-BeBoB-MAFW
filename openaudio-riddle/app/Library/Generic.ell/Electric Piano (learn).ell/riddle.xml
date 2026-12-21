@@ -32,6 +32,8 @@
 				<string>volume</string>
 			</array>
 		</dict>
+		<key>preset</key>
+		<false/>
 		<key>controls</key>
 		<array>
 			<dict>

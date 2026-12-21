@@ -3,8 +3,9 @@
 #include <CoreAudio/AudioHardwareBase.h>
 #include <mach/mach_time.h>
 #include <cmath>
-#include <map>
 #include <cstdlib>
+#include <cstring>
+#include <map>
 
 namespace gluedrv {
 
@@ -46,15 +47,19 @@ Device::Device(AudioObjectID deviceID, io_service_t service, AudioServerPlugInHo
 {
     IOObjectRetain(fService);
     fScratch = static_cast<float *>(calloc((size_t)kGlueTapMaxChannels * kGlueTapRingFrames, sizeof(float)));
+    fFxMem = static_cast<float *>(calloc((size_t)(glue::kFxCount * 4 + 2) * kGlueTapRingFrames, sizeof(float)));
     for (uint32_t c = 0; c < kGlueTapMaxChannels; c++) { fGr[c].store(0); fHit[c].store(0); }
+    for (int k = 0; k < glue::kFxCount; k++) { fFx[k].reset(new glue::FxBus(k)); fFxPeak[k].store(0); }
 }
 
 Device::~Device()
 {
+    fAlign.stop();
     TapClient *t = fTap.exchange(nullptr);
     if (t) { if (fIORefs.load() > 0) t->stop(); delete t; }
     for (auto &r : fRetiredTaps) delete r.tap;
     free(fScratch);
+    free(fFxMem);
     IOObjectRelease(fService);
 }
 
@@ -110,12 +115,12 @@ bool Device::pollLocked(bool &request)
         UnitInfo info;
         if (!TapClient::ReadInfo(fService, info)) return false;
         fInfo = info;
+        loadSettings();                                 // first: the phase align's wait is part of the latency
         takeGeometry();
-        loadSettings();
         fPublished.store(true);
         return true;
     }
-    if (!fConfigPending.load() && (g->rateHz != fPub.rate || g->inChannels != fPub.channels)) {
+    if (!fConfigPending.load() && (g->rateHz != fPub.rate || g->inChannels != fPub.inputs || wantedWait() != fPub.wait)) {
         fConfigPending.store(true);
         request = true;
     }
@@ -126,7 +131,7 @@ void Device::takeGeometry()
 {
     TapClient *tap = fTap.load();
     const GlueTapPage *g = tap ? tap->page() : nullptr;
-    if (g) { fPub.rate = g->rateHz; fPub.channels = g->inChannels; }
+    if (g) { fPub.rate = g->rateHz; fPub.inputs = g->inChannels; fPub.channels = g->inChannels + kFxReturns; }
     fPub.safety = fInfo.inputSafetyOffset;
     fPub.domain = fInfo.clockDomain;
     fPub.name = fInfo.name;
@@ -136,8 +141,16 @@ void Device::takeGeometry()
     fPresets = fPub.rate ? PresetsForRate(fPub.rate) : nullptr;     // calibration (~130 ms) here, never on the IO thread
     // The unit's latency plus Glue's fixed delay compensation (the same for every channel and setting at this rate), so the DAW
     // aligns Glue's inputs with the unit's own ones.
-    fPub.latency = fInfo.inputLatency + (fPresets ? (UInt32)fPresets->maxLatency() : 0);
+    // The phase align's wait is in it too, also while the align is off: every channel waits as long either way.
+    fPub.wait = wantedWait();
+    fPub.latency = fInfo.inputLatency + (fPresets ? (UInt32)fPresets->maxLatency() : 0) + fPub.wait;
     fResetDSP.store(true);
+}
+
+UInt32 Device::wantedWait() const
+{
+    std::lock_guard<std::mutex> g(fSetLock);
+    return (UInt32)lround(fSettings.waitMs * 0.001 * fPub.rate);
 }
 
 void Device::performConfigurationChange()
@@ -151,6 +164,7 @@ void Device::performConfigurationChange()
 
 void Device::retire()
 {
+    fAlign.stop();
     fAlive.store(false);                                // IO returns silence; the plug-in deletes the device later
 }
 
@@ -189,7 +203,7 @@ void Device::applySettingsOnIOThread(bool force)
     if (!fBox.read(s)) return;                          // a write in progress: apply next cycle
     // Stereo link: the follower (c + 1) takes the leader's settings (EQ, compressor, on/off); the pair is processed together.
     for (uint32_t c = 0; c + 1 < kGlueTapMaxChannels; c += 2) {
-        fLinked[c] = s.channel[c].linkNext && c + 1 < fPub.channels;
+        fLinked[c] = s.channel[c].linkNext && c + 1 < fPub.inputs;
         fLinked[c + 1] = false;
         if (fLinked[c]) { s.channel[c + 1] = s.channel[c]; s.channel[c + 1].linkNext = false; }
     }
@@ -200,6 +214,34 @@ void Device::applySettingsOnIOThread(bool force)
         fChain[c].setGlobal(s.global);
         fChain[c].setChannel(s.channel[c]);
     }
+    // FX sends: a channel on its own sits in the middle (-3 dB to each side), a linked pair sends left and right. The unit's bypass stops the
+    // sends and lets the tails ring out; a channel that is switched off still sends (off only skips its processing).
+    const float output = powf(10.0f, s.global.outputDb / 20.0f);
+    for (uint32_t c = 0; c < kGlueTapMaxChannels; c++) {
+        const glue::ChannelSettings &cs = s.channel[c];
+        const bool left = fLinked[c], right = c > 0 && fLinked[c - 1], sends = c < fPub.inputs && !s.bypass;
+        for (int path = 0; path < kSendPaths; path++) {
+            const int k = path == kEchoBright ? (int)glue::kFxEcho : path;
+            const bool mine = k != glue::kFxEcho || (path == kEchoBright) != cs.echoLofi;       // the Echo: the lo-fi path or the full one
+            const bool on = mine && sends && ((cs.sendOn >> k) & 1) && cs.sendDb[k] > glue::kSendOffDb;
+            const float b = on ? powf(10.0f, cs.sendDb[k] / 20.0f) / output : 0.0f;
+            fSendTarget[c][path][0] = left ? b : (right ? 0.0f : b * 0.70710678f);
+            fSendTarget[c][path][1] = right ? b : (left ? 0.0f : b * 0.70710678f);
+        }
+    }
+    // Phase align: on, each channel is read its own time back; off (or the unit bypassed), all of them the common wait. The ring keeps 8192
+    // frames: never read so far back that a large block could meet the frames being written.
+    for (uint32_t c = 0; c < kGlueTapMaxChannels; c++) {
+        const UnitSettings::Align &a = s.align[c];
+        const bool on = s.alignOn && !s.bypass && a.delayMs >= 0;
+        uint32_t back = on ? (uint32_t)lround(a.delayMs * 0.001 * fPub.rate) : fPub.wait;
+        if (back > kGlueTapRingFrames * 7 / 16) back = kGlueTapRingFrames * 7 / 16;
+        fReadTarget[c] = Read{ back, a.invert && !s.bypass ? -1.0f : 1.0f };
+    }
+    if (force) memcpy(fRead, fReadTarget, sizeof fRead);
+    fReturnTarget = output;
+    for (int k = 0; k < glue::kFxCount; k++) fFx[k]->set(s.fx.value[k]);
+    if (force) { memcpy(fSendGain, fSendTarget, sizeof fSendGain); fReturnGain = fReturnTarget; }
 }
 
 // ---- properties ------------------------------------------------------------------------------------------------------------
@@ -233,7 +275,7 @@ bool Device::hasProperty(AudioObjectID obj, const AudioObjectPropertyAddress &a)
         case kAudioObjectPropertyControlList: case kAudioDevicePropertySafetyOffset: case kAudioDevicePropertyNominalSampleRate:
         case kAudioDevicePropertyAvailableNominalSampleRates: case kAudioDevicePropertyIsHidden:
         case kAudioDevicePropertyPreferredChannelsForStereo: case kAudioDevicePropertyZeroTimeStampPeriod:
-        case kAudioObjectPropertyCustomPropertyInfoList: case kGluePropertySettings: case kGluePropertyMeters:
+        case kAudioObjectPropertyCustomPropertyInfoList: case kGluePropertySettings: case kGluePropertyMeters: case kGluePropertyAlign:
             return true;
         case kAudioObjectPropertyElementName:
             return a.mScope == kAudioObjectPropertyScopeInput && a.mElement >= 1 && a.mElement <= fPub.channels;
@@ -257,7 +299,7 @@ bool Device::hasProperty(AudioObjectID obj, const AudioObjectPropertyAddress &a)
 OSStatus Device::isSettable(AudioObjectID obj, const AudioObjectPropertyAddress &a, Boolean &out) const
 {
     if (!hasProperty(obj, a)) return kAudioHardwareUnknownPropertyError;
-    out = (obj == fDeviceID && a.mSelector == kGluePropertySettings);
+    out = (obj == fDeviceID && (a.mSelector == kGluePropertySettings || a.mSelector == kGluePropertyAlign));
     return noErr;
 }
 
@@ -278,8 +320,8 @@ OSStatus Device::getSize(AudioObjectID obj, const AudioObjectPropertyAddress &a,
     case kAudioDevicePropertyAvailableNominalSampleRates: out = sizeof(AudioValueRange); return noErr;
     case kAudioDevicePropertyNominalSampleRate: out = sizeof(Float64); return noErr;
     case kAudioDevicePropertyPreferredChannelsForStereo: out = 2 * sizeof(UInt32); return noErr;
-    case kAudioObjectPropertyCustomPropertyInfoList: out = 2 * sizeof(AudioServerPlugInCustomPropertyInfo); return noErr;
-    case kGluePropertySettings: case kGluePropertyMeters: out = sizeof(CFPropertyListRef); return noErr;
+    case kAudioObjectPropertyCustomPropertyInfoList: out = 3 * sizeof(AudioServerPlugInCustomPropertyInfo); return noErr;
+    case kGluePropertySettings: case kGluePropertyMeters: case kGluePropertyAlign: out = sizeof(CFPropertyListRef); return noErr;
     case kAudioStreamPropertyVirtualFormat: case kAudioStreamPropertyPhysicalFormat: out = sizeof(AudioStreamBasicDescription); return noErr;
     case kAudioStreamPropertyAvailableVirtualFormats: case kAudioStreamPropertyAvailablePhysicalFormats:
         out = sizeof(AudioStreamRangedDescription); return noErr;
@@ -329,29 +371,41 @@ OSStatus Device::get(AudioObjectID obj, const AudioObjectPropertyAddress &a, UIn
             AudioServerPlugInCustomPropertyInfo *i = (AudioServerPlugInCustomPropertyInfo *)out;
             i[0] = { kGluePropertySettings, kAudioServerPlugInCustomPropertyDataTypeCFPropertyList, kAudioServerPlugInCustomPropertyDataTypeNone };
             i[1] = { kGluePropertyMeters, kAudioServerPlugInCustomPropertyDataTypeCFPropertyList, kAudioServerPlugInCustomPropertyDataTypeNone };
+            i[2] = { kGluePropertyAlign, kAudioServerPlugInCustomPropertyDataTypeCFPropertyList, kAudioServerPlugInCustomPropertyDataTypeNone };
             return noErr;
         }
         case kGluePropertySettings: {
             std::lock_guard<std::mutex> g(fSetLock);
-            *(CFPropertyListRef *)out = SettingsToPlist(fSettings, fPub.channels);
+            *(CFPropertyListRef *)out = SettingsToPlist(fSettings, fPub.inputs);
             return noErr;
         }
+        case kGluePropertyAlign: *(CFPropertyListRef *)out = fAlign.copyStatus(); return noErr;
         case kGluePropertyMeters: {
             CFMutableDictionaryRef d = CFDictionaryCreateMutable(kCFAllocatorDefault, 0, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
             CFMutableArrayRef gr = CFArrayCreateMutable(kCFAllocatorDefault, 0, &kCFTypeArrayCallBacks);
             CFMutableArrayRef hit = CFArrayCreateMutable(kCFAllocatorDefault, 0, &kCFTypeArrayCallBacks);
-            for (UInt32 c = 0; c < fPub.channels; c++) {
+            for (UInt32 c = 0; c < fPub.inputs; c++) {
                 float x = fGr[c].load(), y = fHit[c].load();
                 CFNumberRef nx = CFNumberCreate(kCFAllocatorDefault, kCFNumberFloatType, &x), ny = CFNumberCreate(kCFAllocatorDefault, kCFNumberFloatType, &y);
                 CFArrayAppendValue(gr, nx); CFArrayAppendValue(hit, ny); CFRelease(nx); CFRelease(ny);
             }
             CFDictionarySetValue(d, CFSTR("gr"), gr); CFDictionarySetValue(d, CFSTR("hit"), hit); CFRelease(gr); CFRelease(hit);
+            CFMutableArrayRef fx = CFArrayCreateMutable(kCFAllocatorDefault, 0, &kCFTypeArrayCallBacks);      // each return's peak, linear
+            for (int k = 0; k < glue::kFxCount; k++) { float x = fFxPeak[k].load(); CFNumberRef n = CFNumberCreate(kCFAllocatorDefault, kCFNumberFloatType, &x); CFArrayAppendValue(fx, n); CFRelease(n); }
+            CFDictionarySetValue(d, CFSTR("fx"), fx); CFRelease(fx);
+            const SInt32 inputs = (SInt32)fPub.inputs;                                      // the channels after these are the FX returns
+            CFNumberRef ni = CFNumberCreate(kCFAllocatorDefault, kCFNumberSInt32Type, &inputs); CFDictionarySetValue(d, CFSTR("inputs"), ni); CFRelease(ni);
             CFDictionarySetValue(d, CFSTR("running"), fIORefs.load() > 0 ? kCFBooleanTrue : kCFBooleanFalse);
             *(CFPropertyListRef *)out = d;
             return noErr;
         }
         case kAudioObjectPropertyElementName: {
             const UInt32 c = a.mElement - 1;
+            if (c >= fPub.inputs) {                                                         // "Plate L", "Plate R", "Echo L" ...
+                const UInt32 r = c - fPub.inputs;
+                *(CFStringRef *)out = CF(std::string(glue::FxName((int)(r / 2))) + (r % 2 ? " R" : " L"));
+                return noErr;
+            }
             const std::string n = (c < fPub.channelNames.size() && !fPub.channelNames[c].empty()) ? fPub.channelNames[c]
                                                                                                     : "Input " + std::to_string(a.mElement);
             *(CFStringRef *)out = CF(n);
@@ -400,6 +454,13 @@ OSStatus Device::set(AudioObjectID obj, const AudioObjectPropertyAddress &a, UIn
         const AudioObjectPropertyAddress changed = { kGluePropertySettings, kAudioObjectPropertyScopeGlobal, kAudioObjectPropertyElementMaster };
         fHost->PropertiesChanged(fHost, fDeviceID, 1, &changed);
         return noErr;
+    }
+    if (obj == fDeviceID && a.mSelector == kGluePropertyAlign) {
+        if (inSize < sizeof(CFPropertyListRef) || !in) return kAudioHardwareBadPropertySizeError;
+        CFPropertyListRef p = *(const CFPropertyListRef *)in;
+        if (!p || CFGetTypeID(p) != CFDictionaryGetTypeID()) return kAudioHardwareIllegalOperationError;
+        if (CFDictionaryContainsKey((CFDictionaryRef)p, CFSTR("stop"))) { fAlign.stop(); return noErr; }
+        return fAlive.load() && fAlign.start(fService, (CFDictionaryRef)p) ? noErr : kAudioHardwareIllegalOperationError;
     }
     if (obj == fDeviceID && a.mSelector == kAudioDevicePropertyNominalSampleRate && inSize >= sizeof(Float64) &&
         *(const Float64 *)in == (Float64)fPub.rate)
@@ -496,11 +557,20 @@ void Device::unpack(const Job &j, int c)
     float *s = fScratch + (size_t)c * kGlueTapRingFrames;
     const GlueTapChannel m = j.page->map[c];
     const uint32_t fq = j.page->frameQuads;
-    for (UInt32 i = 0; i < j.frames; i++) {
-        const uint32_t frame = (j.first + i - m.delay) & (kGlueTapRingFrames - 1);
-        // FWInt24ScaledToFloat32: the same multiply as the kext, so a bypassed channel is bit-identical to the unit's device
-        s[i] = (float)UnpackAM824(j.ring[(size_t)frame * fq + m.slot]) * 1.1920928955078125e-07f;
+    // FWInt24ScaledToFloat32: the same multiply as the kext, so a bypassed channel is bit-identical to the unit's device
+    auto sample = [&](UInt32 i, uint32_t back) {
+        return (float)UnpackAM824(j.ring[(size_t)((j.first + i - m.delay - back) & (kGlueTapRingFrames - 1)) * fq + m.slot]) * 1.1920928955078125e-07f;
+    };
+    const Read now = fRead[c], to = fReadTarget[c];
+    if (now.back == to.back && now.sign == to.sign) {
+        for (UInt32 i = 0; i < j.frames; i++) s[i] = sample(i, to.back) * to.sign;
+        return;
     }
+    for (UInt32 i = 0; i < j.frames; i++) {
+        const float t = (float)(i + 1) / (float)j.frames;
+        s[i] = sample(i, now.back) * now.sign * (1 - t) + sample(i, to.back) * to.sign * t;
+    }
+    fRead[c] = to;
 }
 
 void Device::store(const Job &j, int c)
@@ -529,17 +599,83 @@ void Device::processChannel(const Job &j, int c)
     store(j, c);
 }
 
+bool Device::mixSends(const Job &j)
+{
+    for (int k = 0; k < kSendPaths; k++) for (int side = 0; side < 2; side++) memset(sendIn(k, side), 0, j.frames * sizeof(float));
+    bool any = false;
+    for (UInt32 c = 0; c < fPub.inputs; c++) for (int k = 0; k < kSendPaths; k++) for (int side = 0; side < 2; side++) {
+        float g = fSendGain[c][k][side];
+        const float to = fSendTarget[c][k][side];
+        if (g == 0.0f && to == 0.0f) continue;
+        any = true;
+        const float step = (to - g) / (float)j.frames;
+        const float *s = fScratch + (size_t)c * kGlueTapRingFrames;
+        float *b = sendIn(k, side);
+        for (UInt32 i = 0; i < j.frames; i++) { b[i] += s[i] * g; g += step; }
+        fSendGain[c][k][side] = to;
+    }
+    return any;
+}
+
+// The Echo's input: the lo-fi path through 4 kHz, plus the full-range path, all through 80 Hz. Silence (and filters at rest) is left alone, so
+// the bus can sleep.
+void Device::echoSends(UInt32 frames)
+{
+    for (int side = 0; side < 2; side++) {
+        float *lo = sendIn(glue::kFxEcho, side);
+        const float *hi = sendIn(kEchoBright, side);
+        bool silent = true;
+        for (UInt32 i = 0; i < frames && silent; i++) silent = lo[i] == 0.0f && hi[i] == 0.0f;
+        glue::Cut24 &a = fEchoLofi[side], &b = fEchoLow[side];
+        double rest = 0;
+        for (const glue::Cut24 *f : { &a, &b }) for (const glue::Biquad &q : f->s) rest += fabs(q.z1) + fabs(q.z2);
+        if (silent && rest < 1e-12) { a.clear(); b.clear(); continue; }
+        for (UInt32 i = 0; i < frames; i++) lo[i] = (float)b.process(a.process(lo[i]) + hi[i]);
+    }
+}
+
+void Device::FxPart(void *ctx, int bus)
+{
+    const Job *j = static_cast<const Job *>(ctx);
+    Device *d = j->dev;
+    if (bus == glue::kFxEcho) d->echoSends(j->frames);
+    const float *l = d->fxOut(bus, 0), *r = d->fxOut(bus, 1);
+    d->fFx[bus]->process(d->fxIn(bus, 0), d->fxIn(bus, 1), d->fxOut(bus, 0), d->fxOut(bus, 1), (int)j->frames);
+    const float step = (d->fReturnTarget - d->fReturnGain) / (float)j->frames;
+    float g = d->fReturnGain;
+    float *o = j->out + (size_t)j->outOffset * j->channels + d->fPub.inputs + (UInt32)(2 * bus);
+    for (UInt32 i = 0; i < j->frames; i++, o += j->channels) { o[0] = l[i] * g; o[1] = r[i] * g; g += step; }
+    d->fFxPeak[bus].store(d->fFx[bus]->peak() * d->fReturnTarget, std::memory_order_relaxed);
+}
+
+// After every channel: the buses run on the worker threads too, one part each, unless all of them are asleep with nothing coming in.
+void Device::processFx(const Job &j)
+{
+    const bool sending = mixSends(j);
+    bool awake = sending;
+    for (auto &f : fFx) awake = awake || !f->asleep();
+    Job job = j;
+    if (awake) fWorkers->run(glue::kFxCount, &FxPart, &job);
+    else for (int k = 0; k < glue::kFxCount; k++) FxPart(&job, k);
+    fReturnGain = fReturnTarget;
+}
+
 void Device::readInput(Float64 sampleTime, UInt32 frames, float *out)
 {
-    const UInt32 ch = fPub.channels;
+    const UInt32 ch = fPub.channels, inputs = fPub.inputs;
     TapClient *t = fTap.load();
     const GlueTapPage *g = t ? t->page() : nullptr;
     const RingView *ring = t ? t->ring() : nullptr;
-    const bool ok = fAlive.load() && fRealTimeline && g && ring && fPresets && g->state == kGlueTapRunning && g->inChannels == ch &&
-                    (uint64_t)g->frameQuads * 4 * kGlueTapRingFrames <= ring->bytes && ch > 0 && ch <= kGlueTapMaxChannels;
+    const bool ok = fAlive.load() && fRealTimeline && g && ring && fPresets && g->state == kGlueTapRunning && g->inChannels == inputs &&
+                    (uint64_t)g->frameQuads * 4 * kGlueTapRingFrames <= ring->bytes && inputs > 0 && inputs <= kGlueTapMaxChannels;
     if (!ok) { memset(out, 0, (size_t)frames * ch * sizeof(float)); return; }
     if (fResetDSP.exchange(false)) {
         for (UInt32 c = 0; c < kGlueTapMaxChannels; c++) fChain[c].reset(fPresets, c + 1);
+        for (auto &f : fFx) f->reset(fPub.rate);
+        for (int side = 0; side < 2; side++) {
+            fEchoLofi[side].set(4000.0, fPub.rate, false); fEchoLofi[side].clear();
+            fEchoLow[side].set(80.0, fPub.rate, true); fEchoLow[side].clear();
+        }
         applySettingsOnIOThread(true);
     } else {
         applySettingsOnIOThread(false);
@@ -554,7 +690,8 @@ void Device::readInput(Float64 sampleTime, UInt32 frames, float *out)
             memset(out + (size_t)done * ch, 0, (size_t)seg * ch * sizeof(float));
         } else {
             Job j = { this, first, seg, done, ch, out, ring->base, g };
-            fWorkers->run((int)ch, &ChannelPart, &j);
+            fWorkers->run((int)inputs, &ChannelPart, &j);
+            processFx(j);
         }
         done += seg;
     }

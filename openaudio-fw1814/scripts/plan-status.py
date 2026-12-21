@@ -13,7 +13,7 @@ re-checks the workbook through LibreOffice for #REF!/#VALUE!/#NAME? (skill close
 import datetime, os, shutil, subprocess, sys, tempfile
 import openpyxl
 
-XLSX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "PROVENANCE-MATRIX.xlsx")
+XLSX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "docs", "project", "PROVENANCE-MATRIX.xlsx")
 ALLOWED = ["Não iniciado", "Autorizado (pré-trabalho)", "Em andamento", "Concluído", "Aguarda aprovação do plano",
            "Cancelado (corte de escopo)"]
 

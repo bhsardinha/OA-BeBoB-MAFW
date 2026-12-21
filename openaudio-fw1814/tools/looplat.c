@@ -16,6 +16,7 @@ static UInt32 gOutCh, gInCh, gBuf;
 static volatile UInt64 gOutFrame, gInFrame;            // frames delivered so far (start of the current callback)
 static UInt64 gClickAt = 0;                            // output frame index of the click in flight
 static volatile int gSeen[64];
+static volatile int gHits;                           // every click that came back, on any channel (the end check: gSeen holds only the last click's)
 static volatile double gDelay[64];
 static volatile int gArmed;
 static Float64 gRate;
@@ -46,7 +47,7 @@ static OSStatus ioproc(AudioObjectID dev, const AudioTimeStamp *now, const Audio
             for (UInt32 c = 0; c < ic && c < 64; c++) {
                 if (fabsf(x[i * ic + c]) > gPeak[c]) gPeak[c] = fabsf(x[i * ic + c]);
                 if (!gSeen[c] && fabsf(x[i * ic + c]) > gThresh && gInFrame + i >= gClickAt) {
-                    gSeen[c] = 1; gDelay[c] = (double)(gInFrame + i - gClickAt);
+                    gSeen[c] = 1; gHits++; gDelay[c] = (double)(gInFrame + i - gClickAt);
                     printf("in ch %2u  round trip %6.0f frames = %6.1f ms\n", c + 1, gDelay[c], gDelay[c] * 1000 / gRate); fflush(stdout);
                 }
             }
@@ -93,8 +94,9 @@ int main(int argc, char **argv) {
     AudioDeviceStart(gDev, pid);
     sleep(argc > 3 ? atoi(argv[3]) : 8);
     AudioDeviceStop(gDev, pid);
-    int any = 0; for (int c = 0; c < 64; c++) any |= gSeen[c];
-    if (!any) {
+    // 2026-12-18 (R164): this checked gSeen, which is cleared at each click sent; the click sent just before the stop never returns in
+    // time, so every run ended with "no click came back" after printing its round trips. Count every returned click instead.
+    if (!gHits) {
         printf("no click came back (threshold %.3f). Loudest input sample per channel:", gThresh);
         for (UInt32 c = 0; c < gInCh && c < 64; c++) printf(" %u:%.4f", c + 1, gPeak[c]);
         puts("\ncheck the loopback cable (OUT n -> IN n), the output level in the panel and the input gain");

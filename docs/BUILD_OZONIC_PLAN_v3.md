@@ -5,6 +5,10 @@ scroll-wheel control; **Riddle 0.1.0** done (protocol byte for byte with Enigma 
 catalog, presets); **IN-1…IN-5** done (versions, CHANGELOGs, installers, README / NOTICE, public audit, release notes); **V-1, V-2** done
 (volunteer kit). Waiting: the release on the user's go-ahead, then **F7 / V-3** (the volunteer run with a real Ozonic and its corrections).
 
+**2026-12-18 (R164): F7 / V-3 done.** The volunteer's run on macOS 15.8.2 (Modern 0.7.1) works: starts from flash, 4/4 at every rate, loopback
+clicks back on inputs 3/4, MIDI ports, panel, Riddle Receive; no corrections needed. The kit's loopback read zeros because Terminal had no
+Microphone permission (user: that was the issue). Capture 110.
+
 Status: **v3, 2026-12-14, APPROVED by the user ("approved", 2026-12-14); the release `.dmg` carries the Riddle `.app` with the bundled Enigma material (user: "exactly what i want").** v1 and v2 kept. Since v2: the M-Audio material lives **inside the built `.app` only** — not in the public GitHub source (user, 2026-12-14, DEC-15 revised). Branch `ozonic` (phase 0 committed as `08eb05b`). Evidence: R146-R149; notes `docs/system-map/A1-ghidra/Q-OZ-0-reference-map.md` (kext), `A2-panel/PNOZ-control-key-map.md` (panel), `A7-enigma/` (Enigma), capture 109 (official panel against a simulated Ozonic), `docs/ozonic-manual-reference.md`. Tracker: `PROVENANCE-MATRIX-OZONIC.xlsx` (Itens = findings, Build = the tasks below, Flags = audit). **No product code is written before this plan is approved** (memory `audiophile-map-first-no-code`).
 
 ## 0. Decisions in force (user, 2026-12-14)

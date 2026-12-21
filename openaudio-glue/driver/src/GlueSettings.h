@@ -1,10 +1,16 @@
 // OpenAudio Glue driver - one unit's settings: what the panel sets through the device's custom property 'glst' (a CFDictionary),
 // what is persisted per unit with the host's storage, and how it reaches the IO thread (a seqlock box: no locks on the IO thread).
 //
-// Plist (version 1):
-//   { "version": 1, "bypass": 0|1, "stages": [transformer, tube, desk, tape],              option indices (glue::StageOptionCount)
-//     "drive": dB (0...18, the global Drive),
-//     "channels": [ { "on": 0|1, "thr": dB, "src": CompSource, "eq": [f1, g1, f2, g2, f3, g3, f4, g4], "link": 0|1 }, ... ] }
+// Plist (version 2; in version 1, "src" 5 was the Synth voicing, read as General):
+//   { "version": 2, "bypass": 0|1, "stages": [transformer, tube, desk, tape],              option indices (glue::StageOptionCount)
+//     "drive": dB (0...18, the global Drive), "out": dB (-12...0, the Output; -6 when never set),
+//     "align": 0|1 (the drum phase align on), "wait": ms every channel waits for it,
+//     "fx": [ plate, echo, room ], each [ 4 values in the parameters' own units, glue::FxParam ],
+//     "channels": [ { "on": 0|1, "thr": dB, "src": CompSource, "eq": [f1, g1, f2, g2, f3, g3, f4, g4], "link": 0|1,
+//                     "inv": 0|1 (polarity), "al": ms (this channel's delay while the align is on; -1: the wait),
+//                     "hp": 0...3, "lp": 0...3 (positions of glue::kEQFilterHz, 0 = Off),
+//                     "send": [ plate, echo, room ] in dB (-47.5 ... 6), "on" them: "to" (bit 0 plate, 1 echo, 2 room),
+//                     "lofi": 0|1 (the Echo send through 4 kHz) }, ... ] }
 // "link" on channel 1, 3, 5 ... (index 0, 2, 4 ...): the next channel follows it (stereo link).
 // Missing keys keep their current values, so the panel can send only what changed.
 #pragma once
@@ -20,7 +26,12 @@ struct UnitSettings {
     uint32_t version = 0;                                  // bumped by every write
     bool bypass = false;
     glue::GlobalSettings global;
+    glue::FxSettings fx;
     glue::ChannelSettings channel[kGlueTapMaxChannels];
+    // Polarity and the phase align (GlueAlignRun.h). Kept apart from ChannelSettings: a stereo link doesn't share them.
+    bool alignOn = false;
+    float waitMs = 0;
+    struct Align { bool invert = false; float delayMs = -1; } align[kGlueTapMaxChannels];
 };
 
 // Merge `plist` into `s`. False if it is not a dictionary.

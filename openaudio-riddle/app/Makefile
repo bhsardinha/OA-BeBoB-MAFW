@@ -12,8 +12,8 @@ MAFW   ?= ../../openaudio-mafw-bebob
 STYLE  := $(MAFW)/control-panel/Sources/Theme.swift $(MAFW)/control-panel/Sources/Widgets.swift \
           $(MAFW)/control-panel/Sources/FaderLaw.swift $(MAFW)/control-panel/Sources/MaKeys.swift
 SRCS   := $(wildcard Sources/*.swift)
-LOGIC  := Sources/RiddleSysex.swift Sources/RiddleDefinition.swift Sources/RiddleTransfer.swift Sources/RiddleKeyboardSim.swift Sources/RiddleFiles.swift \
-          Sources/RiddleLibrary.swift Sources/RiddleSetup.swift Sources/RiddleBanks.swift Sources/RiddleDescribe.swift Sources/RiddleDocument.swift Sources/RiddleStarter.swift Sources/RiddleAutoLayout.swift
+LOGIC  := Sources/RiddleSysex.swift Sources/RiddleDefinition.swift Sources/RiddleTransfer.swift Tests/RiddleKeyboardSim.swift Sources/RiddleFiles.swift \
+          Sources/RiddleLibrary.swift Sources/RiddleSetup.swift Sources/RiddleBanks.swift Sources/RiddleDescribe.swift Sources/RiddleDocument.swift Sources/RiddleStarter.swift Sources/RiddleAutoLayout.swift Sources/RiddleLearn.swift
 BUILD  := build
 APP    := $(BUILD)/OpenAudio Riddle.app
 

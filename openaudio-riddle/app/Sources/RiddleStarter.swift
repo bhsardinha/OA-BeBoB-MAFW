@@ -63,7 +63,7 @@ enum RiddleStarter {
         let mmc = catalog.instrument(20003)
         let basics = Set(def.controls.indices.filter { def.controls[$0].name.hasPrefix("Z") })     // wheels, strip, pedals (group A)
         var out: [(category: String, preset: RiddlePreset)] = []
-        let insts = catalog.instruments.filter { $0.source != .enigma && $0.uid >= 20000 && !["DAW", "Generic"].contains($0.category) }
+        let insts = catalog.instruments.filter { $0.source != .enigma && $0.uid >= 20000 && !(["DAW", "Generic"].contains($0.category)) && $0.readyPreset }
         for inst in insts.sorted(by: { ($0.category, $0.name) < ($1.category, $1.name) }) {
             var p = def.emptyPreset(inst.name)
             let gmControls = gm["controls"] as? [RiddleElement] ?? []

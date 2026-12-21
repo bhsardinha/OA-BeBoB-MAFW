@@ -1,6 +1,6 @@
 #!/bin/bash
 # IN.5 - builds OpenAudioFW1814-<version>.pkg ON THE BUILD PC (10.13.6, Xcode 9.4.1: the only machine whose SDK builds the kext and the panel).
-# Run via installer/make-pkg.sh from the dev Mac, or directly in ~/oa-build/installer once ~/oa-build/installer/assets holds the reference MIDI
+# Run via installer/make-pkg.sh from the dev Mac, or directly in ~/Programming/OpenAudio/oa-build/installer once ~/Programming/OpenAudio/oa-build/installer/assets holds the reference MIDI
 # plug-in and the device icons (make-pkg.sh copies them from _extracted/).
 # Payload (all root:wheel):
 #   /Library/Extensions/OpenAudioFW1814.kext                         kext (unsigned: IN.6 needs the user's Developer ID)

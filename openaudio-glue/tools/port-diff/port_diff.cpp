@@ -12,7 +12,6 @@
 
 using namespace glue;
 
-void RunOriginal_Interstage(const std::vector<float> &, double, const float *, float *, int);
 void RunOriginal_Tube2(const std::vector<float> &, double, const float *, float *, int);
 void RunOriginal_Channel9(const std::vector<float> &, double, const float *, float *, int);
 void RunOriginal_ToTape9(const std::vector<float> &, double, const float *, float *, int);
@@ -62,7 +61,6 @@ int main()
     const double rates[] = { 44100, 48000, 96000, 192000 };
     for (double rate : rates) {
         const std::vector<float> in = Signal(rate);
-        { Interstage p; p.reset(rate); Compare("Interstage", "(no parameters)", rate, in, RunOriginal_Interstage, {}, p, limitDb, false); }
         for (int l = 0; l < kLevelCount; l++) {
             const StagePreset sp = GetStagePreset(kStageTube, l);
             const double A = l ? sp.tubeA : 0.5, B = l ? sp.tubeB : 0.5;

@@ -1,6 +1,6 @@
 /* ========================================
- *  OpenAudio Glue - mono ports of four Airwindows plug-ins.
- *  Interstage, Tube2, Channel9, ToTape9: Copyright (c) Airwindows (Chris Johnson), Airwindows uses the MIT license.
+ *  OpenAudio Glue - mono ports of three Airwindows plug-ins.
+ *  Tube2, Channel9, ToTape9: Copyright (c) Airwindows (Chris Johnson), Airwindows uses the MIT license.
  *  Source: github.com/airwindows/airwindows @ dfa54018e788fd67b8e57ae6c8012a05f1f086a6 (2026-10-24),
  *  plugins/MacVST/<name>/source/<name>Proc.cpp, processReplacing (the float path). Licence text: ../NOTICE.md.
  *
@@ -14,17 +14,6 @@
 #include <cstdint>
 
 namespace glue {
-
-// Interstage: no parameters (a fixed transformer between stages).
-struct Interstage {
-    void reset(double sampleRate, uint32_t seed = 2463534242u);
-    double process(double x);
-private:
-    double firstStage = 0, iirAmount = 0, threshold = 0;
-    double iirA = 0, iirB = 0, iirC = 0, iirD = 0, iirE = 0, iirF = 0, last = 0;
-    uint32_t fpd = 17;
-    bool flip = true;
-};
 
 // Tube2: A = Input (pad below 1), B = Tube.
 struct Tube2 {

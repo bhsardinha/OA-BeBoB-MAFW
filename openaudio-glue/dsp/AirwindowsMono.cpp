@@ -1,5 +1,5 @@
 /* ========================================
- *  OpenAudio Glue - mono ports of four Airwindows plug-ins (see AirwindowsMono.h for source, commit and rules).
+ *  OpenAudio Glue - mono ports of three Airwindows plug-ins (see AirwindowsMono.h for source, commit and rules).
  *  Copyright (c) Airwindows (Chris Johnson), Airwindows uses the MIT license.
  *  Comments of the form "orig: ..." name the original's variable or block; the arithmetic is unchanged.
  * ======================================== */
@@ -21,43 +21,6 @@ static inline double FloatDither(double x, uint32_t &fpd)
 // orig: the constructor's "fpdL = 1.0; while (fpdL < 16386) fpdL = rand()*UINT32_MAX;" - a fixed non-zero seed here, so a
 // run is reproducible; the xorshift never reaches 0 from a non-zero state.
 static inline uint32_t Seed(uint32_t s) { return s < 16386 ? s + 16386 : s; }
-
-// ---------------------------------------------------------------- Interstage (InterstageProc.cpp, processReplacing)
-void Interstage::reset(double sampleRate, uint32_t seed)
-{
-    const double overallscale = sampleRate / 44100.0;
-    firstStage = 0.381966011250105 / overallscale;
-    iirAmount = 0.00295 / overallscale;
-    threshold = 0.381966011250105;
-    iirA = iirB = iirC = iirD = iirE = iirF = last = 0.0;
-    fpd = Seed(seed);
-    flip = true;
-}
-
-double Interstage::process(double inputSample)
-{
-    if (fabs(inputSample) < 1.18e-23) inputSample = fpd * 1.18e-17;
-    const double drySample = inputSample;
-    inputSample = (inputSample + last) * 0.5;                                 // orig: start the lowpassing with an average
-    if (flip) {
-        iirA = (iirA * (1 - firstStage)) + (inputSample * firstStage); inputSample = iirA;
-        iirC = (iirC * (1 - iirAmount)) + (inputSample * iirAmount); inputSample = iirC;
-        iirE = (iirE * (1 - iirAmount)) + (inputSample * iirAmount); inputSample = iirE;
-        inputSample = drySample - inputSample;                                // orig: make highpass
-        if (inputSample - iirA > threshold) inputSample = iirA + threshold;   // orig: slew limit against lowpassed reference
-        if (inputSample - iirA < -threshold) inputSample = iirA - threshold;
-    } else {
-        iirB = (iirB * (1 - firstStage)) + (inputSample * firstStage); inputSample = iirB;
-        iirD = (iirD * (1 - iirAmount)) + (inputSample * iirAmount); inputSample = iirD;
-        iirF = (iirF * (1 - iirAmount)) + (inputSample * iirAmount); inputSample = iirF;
-        inputSample = drySample - inputSample;
-        if (inputSample - iirB > threshold) inputSample = iirB + threshold;
-        if (inputSample - iirB < -threshold) inputSample = iirB - threshold;
-    }
-    flip = !flip;
-    last = inputSample;
-    return FloatDither(inputSample, fpd);
-}
 
 // ---------------------------------------------------------------- Tube2 (Tube2Proc.cpp, processReplacing; L uses A, C, E)
 void Tube2::reset(double sampleRate, uint32_t seed)

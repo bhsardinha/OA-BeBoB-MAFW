@@ -30,7 +30,7 @@ Keys while it plays:
 | `a` | Transformer, Tube and Tape to the next level together (Desk keeps its option) |
 | space | A/B: Glue ↔ dry (the chain keeps running, so the switch is instant) |
 | `,` `.` | compressor threshold −2 / +2 dB (0 = off) |
-| `s` | compressor source: General → Drums (keeps transients) → Vocals → Heavy guitar → Bass → Synth |
+| `s` | compressor source: the next of the eight (General, Kick & Toms, Vocals, Dst Guitars, Bass, Snare, Overheads, Rooms) |
 | `e` | EQ curve: flat, smile, low-mid cut, presence, low-end cut, scoop, punch, air (table below) |
 | `'` `¡` | output level −1 / +1 dB (up to 0 dB) |
 | `q` | quit |
@@ -57,12 +57,28 @@ cd port-diff && ./fetch-ref.sh && make      # ref/ and build/ are git-ignored
 ```
 Fails if any case's residual is above −120 dB. Results: `../docs/PROVENANCE_v1.md` G7.
 
+It also runs `verb-diff`: the Plate and Room networks against kPlate140 and kWoodRoom, both channels, with the originals' resampling around
+them (G15).
+
+## glue-voice — the gain into each colour preset
+```
+clang++ -std=c++17 -O2 -mmacosx-version-min=10.13 -I../dsp glue-voice/glue_voice.cpp ../dsp/build/libgluedsp.a -o glue-voice/glue-voice && glue-voice/glue-voice
+```
+Finds the drives (and the tape's tilt) that put each preset's maximum at 0 dBFS, and prints the THD and gain curves (`../docs/DSP_v1.md` "Colour v3").
+
+## glue-fx — the FX buses
+```
+clang++ -std=c++17 -O2 -mmacosx-version-min=10.13 -I../dsp glue-fx/glue_fx.cpp ../dsp/build/libgluedsp.a -o glue-fx/glue-fx
+glue-fx/glue-fx                    # decay per octave, return level, stereo, CPU
+glue-fx/glue-fx render <folder>    # WAV examples of every bus and of the colour
+```
+
 ## Build PC
 ```
-rsync -a --delete --exclude build --exclude .DS_Store ./ fw1814-build:oa-glue/   # from openaudio-glue/
-ssh fw1814-build 'cd ~/oa-glue && make -C dsp test && make -C tools/port-diff'
+rsync -a --delete --exclude build --exclude .DS_Store ./ fw1814-build:Programming/OpenAudio/oa-glue/   # from openaudio-glue/
+ssh fw1814-build 'cd ~/Programming/OpenAudio/oa-glue && make -C dsp test && make -C tools/port-diff'
 ```
-`~/oa-glue` is Glue's own folder on the build PC; it is separate from `~/oa-build`, so the main project's sync never wipes it.
+`~/Programming/OpenAudio/oa-glue` is Glue's own folder on the build PC; it is separate from `~/Programming/OpenAudio/oa-build`, so the main project's sync never wipes it.
 
 ## glue-probe — read-only Core Audio listing
 ```

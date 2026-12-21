@@ -1,34 +1,17 @@
-// OpenAudio Riddle -- app entry point. Arguments:
-//   --demo               a simulated Ozonic (RiddleKeyboardSim) instead of CoreMIDI; banks in memory only
-//   --definitions DIR    the Enigma Definitions folder (development; the app bundles Ozonic.eld in Resources/Definitions)
-//   --library DIR        Enigma's Library folder (development; the app bundles it in Resources/Library/Enigma)
-//   --classic / --improved, --list   start in that layout / in the list view
-//   --snapshot DIR       write the window as PNGs (both layouts, list, zones, global, editor) and quit
-//   --probe DIR          volunteer run (plan BUILD_OZONIC_PLAN_v3 V-1): list the MIDI candidates, identify the keyboard, Receive its 20 presets
-//                        (never Send), write probe.txt (identity, every received message in hex), received.xml and received.syx, quit
+// OpenAudio Riddle -- app entry point.
 import AppKit
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var controller: RiddleWindowController?
     private var session: RiddleSession?
     private var midi: RiddleMIDI?
-    private var sim: RiddleKeyboardSim?
+    private var virtualSource: RiddleVirtualSource?          // "OpenAudio Riddle", the learn sheet's output (L4)
     private var timer: Timer?
-    private var probeDir: URL?
-    private var probeLog: [String] = []
-    private let probeStart = CFAbsoluteTimeGetCurrent()
-    private let args = CommandLine.arguments
     private var definition: RiddleDefinition!
 
-    private func value(after flag: String) -> String? {
-        guard let i = args.index(of: flag), i + 1 < args.count else { return nil }
-        return args[i + 1]
-    }
-
-    /// The Ozonic definition: --definitions, the app's Resources, an installed Enigma 1.2.2, or a folder the user chooses
+    /// The Ozonic definition: the app's Resources, an installed Enigma 1.2.2, or a folder the user chooses
     private func loadDefinition() -> RiddleDefinition? {
         var dirs: [URL] = []
-        if let d = value(after: "--definitions") { dirs.append(URL(fileURLWithPath: d)) }
         if let r = Bundle.main.resourceURL { dirs.append(r.appendingPathComponent("Definitions")) }
         dirs.append(URL(fileURLWithPath: "/Applications/Enigma.app/Contents/Resources/Definitions"))
         for d in dirs { if let def = RiddleDefinition(folder: d.appendingPathComponent("Ozonic.eld")) { return def } }
@@ -44,19 +27,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return base
     }
 
-    /// The device's own list, Enigma's libraries (bundled, --library or an installed Enigma), Riddle's, the user's
-    private func catalog(_ def: RiddleDefinition, demo: Bool) -> RiddleCatalog {
+    /// The device's own list, Enigma's libraries (bundled or an installed Enigma), Riddle's, the user's
+    private func catalog(_ def: RiddleDefinition) -> RiddleCatalog {
         let cat = RiddleCatalog()
         if let d = RiddleLibrary.deviceInstrument(def) { cat.add(d) }
         let fm = FileManager.default
         var enigma: [URL] = []
-        if let d = value(after: "--library") { enigma.append(URL(fileURLWithPath: d)) }
         if let r = Bundle.main.resourceURL { enigma.append(r.appendingPathComponent("Library/Enigma")) }
         enigma.append(def.folder.deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Library"))
         enigma.append(URL(fileURLWithPath: "/Applications/Enigma.app/Contents/Resources/Library"))
         if let e = enigma.first(where: { fm.fileExists(atPath: $0.path) }) { cat.add(e, source: .enigma) }
         if let r = Bundle.main.resourceURL { cat.add(r.appendingPathComponent("Library/Riddle"), source: .riddle) }
-        if !demo { cat.add(support.appendingPathComponent("Library"), source: .user) }
+        cat.add(support.appendingPathComponent("Library"), source: .user)
         return cat
     }
 
@@ -65,25 +47,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if let u = Bundle.main.url(forResource: "Riddle", withExtension: "icns"), let i = NSImage(contentsOf: u) { NSApp.applicationIconImage = i }
         guard let def = loadDefinition() else { NSApp.terminate(nil); return }
         definition = def
-        let demo = args.contains("--demo")
-        let cat = catalog(def, demo: demo)
+        let cat = catalog(def)
         let starter = Bundle.main.resourceURL.flatMap { RiddleStarter.build($0.appendingPathComponent("Library/Riddle/Starter.plist"), def: def, catalog: cat) }
-        let store = RiddleBankStore(definition: def, folder: demo ? nil : support.appendingPathComponent("Banks"),
-                                    legacy: demo ? nil : support.appendingPathComponent("Current bank.xml"), starter: starter)
-        let lib = RiddlePresetLibrary(definition: def, folder: demo ? nil : support.appendingPathComponent("Presets"))
+        let store = RiddleBankStore(definition: def, folder: support.appendingPathComponent("Banks"),
+                                    legacy: support.appendingPathComponent("Current bank.xml"), starter: starter)
+        let lib = RiddlePresetLibrary(definition: def, folder: support.appendingPathComponent("Presets"))
         let defaults = UserDefaults.standard
         let doc = RiddleDocument(definition: def, store: store, catalog: cat, presetLibrary: lib,
-                                 bank: demo ? nil : defaults.string(forKey: "bank"))
+                                 bank: defaults.string(forKey: "bank"))
         doc.instrumentPresets = RiddleStarter.instrumentPresets(def: def, catalog: cat)
         let c = RiddleWindowController(doc: doc)
         controller = c
         // Improved unless the user chose Classic (user, 2026-12-15: Improved is the default)
         let saved: RiddleWindowController.Layout = defaults.object(forKey: "layout") == nil ? .improved
             : (RiddleWindowController.Layout(rawValue: defaults.integer(forKey: "layout")) ?? .improved)
-        let layout: RiddleWindowController.Layout = args.contains("--classic") ? .classic : (args.contains("--improved") ? .improved : saved)
-        c.setLayout(layout)
-        c.listMode = args.contains("--list") || (!demo && defaults.bool(forKey: "list"))
+        c.setLayout(saved)
+        c.listMode = defaults.bool(forKey: "list")
         c.picture.showBadges = defaults.bool(forKey: "badges")
+        c.badgeNames = defaults.bool(forKey: "badgeNames")
+        virtualSource = RiddleVirtualSource()
+        c.learnSheet = LearnSheetPanel(doc: doc, source: virtualSource)
         c.libraryVisible = !defaults.bool(forKey: "libraryHidden")
         c.onReceive = { [weak self] in self?.receive() }
         c.onSend = { [weak self] all in self?.send(all: all) }
@@ -92,10 +75,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         c.window.makeKeyAndOrderFront(nil)
         c.window.makeFirstResponder(nil)   // the preset name is not edited until clicked
         NSApp.activate(ignoringOtherApps: true)
-        if let dir = value(after: "--probe") { startProbe(dir, demo: demo) }       // armed before the keyboard link: the demo answers at once
-        if demo { startDemo(doc) } else { startMIDI(doc) }
+        startMIDI(doc)
         timer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in self?.session?.tick(CFAbsoluteTimeGetCurrent()) }
-        if let dir = value(after: "--snapshot") { DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { self.snapshots(dir) } }
     }
 
     func applicationWillTerminate(_ notification: Notification) { controller?.doc.flush() }
@@ -110,19 +91,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return s
     }
 
-    private func startDemo(_ doc: RiddleDocument) {
-        let k = RiddleKeyboardSim(definition: doc.definition, bank: doc.definition.romBank())
-        let s = makeSession(doc, link: k)
-        k.host = s; sim = k
-        s.identify(at: CFAbsoluteTimeGetCurrent())
-    }
-
     private func startMIDI(_ doc: RiddleDocument) {
         guard let m = RiddleMIDI() else { controller?.setStatus("MIDI unavailable", color: Theme.red); return }
         midi = m
         let s = makeSession(doc, link: m)
-        m.onMessage = { [weak self, weak s] msg in
-            if self?.probeDir != nil { self?.plog("< " + msg.map { String(format: "%02X", $0) }.joined(separator: " ")) }
+        m.onMessage = { [weak s] msg in
             s?.receive(msg, at: CFAbsoluteTimeGetCurrent())
         }
         m.onSetupChanged = { [weak self] in if self?.session?.identity == nil { self?.findKeyboard() } }
@@ -141,55 +114,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    // MARK: volunteer probe (--probe DIR): read-only, nothing is sent to the keyboard but the identity request and the download request
-
-    private func plog(_ line: String) { probeLog.append(String(format: "%7.3f ", CFAbsoluteTimeGetCurrent() - probeStart) + line) }
-
-    private func startProbe(_ dir: String, demo: Bool) {
-        let u = URL(fileURLWithPath: dir)
-        try? FileManager.default.createDirectory(at: u, withIntermediateDirectories: true, attributes: nil)
-        probeDir = u
-        let info = Bundle.main.infoDictionary
-        plog("OpenAudio Riddle \(info?["CFBundleShortVersionString"] as? String ?? "?"), definition \(definition.name) VID \(definition.vid) PID \(definition.pid)")
-        plog("macOS " + ProcessInfo.processInfo.operatingSystemVersionString)
-        if !demo { for e in RiddleMIDI.candidates() { plog("candidate: \(e.name)") } }
-        // the keyboard answers within seconds; give the 20-preset download a generous margin
-        DispatchQueue.main.asyncAfter(deadline: .now() + 30) { [weak self] in if self?.session?.identity == nil { self?.finishProbe("NOT FOUND: no MIDI device answered the identity request in 30 s") } }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 150) { [weak self] in self?.finishProbe("TIMEOUT: the download did not finish in 150 s") }
-    }
-
-    private func finishProbe(_ result: String) {
-        guard let dir = probeDir else { return }
-        probeDir = nil
-        plog("RESULT: " + result)
-        try? (probeLog.joined(separator: "\n") + "\n").write(to: dir.appendingPathComponent("probe.txt"), atomically: true, encoding: .utf8)
-        NSApp.terminate(nil)
-    }
-
-    private func probeEvent(_ e: RiddleSession.Event) {
-        guard let dir = probeDir else { return }
-        switch e {
-        case .identified(let id):
-            plog("identified: \(midi?.current?.name ?? "demo") device 0x\(String(format: "%02X", id.deviceID)) VID \(id.vid) PID \(id.pid) version \(id.version)")
-            plog("download requested")
-            receive()
-        case .notRecognised: plog("identity: no answer from the chosen port")
-        case .progress(let done, let total): if done == total || done % 60 == 0 { plog("progress \(done) / \(total)") }
-        case .downloadDone:
-            let b = session?.bank ?? []
-            _ = RiddleFiles.writeEnigmaBank(RiddleFiles.Bank(name: "Received", presets: b), for: definition, to: dir.appendingPathComponent("received.xml"))
-            try? RiddleFiles.syx(b, for: definition).write(to: dir.appendingPathComponent("received.syx"))
-            finishProbe("OK: \(b.count) presets received")
-        case .uploadDone: break
-        case .aborted(let why): finishProbe("ABORTED: " + why)
-        }
-    }
-
     private func event(_ e: RiddleSession.Event) {
-        if probeDir != nil { probeEvent(e); return }
         guard let c = controller else { return }
         switch e {
-        case .identified: c.setStatus(midi?.current?.name ?? "\(definition.name) (demo)", color: Theme.green); c.setTransfer(enabled: true)
+        case .identified: c.setStatus(midi?.current?.name ?? definition.name, color: Theme.green); c.setTransfer(enabled: true)
         case .notRecognised: c.setStatus("Not found", color: Theme.text3); c.setTransfer(enabled: false)
         case .progress(let done, let total): c.setStatus("\(done) / \(total)")
         case .downloadDone:
@@ -241,6 +169,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                      item("Import Bank…", #selector(RiddleWindowController.importBank), "o", target: c),
                      item("Export Bank…", #selector(RiddleWindowController.exportBank), "e", mods: [.command, .shift], target: c),
                      item("Export SysEx…", #selector(RiddleWindowController.exportSyx), "e", target: c), .separator(),
+                     item("Print Card…", #selector(RiddleWindowController.printCard), "p", target: c),
+                     item("Export Card as PDF…", #selector(RiddleWindowController.exportCard), "p", mods: [.command, .option], target: c), .separator(),
                      item("Save Preset to Library", #selector(RiddleWindowController.savePresetToLibrary), "s", target: c)])
         let edit = NSMenu(title: "Edit"), editTop = NSMenuItem(); main.addItem(editTop)
         edit.addItem(item("Undo", #selector(RiddleWindowController.undo), "z", target: c))
@@ -255,42 +185,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         editTop.submenu = edit
         add("Keyboard", [item("Receive All", #selector(receive), "r", mods: [.command, .shift]), item("Send Preset", #selector(sendPreset), "u"),
                          item("Send All", #selector(sendAll), "u", mods: [.command, .shift]), item("Abort Current Transfer", #selector(abortTransfer), "."),
+                         .separator(), item("Learn Sheet", #selector(RiddleWindowController.toggleLearnSheet), "k", target: c),
                          .separator(), item("Find Keyboard", #selector(findKeyboard), "r")])
         add("View", [item("Classic Layout", #selector(RiddleWindowController.classicLayout), "1", target: c),
                      item("Improved Layout", #selector(RiddleWindowController.improvedLayout), "2", target: c), .separator(),
                      item("Picture / List", #selector(RiddleWindowController.toggleList), "b", target: c),
                      item("Show CC on Picture", #selector(RiddleWindowController.toggleBadges), "t", target: c),
+                     item("Show Names on Picture", #selector(RiddleWindowController.toggleNames), "t", mods: [.command, .option], target: c),
                      item("Show Library", #selector(RiddleWindowController.toggleLibrary), "l", target: c),
                      item("Show Editor", #selector(toggleEditor), "i")])
         NSApp.mainMenu = main
     }
     @objc func toggleEditor() { controller?.toggleEditor() }
-
-    // MARK: snapshots (layout check without a keyboard)
-
-    private func snapshots(_ dir: String) {
-        guard let c = controller else { return }
-        try? FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true, attributes: nil)
-        func save(_ v: NSView, _ name: String) {
-            RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.4))
-            guard let rep = v.bitmapImageRepForCachingDisplay(in: v.bounds) else { return }
-            v.cacheDisplay(in: v.bounds, to: rep)
-            try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: "\(dir)/\(name).png"))
-        }
-        func shot(_ name: String) { if let v = c.window.contentView { save(v, name) } }
-        InfoHub.shared.hover = nil
-        c.setLayout(.classic); c.listMode = false; c.selectControl(9); shot("classic-picture")
-        c.picture.showBadges = true; c.refresh(); shot("classic-badges"); c.picture.showBadges = false
-        c.listMode = true; shot("classic-list"); c.listMode = false
-        c.toggleEditor(); if let v = c.editorPanel.panel.contentView { save(v, "classic-editor") }; c.toggleEditor()
-        c.setLayout(.improved); c.selectControl(9); shot("improved-picture")
-        c.pages.selected = 1; c.layout(); c.refresh(); shot("improved-zones")
-        c.pages.selected = 2; c.layout(); c.refresh(); shot("improved-global")
-        c.pages.selected = 0; c.layout(); c.libraryPanel.tabs.selected = 1; c.libraryPanel.setFrameSize(c.libraryPanel.frame.size); shot("improved-presets")
-        c.libraryPanel.tabs.selected = 0; c.libraryPanel.setFrameSize(c.libraryPanel.frame.size)
-        c.listMode = true; shot("improved-list")
-        NSApp.terminate(nil)
-    }
 }
 
 let app = NSApplication.shared

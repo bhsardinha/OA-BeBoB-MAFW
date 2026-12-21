@@ -16,20 +16,20 @@ STAGE=$ROOT/installer/build/dmg
 
 echo "== uninstaller app (built on the build PC)"
 A="Uninstall OpenAudio Glue.app"
-rsync -a installer/uninstaller installer/art/UninstallIcon.icns installer/glue-uninstall.sh ../openaudio-mafw-bebob/scripts/launchpad.sh "$HOST":oa-glue/installer/
-ssh "$HOST" 'cd ~/oa-glue/installer && rm -rf uapp && mkdir -p "uapp/'"$A"'/Contents/MacOS" "uapp/'"$A"'/Contents/Resources" \
+rsync -a installer/uninstaller installer/art/UninstallIcon.icns installer/glue-uninstall.sh ../openaudio-mafw-bebob/scripts/launchpad.sh "$HOST":Programming/OpenAudio/oa-glue/installer/
+ssh "$HOST" 'cd ~/Programming/OpenAudio/oa-glue/installer && rm -rf uapp && mkdir -p "uapp/'"$A"'/Contents/MacOS" "uapp/'"$A"'/Contents/Resources" \
   && SDK=$(xcrun --sdk macosx --show-sdk-path) \
   && xcrun swiftc -sdk "$SDK" -target x86_64-apple-macosx10.13 -O -o "uapp/'"$A"'/Contents/MacOS/Uninstall OpenAudio Glue" uninstaller/Uninstaller.swift \
-  && ~/oa-build-mafw/scripts/bundle-swift-runtime.sh "uapp/'"$A"'" "Uninstall OpenAudio Glue" \
+  && ~/Programming/OpenAudio/oa-build-mafw/scripts/bundle-swift-runtime.sh "uapp/'"$A"'" "Uninstall OpenAudio Glue" \
   && cp uninstaller/Info.plist "uapp/'"$A"'/Contents/Info.plist" \
   && /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString '"$VERSION"'" "uapp/'"$A"'/Contents/Info.plist" \
   && cp UninstallIcon.icns "uapp/'"$A"'/Contents/Resources/UninstallIcon.icns" \
   && cp glue-uninstall.sh "uapp/'"$A"'/Contents/Resources/glue-uninstall.sh" && chmod 755 "uapp/'"$A"'/Contents/Resources/glue-uninstall.sh" \
   && install -m 755 launchpad.sh "uapp/'"$A"'/Contents/Resources/launchpad.sh" \
-  && ~/oa-build-mafw/scripts/check-self-contained.sh uapp \
+  && ~/Programming/OpenAudio/oa-build-mafw/scripts/check-self-contained.sh uapp \
   && tar -C uapp -czf uapp.tgz "'"$A"'"'
 rm -rf "$STAGE"; mkdir -p "$STAGE"
-scp -q "$HOST":oa-glue/installer/uapp.tgz "$STAGE/"
+scp -q "$HOST":Programming/OpenAudio/oa-glue/installer/uapp.tgz "$STAGE/"
 tar -C "$STAGE" -xzf "$STAGE/uapp.tgz"
 
 DMG=dist/OpenAudio-Glue-$VERSION-$BAND.dmg

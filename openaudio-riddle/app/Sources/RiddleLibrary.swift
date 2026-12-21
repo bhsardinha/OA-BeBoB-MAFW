@@ -26,6 +26,8 @@ final class RiddleInstrument {
     let provenance: String
     /// Where the numbers come from (Riddle's libraries: manual / forum references, PRESETS_RESEARCH_v1)
     var sources: [String] = []
+    /// false: no ready-made preset from this library (riddle.xml `preset`; user, 2026-12-20: generic tables and tables that drive a host app)
+    var readyPreset = true
     let parameters: [RiddleParameter]
     /// Suggested layout: control row ("faders", "knobs", "joystick", "buttons", "transport", "wheels") -> parameter roles, in order
     let layout: [String: [String]]
@@ -131,6 +133,7 @@ enum RiddleLibrary {
                                 priority: lib["priority"] as? Int ?? 500, source: source, provenance: lib["provenance"] as? String ?? "",
                                 parameters: params, layout: lib["layout"] as? [String: [String]] ?? [:], url: url)
         inst.sources = lib["sources"] as? [String] ?? []
+        inst.readyPreset = lib["preset"] as? Bool ?? true
         return inst
     }
 
@@ -183,12 +186,13 @@ enum RiddleLibrary {
         let lib = NSMutableDictionary()
         lib["name"] = i.name; lib["short name"] = String(i.shortName.prefix(24)); lib["description"] = i.vendor + " " + i.category
         lib["unique id"] = i.uid; lib["priority"] = i.priority; lib["editors"] = editors; lib["controls"] = controls
-        let extra: [String: Any] = ["vendor": i.vendor, "category": i.category, "provenance": i.provenance, "sources": i.sources, "layout": i.layout,
+        var extra: [String: Any] = ["vendor": i.vendor, "category": i.category, "provenance": i.provenance, "sources": i.sources, "layout": i.layout,
                                     "controls": i.parameters.map { p -> [String: Any] in
                                         var c: [String: Any] = ["role": p.role]
                                         if !p.group.isEmpty { c["group"] = p.group }
                                         if p.learn { c["learn"] = true }
                                         return c }]
+        if !i.readyPreset { extra["preset"] = false }
         let dir = root.appendingPathComponent(safe(i.vendor.isEmpty ? "User" : i.vendor) + ".ell").appendingPathComponent(safe(i.name) + ".ell")
         do { try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true, attributes: nil) } catch { return nil }
         guard (["library": lib] as NSDictionary).write(to: dir.appendingPathComponent("definition.xml"), atomically: true),

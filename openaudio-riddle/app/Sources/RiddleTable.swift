@@ -2,13 +2,12 @@
 // inline rename) in the panel's colours, fed by closures. Hover goes to the info bar through `onHover`.
 import AppKit
 
-/// RIDDLE_DEBUG=1: drag-and-drop steps on stderr (diagnosis)
-let riddleDebug = ProcessInfo.processInfo.environment["RIDDLE_DEBUG"] != nil
-func dlog(_ s: @autoclosure () -> String) { if riddleDebug { FileHandle.standardError.write((s() + "\n").data(using: .utf8)!) } }
-
 final class HoverTableView: NSTableView {
     var onHover: ((Int?) -> Void)?
     var onKeyDelete: (() -> Void)?
+    /// A click while another app is in front acts at once (the learn sheet, used beside a plug-in); off for the main window's lists
+    var firstMouse = false
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { return firstMouse }
     override func updateTrackingAreas() {
         super.updateTrackingAreas()
         trackingAreas.forEach { removeTrackingArea($0) }
@@ -139,7 +138,6 @@ final class RiddleTable: NSScrollView, NSTableViewDataSource, NSTableViewDelegat
         guard !(isGroup?(row) ?? false) else { return nil }
         willDrag?(row)
         let item = drag?(row)
-        dlog("drag source row \(row): \(item?.types.map { $0.rawValue } ?? ["nil"])")
         return item
     }
 
@@ -147,7 +145,6 @@ final class RiddleTable: NSScrollView, NSTableViewDataSource, NSTableViewDelegat
                    proposedDropOperation op: NSTableView.DropOperation) -> NSDragOperation {
         let pb = RiddleDrag.pasteboard(info)
         let target = min(row, max(0, count() - 1))
-        dlog("validate drop row \(row) op \(op.rawValue) types \(pb.types?.map { $0.rawValue } ?? []) canDrop \(canDrop.map { $0(pb, target) } as Any)")
         guard let c = canDrop, c(pb, target) else { return [] }
         tableView.setDropRow(target, dropOperation: .on)
         return .copy
@@ -155,7 +152,6 @@ final class RiddleTable: NSScrollView, NSTableViewDataSource, NSTableViewDelegat
 
     func tableView(_ tableView: NSTableView, acceptDrop info: NSDraggingInfo, row: Int, dropOperation: NSTableView.DropOperation) -> Bool {
         let ok = drop?(RiddleDrag.pasteboard(info), row) ?? false
-        dlog("accept drop row \(row): \(ok)")
         return ok
     }
 }

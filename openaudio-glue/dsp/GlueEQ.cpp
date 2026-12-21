@@ -61,14 +61,29 @@ BiquadCoeffs EQBandCoeffs(int band, double hz, double db, double sampleRate)
     return c;
 }
 
+// |H(e^jw)| in dB, H = (b0 + b1 e^-jw + b2 e^-2jw) / (1 + a1 e^-jw + a2 e^-2jw)
+static double MagnitudeDb(double b0, double b1, double b2, double a1, double a2, double w)
+{
+    const double nr = b0 + b1 * cos(w) + b2 * cos(2 * w), ni = -(b1 * sin(w) + b2 * sin(2 * w));
+    const double dr = 1.0 + a1 * cos(w) + a2 * cos(2 * w), di = -(a1 * sin(w) + a2 * sin(2 * w));
+    return 10.0 * log10((nr * nr + ni * ni) / (dr * dr + di * di) + 1e-30);
+}
+
 double EQBandMagnitudeDb(int band, double hz, double db, double sampleRate, double atHz)
 {
     const BiquadCoeffs c = EQBandCoeffs(band, hz, db, sampleRate);
     const double w = 2.0 * kPi * atHz / sampleRate;
-    // H(e^jw) = (b0 + b1 e^-jw + b2 e^-2jw) / (1 + a1 e^-jw + a2 e^-2jw)
-    const double nr = c.b0 + c.b1 * cos(w) + c.b2 * cos(2 * w), ni = -(c.b1 * sin(w) + c.b2 * sin(2 * w));
-    const double dr = 1.0 + c.a1 * cos(w) + c.a2 * cos(2 * w), di = -(c.a1 * sin(w) + c.a2 * sin(2 * w));
-    return 10.0 * log10((nr * nr + ni * ni) / (dr * dr + di * di));
+    return MagnitudeDb(c.b0, c.b1, c.b2, c.a1, c.a2, w);
+}
+
+const float kEQFilterHz[kFilterCount][kFilterPositions] = { { 0, 60, 120, 240 }, { 0, 12000, 8000, 5000 } };
+
+double EQFilterMagnitudeDb(int filter, int position, double sampleRate, double atHz)
+{
+    if (position <= 0 || position >= kFilterPositions) return 0.0;
+    Cut24 c; c.set(kEQFilterHz[filter][position], sampleRate, filter == kFilterHighpass);
+    const double w = 2.0 * kPi * atHz / sampleRate;
+    return MagnitudeDb(c.s[0].b0, c.s[0].b1, c.s[0].b2, c.s[0].a1, c.s[0].a2, w) + MagnitudeDb(c.s[1].b0, c.s[1].b1, c.s[1].b2, c.s[1].a1, c.s[1].a2, w);
 }
 
 void EQ::reset(double sampleRate)
@@ -78,6 +93,7 @@ void EQ::reset(double sampleRate)
         fBand[b] = Band();
         fBand[b].tgtHz = fBand[b].curHz = kEQBandRanges[b].defaultHz;
     }
+    for (auto &c : fCut) c = Cut();
     fActiveMask = 0;
 }
 
@@ -91,9 +107,34 @@ void EQ::setTarget(const EQBandSetting bands[kBandCount])
     }
 }
 
-// One-pole smoothing per block, 20 ms time constant (design value); frequency moves in the log domain.
+void EQ::setFilters(int highpass, int lowpass)
+{
+    const int p[kFilterCount] = { highpass, lowpass };
+    for (int i = 0; i < kFilterCount; i++) fCut[i].want = p[i] < 0 || p[i] >= kFilterPositions ? 0 : p[i];
+}
+
+void EQ::settle()
+{
+    beginBlock(1 << 20);
+    for (int i = 0; i < kFilterCount; i++) {
+        Cut &c = fCut[i];
+        if (c.want) { c.f[0].set(kEQFilterHz[i][c.want], fRate, i == kFilterHighpass); c.f[0].clear(); }
+        c.now = c.next = c.want;
+    }
+}
+
+// One-pole smoothing per block, 20 ms time constant (design value); frequency moves in the log domain. The filters have fixed corners, so
+// they crossfade instead.
 void EQ::beginBlock(int frames)
 {
+    for (int i = 0; i < kFilterCount; i++) {
+        Cut &c = fCut[i];
+        if (c.now != c.next || c.want == c.now) continue;            // a fade under way finishes first
+        c.next = c.want;
+        c.mix = 0;
+        c.step = 1.0 / (0.030 * fRate);
+        if (c.next) { c.f[1].set(kEQFilterHz[i][c.next], fRate, i == kFilterHighpass); c.f[1].clear(); }
+    }
     const double k = 1.0 - exp(-(double)frames / (fRate * 0.020));
     for (int b = 0; b < kBandCount; b++) {
         Band &d = fBand[b];
@@ -115,6 +156,8 @@ void EQ::beginBlock(int frames)
 
 double EQ::process(double x)
 {
+    x = fCut[kFilterHighpass].process(x);
+    x = fCut[kFilterLowpass].process(x);
     if (!fActiveMask) return x;
     for (int b = 0; b < kBandCount; b++) {
         if (!(fActiveMask & (1u << b))) continue;

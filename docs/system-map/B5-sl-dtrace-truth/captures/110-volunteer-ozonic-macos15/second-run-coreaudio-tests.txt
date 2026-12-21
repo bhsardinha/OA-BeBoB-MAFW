@@ -1,0 +1,30 @@
+== halinfo
+com_m_audio_FWEngine2:0xD6C0A00752A98  rate 48000  buffer 512 (range 15-3072)
+  available rates: 44100 48000 88200 96000
+  input  device latency 104  safety offset 48  stream latency 0  (frames)
+  output device latency 104  safety offset 48  stream latency 0  (frames)
+== ratecycle 44.1 / 48 / 88.2 / 96 / back to 48 kHz
+start: rate 48000  in 4  out 4
+-> 44100: status 0  after 1 s: rate 44100  in 4  out 4
+-> 48000: status 0  after 1 s: rate 48000  in 4  out 4
+-> 88200: status 0  after 1 s: rate 88200  in 4  out 4
+-> 96000: status 0  after 1 s: rate 96000  in 4  out 4
+-> 48000: status 0  after 1 s: rate 48000  in 4  out 4
+== halinfo at 48 kHz
+com_m_audio_FWEngine2:0xD6C0A00752A98  rate 48000  buffer 512 (range 15-3072)
+  available rates: 44100 48000 88200 96000
+  input  device latency 104  safety offset 48  stream latency 0  (frames)
+  output device latency 104  safety offset 48  stream latency 0  (frames)
+== aduplex: 10 s of duplex streaming (silence out)
+device 176 "Ozonic Multichannel" com_m_audio_FWEngine2:0xD6C0A00752A98
+streaming (silence out, input monitored)
+t= 1s calls +95 in-ch 4 out-ch 4 in-bufs 1 out-bufs 1 peak 0.00007
+t= 2s calls +93 in-ch 4 out-ch 4 in-bufs 1 out-bufs 1 peak 0.00008
+t= 3s calls +95 in-ch 4 out-ch 4 in-bufs 1 out-bufs 1 peak 0.00008
+t= 4s calls +93 in-ch 4 out-ch 4 in-bufs 1 out-bufs 1 peak 0.00009
+t= 5s calls +95 in-ch 4 out-ch 4 in-bufs 1 out-bufs 1 peak 0.00008
+t= 6s calls +94 in-ch 4 out-ch 4 in-bufs 1 out-bufs 1 peak 0.00008
+t= 7s calls +94 in-ch 4 out-ch 4 in-bufs 1 out-bufs 1 peak 0.00008
+t= 8s calls +94 in-ch 4 out-ch 4 in-bufs 1 out-bufs 1 peak 0.00008
+t= 9s calls +94 in-ch 4 out-ch 4 in-bufs 1 out-bufs 1 peak 0.00007
+t=10s calls +94 in-ch 4 out-ch 4 in-bufs 1 out-bufs 1 peak 0.00007

@@ -2,7 +2,10 @@
 
 Progress (2026-12-15): **L1, L2, L3 done** (R153, R155, R156): reader and multi-instrument model; Classic / Improved layouts, info bar, banks,
 Enigma's drag and drop, the list view, the library drawer; 25 libraries, the 100-product catalog, Starter and the instrument presets.
-**L4 moved to Riddle 0.2.0** (user's release order): the learn sheet with a virtual MIDI port, print / PDF. Shipped as Riddle 0.1.0.
+**2026-12-20 (user):** no ready-made preset from generic tables or tables that drive a host app (riddle.xml `preset` false: Electric
+Piano / Synth / Pad (learn), Analog Lab, KORG Collection, KONTAKT Factory Library, KOMPLETE, REAKTOR 6, SampleTank 4); a **Commands** library
+(20005: previous / next preset and page, learn) holds those commands; 26 libraries. The Starter bank is unchanged.
+**L4 moved to Riddle 0.2.0** (user's release order): the learn sheet with a virtual MIDI port, print / PDF. Shipped as Riddle 0.1.0. **L4 done (2026-12-15, main R163):** the virtual source "OpenAudio Riddle" (checked end to end on macOS 14: another CoreMIDI client receives the Send bytes, unique ID fixed), the Learn Sheet, Show Names on Picture, Print Card / Export Card as PDF; Riddle 0.2.0.
 
 Status: v1 **APPROVED by the user 2026-12-14**; v2 (same day) adds §4b, the Enigma 1.2.2 functions Riddle 0.1.0 left out (user: "you
 omitted some important stuff in the 0.1.0"), from the SL tour (A7 `E3-ui-tour.md`). Follows `PRESETS_RESEARCH_v1.md` (sources) and the A7 decode of Enigma's `.ell`

@@ -2,7 +2,26 @@ Driver and control panel for four M-Audio FireWire interfaces — the **FireWire
 
 > **Homebrew and experimental.** The kernel extension is unsigned and stays unsigned. Only for owners of M-Audio FireWire hardware. Nothing is promised or supported.
 
-> **The Ozonic has not been tested on a real unit yet.** Everything was built from the official driver, panel and Enigma and checked against simulators. If you own one, the volunteer kit (`ozonic-volunteer-kit.zip`) runs the first test and collects a report; please open an issue.
+> **The Ozonic works on a real unit:** a volunteer's run on macOS 15 (Modern) confirmed audio in and out at every rate, the MIDI ports, the panel and Riddle reading the keyboard's presets.
+
+## Updated 2026-12-21: OpenAudio Glue 1.1.0 and OpenAudio Riddle 0.3.0
+
+The driver and panel are unchanged (0.5.1 / 2.3); the two optional apps are new versions.
+
+**OpenAudio Glue 1.1.0** (FireWire 1814)
+
+- **Calibrated like analog gear:** 0 VU = −18 dBFS, maximum colour at 0 dBFS; Drive is hotter console gain; a new **Output** (0 to −12 dB) sets how loud the result lands in the DAW.
+- **Three FX buses:** Plate, Echo (lo-fi send by default) and Room, with a send knob per channel; their returns are six more channels of the Glue device.
+- **HP / LP filters** on every channel (24 dB/octave).
+- **New compressor:** eight sources voiced after classic units (SSL G and E, 1176, LA-2A, Fairchild, Distressor), no added latency.
+- **Drum phase align** for channels 1–10, and a **Full HD** layout.
+- The Glue device now has 22 channels; in the Dual aggregate, unit B starts at input 23.
+
+**OpenAudio Riddle 0.3.0** (Ozonic)
+
+- **MIDI output and Learn Sheet:** Riddle's own MIDI port sends a control's message, so a plug-in can MIDI-learn it without the keyboard.
+- **Print Card / Export as PDF** of a preset's layout; **Show Names on Picture**.
+- A **Commands** library (previous / next preset and page); ready-made presets only for real instruments.
 
 ## What is new in 0.7.1
 
@@ -22,16 +41,16 @@ Driver and control panel for four M-Audio FireWire interfaces — the **FireWire
 - The panel always appears in **Launchpad**; an update keeps its place there.
 - Before installing, it checks that nothing of an earlier install is left (in Applications, Application Support and the other install places, copies of the panel under another name included) and stops with the leftover's name if something is.
 
-## New: OpenAudio Riddle 0.1.0 (Ozonic)
+## New in 0.7.1: OpenAudio Riddle (Ozonic)
 
 A modern replacement for M-Audio's Enigma: the Ozonic's 20 presets — what every knob, fader, button, wheel and pedal sends, the three zones, program changes.
 
 - **Two layouts:** Classic (Enigma's) and Improved; an info bar; banks with undo; Enigma's drag and drop.
 - **Library:** Enigma's parameter libraries plus **100 modern instruments** (Arturia, Spectrasonics, Native Instruments, u-he, Spitfire, Orchestral Tools, VSL, EastWest, Cinematic Studio, Korg, Roland, GForce and more), each value marked as from the vendor's manual, from forum reports, or to MIDI-learn.
 - **Presets:** a Starter bank of 20 multi-instrument setups and a ready-made preset for each instrument, laid out by function (faders for levels, envelopes and drawbars; knobs for tone; joystick only for real XY controls; wheels and pedals for performance).
-- Speaks Enigma's protocol (its upload is byte-for-byte Enigma's) and reads Enigma's files. Tested against an emulated Ozonic only.
+- Speaks Enigma's protocol (its upload is byte-for-byte Enigma's) and reads Enigma's files.
 
-**Driver 0.5.1**, **panel 2.3**, M-Audio MIDI plug-in 1.11.2 (unmodified), OpenAudio Riddle 0.1.0; OpenAudio Glue 1.0.2 (new app icon, the same installer checks).
+**Driver 0.5.1**, **panel 2.3**, M-Audio MIDI plug-in 1.11.2 (unmodified); OpenAudio Riddle 0.3.0 and OpenAudio Glue 1.1.0 (updated 2026-12-21).
 
 ## Pick your edition
 
@@ -39,8 +58,8 @@ A modern replacement for M-Audio's Enigma: the Ozonic's 20 presets — what ever
 |---|---|---|
 | macOS | **10.13 High Sierra to 10.15 Catalina** | **11 Big Sur to 15 Sequoia, Intel only** |
 | Driver and panel | `OA-BeBoB-MAFW-0.7.1-classic.dmg` | `OA-BeBoB-MAFW-0.7.1-modern.dmg` |
-| Glue (optional, FireWire 1814) | `OpenAudio-Glue-1.0.2-classic.dmg` | `OpenAudio-Glue-1.0.2-modern.dmg` |
-| Riddle (Ozonic keyboard editor) | `OpenAudio-Riddle-0.1.0.dmg` (one disk image for every macOS from 10.13, Intel) | the same |
+| Glue (optional, FireWire 1814) | `OpenAudio-Glue-1.1.0-classic.dmg` | `OpenAudio-Glue-1.1.0-modern.dmg` |
+| Riddle (Ozonic keyboard editor) | `OpenAudio-Riddle-0.3.0.dmg` (one disk image for every macOS from 10.13, Intel) | the same |
 | Security | SIP disabled | SIP set so unsigned kexts load, **then Allow in System Settings › Privacy & Security**, then restart |
 
 Each installer accepts only its own macOS range. Not supported: Apple Silicon, macOS 26 Tahoe, macOS 10.12 and earlier.
@@ -65,7 +84,7 @@ To remove everything, run **Uninstall OA BeBoB MAFW** from the disk image and re
 - FireWire 1814: an S/PDIF ↔ ADAT switch interrupts audio for about 4 s.
 - After a sleep in which the interface lost power, some routing may need to be set again in the panel.
 - Advanced window: some interactions checked only in the panel's demo mode.
-- **Ozonic: not tested on a real unit.** The driver, panel and Riddle were checked against the official software, simulators and an emulated keyboard only.
+- **Ozonic: one real unit so far.** Not yet confirmed on a unit: MIDI from the keys, the mixer by ear, Riddle sending presets to the keyboard.
 
 The full list is in the [README](https://github.com/bhsardinha/OA-BeBoB-MAFW#known-issues).
 
@@ -75,11 +94,10 @@ The full list is in the [README](https://github.com/bhsardinha/OA-BeBoB-MAFW#kno
 |---|---|
 | `OA-BeBoB-MAFW-0.7.1-classic.dmg` | `267f8178fd9047002f69d3c9756f0d13847784bca144dcbef25a02591fd2635e` |
 | `OA-BeBoB-MAFW-0.7.1-modern.dmg` | `3a7d575881d77060228437d862825fb7469c1b58519aef971ce9fe5470b486be` |
-| `OpenAudio-Riddle-0.1.0.dmg` | `1466a82352dcc270269914ce03f19f6ad67afc0779402535f45ea8c3d908f6f2` |
-| `ozonic-volunteer-kit.zip` | `5d299a3efd57767d7d0c5139d51b52b715edc4d62d0c2277507c6fd0a8c77af9` |
-| `OpenAudio-Glue-1.0.2-classic.dmg` | `e3013d7302bc4dcd8d2d49bd4867d31ee6c9fc68ff9a9b43567676619847e6d0` |
-| `OpenAudio-Glue-1.0.2-modern.dmg` | `c15cbabb19557fa8e617559ddde98d20874dcefbaec5443058d8bee1f909d1e5` |
+| `OpenAudio-Riddle-0.3.0.dmg` | `a84f6c87ccf4fc22876c1fa9fd6b01d1d1e983c61017ba1fde08ff4fc8d3b3b5` |
+| `OpenAudio-Glue-1.1.0-classic.dmg` | `e0dd913b50785ddd67dceafdd0a86fbdd5c76d87bad6afce7fc7025a69cbbeaf` |
+| `OpenAudio-Glue-1.1.0-modern.dmg` | `bc8b9c6bdc1d7865e9599e3c59429b68115eedd385f73c506fcf2e860134651b` |
 
-Glue 1.0.2 differs from 1.0.0 (0.6.0) by its new app icon and the installer checks above; it works with driver 0.5.1. The volunteer kit is only for the Ozonic test run described in its README.
+Glue 1.1.0 works with driver 0.5.1 and later.
 
 License: PolyForm Noncommercial 1.0.0. M-Audio's software, firmware, icons and Enigma's definition files belong to M-Audio / inMusic; this project is independent and not affiliated with them. The Airwindows ports in OpenAudio Glue are under the MIT license.

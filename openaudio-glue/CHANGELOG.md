@@ -1,5 +1,34 @@
 # Changelog — OpenAudio Glue
 
+## 1.1.0 — 2026-12-17 (not published)
+**Colour calibrated like analog gear (user, 2026-12-17).** 0 VU = −18 dBFS: every colour stage starts to saturate and compress around there
+and reaches its maximum at 0 dBFS.
+- Every preset re-voiced to the same ladder (Soft 3 %, Medium 8 %, High 15 %, Full 20–25 % THD at 0 dBFS). Neve, API and SSL now differ in how early and how softly they start.
+- New transformer, own code: the core saturates on the lows first, as a real one does. The old one did nothing below about 500 Hz.
+- **Drive** is now like hotter console gain: its level is no longer taken back, so the saturation ceiling stays put.
+- New **Output**, 0 to −12 dB (0 dB to start with), after the last stage on every channel, also switched-off and bypassed ones: how loud the result lands in the DAW. Off and bypass are bit-exact at 0 dB.
+
+**Three FX buses (user, 2026-12-17): Plate, Echo, Room.** Four knobs each; their stereo returns are six more channels of the Glue device, after the inputs.
+- Each channel has three send knobs, one per bus, off to start with. Double-click: on at −12 dB the first time, at the last level after that, and off again; all the way down is off. A linked pair sends left and right.
+- No added latency; an unused bus costs nothing.
+- The Echo send: 24 dB/octave under 80 Hz, and lo-fi by default, through a 24 dB/octave low-pass at 4 kHz; right-click a channel's Echo knob for full range ("ECHO HI-FI").
+- Nothing under 120 Hz gets into the reverbs: a 24 dB/octave cut on their sends, always on (the plate's Low Cut raises it to as much as 600 Hz).
+
+**HP and LP filters on every channel's EQ (user, 2026-12-17),** 24 dB/octave, a small 4-position knob each: HP Off / 60 / 120 / 240 Hz, LP Off / 12k / 8k / 5k. The EQ graph shows them.
+
+**The compressor is now five classic ones behind eight sources (user, 2026-12-17),** for recording live: no added latency.
+- General and Dst Guitars (distorted guitars; was Heavy guitar): SSL G bus. Kick & Toms and Snare: SSL E channel with an expander. Overheads: Fairchild 670. Rooms: Distressor "Nuke". Bass: 1176. Vocals: 1176 into LA-2A.
+- New sources: Snare, Overheads, Rooms. Drums is now Kick & Toms; Synth is now General. The name templates use them.
+- The Snare's crack is pushed up and clipped, so it gets denser, not taller. Makeup and expander never take a peak over −0.5 dBFS.
+
+**Drum phase align (user, 2026-12-17/18):** ALIGN in the top row, for channels 1–10, in groups. Eight snare hits line up Snare Top, Snare Bottom, hi-hat and overheads in time and polarity; eight kick hits line up Kick In and Kick Out with each other (time from the click, polarity from the low end). Rooms get their polarity and are lined up with each other; toms are not touched. Every channel waits the same time; in each group the closest mic keeps it and the farther ones are pulled forward, so the close mics keep the timing of the performance. Every channel gets a Ø button; the snare bottom is inverted by default.
+
+**Full HD layout (user, 2026-12-17):** View menu, 8 wider channel cards per row; on a 1920 × 1080 screen all 16 channels, the colour and the FX fit without scrolling. The app remembers the choice.
+
+**Changes to existing setups:**
+- The Glue device has 22 channels instead of 16 (ADAT mode). In the Dual Glue aggregate, unit B starts at input 23 (was 17) and the raw copies at 45 (was 33).
+- Drive makes the sound louder than it did in 1.0, because its level is no longer taken back.
+
 ## 1.0.2 — 2026-12-15 (published with OpenAudio BeBoB MAFW v0.7.1)
 The new app icon (the user's `glue.png`), also on the Uninstall app and the disk image. Installer: the app always appears in Launchpad; before installing, it checks that no earlier Glue (or a copy of the app under another name) is left and stops if one is; the package carries its own copy of the uninstall list (main R160). Same driver, plug-in and app code as 1.0.0. Disk images `OpenAudio-Glue-1.0.2-classic.dmg` and `-modern.dmg`.
 

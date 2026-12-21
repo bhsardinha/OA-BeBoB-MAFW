@@ -1,21 +1,24 @@
 // OpenAudio Glue driver - one Glue device (one unit): its Core Audio properties, its timeline and its IO.
-// The device carries the unit's inputs only. Timeline: sample time = wrapCount * 8192 + ring frame, at the wrap times the kext
+// The device carries the unit's inputs, then the returns of the three FX buses (kFxReturns channels: Plate, Echo, Room, left and right). Timeline: sample time = wrapCount * 8192 + ring frame, at the wrap times the kext
 // stamps (GlueTap.h), so a frame has the same sample time here as in the unit's own Core Audio device; ReadInput reads the ring at
 // those frames with the kext's underrun rule (FWBaseEngine::ConvertInputSamplesCore), the model's map and the same int->float
 // multiply (FWInt24ScaledToFloat32), then runs each channel through glue::ChannelChain.
 #pragma once
 #include <CoreAudio/AudioServerPlugIn.h>
 #include <atomic>
+#include <memory>
 #include <mutex>
 #include <string>
+#include "GlueAlignRun.h"
+#include "GlueFilters.h"
 #include "GlueSettings.h"
 #include "GlueTapClient.h"
 #include "GlueWorkers.h"
 
 namespace gluedrv {
 
-// Custom properties (CFPropertyList): settings (settable) and meters (read-only).
-enum : AudioObjectPropertySelector { kGluePropertySettings = 'glst', kGluePropertyMeters = 'glmt' };
+// Custom properties (CFPropertyList): settings (settable), meters (read-only), the phase align's run (GlueAlignRun.h).
+enum : AudioObjectPropertySelector { kGluePropertySettings = 'glst', kGluePropertyMeters = 'glmt', kGluePropertyAlign = 'glal' };
 
 class Device {
 public:
@@ -49,8 +52,8 @@ public:
         fTap.store(tap);
         fInfo = info;
         fSeenGeneration = tap->page()->generation;
-        takeGeometry();
         loadSettings();
+        takeGeometry();
         fPublished.store(true);
     }
 
@@ -61,8 +64,11 @@ public:
     void readInput(Float64 sampleTime, UInt32 frames, float *out);
 
 private:
+    static const UInt32 kFxReturns = 2 * glue::kFxCount;
     struct Published {                                   // what Core Audio was told; changed only at publish / configuration change
-        UInt32 rate = 0, channels = 0, latency = 0, safety = 0, domain = 0;
+        UInt32 rate = 0, inputs = 0, channels = 0,       // channels = inputs + kFxReturns
+               latency = 0, safety = 0, domain = 0;
+        UInt32 wait = 0;                                 // frames every channel is held back for the phase align; part of the latency
         std::string name, uid;
         std::vector<std::string> channelNames;
     };
@@ -70,8 +76,12 @@ private:
     struct RetiredTap { TapClient *tap; uint64_t at; };
     static void ChannelPart(void *ctx, int channel);
     void processChannel(const Job &j, int c);
-    void unpack(const Job &j, int c);
+    void unpack(const Job &j, int c);                    // the ring -> fScratch, polarity and the phase align's delay applied
+    UInt32 wantedWait() const;                           // the settings' wait at the published rate, in frames
     void store(const Job &j, int c);
+    static void FxPart(void *ctx, int bus);
+    bool mixSends(const Job &j);                         // every channel's send -> fFxIn; true if anything is being sent
+    void processFx(const Job &j);
     static bool readWrap(const GlueTapPage *g, uint64_t &count, uint64_t &host);
     static bool enoughInput(const GlueTapPage *g, UInt32 first, UInt32 num);
     bool pollLocked(bool &request);
@@ -107,11 +117,31 @@ private:
     glue::ChannelChain fChain[kGlueTapMaxChannels];
     const glue::Presets *fPresets = nullptr;
     float *fScratch = nullptr;                           // kGlueTapMaxChannels x kGlueTapRingFrames
+    // FX buses. The sends are taken after each channel's chain and before the Output, so the effects work at the analog level; the Output
+    // then applies to the returns as to every channel. Gains ramp over a block.
+    // The Echo has two send paths (user, 2026-12-18): lo-fi (through 4 kHz, the default) and full range, chosen per channel; both then through 80 Hz,
+    // 24 dB/octave. One filter per path instead of one per channel: the same result, the sum being linear.
+    static const int kEchoBright = glue::kFxCount, kSendPaths = glue::kFxCount + 1;
+    glue::Cut24 fEchoLofi[2], fEchoLow[2];
+    std::unique_ptr<glue::FxBus> fFx[glue::kFxCount];
+    float *fFxMem = nullptr;                             // the buses' inputs and outputs (kFxCount x 4), then the Echo's full-range input (2), x kGlueTapRingFrames
+    float *sendIn(int path, int side) const { return path < glue::kFxCount ? fxIn(path, side) : fFxMem + (size_t)(glue::kFxCount * 4 + side) * kGlueTapRingFrames; }
+    void echoSends(UInt32 frames);                       // the Echo's two paths -> its input
+    float *fxIn(int bus, int side) const { return fFxMem + (size_t)(bus * 4 + side) * kGlueTapRingFrames; }
+    float *fxOut(int bus, int side) const { return fFxMem + (size_t)(bus * 4 + 2 + side) * kGlueTapRingFrames; }
+    float fSendGain[kGlueTapMaxChannels][kSendPaths][2] = {};          // where the ramps are
+    float fSendTarget[kGlueTapMaxChannels][kSendPaths][2] = {};
+    float fReturnGain = 1, fReturnTarget = 1;
+    // Phase align: how many frames back each channel is read, and its sign. A change crossfades over a block.
+    struct Read { uint32_t back; float sign; };
+    Read fRead[kGlueTapMaxChannels] = {}, fReadTarget[kGlueTapMaxChannels] = {};
+    AlignRun fAlign;
     UnitSettings fApplied;                               // what the chains run with
     bool fLinked[kGlueTapMaxChannels] = {};               // channel c (even) and c + 1 run as a stereo-linked pair
     uint32_t fAppliedVersion = 0xffffffff;
     std::atomic<float> fGr[kGlueTapMaxChannels];
     std::atomic<float> fHit[kGlueTapMaxChannels];
+    std::atomic<float> fFxPeak[glue::kFxCount];
 
     // settings (property threads)
     std::recursive_mutex fMonLock;                       // poll() vs performConfigurationChange() (the host may call it from anywhere)

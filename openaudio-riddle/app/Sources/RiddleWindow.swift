@@ -48,6 +48,9 @@ final class RiddleWindowController: NSObject, NSWindowDelegate {
     var selectedControl = 0
     private(set) var layoutMode: Layout = .improved
     var listMode = false { didSet { layout(); refresh() } }
+    /// L4: the learn sheet (set by the app delegate, with Riddle's virtual source) and the picture's name labels (View > Show Names on Picture)
+    var learnSheet: LearnSheetPanel?
+    var badgeNames = false { didSet { picture.staggerBadges = badgeNames } }
     var libraryVisible = true { didSet { layout() } }
     var onReceive: (() -> Void)?, onSend: ((Bool) -> Void)?, onFind: (() -> Void)?
     private var copiedPreset: RiddlePreset?
@@ -220,8 +223,10 @@ final class RiddleWindowController: NSObject, NSWindowDelegate {
         }
         picture.badge = { [weak self] i in
             guard let me = self else { return nil }
-            let m = me.doc.element(me.selectedPreset, i)["MIDICC"] as? Int ?? 255
+            let e = me.doc.element(me.selectedPreset, i)
+            let m = e["MIDICC"] as? Int ?? 255
             guard m != 255 else { return nil }
+            if me.badgeNames, let n = me.nameLabel(e) { return (n, me.slotColour(i) ?? Theme.text3) }
             return ("\(m)", me.slotColour(i) ?? Theme.text3)
         }
         let canDrop: (NSPasteboard, Int) -> Bool = { [weak self] pb, c in self?.canDrop(pb, on: c) ?? false }
@@ -245,6 +250,12 @@ final class RiddleWindowController: NSObject, NSWindowDelegate {
         libraryPanel.onApply = { [weak self] uid in guard let me = self else { return }; me.doc.apply(uid, at: me.selectedControl, in: me.selectedPreset) }
         libraryPanel.onPreset = { [weak self] p in guard let me = self else { return }; me.doc.put(p, at: me.selectedPreset) }
         drawer.reload(); libraryPanel.reload()
+    }
+
+    /// The parameter's short name for a label on the picture: the linked parameter, else Enigma's guess (RiddleCatalog.parameterName)
+    private func nameLabel(_ e: RiddleElement) -> String? {
+        if let o = e["origin"] as? Int, let hit = doc.catalog.parameter(origin: o) { return RiddleLearn.shortLabel(hit.1.name) }
+        return doc.catalog.parameterName(e, def: doc.definition).map { RiddleLearn.shortLabel($0.name) }
     }
 
     private func slotColour(_ c: Int) -> NSColor? {
@@ -447,6 +458,7 @@ final class RiddleWindowController: NSObject, NSWindowDelegate {
         refreshRings()
         picture.needsDisplay = true
         if editorPanel.isVisible { editorPanel.refresh(preset: p, control: selectedControl) }
+        if let l = learnSheet, l.isVisible { l.refresh(preset: p) }
         let t = doc.controlInfo(p, selectedControl)
         InfoHub.shared.selection = InfoText(t.title, t.detail, colour: slotColour(selectedControl))
     }
@@ -512,12 +524,29 @@ final class RiddleWindowController: NSObject, NSWindowDelegate {
         InfoHub.shared.hover = InfoText(doc.name(selectedPreset), "Saved to My Presets")
     }
     @objc func toggleList() { listMode = !listMode; UserDefaults.standard.set(listMode, forKey: "list") }
-    @objc func toggleBadges() { picture.showBadges = !picture.showBadges; UserDefaults.standard.set(picture.showBadges, forKey: "badges") }
+    /// Show CC / Show Names: one badge mode at a time; choosing the mode that is on turns the badges off
+    @objc func toggleBadges() { setBadges(on: !(picture.showBadges && !badgeNames), names: false) }
+    @objc func toggleNames() { setBadges(on: !(picture.showBadges && badgeNames), names: true) }
+    private func setBadges(on: Bool, names: Bool) {
+        badgeNames = on && names; picture.showBadges = on
+        UserDefaults.standard.set(on, forKey: "badges"); UserDefaults.standard.set(badgeNames, forKey: "badgeNames")
+    }
+    @objc func toggleLearnSheet() {
+        guard let l = learnSheet else { return }
+        if l.isVisible { l.hide() } else { l.refresh(preset: selectedPreset); l.show(near: window) }
+    }
+    @objc func printCard() { RiddleCardView(doc: doc, preset: selectedPreset).print(from: window) }
+    @objc func exportCard() {
+        let p = NSSavePanel(); p.allowedFileTypes = ["pdf"]
+        p.nameFieldStringValue = PresetSlot.name(selectedPreset) + " " + doc.name(selectedPreset) + ".pdf"
+        guard p.runModal() == .OK, let u = p.url else { return }
+        do { try RiddleCardView(doc: doc, preset: selectedPreset).pdf().write(to: u) } catch { NSSound.beep() }
+    }
     @objc func toggleLibrary() { libraryVisible = !libraryVisible; UserDefaults.standard.set(!libraryVisible, forKey: "libraryHidden") }
     @objc func classicLayout() { setLayout(.classic) }
     @objc func improvedLayout() { setLayout(.improved) }
 
-    func windowWillClose(_ notification: Notification) { doc.flush(); editorPanel.hide() }
+    func windowWillClose(_ notification: Notification) { doc.flush(); editorPanel.hide(); learnSheet?.hide() }
 }
 
 enum PresetSlot {

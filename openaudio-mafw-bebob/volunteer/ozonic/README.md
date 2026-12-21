@@ -106,6 +106,7 @@ Each line starts with **OK**, **WARN** or **STOP**. Fix every STOP line before g
    ```
    ./ozonic-volunteer.sh collect --loopback
    ```
+   For the loopback, Terminal needs microphone access first: **System Settings → Privacy & Security → Microphone → Terminal on**. Without it macOS gives the test programs silence, and the loopback reads nothing (the first volunteer's run, 2026-12-18). The driver, the control panel and Riddle never need it.
 3. It takes about 3 minutes. The control panel and Riddle may open by themselves for a moment and close again: let them.
 4. If it prints "The driver does not see the Ozonic yet": switch the Ozonic **off**, wait 5 seconds, switch it **on** (leave the cable connected), wait one minute, and run the `collect` line again.
 5. At the end it prints the name of a zip on your **Desktop**: `ozonic-report-<date>.zip`.

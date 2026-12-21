@@ -2,7 +2,7 @@
 # IN.3 -- the single integrated hardware run (build PC, user present, no hot-plug, no flash). Airliner rule: every part exists before this runs;
 # nothing is ever copied to /Library/Extensions (a reboot restores the installed M-FW kext). Each step prints PASS/FAIL against a criterion
 # and waits for you; q aborts. Log: /tmp/oa-run-<time>.log (kernel lines are appended after every step).
-# Usage (on the build PC, from ~/oa-build-mafw):  tests/hw-smoke/integrated.sh [--preflight] [--from N]
+# Usage (on the build PC, from ~/Programming/OpenAudio/oa-build-mafw):  tests/hw-smoke/integrated.sh [--preflight] [--from N]
 #   --preflight  run step 0 only (read-only checks: SIP, interface present, staged kext, built helper/panel)
 #   --from N     start at step N (e.g. after you already loaded the kext)
 # Steps: 0 preflight | 1 load from /tmp | 2 helper starts the firmware, device class publishes | 3 MA* properties | 4 panel connects |

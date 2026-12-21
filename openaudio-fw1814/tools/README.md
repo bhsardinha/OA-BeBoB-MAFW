@@ -1,7 +1,7 @@
 # Bench tools (not shipped)
 
 All run on the build PC (10.13.6) unless stated; build on the build PC (`scripts/sync-to-buildpc.sh` copies `tools/`, and **rsync --delete removes any
-binary built inside `~/oa-build/tools`, so rebuild after each sync**):
+binary built inside `~/Programming/OpenAudio/oa-build/tools`, so rebuild after each sync**):
 
     cc -o <name> <name>.c -framework CoreAudio -framework CoreFoundation -framework IOKit -framework CoreMIDI
 

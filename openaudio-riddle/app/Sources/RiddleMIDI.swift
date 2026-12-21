@@ -112,3 +112,40 @@ final class RiddleMIDI: RiddleLink {
         }
     }
 }
+
+/// Riddle's own MIDI source, "OpenAudio Riddle" (plan RIDDLE_LIBRARY_PLAN_v2 §4, L4): every app sees it as a MIDI input. The learn sheet sends
+/// a control's message from it, so a plug-in can MIDI-learn the control without the keyboard. Exists while Riddle runs, keyboard or not.
+/// A fixed unique ID keeps DAW mappings across launches (CoreMIDI gives a virtual source a new random ID each time unless the app sets one;
+/// if another endpoint already has it, the set fails and the source keeps CoreMIDI's).
+final class RiddleVirtualSource {
+    static let name = "OpenAudio Riddle"
+    static let uniqueID: Int32 = 0x52646C31            // "Rdl1"
+    private var client = MIDIClientRef(), source = MIDIEndpointRef()
+
+    init?() {
+        guard MIDIClientCreateWithBlock("OpenAudio Riddle (source)" as CFString, &client, nil) == noErr,
+              MIDISourceCreate(client, RiddleVirtualSource.name as CFString, &source) == noErr else { return nil }
+        MIDIObjectSetIntegerProperty(source, kMIDIPropertyUniqueID, RiddleVirtualSource.uniqueID)
+        MIDIObjectSetStringProperty(source, kMIDIPropertyManufacturer, "OpenAudio" as CFString)
+    }
+
+    deinit { MIDIEndpointDispose(source); MIDIClientDispose(client) }
+
+    /// Sends the messages in order, `spacing` seconds apart (a plug-in's MIDI Learn sees a movement, not one jump)
+    func send(_ messages: [[UInt8]], spacing: TimeInterval = 0.06) {
+        for (i, m) in messages.enumerated() where !m.isEmpty {
+            DispatchQueue.main.asyncAfter(deadline: .now() + spacing * Double(i)) { [weak self] in self?.emit(m) }
+        }
+    }
+
+    private func emit(_ m: [UInt8]) {
+        var buffer = [UInt8](repeating: 0, count: 256)
+        buffer.withUnsafeMutableBytes { raw in
+            guard let base = raw.baseAddress else { return }
+            let list = base.assumingMemoryBound(to: MIDIPacketList.self)
+            var pkt = MIDIPacketListInit(list)
+            pkt = MIDIPacketListAdd(list, 256, pkt, 0, m.count, m)
+            MIDIReceived(source, list)
+        }
+    }
+}

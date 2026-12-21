@@ -1,5 +1,15 @@
 # Glue — state
 
+**2026-12-17. Glue 1.1.0 is in source and tested, not packaged, installed or published:** the colour calibrated to 0 VU = −18 dBFS with its maximum at 0 dBFS, a new transformer, Drive as hotter
+gain, an Output (0 dB to start with), HP and LP filters on every channel, a new compressor (five classic units, eight sources), a drum phase align, and three FX buses (Plate, Echo, Room) whose returns are six more channels of the Glue device. Host tests pass on both Macs (G14–G17).
+Plan: `GLUE_FX_PLAN_v1.md`.
+
+Next, on the user's word:
+0. the user is looking at the app's layout (demo mode on the iMac); the packages come after that;
+1. install the 1.1.0 package (it restarts Core Audio) and listen: the voicing and the FX defaults are design values, nobody has heard them yet;
+2. check the 22-channel device in the DAW. DAW sessions that use the Dual Glue aggregate need their inputs mapped again (B from 23, raw from 45);
+3. at release: the main `README.md` Glue section (chain, Output, FX, Dual numbering, download names) and a new app image.
+
 **2026-11-09. Glue 1.0.0 is published** with OpenAudio BeBoB MAFW 0.6.0 (GitHub release v0.6.0): disk images
 `OpenAudio-Glue-1.0.0-classic.dmg` (macOS 10.13 to 10.15) and `-modern.dmg` (macOS 11 to 15, Intel). FireWire 1814 only. Branch
 `glue` is merged into `main`. Quality over CPU (user). GUI: OA MAFW panel style, plug-in-simple (user).

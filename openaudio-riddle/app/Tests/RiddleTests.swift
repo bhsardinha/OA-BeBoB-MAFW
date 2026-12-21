@@ -212,6 +212,26 @@ ok(RiddleSetup.slots(rp).count == 1 && rpe[9].isEmpty && rpe[11]["riddle slot"] 
    "remove a slot: its controls Off, the next slot moves up")
 let sf = oz.frames(for: lp, number: 1, device: 0x7F)
 ok(sf.count == 18, "a setup still makes the 18 data frames (link keys are not sent)")
+
+// L4: the learn sheet and its test messages (RiddleLearn); `sp` = Synth's learn cutoff on C1 and K1 (CC14), resonance on K2 (CC15), MMC Stop on A27
+let sheet = RiddleLearn.rows(sp, def: oz, catalog: cat, learnOnly: true)
+ok(sheet.map { $0.control } == [0, 9, 10] && !sheet.contains { !$0.learn || $0.instrument != "Synth" || $0.channel != 1 },
+   "learn sheet: the three learn controls of the Synth slot, in definition order, channel 1")
+ok(sheet.first.map { $0.bytes == [[0xB0, 14, 64], [0xB0, 14, 72], [0xB0, 14, 64]] && $0.parameter == "Cutoff" } ?? false,
+   "send: CC 14 on channel 1, a small movement that ends at 64")
+let wholeSheet = RiddleLearn.rows(sp, def: oz, catalog: cat, learnOnly: false)
+ok(wholeSheet.map { $0.control } == [0, 9, 10, 36] && wholeSheet.last.map { !$0.learn && $0.bytes == [[0xF0, 0x7F, 0x7F, 0x06, 0x01, 0xF7]] } ?? false,
+   "all controls: the MMC Stop button too, sent as F0 7F 7F 06 01 F7")
+let cm: RiddleElement = ["MIDICC": 121, "channel": 3]
+ok(RiddleLearn.messages(cm, channel: 3, def: oz).isEmpty, "channel-mode messages (reset all controllers ...) are never sent")
+ok(RiddleLearn.messages(["MIDICC": 144], channel: 2, def: oz) == [[0xE1, 0, 0x40], [0xE1, 0, 0x48], [0xE1, 0, 0x40]], "pitch bend: around centre on channel 2")
+ok(RiddleLearn.messages(["MIDICC": 147, "program": 60], channel: 10, def: oz) == [[0x99, 60, 100], [0x89, 60, 0]], "note: on and off (C3, channel 10)")
+ok(RiddleLearn.shortLabel("Filter Envelope Amount") == "FltEnvAm" && RiddleLearn.shortLabel("Cutoff") == "Cut"
+   && RiddleLearn.shortLabel("Master Volume") == "Mst Vol" && RiddleLearn.shortLabel("Drawbar 16'").count <= 8,
+   "picture labels: abbreviated, at most 8 characters")
+ok(RiddleLearn.shortLabel("Button 1", max: 6) == "Btn 1" && RiddleLearn.shortLabel("Joystick Right", max: 6) == "Joy R"
+   && RiddleLearn.shortLabel("Brightness") == "Bright" && RiddleLearn.shortLabel("Oscillator Level 12", max: 6) == "OscL12",
+   "picture labels: whole words only, a trailing number kept")
 let libRoot = tmp.appendingPathComponent("UserLib")
 let written = RiddleLibrary.write(synth, root: libRoot)
 ok(written?.lastPathComponent == "Test Synth.ell" && written?.deletingLastPathComponent().lastPathComponent == "Test.ell", "a library is written as <Vendor>.ell/<Name>.ell")
@@ -294,7 +314,7 @@ let rcat = RiddleCatalog()
 if let d = RiddleLibrary.deviceInstrument(oz) { rcat.add(d) }
 rcat.add(riddleLib, source: .riddle)
 let riddleCount = rcat.instruments.filter { $0.source == .riddle && $0.uid < 21000 }.count          // the catalog (21001+) is counted below
-ok(riddleCount == 25 && rcat.skipped.isEmpty, "Riddle libraries: 25 read (\(riddleCount)), none skipped \(rcat.skipped)")
+ok(riddleCount == 26 && rcat.skipped.isEmpty, "Riddle libraries: 26 read (\(riddleCount)), none skipped \(rcat.skipped)")
 ok(rcat.instruments.filter { $0.source == .riddle && $0.uid < 21000 }.allSame { RiddleLibrary.riddleUIDs.contains($0.uid) && !$0.sources.isEmpty },
    "every Riddle library: uid in 20000-29999 and its sources")
 // one ready-made preset per instrument (Riddle's libraries + the catalog)
@@ -303,6 +323,13 @@ if let d = RiddleLibrary.deviceInstrument(oz) { allCat.add(d) }
 allCat.add(riddleLib, source: .riddle)
 let ips = RiddleStarter.instrumentPresets(def: oz, catalog: allCat)
 let ipNames = ips.map { $0.preset["name"] as? String ?? "" }
+// no ready-made preset from generic tables or tables that drive a host app (user, 2026-12-20); their commands are in Commands
+let noPreset = allCat.instruments.filter { !$0.readyPreset }
+ok(noPreset.map { $0.uid }.sorted() == [20013, 20030, 20047, 20050, 21045, 21049, 21050, 21054, 21071] && !noPreset.contains { ipNames.contains($0.name) },
+   "no ready-made preset: \(noPreset.map { $0.name })")
+let commands = allCat.instrument(20005)
+ok(commands?.category == "DAW" && commands?.parameters.map { $0.role } == ["preset-prev", "preset-next", "page-prev", "page-next"]
+   && commands?.parameters.allSame { $0.learn } == true && !ipNames.contains("Commands"), "Commands: previous / next preset and page, learned, no preset of its own")
 ok(ips.count > 30 && ipNames.contains("Spitfire Audio") && ips.allSame { oz.frames(for: $0.preset, number: 1, device: 0x7F).count == 18 },
    "instrument presets: \(ips.count), one per instrument, all make their frames")
 ok(ips.allSame { RiddleSetup.conflicts($0.preset, def: oz).isEmpty }, "instrument presets: no conflicting controls \(ips.filter { !RiddleSetup.conflicts($0.preset, def: oz).isEmpty }.map { $0.preset["name"] as? String ?? "" })")

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drum phase align</title>
+<meta name="claude:search" content="An interactive 3D explainer of a drum phase-alignment tool. A drum kit with ten microphones sits in a dark studio scene; hitting the snare or kick sends a slow-motion sound wave out, and each microphone lights up as it hears it, before and after alignment. Below, waveform lanes, a combined frequency response and delay bars show how the snare mics, kick mics and room mics are lined up. Similar to a time-alignment or phase-coherence diagram in a mixing tutorial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0e10;--panel:#16181b;--raised:#1f2226;--line:#2c3035;--ink:#eceef1;--ink2:#a4aab2;--ink3:#6b717a;--snare:#62aeff;--kick:#f1b33a;--room:#3dc97b;--none:#8a9099;--red:#ef5248}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;margin:0 0 10px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:0 0 8px;font-weight:700}
+p{margin:0 0 12px;max-width:68ch;color:var(--ink2)}
+.lede{font-size:17px}
+.lede b,p b{color:var(--ink);font-weight:600}
+.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-top:20px}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
+.view{position:relative;background:radial-gradient(120% 90% at 40% 20%,#1d2228 0%,#101215 60%,#0b0c0e 100%);border-radius:14px;overflow:hidden;height:clamp(340px,52vw,560px);touch-action:none}
+.view canvas{display:block}
+.tag{position:absolute;transform:translate(-50%,-140%);font-size:13px;font-weight:600;white-space:nowrap;padding:2px 7px;border-radius:6px;background:rgba(13,14,16,.78);color:var(--ink);pointer-events:none;border:1px solid var(--line)}
+.tag i{font-style:normal;font-weight:500;color:var(--ink3);margin-left:4px}
+.tag.on{border-color:currentColor}
+.clock{position:absolute;left:14px;bottom:12px;font:600 22px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+.clock small{display:block;font-size:13px;font-weight:500;color:var(--ink3);margin-top:4px}
+.drag{position:absolute;right:14px;bottom:14px;font-size:13px;color:var(--ink3)}
+.side{background:var(--panel);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;background:var(--raised);border-radius:10px;padding:3px}
+button{font:600 15px Inter,sans-serif;color:var(--ink);background:var(--raised);border:0;border-radius:9px;min-height:44px;padding:0 16px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--snare);outline-offset:2px}
+.seg button{background:transparent;color:var(--ink2);min-height:38px}
+.seg button[aria-pressed=true]{background:#33373d;color:var(--ink)}
+button.hit{background:var(--snare);color:#08121d}
+button.hit.k{background:var(--kick);color:#1d1404}
+label.sp{font-size:14px;color:var(--ink2);display:flex;align-items:center;gap:8px}
+select{font:500 16px Inter,sans-serif;background:var(--raised);color:var(--ink);border:0;border-radius:8px;padding:8px 10px;min-height:44px}
+.lanes{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink2)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.chart{background:var(--panel);border-radius:14px;padding:16px}
+.chart svg{display:block;width:100%;height:260px}
+.big{font-size:clamp(34px,5vw,52px);font-weight:700;line-height:1;color:var(--snare)}
+.big small{font-size:15px;font-weight:500;color:var(--ink2);display:block;margin-top:6px;line-height:1.4}
+.bars{display:grid;gap:7px;margin-top:6px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:18px;background:var(--raised);border-radius:5px;position:relative;overflow:hidden}
+.bar .t div{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--c)}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.bar .l{color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+.rule{background:var(--panel);border-radius:12px;padding:16px;border-top:3px solid var(--c)}
+.rule h3{margin:0 0 6px;font-size:17px}
+.rule p{margin:0;font-size:15px}
+.note{font-size:13px;color:var(--ink3);margin-top:10px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+<h1>Drum phase align, before and after</h1>
+<p class="lede">The snare reaches every mic at a different moment. <b>After</b>, Glue holds every channel back by the same 3.4 ms, so the close mics keep the performance's timing, and pulls the farther mics forward until each group lands together.</p>
+
+<div class="stage">
+  <div class="view" id="view">
+    <div class="clock" id="clock">0.00 ms<small>since the snare reaches its top mic</small></div>
+    <div class="drag">Drag to turn</div>
+  </div>
+  <div class="side">
+    <div class="ctl">
+      <div class="seg" role="group" aria-label="Show">
+        <button id="b-before" aria-pressed="true">Before</button>
+        <button id="b-after" aria-pressed="false">After</button>
+      </div>
+      <button class="hit" id="hit-s">Hit snare</button>
+      <button class="hit k" id="hit-k">Hit kick</button>
+      <label class="sp" for="speed">Slow motion
+        <select id="speed"><option value="0.5">2,000×</option><option value="0.25" selected>4,000×</option><option value="0.12">8,000×</option></select>
+      </label>
+    </div>
+    <canvas class="lanes" id="lanes" width="600" height="420" aria-label="When each channel's hit lands in the DAW"></canvas>
+    <div class="legend">
+      <span style="--c:var(--snare)">Snare group</span><span style="--c:var(--kick)">Kick group</span><span style="--c:var(--room)">Rooms</span><span style="--c:var(--none)">Not touched</span>
+    </div>
+  </div>
+</div>
+<p class="note">Mic positions and times are the simulated kit from Glue's tests (sound at 343 m/s). The waves are drawn idealised: every mic hears the same sound, only later and quieter.</p>
+</div></section>
+
+<section class="band" style="background:#121417"><div class="wrap grid2">
+  <div class="chart">
+    <h2>What the snare mics add up to</h2>
+    <p>Snare top, snare bottom, hi-hat and both overheads summed. Before, the delays and the flipped bottom cut holes into the sound; after, it adds up.</p>
+    <svg id="sum" role="img" aria-label="Frequency response of the summed snare mics, before and after"></svg>
+    <div class="legend"><span style="--c:#6b717a">Before</span><span style="--c:var(--snare)">After</span></div>
+  </div>
+  <div>
+    <div class="big" id="gain">+0 dB<small></small></div>
+    <h2 style="margin-top:28px">How far each channel is held back</h2>
+    <p>Every channel waits <b>3.4 ms</b>, the largest spread inside a group. The first mic of each group keeps all of it; the later ones get less, so they meet it.</p>
+    <div class="bars" id="bars"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>The four rules</h2>
+  <div class="rules" id="rules"></div>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const C = 0.343;                                   // metres per millisecond
+const COL = { snare: '#62aeff', kick: '#f1b33a', room: '#3dc97b', none: '#8a9099' };
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// The kit, built so that each mic's distance from the snare gives the arrival times in the tests.
+const S = new THREE.Vector3(0, 0.62, 0), dTop = 0.05;
+const at = (dir, late) => S.clone().add(new THREE.Vector3(...dir).normalize().multiplyScalar(dTop + late * C));
+const KI = S.clone().add(new THREE.Vector3(0.679, -0.45, -0.212)), KO = S.clone().add(new THREE.Vector3(0.679, -0.45, -0.675));
+const B = KI.clone().add(new THREE.Vector3(0, 0, 0.034));        // the kick's beater
+const mics = [
+  { n: 'Kick In', g: 'kick', p: KI },
+  { n: 'Kick Out', g: 'kick', p: KO },
+  { n: 'Snare Top', g: 'snare', p: at([-0.4, 0.6, 0.6], 0) },
+  { n: 'Snare Bottom', g: 'snare', p: at([0, -1, 0], 0.21) },
+  { n: 'Hi-Hat', g: 'snare', p: at([-0.8, 0.3, 0.2], 1.17) },
+  { n: 'Tom 1', g: 'none', p: at([0.6, 0.5, -0.6], 0.88) },
+  { n: 'OH L', g: 'snare', p: at([-0.5, 0.85, -0.1], 2.83) },
+  { n: 'OH R', g: 'snare', p: at([0.55, 0.82, -0.2], 3.40) },
+  { n: 'Room L', g: 'room', p: at([-0.6, 0.22, -0.76], 11.60) },
+  { n: 'Room R', g: 'room', p: at([0.7, 0.22, -0.66], 13.25) },
+];
+const flipped = { 'Snare Bottom': true, 'OH L': true, 'Room L': true, 'Kick Out': true };   // how the sim's mics face the drum
+const arrive = (src, m, ref) => (m.p.distanceTo(src) - ref) / C;
+const snareT = mics.map(m => arrive(S, m, dTop)), kickT = mics.map(m => arrive(B, m, KI.distanceTo(B)) + 0.1);
+
+// Glue's rule (AlignMeter::Combine): wait = largest spread inside a group; in each group the first mic keeps it, the later ones get less.
+const lateIn = (i) => mics[i].g === 'kick' ? kickT[i] : snareT[i];
+const first = {}; mics.forEach((m, i) => { if (m.g !== 'none') first[m.g] = Math.min(first[m.g] ?? 1e9, lateIn(i)); });
+const wait = Math.max(...mics.map((m, i) => m.g === 'none' ? 0 : lateIn(i) - first[m.g]));
+const delay = mics.map((m, i) => m.g === 'none' ? wait : wait - (lateIn(i) - first[m.g]));
+
+let after = false, hit = 'snare', t0 = -1, tNow = 0, speed = 0.25;
+const T = () => hit === 'snare' ? snareT : kickT;
+const lands = (i) => T()[i] + (after ? delay[i] : 0);
+const sign = (i) => (flipped[mics[i].n] && !after) ? -1 : 1;
+const tMax = () => Math.max(...mics.map((m, i) => lands(i))) + 3;
+
+// ---- 3D scene
+const view = document.getElementById('view');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+view.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(40, 1, 0.05, 60);
+scene.add(new THREE.HemisphereLight(0xcfd8e6, 0x14161a, 0.75));
+const sun = new THREE.DirectionalLight(0xffffff, 0.9); sun.position.set(3, 6, 4); scene.add(sun);
+const floor = new THREE.Mesh(new THREE.CircleGeometry(7, 64), new THREE.MeshStandardMaterial({ color: 0x15181c, roughness: 1 }));
+floor.rotation.x = -Math.PI / 2; scene.add(floor);
+const rug = new THREE.Mesh(new THREE.CircleGeometry(1.25, 48), new THREE.MeshStandardMaterial({ color: 0x2a1f1c, roughness: 1 }));
+rug.rotation.x = -Math.PI / 2; rug.position.set(0.3, 0.005, -0.25); scene.add(rug);
+const mat = (c, r = 0.5, m = 0.1) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
+const shell = mat(0x7a1f2b, 0.45, 0.2), head = mat(0xe9e4da, 0.8, 0), chrome = mat(0xb9c0c8, 0.25, 0.9), brass = mat(0xc9a24a, 0.3, 0.8);
+function drum(r, h, pos, axis) {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 40, 1, true), shell); body.material.side = THREE.DoubleSide; g.add(body);
+  for (const s of [1, -1]) { const d = new THREE.Mesh(new THREE.CircleGeometry(r * 0.98, 40), head); d.rotation.x = -Math.PI / 2 * s; d.position.y = s * h / 2; g.add(d); }
+  if (axis === 'z') g.rotation.x = Math.PI / 2;
+  g.position.copy(pos); scene.add(g); return g;
+}
+drum(0.18, 0.14, S, 'y');                                                   // snare
+drum(0.28, 0.40, new THREE.Vector3(KI.x, KI.y, (B.z + B.z - 0.40) / 2), 'z');   // kick
+drum(0.15, 0.20, S.clone().add(new THREE.Vector3(0.42, 0.32, -0.32)), 'y'); // tom
+const cym = (pos, r, c) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 0.92, 0.012, 48), c); m.position.copy(pos); scene.add(m); return m; };
+const hh = S.clone().add(new THREE.Vector3(-0.42, 0.12, 0.08));
+cym(hh, 0.17, brass); cym(hh.clone().add(new THREE.Vector3(0, 0.03, 0)), 0.17, brass);
+cym(S.clone().add(new THREE.Vector3(-0.35, 0.55, -0.45)), 0.24, brass);
+cym(S.clone().add(new THREE.Vector3(0.75, 0.5, -0.5)), 0.27, brass);
+const micObjs = mics.map((m, i) => {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.016, 0.13, 16), mat(0x2b2f35, 0.4, 0.5));
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(0.03, 20, 14), chrome); cap.position.y = 0.075;
+  g.add(body, cap);
+  const glow = new THREE.Mesh(new THREE.SphereGeometry(0.075, 20, 14), new THREE.MeshBasicMaterial({ color: COL[m.g], transparent: true, opacity: 0, depthWrite: false }));
+  glow.position.y = 0.075; g.add(glow);
+  g.position.copy(m.p); g.lookAt(m.g === 'kick' ? B : S); g.rotateX(Math.PI / 2);
+  scene.add(g);
+  const tag = document.createElement('div'); tag.className = 'tag'; tag.style.color = COL[m.g];
+  view.appendChild(tag);
+  return { glow, tag, cap };
+});
+const wave = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), new THREE.MeshBasicMaterial({ color: 0x9fcfff, transparent: true, opacity: 0.12, depthWrite: false, side: THREE.DoubleSide }));
+const ring = new THREE.Mesh(new THREE.RingGeometry(0.985, 1, 96), new THREE.MeshBasicMaterial({ color: 0x9fcfff, transparent: true, opacity: 0.6, side: THREE.DoubleSide, depthWrite: false }));
+ring.rotation.x = -Math.PI / 2;
+scene.add(wave, ring);
+
+// a small orbit, by hand: drag to turn, pinch or wheel to come closer
+let yaw = 0.55, pitch = 0.62, dist = 6.4, drag = null;
+const target = new THREE.Vector3(0.25, 0.55, -1.2);
+const place = () => { cam.position.set(target.x + dist * Math.sin(yaw) * Math.cos(pitch), target.y + dist * Math.sin(pitch), target.z + dist * Math.cos(yaw) * Math.cos(pitch)); cam.lookAt(target); };
+view.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; view.setPointerCapture(e.pointerId); });
+view.addEventListener('pointermove', e => { if (!drag) return; yaw -= (e.clientX - drag.x) * 0.006; pitch = Math.min(1.35, Math.max(0.1, pitch + (e.clientY - drag.y) * 0.004)); drag = { x: e.clientX, y: e.clientY }; place(); frame(); });
+view.addEventListener('pointerup', () => drag = null);
+view.addEventListener('wheel', e => { e.preventDefault(); dist = Math.min(11, Math.max(3, dist * (1 + e.deltaY * 0.001))); place(); frame(); }, { passive: false });
+
+const ro = new ResizeObserver(() => { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h, false); renderer.domElement.style.width = w + 'px'; renderer.domElement.style.height = h + 'px'; cam.aspect = w / h; cam.updateProjectionMatrix(); frame(); drawLanes(); });
+ro.observe(view);
+
+function frame() {
+  const src = hit === 'snare' ? S : B, ref = hit === 'snare' ? dTop : KI.distanceTo(B) - 0.1 * C;
+  const r = Math.max(0.001, ref + tNow * C);                                 // the real sound, where it is now
+  const live = t0 >= 0 || tNow > 0;
+  wave.visible = ring.visible = live && tNow < (hit === 'snare' ? 14.5 : 16);
+  wave.position.copy(src); wave.scale.setScalar(r);
+  ring.position.set(src.x, 0.01, src.z); ring.scale.setScalar(Math.sqrt(Math.max(0, r * r - src.y * src.y)) || 0.001);
+  wave.material.opacity = 0.14 * Math.max(0, 1 - r / 5);
+  mics.forEach((m, i) => {
+    const o = micObjs[i], since = tNow - lands(i);
+    o.glow.material.opacity = live && since >= 0 ? Math.max(0, 0.75 - since * 0.18) : 0;
+    const v = m.p.clone(); v.y += 0.12; v.project(cam);
+    o.tag.style.left = ((v.x + 1) / 2 * view.clientWidth) + 'px';
+    o.tag.style.top = ((1 - v.y) / 2 * view.clientHeight) + 'px';
+    o.tag.style.display = v.z < 1 ? '' : 'none';
+    o.tag.classList.toggle('on', live && since >= 0 && since < 2.5);
+    o.tag.innerHTML = '';
+    o.tag.append(m.n);
+    const ex = document.createElement('i');
+    ex.textContent = after ? `+${delay[i].toFixed(2)}${flipped[m.n] ? ' Ø' : ''}` : `${T()[i].toFixed(2)} ms`;
+    o.tag.append(ex);
+  });
+  document.getElementById('clock').firstChild.nodeValue = `${tNow.toFixed(2)} ms `;
+  renderer.render(scene, cam);
+}
+
+// ---- lanes: when each channel's hit lands in the DAW
+const lanes = document.getElementById('lanes');
+function waveAt(i, t) {                                                     // what channel i records t ms after the hit lands
+  if (t < 0) return 0;
+  const m = mics[i], own = (hit === 'snare') === (m.g !== 'kick');
+  const amp = own ? 1 : 0.28, f = hit === 'snare' ? 0.185 : 0.06;
+  const click = hit === 'kick' ? 0.6 * Math.exp(-t / 0.25) * Math.sin(2 * Math.PI * 1.8 * t) : 0;
+  return sign(i) * amp * (Math.min(1, t / 0.15) * Math.exp(-t / 6) * Math.sin(2 * Math.PI * f * t) + click);
+}
+function drawLanes() {
+  const w = lanes.clientWidth, rowH = 38, top = 26, h = top + rowH * mics.length + 22, dpr = Math.min(devicePixelRatio, 2);
+  lanes.width = w * dpr; lanes.height = h * dpr; lanes.style.height = h + 'px';
+  const g = lanes.getContext('2d'); g.scale(dpr, dpr);
+  const L = Math.min(118, w * 0.3), R = w - 8, span = 18, x = (t) => L + (t / span) * (R - L);
+  g.font = '500 13px Inter,sans-serif'; g.textBaseline = 'middle';
+  g.fillStyle = '#6b717a'; g.textAlign = 'center';
+  for (let t = 0; t <= span; t += 3) { g.fillText(t + ' ms', x(t), 10); g.fillStyle = '#23262b'; g.fillRect(x(t), top - 6, 1, rowH * mics.length + 6); g.fillStyle = '#6b717a'; }
+  if (after) { g.fillStyle = 'rgba(98,174,255,.10)'; g.fillRect(x(wait) - 1, top - 6, 2, rowH * mics.length + 6); }
+  mics.forEach((m, i) => {
+    const y = top + rowH * i + rowH / 2;
+    g.textAlign = 'left'; g.fillStyle = '#eceef1'; g.fillText(m.n, 4, y);
+    g.strokeStyle = '#2c3035'; g.lineWidth = 1; g.beginPath(); g.moveTo(L, y); g.lineTo(R, y); g.stroke();
+    g.strokeStyle = COL[m.g]; g.lineWidth = 1.6; g.beginPath();
+    for (let px = L; px <= R; px += 1) {
+      const t = (px - L) / (R - L) * span, v = waveAt(i, t - lands(i));
+      const yy = y - v * rowH * 0.42;
+      if (px === L) g.moveTo(px, yy); else g.lineTo(px, yy);
+    }
+    g.stroke();
+  });
+  if (t0 >= 0 || tNow > 0) { g.fillStyle = '#eceef1'; g.fillRect(x(Math.min(span, tNow)), top - 6, 1.5, rowH * mics.length + 6); }
+  g.textAlign = 'left'; g.fillStyle = '#a4aab2';
+  g.fillText(after ? `After: every channel waits ${wait.toFixed(1)} ms` : 'Before: as the mics hear it', L, top + rowH * mics.length + 10);
+}
+
+// ---- animation
+function tick(now) {
+  if (t0 < 0) return;
+  tNow = (now - t0) / 1000 / speed;                                          // speed: seconds of screen per ms of sound
+  if (tNow >= tMax()) { tNow = tMax(); t0 = -1; }
+  frame(); drawLanes();
+  if (t0 >= 0) requestAnimationFrame(tick);
+}
+function play(which) {
+  hit = which;
+  if (reduce) { tNow = tMax(); t0 = -1; frame(); drawLanes(); return; }
+  t0 = performance.now(); requestAnimationFrame(tick);
+}
+const bB = document.getElementById('b-before'), bA = document.getElementById('b-after');
+const setMode = (a) => { after = a; bB.setAttribute('aria-pressed', !a); bA.setAttribute('aria-pressed', a); play(hit); };
+bB.addEventListener('click', () => setMode(false));
+bA.addEventListener('click', () => setMode(true));
+document.getElementById('hit-s').addEventListener('click', () => play('snare'));
+document.getElementById('hit-k').addEventListener('click', () => play('kick'));
+document.getElementById('speed').addEventListener('change', e => speed = +e.target.value);
+
+// ---- the snare mics' sum: |sum of gain x polarity x e^(-jwt)|
+const group = [2, 3, 4, 6, 7], gain = { 2: 1, 3: 0.8, 4: 0.25, 6: 0.3, 7: 0.3 };
+const sumDb = (f, aft) => {
+  let re = 0, im = 0;
+  for (const i of group) {
+    const tt = (snareT[i] + (aft ? delay[i] : 0)) / 1000, s = (flipped[mics[i].n] && !aft) ? -1 : 1;
+    re += gain[i] * s * Math.cos(2 * Math.PI * f * tt); im -= gain[i] * s * Math.sin(2 * Math.PI * f * tt);
+  }
+  return 10 * Math.log10(re * re + im * im + 1e-12);
+};
+let pb = 0, pa = 0, n = 0;
+for (let f = 150; f <= 2000; f *= 1.01) { pb += 10 ** (sumDb(f, false) / 10); pa += 10 ** (sumDb(f, true) / 10); n++; }
+const gainDb = 10 * Math.log10(pa / pb);
+const gEl = document.getElementById('gain');
+gEl.firstChild.nodeValue = (gainDb >= 0 ? '+' : '') + gainDb.toFixed(1) + ' dB';
+gEl.querySelector('small').textContent = 'more snare between 150 Hz and 2 kHz, where its body lives, from the same five mics (idealised sum)';
+const svg = document.getElementById('sum');
+function drawSum() {
+  const w = svg.clientWidth, h = 260, l = 36, r = w - 8, tp = 10, bt = h - 26;
+  const fx = (f) => l + Math.log(f / 40) / Math.log(10000 / 40) * (r - l), fy = (d) => tp + (12 - d) / 42 * (bt - tp);
+  const path = (aft) => { let d = ''; for (let px = l; px <= r; px++) { const f = 40 * Math.pow(10000 / 40, (px - l) / (r - l)); d += (px === l ? 'M' : 'L') + px + ' ' + Math.min(bt, Math.max(tp, fy(sumDb(f, aft)))).toFixed(1); } return d; };
+  const ticks = [100, 300, 1000, 3000, 10000].map(f => `<line x1="${fx(f)}" x2="${fx(f)}" y1="${tp}" y2="${bt}" stroke="#23262b"/><text x="${fx(f)}" y="${h - 8}" fill="#6b717a" font-size="13" text-anchor="middle">${f >= 1000 ? f / 1000 + 'k' : f}</text>`).join('');
+  const dbs = [12, 0, -12, -24].map(d => `<line x1="${l}" x2="${r}" y1="${fy(d)}" y2="${fy(d)}" stroke="#23262b"/><text x="${l - 6}" y="${fy(d) + 4}" fill="#6b717a" font-size="13" text-anchor="end">${d > 0 ? '+' + d : d}</text>`).join('');
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.innerHTML = ticks + dbs + `<path d="${path(false)}" fill="none" stroke="#6b717a" stroke-width="2"/><path d="${path(true)}" fill="none" stroke="#62aeff" stroke-width="2.5"/>`;
+}
+const ro2 = new ResizeObserver(drawSum); ro2.observe(svg);
+
+// ---- bars and rules
+document.getElementById('bars').innerHTML = mics.map((m, i) => `<div class="bar" style="--c:${COL[m.g]}"><span class="l">${m.n}</span><div class="t"><div style="width:${(delay[i] / wait * 100).toFixed(1)}%"></div></div><span class="n">${delay[i].toFixed(2)} ms</span></div>`).join('');
+const rules = [
+  ['snare', 'Snare group', `Snare Top, Snare Bottom, Hi-Hat and the overheads land together. Snare Top keeps the full ${wait.toFixed(1)} ms; OH R, ${snareT[7].toFixed(1)} ms late in the room, gets none.`],
+  ['kick', 'Kick', `From its own hits. Kick Out hears the beater ${(kickT[1] - kickT[0]).toFixed(2)} ms after Kick In: Kick In keeps the wait and Kick Out is pulled forward to meet it. The click sets the time, the low end the polarity.`],
+  ['room', 'Rooms', `Polarity, and lined up with each other only. Room L keeps the wait and Room R is pulled ${(snareT[9] - snareT[8]).toFixed(2)} ms forward. They stay far from the kit, so the space stays big.`],
+  ['none', 'Toms and the rest', `Not touched: they only wait the same ${wait.toFixed(1)} ms, so everything keeps its place in time. The snare bottom stays inverted even with ALIGN off.`],
+];
+document.getElementById('rules').innerHTML = rules.map(([g, h, p]) => `<div class="rule" style="--c:${COL[g]}"><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+place();
+tNow = 0; frame(); drawLanes();
+if (!reduce) setTimeout(() => play('snare'), 600);
+}
+</script>
+</body>
+</html>

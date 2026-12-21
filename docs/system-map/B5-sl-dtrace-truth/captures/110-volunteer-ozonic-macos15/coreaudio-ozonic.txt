@@ -1,0 +1,12 @@
+        Ozonic Multichannel:
+
+          Default Output Device: Yes
+          Default System Output Device: Yes
+          Input Channels: 4
+          Manufacturer: M-Audio
+          Output Channels: 4
+          Current SampleRate: 48000
+          Transport: FireWire
+          Input Source: Default
+          Output Source: Default
+

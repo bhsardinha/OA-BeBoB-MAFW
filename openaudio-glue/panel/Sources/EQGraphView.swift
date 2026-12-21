@@ -10,6 +10,8 @@ final class EQGraphView: FlippedView {
 
     var bands: [GlueBand] = GlueChannel().bands { didSet { if bands != oldValue { updateCurve() } } }
     var rate = 48000.0 { didSet { updateCurve() } }
+    var highpass = 0 { didSet { if highpass != oldValue { updateCurve() } } }      // the two filters, drawn into the curve
+    var lowpass = 0 { didSet { if lowpass != oldValue { updateCurve() } } }
     var onChange: (([GlueBand]) -> Void)?
     var isEnabled = true { didSet { alphaValue = isEnabled ? 1 : Theme.disabledAlpha } }
 
@@ -17,6 +19,7 @@ final class EQGraphView: FlippedView {
     private var dots: [CALayer] = []
     private var dragging = -1
     private let readout = CATextLayer()
+    private var hide: DispatchWorkItem?
 
     override init(frame: NSRect) {
         super.init(frame: frame)
@@ -97,7 +100,7 @@ final class EQGraphView: FlippedView {
         var first = true
         for i in 0...n {
             let px = plot.minX + CGFloat(i) * plot.width / CGFloat(n)
-            let m = GlueEQMath.magnitudeDb(bands: bands, rate: rate, at: hz(px))
+            let m = GlueEQMath.magnitudeDb(bands: bands, highpass: highpass, lowpass: lowpass, rate: rate, at: hz(px))
             let pt = CGPoint(x: px, y: y(max(-EQGraphView.rangeDb, min(EQGraphView.rangeDb, m))))
             if first { p.move(to: pt); first = false } else { p.addLine(to: pt) }
         }
@@ -116,6 +119,16 @@ final class EQGraphView: FlippedView {
         let b = bands[i]
         let f = b.freq >= 1000 ? String(format: "%.1fk", b.freq / 1000) : String(format: "%.0f", b.freq)
         readout.string = "\(GlueEQMath.bandNames[i]) \(f) Hz \(String(format: "%+.1f", b.gain)) dB"
+    }
+
+    /// The HP or LP knob under the hand: its corner, where a band's values show. Gone a moment after the last touch.
+    func showFilter(_ filter: Int, _ position: Int) {
+        let t = GlueEQMath.filterText(filter, position)
+        readout.string = (filter == 0 ? "HP " : "LP ") + (position == 0 ? t : t.replacingOccurrences(of: "k", with: " k") + (t.hasSuffix("k") ? "Hz" : " Hz"))
+        hide?.cancel()
+        let work = DispatchWorkItem { [weak self] in guard let s = self, s.dragging < 0 else { return }; s.readout.string = "" }
+        hide = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5, execute: work)
     }
 
     // MARK: mouse

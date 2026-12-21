@@ -2,7 +2,7 @@
 // Banks: Factory (the definition's rom.xml, read only, as Enigma's ROM bank), Keyboard (what Receive brought in), and the user's banks
 // (New / Duplicate / Rename / Delete / Import / Export), each an Enigma-format bank file in Application Support/OpenAudio Riddle/Banks.
 // Preset library: single presets (`.riddlepreset`, same plist keys as a bank's preset) in Application Support/OpenAudio Riddle/Presets.
-// A store without a folder keeps everything in memory (--demo, tests).
+// A store without a folder keeps everything in memory (tests).
 import Foundation
 
 final class RiddleBank {

@@ -1,7 +1,7 @@
 // OpenAudio Glue - CPU bench and value report for the DSP chain (recipe in ../README.md).
 //   glue-bench [channels] [rate] [frames]      defaults: 16 channels, 48000 Hz, 64 frames per block
 // Runs 20 s of audio per channel through the full chain (every stage Full, 4 EQ bands active, compressor at -20 dB)
-// and prints the share of one core it took, then the calibrated trims and a few measured values.
+// and prints the share of one core it took, then the calibrated gains and a few measured values.
 #include "Glue.h"
 #include <chrono>
 #include <cmath>
@@ -45,11 +45,11 @@ int main(int argc, char **argv)
     printf("glue-bench: %d channels, %.0f Hz, %d frames: %.3f s for %.0f s of audio = %.1f %% of one core "
            "(%.2f %% per channel)\n", channels, rate, frames, s, seconds, 100.0 * s / seconds, 100.0 * s / seconds / channels);
     printf("calibration: %.0f ms\n", calMs);
-    printf("trims (dB, after blend) and wet norms (dB):\n");
+    printf("level-matching gains (dB):\n");
     for (int st = 0; st < kStageCount; st++) {
         printf("  %-11s", StageName(st));
         for (int l = 1; l < StageOptionCount(st); l++)
-            printf("  %s %+6.2f / %+6.2f", StageOptionName(st, l), 20 * log10(presets.trim(st, l)), 20 * log10(presets.wetNorm(st, l)));
+            printf("  %s %+6.2f", StageOptionName(st, l), 20 * log10(presets.norm(st, l)));
         printf("\n");
     }
     printf("channel 0: gain reduction %.2f dB, output peak %.3f (input peak 0.25 = -12 dBFS)\n", chain[0].gainReductionDb(), peak);

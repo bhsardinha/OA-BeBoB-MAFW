@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>riddle</key>
+	<dict>
+		<key>vendor</key>
+		<string>OpenAudio</string>
+		<key>category</key>
+		<string>DAW</string>
+		<key>provenance</key>
+		<string>learn</string>
+		<key>sources</key>
+		<array>
+			<string>Host and plug-in commands for the buttons (user, 2026-12-20): previous / next preset and parameter page, learned in the host or plug-in</string>
+			<string>(Komplete Kontrol pages and presets, Pianoteq Next preset, Kontakt, ...); Arturia Analog Lab's own CC28 / CC29 stay in its library</string>
+		</array>
+		<key>layout</key>
+		<dict>
+			<key>buttons</key>
+			<array>
+				<string>preset-prev</string>
+				<string>preset-next</string>
+				<string>page-prev</string>
+				<string>page-next</string>
+			</array>
+		</dict>
+		<key>controls</key>
+		<array>
+			<dict>
+				<key>role</key>
+				<string>preset-prev</string>
+				<key>group</key>
+				<string>Presets</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>preset-next</string>
+				<key>group</key>
+				<string>Presets</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>page-prev</string>
+				<key>group</key>
+				<string>Pages</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+			<dict>
+				<key>role</key>
+				<string>page-next</string>
+				<key>group</key>
+				<string>Pages</string>
+				<key>learn</key>
+				<true/>
+				<key>evidence</key>
+				<string>learn</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

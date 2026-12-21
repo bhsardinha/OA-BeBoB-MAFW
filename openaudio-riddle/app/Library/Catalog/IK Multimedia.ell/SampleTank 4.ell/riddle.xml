@@ -54,6 +54,8 @@
 				<string>sustain-pedal</string>
 			</array>
 		</dict>
+		<key>preset</key>
+		<false/>
 		<key>controls</key>
 		<array>
 			<dict>

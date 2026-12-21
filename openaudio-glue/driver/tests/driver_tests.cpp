@@ -30,6 +30,7 @@ static AudioServerPlugInHostInterface gHostIf = { HPropertiesChanged, HCopy, HWr
 
 // ---- the simulated unit: FW1814, ADAT mode, 48 kHz ----
 static const uint32_t kCh = 16, kFQ = 17;                  // 16 audio quadlets + 1 MIDI per wire frame
+static const uint32_t kOut = kCh + 6;                      // the device's channels: the inputs, then Plate, Echo and Room returns (L, R)
 struct Sim {
     GlueTapPage page;
     std::vector<uint32_t> ring;
@@ -83,15 +84,6 @@ static std::vector<float> KextReference(const Sim &s, uint32_t frames)
     return out;
 }
 
-static Device *NewDevice(Sim &s, Workers *w, AudioObjectID id)
-{
-    Device *d = new Device(id, IO_OBJECT_NULL, &gHostIf, w);
-    TapClient *t = new TapClient();
-    t->attachForTest(&s.page, s.ring.data(), (uint32_t)(s.ring.size() * 4));
-    d->attachForTest(t, Info());
-    return d;
-}
-
 static void SetSettings(Device *d, CFDictionaryRef plist)
 {
     AudioObjectPropertyAddress a = { kGluePropertySettings, kAudioObjectPropertyScopeGlobal, kAudioObjectPropertyElementMaster };
@@ -99,9 +91,28 @@ static void SetSettings(Device *d, CFDictionaryRef plist)
     check(d->set(d->deviceID(), a, 0, nullptr, sizeof p, &p) == noErr, "settings: set accepted");
 }
 
+static void SetNumber(Device *d, CFStringRef key, double v)
+{
+    CFNumberRef n = CFNumberCreate(kCFAllocatorDefault, kCFNumberDoubleType, &v);
+    CFDictionaryRef p = CFDictionaryCreate(kCFAllocatorDefault, (const void **)&key, (const void **)&n, 1, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
+    SetSettings(d, p);
+    CFRelease(p); CFRelease(n);
+}
+
+static Device *NewDevice(Sim &s, Workers *w, AudioObjectID id)
+{
+    Device *d = new Device(id, IO_OBJECT_NULL, &gHostIf, w);
+    TapClient *t = new TapClient();
+    t->attachForTest(&s.page, s.ring.data(), (uint32_t)(s.ring.size() * 4));
+    d->attachForTest(t, Info());
+    SetNumber(d, CFSTR("out"), 0);                         // Output at 0 dB, the default: these tests compare bits
+    return d;
+}
+
 static CFDictionaryRef AllFull()
 {
     UnitSettings s;
+    s.global.outputDb = 0;
     for (int k = 0; k < glue::kStageCount; k++) s.global.level[k] = (uint8_t)(glue::StageOptionCount(k) - 1);
     for (uint32_t c = 0; c < kGlueTapMaxChannels; c++) { s.channel[c].thresholdDb = -20; s.channel[c].source = (uint8_t)(c % glue::kSourceCount); s.channel[c].band[1].gainDb = 4; }
     s.channel[3].on = false;
@@ -127,14 +138,17 @@ int main()
     d->get(d->deviceID(), lat, 0, nullptr, sizeof latency, lsz, &latency);
     const uint32_t L = latency - 113;                      // Glue's fixed delay compensation at this rate
     check(L >= 1 && L <= 8, "latency: the unit's 113 plus the fixed compensation");
-    std::vector<float> out(512 * kCh);
+    std::vector<float> out(512 * kOut);
     d->readInput(st + 1000 - L, L, out.data());            // prime the compensation delay with the frames before 1000
     d->readInput(st + 1000, 512, out.data());
     bool exact = true;
-    for (uint32_t i = 0; i < 512 * kCh; i++) if (memcmp(&out[i], &ref[(size_t)(1000 - L) * kCh + i], 4) != 0) {
-        if (exact) printf("first mismatch: frame %u channel %u: got %.9g want %.9g\n", 1000 + i / kCh, i % kCh, out[i], ref[(size_t)1000 * kCh + i]);
-        exact = false;
+    for (uint32_t i = 0; i < 512; i++) for (uint32_t c = 0; c < kCh; c++) {
+        const float got = out[(size_t)i * kOut + c], want = ref[(size_t)(1000 - L + i) * kCh + c];
+        if (memcmp(&got, &want, 4) != 0) { if (exact) printf("first mismatch: frame %u channel %u: got %.9g want %.9g\n", 1000 + i, c, got, want); exact = false; }
     }
+    bool returnsSilent = true;
+    for (uint32_t i = 0; i < 512; i++) for (uint32_t c = kCh; c < kOut; c++) if (out[(size_t)i * kOut + c] != 0.0f) returnsSilent = false;
+    check(returnsSilent, "fx: with no sends the returns are exact silence");
     check(exact, "bypass: bit-identical to the kext's WorkaroundFor1814InputDelay + FWInt24ScaledToFloat32, delayed by the fixed latency");
 
     // 2. Underrun: frames not written yet come out as silence (FWBaseEngine::ConvertInputSamplesCore rule).
@@ -151,7 +165,7 @@ int main()
         for (uint32_t c = 8; c < kCh; c++) {               // channels without delay: wire slot = channel
             const uint32_t f = (8000 + i - L) & 8191;
             const float want = (float)Unpack(sim.ring[(size_t)f * kFQ + c]) * 1.1920928955078125e-07f;
-            if (out[(size_t)i * kCh + c] != want) across = false;
+            if (out[(size_t)i * kOut + c] != want) across = false;
         }
     check(across, "wrap: a block from frame 8000 to 319 of the next lap reads both segments");
     sim.page.writeOff = 1600 * kFQ * 4;
@@ -170,8 +184,8 @@ int main()
     d->readInput(st + 1000, 512, out.data());
     bool changed = false, offExact = true;
     for (uint32_t i = 0; i < 512; i++) {
-        if (out[(size_t)i * kCh + 0] != ref[(size_t)(1000 - L + i) * kCh + 0]) changed = true;
-        if (i >= L && memcmp(&out[(size_t)i * kCh + 3], &ref[(size_t)(1000 - L + i) * kCh + 3], 4) != 0) offExact = false;
+        if (out[(size_t)i * kOut + 0] != ref[(size_t)(1000 - L + i) * kCh + 0]) changed = true;
+        if (i >= L && memcmp(&out[(size_t)i * kOut + 3], &ref[(size_t)(1000 - L + i) * kCh + 3], 4) != 0) offExact = false;
     }
     check(changed, "settings: a processed channel differs from the input");
     check(offExact, "settings: the channel switched off is bit-exact");
@@ -183,7 +197,7 @@ int main()
     one->startIO(); many->startIO();
     Float64 s1, s2; UInt64 h1, h2, z1, z2;
     one->zeroTimeStamp(s1, h1, z1); many->zeroTimeStamp(s2, h2, z2);
-    std::vector<float> o1(256 * kCh), o2(256 * kCh);
+    std::vector<float> o1(256 * kOut), o2(256 * kOut);
     bool same = true;
     for (int b = 0; b < 16; b++) {
         simB.page.writeOff = (uint32_t)(((b + 1) * 256 + 60) % kGlueTapRingFrames) * kFQ * 4;   // just past this block, as in real IO
@@ -205,7 +219,7 @@ int main()
     e->zeroTimeStamp(sa, ha, za);
     e->readInput(sa, 256, out.data());
     bool quiet = true;
-    for (uint32_t i = 0; i < 256 * kCh; i++) if (out[i] != 0.0f) quiet = false;
+    for (uint32_t i = 0; i < 256 * kOut; i++) if (out[i] != 0.0f) quiet = false;
     check(quiet, "locking: silence before the first wrap time stamp");
     simC.page.wrapCount = 3;
     e->zeroTimeStamp(sa, ha, zb);
@@ -216,6 +230,7 @@ int main()
         Sim simL;
         Device *lk = NewDevice(simL, &three, 32);
         UnitSettings ls;
+        ls.global.outputDb = 0;
         ls.channel[0].thresholdDb = -30; ls.channel[0].linkNext = true; ls.channel[0].band[2].gainDb = 5;
         ls.channel[1].thresholdDb = 0;                     // ignored: the follower takes the leader's settings
         CFDictionaryRef lp = SettingsToPlist(ls, kGlueTapMaxChannels);
@@ -224,7 +239,7 @@ int main()
         lk->startIO();
         Float64 ls0; UInt64 lh, lz;
         lk->zeroTimeStamp(ls0, lh, lz);
-        std::vector<float> lo(256 * kCh);
+        std::vector<float> lo(256 * kOut);
         for (int b = 0; b < 8; b++) {
             simL.page.writeOff = (uint32_t)(((b + 1) * 256 + 60) % kGlueTapRingFrames) * kFQ * 4;
             lk->readInput(ls0 + b * 256, 256, lo.data());
@@ -254,6 +269,7 @@ int main()
             for (size_t i = 0; i < simS.ring.size(); i += 3) simS.ring[i] |= 0x08000000u;   // and some samples near -18 dBFS
             Device *sd = NewDevice(simS, &none, 36 + 4 * k);
             UnitSettings ss;
+            ss.global.outputDb = 0;
             for (int st = 0; st < glue::kStageCount; st++)
                 if (k == 4 || k == st) ss.global.level[st] = (uint8_t)(glue::StageOptionCount(st) - 1);
             CFDictionaryRef sp = SettingsToPlist(ss, kGlueTapMaxChannels);
@@ -261,7 +277,7 @@ int main()
             sd->startIO();
             Float64 s0; UInt64 h0, z0; sd->zeroTimeStamp(s0, h0, z0);
             const std::vector<float> rref = KextReference(simS, 8192);
-            std::vector<float> so(256 * kCh);
+            std::vector<float> so(256 * kOut);
             int changedChannels = 0;
             bool changed[16] = {};
             for (int b = 0; b < 6; b++) {
@@ -269,13 +285,164 @@ int main()
                 sd->readInput(s0 + b * 256, 256, so.data());
                 if (b < 2) continue;
                 for (uint32_t i = 0; i < 256; i++) for (uint32_t c = 0; c < kCh; c++)
-                    if (so[(size_t)i * kCh + c] != rref[(size_t)(b * 256 + i - 1) * kCh + c]) changed[c] = true;
+                    if (so[(size_t)i * kOut + c] != rref[(size_t)(b * 256 + i - 1) * kCh + c]) changed[c] = true;
             }
             for (uint32_t c = 0; c < kCh; c++) changedChannels += changed[c];
             char msg[96]; snprintf(msg, sizeof msg, "colour: %s changes every channel (%d of 16)", what[k], changedChannels);
             check(changedChannels == 16, msg);
             delete sd;
         }
+    }
+
+    // 6d. FX buses: each send reaches its own return, centre or left/right, at the send's level; bypass stops the sends; the Output applies.
+    {
+        Sim simF;
+        for (uint32_t f = 0; f < kGlueTapRingFrames; f++) for (uint32_t q = 0; q < kFQ; q++) simF.ring[(size_t)f * kFQ + q] = 0x40u;        // silence ...
+        for (uint32_t f = 0; f < kGlueTapRingFrames; f++) {                                                                               // ... but 9 and 11
+            const int32_t v = (int32_t)(0.1 * 8388607.0 * sin(2 * 3.14159265358979 * 1500.0 * f / 48000.0));
+            const uint32_t be = (uint32_t)v & 0xffffffu, wire = 0x40u | ((be >> 16) & 0xff) << 8 | ((be >> 8) & 0xff) << 16 | (be & 0xff) << 24;
+            simF.ring[(size_t)f * kFQ + 8] = wire; simF.ring[(size_t)f * kFQ + 10] = wire;
+        }
+        auto energies = [&](const UnitSettings &us, double e[6], double *dry) {                        // the last 4096 of 24576 frames
+            Device *fd = NewDevice(simF, &three, 60);
+            CFDictionaryRef fp = SettingsToPlist(us, kGlueTapMaxChannels); SetSettings(fd, fp); CFRelease(fp);
+            fd->startIO();
+            Float64 f0; UInt64 fh, fz; fd->zeroTimeStamp(f0, fh, fz);
+            std::vector<float> fo(256 * kOut);
+            for (int k = 0; k < 6; k++) e[k] = 0;
+            if (dry) *dry = 0;
+            for (int b = 0; b < 96; b++) {
+                simF.page.writeOff = (uint32_t)(((b + 1) * 256 + 60) % kGlueTapRingFrames) * kFQ * 4;
+                fd->readInput(f0 + b * 256, 256, fo.data());
+                if (b >= 80) for (uint32_t i = 0; i < 256; i++) { for (int k = 0; k < 6; k++) e[k] += pow(fo[(size_t)i * kOut + kCh + (size_t)k], 2); if (dry) *dry += pow(fo[(size_t)i * kOut + 8], 2); }
+            }
+            delete fd;
+        };
+        UnitSettings u; u.global.outputDb = 0;
+        double e[6], dry = 0;
+        for (int bus = 0; bus < glue::kFxCount; bus++) {
+            UnitSettings v = u; v.channel[8].sendDb[bus] = 0; v.channel[8].sendOn = (uint8_t)(1 << bus);
+            energies(v, e, &dry);
+            bool own = e[2 * bus] > 1e-3 * dry && e[2 * bus + 1] > 1e-3 * dry, others = true;
+            for (int k = 0; k < 6; k++) if (k / 2 != bus && e[k] != 0) others = false;
+            char msg[96]; snprintf(msg, sizeof msg, "fx: a send to %s comes back on its own two channels, the others stay silent", glue::FxName(bus));
+            check(own && others, msg);
+        }
+        UnitSettings v = u; v.fx.value[glue::kFxEcho][1] = 0; v.fx.value[glue::kFxEcho][2] = 100; v.fx.value[glue::kFxEcho][3] = 0;    // a clean, single echo
+        v.channel[8].sendDb[glue::kFxEcho] = 0; v.channel[8].sendOn = 1 << glue::kFxEcho;
+        double full[6], lower[6], linked[6], out6[6], off[6];
+        energies(v, full, &dry);
+        check(fabs(10 * log10(full[2] / dry) + 3.0) < 0.5, "fx: a channel on its own sends to the middle, -3 dB each side");
+        v.channel[8].sendDb[glue::kFxEcho] = -20; energies(v, lower, nullptr);
+        check(fabs(10 * log10(lower[2] / full[2]) + 20) < 0.5, "fx: the send knob sets the level");
+        v.channel[8].sendDb[glue::kFxEcho] = 0; v.channel[8].linkNext = true; energies(v, linked, &dry);
+        check(fabs(10 * log10(linked[2] / dry)) < 0.5 && linked[3] < 1e-9 * linked[2], "fx: a linked pair sends left and right (the right input is silent here)");
+        {   // two sends of one channel at their own levels; a send that is off is silent whatever its level
+            UnitSettings w = v; w.channel[8].linkNext = false; w.channel[8].sendDb[glue::kFxEcho] = -10; w.channel[8].sendDb[glue::kFxRoom] = 0; double two[6], one[6];
+            w.channel[8].sendOn = (1 << glue::kFxEcho) | (1 << glue::kFxRoom); energies(w, two, nullptr);
+            check(fabs(10 * log10(two[2] / full[2]) + 10) < 0.5 && two[4] > 0 && two[0] == 0, "fx: every send has its own level");
+            w.channel[8].sendOn = 1 << glue::kFxEcho; energies(w, one, nullptr);
+            check(one[4] == 0 && fabs(10 * log10(one[2] / two[2])) < 0.1, "fx: a send that is off is silent, the others don't move");
+        }
+        {   // the Echo send: lo-fi (4 kHz) by default, full range when switched; 80 Hz always
+            auto echoAt = [&](double hz, bool lofi) {
+                Sim t;
+                for (uint32_t f = 0; f < kGlueTapRingFrames; f++) for (uint32_t q = 0; q < kFQ; q++) t.ring[(size_t)f * kFQ + q] = 0x40u;
+                for (uint32_t f = 0; f < kGlueTapRingFrames; f++) {
+                    const int32_t v = (int32_t)(0.1 * 8388607.0 * sin(2 * 3.14159265358979 * hz * f / 48000.0));
+                    const uint32_t be = (uint32_t)v & 0xffffffu;
+                    t.ring[(size_t)f * kFQ + 8] = 0x40u | ((be >> 16) & 0xff) << 8 | ((be >> 8) & 0xff) << 16 | (be & 0xff) << 24;
+                }
+                UnitSettings e; e.global.outputDb = 0; e.fx.value[glue::kFxEcho][1] = 0; e.fx.value[glue::kFxEcho][2] = 100; e.fx.value[glue::kFxEcho][3] = 0;
+                e.channel[8].sendDb[glue::kFxEcho] = 0; e.channel[8].sendOn = 1 << glue::kFxEcho; e.channel[8].echoLofi = lofi;
+                Device *ed = NewDevice(t, &three, 64);
+                CFDictionaryRef ep = SettingsToPlist(e, kGlueTapMaxChannels); SetSettings(ed, ep); CFRelease(ep);
+                ed->startIO(); Float64 e0; UInt64 eh, ez; ed->zeroTimeStamp(e0, eh, ez);
+                std::vector<float> eo(256 * kOut); double en = 0;
+                for (int b = 0; b < 96; b++) {
+                    t.page.writeOff = (uint32_t)(((b + 1) * 256 + 60) % kGlueTapRingFrames) * kFQ * 4;
+                    ed->readInput(e0 + b * 256, 256, eo.data());
+                    if (b >= 80) for (uint32_t i = 0; i < 256; i++) en += pow(eo[(size_t)i * kOut + kCh + 2], 2);
+                }
+                delete ed;
+                return 10 * log10(en + 1e-30);
+            };
+            const double mid = echoAt(1500, true), loHigh = echoAt(6000, true), hiHigh = echoAt(6000, false), low = echoAt(40, false);
+            char msg[128]; snprintf(msg, sizeof msg, "fx: the Echo send is lo-fi by default (6 kHz %.1f dB under full range)", hiHigh - loHigh);
+            check(hiHigh - loHigh > 8, msg);
+            snprintf(msg, sizeof msg, "fx: and cut under 80 Hz (40 Hz %.1f dB under 1.5 kHz)", mid - low);
+            check(mid - low > 25, msg);
+        }
+        v.channel[8].linkNext = false; v.global.outputDb = -6; energies(v, out6, nullptr);
+        check(fabs(10 * log10(out6[2] / full[2]) + 6) < 0.1, "fx: the Output lowers the returns by the same amount, the effect hears the same level");
+        v.global.outputDb = 0; v.bypass = true; energies(v, off, nullptr);
+        check(off[2] == 0 && off[3] == 0, "fx: the unit's bypass stops the sends");
+    }
+
+    // 6e. Phase align: each channel read its own time back, polarity, the common wait while it is off or the unit is bypassed, and in the latency.
+    {
+        Sim simA;
+        Device *ad = NewDevice(simA, &three, 80);
+        UnitSettings as; as.global.outputDb = 0; as.waitMs = 3.0f; as.alignOn = true;                          // 144 frames at 48 kHz
+        as.align[8].delayMs = 1.0f; as.align[9].delayMs = 0.0f; as.align[9].invert = true; as.align[10].delayMs = 5.0f;      // 48, 0, 240 frames; 11 (index) waits 144
+        as.channel[8].linkNext = true;                                                                           // a link doesn't share delay or polarity
+        CFDictionaryRef ap = SettingsToPlist(as, kGlueTapMaxChannels); SetSettings(ad, ap); CFRelease(ap);
+        ad->performConfigurationChange();                                                                        // as the host does when the wait changes
+        UInt32 al = 0; AudioObjectPropertyAddress la = { kAudioDevicePropertyLatency, kAudioObjectPropertyScopeInput, kAudioObjectPropertyElementMaster };
+        ad->get(ad->deviceID(), la, 0, nullptr, sizeof al, sz, &al);
+        check(al == 113 + L + 144, "align: the wait is part of the latency the DAW is told");
+        ad->startIO();
+        Float64 a0; UInt64 ah, az; ad->zeroTimeStamp(a0, ah, az);
+        const std::vector<float> aref = KextReference(simA, 2048);
+        std::vector<float> ao(512 * kOut);
+        auto matches = [&](uint32_t ch, uint32_t back, float sign) {
+            for (uint32_t i = 64; i < 512; i++) if (ao[(size_t)i * kOut + ch] != sign * aref[(size_t)(1000 + i - L - back) * kCh + ch]) return false;
+            return true;
+        };
+        ad->readInput(a0 + 1000, 512, ao.data());
+        check(matches(8, 48, 1) && matches(9, 0, -1) && matches(10, 240, 1), "align: every channel is read its own time back, with its polarity, to the sample");
+        check(matches(11, 144, 1), "align: a channel outside the align waits like the rest");
+        SetNumber(ad, CFSTR("align"), 0);
+        ad->readInput(a0 + 1000, 512, ao.data());                                                                // crossfades
+        ad->readInput(a0 + 1000, 512, ao.data());
+        check(matches(8, 144, 1) && matches(9, 144, -1) && matches(10, 144, 1), "align: off, every channel waits the same; the polarity stays");
+        SetNumber(ad, CFSTR("bypass"), 1);
+        ad->readInput(a0 + 1000, 512, ao.data()); ad->readInput(a0 + 1000, 512, ao.data());
+        check(matches(9, 144, 1), "align: the unit's bypass gives the raw polarity too");
+        delete ad;
+    }
+
+    // 6f. A measuring run reads the raw inputs from the ring: a click train on two channels, the second 25 frames later and upside down.
+    {
+        Sim simM;
+        for (auto &q : simM.ring) q = 0x40u;
+        auto put = [&](uint32_t frame, uint32_t ch, double v) {
+            const uint32_t be = (uint32_t)(int32_t)(v * 8388607.0) & 0xffffffu;
+            simM.ring[(size_t)(frame & 8191) * kFQ + ch] = 0x40u | ((be >> 16) & 0xff) << 8 | ((be >> 8) & 0xff) << 16 | (be & 0xff) << 24;
+        };
+        int roles[16] = {}; roles[8] = glue::AlignMeter::kPartSnareTop; roles[9] = glue::AlignMeter::kPartBleed;
+        CFMutableArrayRef ra = CFArrayCreateMutable(kCFAllocatorDefault, 0, &kCFTypeArrayCallBacks);
+        for (int r : roles) { CFNumberRef n = CFNumberCreate(kCFAllocatorDefault, kCFNumberIntType, &r); CFArrayAppendValue(ra, n); CFRelease(n); }
+        const void *rk = CFSTR("parts"), *rv = ra;
+        CFDictionaryRef rq = CFDictionaryCreate(kCFAllocatorDefault, &rk, &rv, 1, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
+        simM.page.writeOff = 0;
+        AlignRun run;
+        check(run.startForTest(&simM.page, simM.ring.data(), rq), "align run: starts with a reference");
+        uint32_t seed = 99; std::vector<double> hist(64, 0.0);
+        for (uint32_t t = 0; t < 48000 * 7; t++) {                                                              // a burst of noise every 0.6 s
+            seed ^= seed << 13; seed ^= seed >> 17; seed ^= seed << 5;
+            const double u = fmod(t / 48000.0, 0.6) - 0.3, v = u >= 0 && u < 0.15 ? 0.4 * exp(-u / 0.03) * (seed / 4294967295.0 * 2 - 1) : 0;
+            hist[t & 63] = v;
+            put(t, 8, v); put(t, 9, -0.5 * hist[(t - 25) & 63]);
+            if (t % 384 == 383) { simM.page.writeOff = ((t + 1) & 8191) * kFQ * 4; run.step(); }
+        }
+        CFDictionaryRef st = run.copyStatus();
+        auto num = [](CFDictionaryRef d, CFStringRef k) { double x = -99; CFTypeRef n = CFDictionaryGetValue(d, k); if (n) CFNumberGetValue((CFNumberRef)n, kCFNumberDoubleType, &x); return x; };
+        check(num(st, CFSTR("state")) == AlignRun::kDone && num(st, CFSTR("hits")) == 8, "align run: eight hits heard through the ring");
+        CFArrayRef list = (CFArrayRef)CFDictionaryGetValue(st, CFSTR("channels"));
+        CFDictionaryRef nine = (CFDictionaryRef)CFArrayGetValueAtIndex(list, 9);
+        check(fabs(num(nine, CFSTR("late")) * 48 - 25) < 0.6 && num(nine, CFSTR("inv")) == 1, "align run: 25 frames late and upside down, as it was played");
+        CFRelease(st); CFRelease(rq); CFRelease(ra);
     }
 
     // 7. Properties Core Audio needs.
@@ -289,7 +456,21 @@ int main()
     check(v == 210538784, "properties: clock domain = the unit's");
     AudioStreamBasicDescription f = {};
     p.mSelector = kAudioStreamPropertyVirtualFormat; d->get(d->streamID(), p, 0, nullptr, sizeof f, sz, &f);
-    check(f.mChannelsPerFrame == kCh && f.mSampleRate == 48000 && f.mBitsPerChannel == 32, "properties: 16-channel float32 stream at 48 kHz");
+    check(f.mChannelsPerFrame == kOut && f.mSampleRate == 48000 && f.mBitsPerChannel == 32, "properties: 16 inputs + 6 FX returns, float32 at 48 kHz");
+    for (uint32_t c = 0; c < 6; c++) {
+        static const char *want[6] = { "Plate L", "Plate R", "Echo L", "Echo R", "Room L", "Room R" };
+        AudioObjectPropertyAddress na = { kAudioObjectPropertyElementName, kAudioObjectPropertyScopeInput, kCh + 1 + c };
+        CFStringRef n = nullptr; char b[64] = {};
+        if (d->hasProperty(d->deviceID(), na) && d->get(d->deviceID(), na, 0, nullptr, sizeof n, sz, &n) == noErr && n) { CFStringGetCString(n, b, sizeof b, kCFStringEncodingUTF8); CFRelease(n); }
+        check(strcmp(b, want[c]) == 0, "properties: the FX returns are named");
+    }
+    UnitSettings fresh, round;
+    CFDictionaryRef empty = CFDictionaryCreate(kCFAllocatorDefault, nullptr, nullptr, 0, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
+    check(SettingsFromPlist(empty, fresh) && fresh.global.outputDb == 0 && fresh.channel[0].sendOn == 0 && fresh.channel[0].sendDb[1] == -12, "settings: saved before 1.1: Output 0 dB, sends off, -12 dB when switched on");
+    CFRelease(empty);
+    fresh.global.outputDb = -9; fresh.channel[5].sendDb[0] = 3; fresh.channel[5].sendDb[2] = -20; fresh.channel[5].sendOn = 5; fresh.channel[5].echoLofi = false; fresh.channel[4].highpass = 2; fresh.channel[4].lowpass = 3; fresh.fx.value[glue::kFxRoom][1] = 1.25f;
+    CFDictionaryRef rp = SettingsToPlist(fresh, kCh); SettingsFromPlist(rp, round); CFRelease(rp);
+    check(round.global.outputDb == -9 && round.channel[5].sendDb[0] == 3 && round.channel[5].sendDb[1] == -12 && round.channel[5].sendDb[2] == -20 && round.channel[5].sendOn == 5 && !round.channel[5].echoLofi && round.channel[4].echoLofi && round.channel[4].highpass == 2 && round.channel[4].lowpass == 3 && round.fx.value[glue::kFxRoom][1] == 1.25f, "settings: Output, filters, sends and FX round-trip");
     CFStringRef uid = nullptr;
     p.mSelector = kAudioDevicePropertyDeviceUID; d->get(d->deviceID(), p, 0, nullptr, sizeof uid, sz, &uid);
     char ub[128] = {}; if (uid) { CFStringGetCString(uid, ub, sizeof ub, kCFStringEncodingUTF8); CFRelease(uid); }

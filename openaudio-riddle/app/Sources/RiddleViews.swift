@@ -69,6 +69,16 @@ final class DevicePictureView: FlippedView, NSDraggingSource {
     /// Badge per control: text and colour (nil = none); `showBadges` turns them on
     var badge: ((Int) -> (String, NSColor)?)?
     var showBadges = false { didSet { needsDisplay = true } }
+    /// Badges of neighbouring controls staggered (names are wider than CC numbers): faders, knobs and buttons alternate up / down along their
+    /// row, the four joystick directions stack
+    var staggerBadges = false { didSet { needsDisplay = true } }
+    var badgeFont = Theme.mono(9, .semibold)
+    private lazy var badgeShift: [Int: CGFloat] = {
+        var out: [Int: CGFloat] = [:]
+        for row in ["faders", "knobs", "buttons", "transport"] { for (k, c) in definition.row(row).enumerated() { out[c] = k % 2 == 0 ? -8 : 8 } }
+        for (k, c) in definition.row("joystick").enumerated() { out[c] = CGFloat(k) * 15 - 22 }
+        return out
+    }()
     /// Controls to ring in a colour (the selected instrument of the setup)
     var ringed: [Int: NSColor] = [:] { didSet { needsDisplay = true } }
     var conflicts: Set<Int> = [] { didSet { needsDisplay = true } }
@@ -193,8 +203,10 @@ final class DevicePictureView: FlippedView, NSDraggingSource {
             if let col = ringed[i] { let p = NSBezierPath(roundedRect: r.insetBy(dx: -2, dy: -2), xRadius: 4, yRadius: 4); p.lineWidth = 2; col.setStroke(); p.stroke() }
             if conflicts.contains(i) { let p = NSBezierPath(roundedRect: r.insetBy(dx: -3, dy: -3), xRadius: 4, yRadius: 4); p.lineWidth = 1.5; Theme.red.setStroke(); p.stroke() }
             if showBadges, let (t, col) = badge?(i) {
-                let f = Theme.mono(9, .semibold), w = Theme.textWidth(t, font: f) + 6
-                let b = NSRect(x: (r.midX - w / 2).rounded(), y: (r.midY - 7).rounded(), width: w, height: 14)
+                let f = badgeFont, w = Theme.textWidth(t, font: f) + 6
+                let dy = staggerBadges ? (badgeShift[i] ?? 0) : 0
+                let bh = (f.pointSize + 5).rounded()
+                let b = NSRect(x: (r.midX - w / 2).rounded(), y: (r.midY - bh / 2 + dy).rounded(), width: w, height: bh)
                 Theme.fill(b, radius: 3, NSColor(white: 0.08, alpha: 0.82))
                 let ring = NSBezierPath(roundedRect: b.insetBy(dx: 0.5, dy: 0.5), xRadius: 3, yRadius: 3); ring.lineWidth = 1; col.setStroke(); ring.stroke()
                 Theme.draw(t, in: b.offsetBy(dx: 0, dy: 1), font: f, color: Theme.text)

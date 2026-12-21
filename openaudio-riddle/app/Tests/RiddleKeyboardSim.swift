@@ -1,4 +1,4 @@
-// OpenAudio Riddle -- a simulated keyboard for tests and the demo (plan BUILD_OZONIC_PLAN_v3 R-3). Answers the identity request, serves its
+// OpenAudio Riddle -- a simulated keyboard for the tests (plan BUILD_OZONIC_PLAN_v3 R-3). Answers the identity request, serves its
 // bank on the download request (one frame at a time, the next one after the host's ACK) and stores uploaded frames (ACK each). Built only
 // from the decoded protocol (E1); it says nothing about the real keyboard's timing or the exact identity digits.
 import Foundation

@@ -228,3 +228,39 @@ adds to the kext and the panel.
   reconnect, not to the tap, and fixed (main `PROVENANCE-RESOLUTIONS.md` R144). The user then switched the second unit on and off
   with the fixed driver: audio paused and came back, no panic (the user's report; no capture of the Glue device across it).
 - ~~**Not verified:** the Modern edition has not been run.~~ **Correction 2026-12-15 (main R158):** the user has run Glue, and the panel's Dual window, on the Modern edition; they work.
+
+## G14 — Colour v3: 0 VU = −18 dBFS, maximum at 0 dBFS; Output (2026-12-17)
+- **Request:** user, 2026-12-17 (quoted in `DSP_v1.md` "Colour v3"); an Output control on every channel was proposed and approved the same day (first at −6 dB by default; the user
+  then set the default to 0 dB, after the measurement below).
+- **Evidence:** v2's curves measured with a scratch tool (gain and THD, −36 to +6 dBFS, 100 Hz and 1 kHz); v3's values from `tools/glue-voice`, THD table from `tools/glue-thd`.
+  Host tests `TestOperatingLevel` (every preset at six rates: under 2 % at 0 VU, rising at every 3 dB step, the ladder's value at 0 dBFS), `TestDrive`, `TestOutput`, `TestSmashedSnare`:
+  pass on the dev Mac and on the build PC (10.13.6).
+- **Correction to the proposal:** the user was told a smashed snare would land "around −6, or a little lower" at Output −6 dB. Measured: −11.7 dBFS peak, −18.2 body. Output 0 dB gives
+  −5.7 and −12.2, the numbers the user asked for.
+- **Not verified:** by ear, and on the interface.
+
+## G15 — FX buses: the networks equal the originals; one slip found in kWoodRoom (2026-12-17)
+- **Ports:** `tools/port-diff/verb-diff`, kPlate140 and kWoodRoom at commit `dfa54018`, three settings each at 44.1/48/96/192 kHz, different signals left and right, both outputs compared:
+  bit-identical in 23 of 24 cases, −261 dB in the other.
+- **kWoodRoom's slip:** `kWoodRoomProc.cpp`, right channel, in the block after `a6ZGR[c6ZGR] = ...`: `c6ZBR++` appears where `c6ZAR++` is meant (the counter list of that block reads B, H, N, T, **ZB**, ZG).
+  Effect: right `ZA` has no delay; right `ZB` is written on every other slot and read on the ones between, so it is always zero. Glue runs the whole grid on both sides; the comparison
+  reproduces the slip. kPlate140 has none (52 counters, each advanced once).
+- **kPlate140's late lows:** 50, 100 and 400 Hz bursts come back a second time after 0.7 s at 48 kHz (`vlfpredelay` = 16000 samples at the network's 24 kHz). Glue uses 30 ms.
+- **Host tests** `dsp/tests/fx_tests.cpp` and `driver/tests/driver_tests.cpp` 6d: pass on the dev Mac and on the build PC. Address, undefined-behaviour and thread sanitizers are clean on the dev Mac (the thread
+  sanitizer with the worker threads' Mach semaphores annotated, which it does not know by itself).
+- **HP/LP filters and the reverb low cut** (user, 2026-12-17): host tests `TestEQFilters`, `TestReverbLowCut`; the app's curve against the C++ at 8 points.
+- **Sends** (user, 2026-12-17): first one fader and three buttons per channel, then three knobs (driver test 6d, app tests "send: ...").
+- **Not verified:** by ear; the 22-channel device in Core Audio, the DAW and the Dual aggregate; nothing was installed.
+
+## G16 — Compressor v2: the units' published figures (2026-12-17, web search results, not the units themselves)
+- **1176:** attack 20–800 µs, release 50 ms–1.1 s, program-dependent release, ratios 4–20 (Universal Audio's 1176 manual). **LA-2A:** attack 10 ms; 60 ms to half, 0.5–5 s for the rest, depending on the
+  reduction before (Universal Audio; Vintage King quoting the original manual). **Fairchild 670:** position 1 = 0.2 ms / 0.3 s (Thomann's and Sweetwater's listings; Native Instruments gives other attack
+  values). **Distressor:** attack 50 µs–30 ms, release 0.05–3.5 s, Nuke = brick-wall limiting (Universal Audio's EL8 manual). **SSL E channel:** 30 ms per 20 dB or 3 ms, release 0.1–4 s, gate range
+  0–40 dB (SSL X-Rack listing; Waves says 1 ms for the fast attack). **SSL G bus:** release 0.1, 0.3, 0.6, 1.2 s, auto (Universal Audio).
+- **Not from a source:** which setting suits which instrument, the shape of the auto release, the grit, the expander, the clipper. Design values.
+- **Host tests:** `TestComp*` in `dsp/tests/glue_tests.cpp`. **Not verified:** by ear, or against a real unit.
+
+## G17 — Drum phase align (2026-12-17)
+- Plan: `GLUE_ALIGN_PLAN_v1.md`. Host tests: `dsp/tests/align_tests.cpp` (simulated kit) and `driver/tests/driver_tests.cpp` 6e, 6f (delay, polarity, latency, and a run through a simulated ring).
+- 2026-12-18: the groups and the kick pass (user); host tests "groups" in `align_tests`.
+- **Not verified:** with a real kit; with the tap of a real unit; the audio restart when the wait changes; two units (the user left Dual for later).

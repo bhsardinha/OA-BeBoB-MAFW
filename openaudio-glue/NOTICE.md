@@ -5,9 +5,14 @@ repository `LICENSE`) applies to this folder, except for the third-party code be
 
 ## Airwindows (MIT)
 
-The transformer, tube, desk-colour and tape stages in `dsp/` are ports of Airwindows plug-ins by Chris Johnson:
-**Interstage, Tube2, Channel9, ToTape9**. Source: <https://github.com/airwindows/airwindows>. Their source headers read
-"Copyright (c) Airwindows, Airwindows uses the MIT license", and the repository licence is MIT.
+From Airwindows plug-ins by Chris Johnson, all in `dsp/`:
+- the tube, desk-colour and tape stages are ports of **Tube2, Channel9 and ToTape9**;
+- the Plate and Room buses are built on the reverb networks of **kPlate140 and kWoodRoom**;
+- the Echo bus uses **TapeHack**'s saturation curve.
+
+`tools/port-diff` also contains the resampling of kPlate140 and kWoodRoom, to compare the ports with the originals. Source:
+<https://github.com/airwindows/airwindows>. Their source headers read "Copyright (c) Airwindows, Airwindows uses the MIT license", and the
+repository licence is MIT.
 
 ```
 MIT License
@@ -29,7 +34,7 @@ ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEAL
 
 ## RBJ Audio EQ Cookbook
 
-The EQ filter formulas follow Robert Bristow-Johnson's "Cookbook formulae for audio EQ biquad filter coefficients".
+The EQ filter formulas and the FX buses' low-pass and high-pass filters follow Robert Bristow-Johnson's "Cookbook formulae for audio EQ biquad filter coefficients".
 
 ## M-Audio
 

@@ -4,7 +4,7 @@
 # no hot-plug (cabling only with the units off, power-cycle instead); no flash writes; rate/mode changes, loads and unloads only when the user
 # said yes and nothing streams. Every step that changes state refuses to run without --yes.
 #
-# Usage (on the build PC, from ~/oa-build-mafw):  tests/hw-smoke/phase7.sh <step> [--yes]
+# Usage (on the build PC, from ~/Programming/OpenAudio/oa-build-mafw):  tests/hw-smoke/phase7.sh <step> [--yes]
 #   steps, in session order:
 #     pre        read-only: SIP, bus units (name, GUID, Model_ID), what is attached to them (incl. AppleFWAudio), loaded kexts, streaming state
 #     stage      build kext/helper/panel/tool/bench tools, stage the kext in /tmp + kextutil -t -n (loads nothing)
@@ -27,11 +27,11 @@
 #     status     read-only: short state summary (kexts, units, engines, recorders)
 # Manual checklists in chat (no script step): every panel control (AP-7.6), front panel (AP-7.7), device menu with one / both units (AP-5.3),
 # bus reset by power-cycle (AP-7.8: run `watch`, the user power-cycles, then `bringup`).
-# Environment: UNIT=FW1814 selects the 1814 for rates/loop/soak/replay (default: the Audiophile). RUN=<dir> (default ~/oa-runs/phase7).
+# Environment: UNIT=FW1814 selects the 1814 for rates/loop/soak/replay (default: the Audiophile). RUN=<dir> (default ~/Programming/OpenAudio/oa-runs/phase7).
 set -u
 cd "$(dirname "$0")/../.." || exit 1
 ROOT=$(pwd)
-RUN=${RUN:-$HOME/oa-runs/phase7}; mkdir -p "$RUN"
+RUN=${RUN:-$HOME/Programming/OpenAudio/oa-runs/phase7}; mkdir -p "$RUN"
 LOG="$RUN/session.log"
 KEXT=/tmp/OpenAudioBeBoBMAFW.kext
 BID=com.openaudio.OpenAudioBeBoBMAFW
@@ -135,8 +135,8 @@ factory)
   need_yes; hdr "factory reset vs capture 92 (AP-3.6)"; idle_or_die
   [ "$PROD" = "FW Audiophile" ] || { say "capture 92 is the Audiophile's reference; run with the default UNIT"; exit 1; }
   REF="$ROOT/../docs/system-map/B5-sl-dtrace-truth/captures/92-sl-audiophile-controls-rates-reset/reset/device-settings-after-reset.plist"
-  [ -f "$REF" ] || REF="$HOME/oa-ref/device-settings-after-reset.plist"
-  [ -f "$REF" ] || { say "reference plist missing: copy capture 92's reset/device-settings-after-reset.plist to ~/oa-ref/"; exit 1; }
+  [ -f "$REF" ] || REF="$HOME/Programming/OpenAudio/oa-ref/device-settings-after-reset.plist"
+  [ -f "$REF" ] || { say "reference plist missing: copy capture 92's reset/device-settings-after-reset.plist to ~/Programming/OpenAudio/oa-ref/"; exit 1; }
   MA_CLASS=$CLS "$T/maprop" allxml > "$RUN/factory-before.plist" || exit 1
   # the factory phones level is 0 dB (loud on 32-ohm headphones): dump at once, then the previous settings go back below
   MA_CLASS=$CLS "$T/maprop" set MAMetaResetToFactorySettings 1 | tee -a "$LOG"

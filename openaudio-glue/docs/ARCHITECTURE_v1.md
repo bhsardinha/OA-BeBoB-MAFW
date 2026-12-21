@@ -5,6 +5,10 @@
 > planned hook is one menu item that opens the app (not added yet). The clock-domain mapping is verified (G5 correction, G9). The
 > rows and lines below that said otherwise are marked.
 
+> **Update (2026-12-17, 1.1.0):** after the per-channel chain the plug-in mixes the channels' sends into three FX buses and runs them on the same worker threads, in the same
+> `ReadInput` call (`GlueDevice::processFx`). The device's channels are the unit's inputs, then Plate, Echo and Room (left, right). The `glst` plist gained `out`, `fx` and, per
+> channel, `inv`, `al` (polarity and the phase align's delay; with `align` and `wait` for the unit), `hp`, `lp`, `send` (a level per bus) and `to` (which are on); `glmt` gained `fx` (return peaks) and `inputs`. A third property, `glal`, runs the drum phase align (`GlueAlignRun.h`). The kext and the tap are unchanged.
+
 Target: macOS 10.13.6 High Sierra first, built on the build PC with Xcode 9.4.1 and the 10.13 SDK (plan, "Hard requirement").
 
 ```

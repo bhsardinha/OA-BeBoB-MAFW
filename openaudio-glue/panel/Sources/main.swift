@@ -1,6 +1,7 @@
 // OpenAudio Glue app - entry point. An autonomous app (user, 2026-10-28: "like the firmware tool: can be opened from the panel,
 // but is an autonomous thing"). Arguments:
 //   --demo            two simulated FW1814 Glue devices instead of Core Audio
+//   --fullhd          open in the Full HD layout (8 cards per row), without remembering it
 //   --snapshot DIR    write the window as PNGs (unit A, unit B, unit A with the Dual Glue aggregate) and quit; with --demo this needs
 //                     no hardware (the layout check, as the main panel's --demo --snapshot)
 import AppKit
@@ -19,6 +20,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let c = GlueWindowController(backend: backend)
         controller = c
         c.fitToContent()
+        if args.contains("--fullhd") { c.setFullHD(true, remember: false) }
+        else if UserDefaults.standard.bool(forKey: GlueWindowController.fullHDKey) && c.canFullHD { c.setFullHD(true) }
         c.window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
         buildMenu()
@@ -67,9 +70,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         names.addItem(.separator())
         names.addItem(item("Use the Device's Names (This Unit)", #selector(resetNames)))
         namesItem.submenu = names
+        // View: how many cards per row (user, 2026-12-17)
+        let viewItem = NSMenuItem(); main.addItem(viewItem)
+        let view = NSMenu(title: "View")
+        view.addItem(item("6 Channels per Row", #selector(standardLayout), "1"))
+        view.addItem(item("Full HD \u{2014} 8 Channels per Row", #selector(fullHDLayout), "2"))
+        viewItem.submenu = view
         NSApp.mainMenu = main
     }
 
+    @objc private func standardLayout() { controller?.setFullHD(false) }
+    @objc private func fullHDLayout() { controller?.setFullHD(true) }
     @objc private func band16() { controller?.applyBand16() }
     @objc private func dual32() { controller?.applyDual32() }
     @objc private func resetNames() { controller?.resetNames() }
@@ -78,6 +89,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     override func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
         if menuItem.action == #selector(dual32) { return controller?.hasTwoUnits ?? false }
         if menuItem.action == #selector(toggleAlso) { menuItem.state = (controller?.templatesAlsoSetSettings ?? true) ? .on : .off }
+        if menuItem.action == #selector(standardLayout) { menuItem.state = (controller?.isFullHD ?? false) ? .off : .on }
+        if menuItem.action == #selector(fullHDLayout) {
+            menuItem.state = (controller?.isFullHD ?? false) ? .on : .off
+            return controller?.canFullHD ?? false
+        }
         return true
     }
 
@@ -101,9 +117,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
             self.write(c.window, dir + "/glue-unit-b.png")
             c.selectForSnapshot(unit: 0, dual: true)
+            c.debugTouchFilter(0, 0); c.debugTouchFilter(1, 1)
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
                 self.write(c.window, dir + "/glue-unit-a-dual.png")
-                NSApp.terminate(nil)
+                let panel = c.debugAlign()                                        // the demo's snare and kick hits take 11.2 s
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2.6) { if let w = panel { self.write(w, dir + "/glue-align-listening.png") } }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 11.8) {
+                    if let w = panel { self.write(w, dir + "/glue-align-done.png") }
+                    NSApp.terminate(nil)
+                }
             }
         }
     }

@@ -18,3 +18,6 @@ The spec is M-Audio's Enigma 1.2.2 (`_vendor/Enigma-1.2.2`, private) and its Ozo
 `app/Tests/RiddleTests.swift` (`make test`): 33 checks — bytes, Ozonic definition, all 20 ROM presets through frames and back, download with
 a corrupted frame, upload, timing, Enigma bank and `.syx` round trips. Pass on Swift 6 (dev Mac) and Swift 4.1.2 (build PC). Swift 4.1 note:
 its SILGen crashes on an autoclosure that captures a top-level `guard let` binding in a script file — avoided in the test file.
+
+## Riddle 0.2.0 (2026-12-15): L4 tools
+Virtual MIDI source, Learn Sheet, names on the picture, overlay card. Evidence and what was checked: main `docs/system-map/PROVENANCE-RESOLUTIONS.md` R163.

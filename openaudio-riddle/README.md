@@ -2,7 +2,7 @@
 
 The editor for the **M-Audio Ozonic**'s keyboard: its 20 presets, what every knob, fader, button, wheel, pedal and the joystick sends, the three keyboard zones, program changes. A modern replacement for M-Audio's **Enigma 1.2.2** (2006), which no longer runs on current macOS. Part of [OpenAudio BeBoB MAFW](../README.md); this page is its manual (the app itself shows no explanations, only an info bar).
 
-Status: **0.1.0** — tested against Enigma's own protocol and an emulated Ozonic, **not yet with a real keyboard**. Intel Macs, macOS 10.13 to 15 (one app for all).
+Status: **0.3.0** — tested against Enigma's own protocol and an emulated Ozonic; a volunteer's real Ozonic was identified and its 20 presets received, **sending to a real keyboard is not yet confirmed**. Intel Macs, macOS 10.13 to 15 (one app for all).
 
 <p align="center"><img src="../docs/images/riddle-improved.png" width="820" alt="OpenAudio Riddle, Improved layout"></p>
 
@@ -60,7 +60,7 @@ The library (right side) lists **instruments** and their **parameters**: *Filter
 Sources of the library:
 
 - **Enigma's 98 original libraries** (General MIDI, GM2, MMC, Reason, and the instruments of 2004–2006), bundled inside the app.
-- **Riddle's own 25** (GM2 sound controllers, Mackie Control, MMC transport, piano pedals, orchestral controllers, the main modern synths).
+- **Riddle's own 26** (GM2 sound controllers, Mackie Control, MMC transport, Commands — previous / next preset and page —, piano pedals, orchestral controllers, the main modern synths).
 - **A researched catalog of 100 modern products** — Arturia, Spectrasonics, Native Instruments, u-he, Xfer, Vital, Spitfire, Orchestral Tools, VSL, EastWest, Cinematic Studio, Garritan, Pianoteq, Korg, Roland, GForce, IK, organs and Mellotrons, and more — one vendor at a time, from the vendors' manuals first and then forums and reviews.
 
 **How sure a value is** — every entry carries its evidence, shown in the info bar:
@@ -73,9 +73,29 @@ Sources of the library:
 
 Unconfirmed hints are kept as *learn* with the hint in the description, never as a fixed value. **Your own parameter libraries**: put `.ell` folders (Enigma's format; Riddle's are in `app/Library/` as examples) in `~/Library/Application Support/OpenAudio Riddle/Library/` and they appear in the list.
 
+## MIDI Learn without the keyboard — the Learn Sheet
+
+Instruments graded **learn** need their plug-in to learn each control once. **Keyboard › Learn Sheet** (⌘K) lists the selected preset's controls: control, instrument (in its colour), channel, parameter and the message it sends. **Learn** shows only the controls whose parameter must be learned; **All** shows every control that sends something.
+
+Riddle has its own MIDI output, **OpenAudio Riddle**, visible to every app as a MIDI input. To teach a plug-in a control:
+
+1. In your DAW, let the track with the plug-in receive MIDI from **OpenAudio Riddle** (or from all inputs).
+2. In the plug-in, start MIDI Learn on the parameter (usually right-click › *MIDI Learn*).
+3. In the Learn Sheet, select the control's row and press **Send** (or Return, or double-click). Riddle sends the control's message — a small movement for a CC, ending where it started — and the plug-in maps it.
+
+Repeat for each row. Nothing needs the keyboard: the same messages come from the Ozonic once the preset is sent to it, so the mapping holds. The output also lets you check a DAW's MIDI setup with no keyboard attached. Channel-mode messages (all notes off, reset) are never sent; MMC rows send their MMC command.
+
+<p align="center"><img src="../docs/images/riddle-learn-sheet.png" width="560" alt="The Learn Sheet"></p>
+
+## Labels on the picture and the overlay card
+
+**View › Show Names on Picture** (⌥⌘T) labels every assigned control with its parameter's short name in its instrument's colour (*Cut*, *Res*, *Fdr 3*, *Joy Up*); **Show CC on Picture** (⌘T) shows the message numbers instead. Choosing the mode that is on turns the labels off.
+
+**File › Print Card** (⌘P) prints a card of the selected preset for the desk or the keyboard: the picture with the labels, the instruments with their channels, the three zones, and a legend per instrument (control, parameter, message). The print dialog's *PDF* menu saves it as a file; **Export Card as PDF** (⌥⌘P) does that directly. A4 landscape; a very full preset's legend continues on a second page.
+
 ## Ready-made presets
 
-The library's **Presets** tab holds the Factory and Starter presets and a **ready-made preset for every instrument** (by category), plus *My Presets* (File > *Save Preset to Library*, ⌘S, stores the selected preset there; `~/Library/Application Support/OpenAudio Riddle/Presets/`). Drag one onto a slot A1–B10, or double-click it to load it into the selected slot.
+The library's **Presets** tab holds the Factory and Starter presets and a **ready-made preset for every instrument** (by category; none for generic tables or tables that drive a host app, such as Analog Lab, KOMPLETE or Kontakt), plus *My Presets* (File > *Save Preset to Library*, ⌘S, stores the selected preset there; `~/Library/Application Support/OpenAudio Riddle/Presets/`). Drag one onto a slot A1–B10, or double-click it to load it into the selected slot.
 
 Riddle places an instrument's parameters by what each control is good at:
 
@@ -105,14 +125,7 @@ Read-only banks (Factory, Starter) refuse drops; the info bar says why. Everythi
 
 ## Menus
 
-**File**: New Bank ⌘N, Duplicate Bank ⌘D, Rename, Delete, Import Bank ⌘O, Export Bank ⇧⌘E, Export SysEx ⌘E, Save Preset to Library ⌘S. **Edit**: Undo ⌘Z, Redo ⇧⌘Z, Copy Preset ⌥⌘C, Paste Preset ⌥⌘V, Clear Control ⌘⌫. **Keyboard**: Receive All ⇧⌘R, Send Preset ⌘U, Send All ⇧⌘U, Abort Current Transfer ⌘., Find Keyboard ⌘R. **View**: Classic ⌘1, Improved ⌘2, Picture / List ⌘B, Show CC on Picture ⌘T, Show Library ⌘L, Show Editor ⌘I.
-
-## Command line
-
-- `--demo`: a simulated Ozonic, banks in memory only (try Riddle without a keyboard).
-- `--classic` / `--improved`, `--list`: start in that layout / in the list view.
-- `--probe DIR`: identify the keyboard and Receive its presets without the window's buttons, writing `probe.txt`, `received.xml` and `received.syx` to DIR, then quit (read only; used by the Ozonic volunteer kit).
-- `--snapshot DIR`: PNGs of the window's views, then quit.
+**File**: New Bank ⌘N, Duplicate Bank ⌘D, Rename, Delete, Import Bank ⌘O, Export Bank ⇧⌘E, Export SysEx ⌘E, Print Card ⌘P, Export Card as PDF ⌥⌘P, Save Preset to Library ⌘S. **Edit**: Undo ⌘Z, Redo ⇧⌘Z, Copy Preset ⌥⌘C, Paste Preset ⌥⌘V, Clear Control ⌘⌫. **Keyboard**: Receive All ⇧⌘R, Send Preset ⌘U, Send All ⇧⌘U, Abort Current Transfer ⌘., Learn Sheet ⌘K, Find Keyboard ⌘R. **View**: Classic ⌘1, Improved ⌘2, Picture / List ⌘B, Show CC on Picture ⌘T, Show Names on Picture ⌥⌘T, Show Library ⌘L, Show Editor ⌘I.
 
 ## Building
 

@@ -17,9 +17,9 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>0.1.0</string>
+	<string>0.3.0</string>
 	<key>CFBundleVersion</key>
-	<string>0.1.0</string>
+	<string>0.3.0</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>Contains M-Audio's Ozonic definition, presets and artwork from Enigma 1.2.2. See NOTICE.md.</string>
 	<key>LSMinimumSystemVersion</key>

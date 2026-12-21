@@ -1,8 +1,8 @@
 #!/bin/bash
-# Panel CPU bench (2026-10-21, R119). On the iMac: copy to the build PC, run with the panel built in ~/oa-build-mafw. The screen must be awake and
+# Panel CPU bench (2026-10-21, R119). On the iMac: copy to the build PC, run with the panel built in ~/Programming/OpenAudio/oa-build-mafw. The screen must be awake and
 # unlocked (covered windows stop drawing; OA_BENCH_IGNORE_OCCLUSION=1 forces drawing, without WindowServer composition on a sleeping display).
 # usage: panel-cpubench.sh <label> <args...>   runs a demo panel for 25 s, reports its CPU and WindowServer's CPU (top, 5 s samples, first skipped)
-APP=~/oa-build-mafw/control-panel/build/"OA BeBoB MAFW.app"/Contents/MacOS/"OA BeBoB MAFW"
+APP=~/Programming/OpenAudio/oa-build-mafw/control-panel/build/"OA BeBoB MAFW.app"/Contents/MacOS/"OA BeBoB MAFW"
 label=$1; shift
 "$APP" --demo "$@" >/dev/null 2>&1 &
 P=$!; sleep 4

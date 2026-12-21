@@ -16,16 +16,16 @@ LIBS=../_vendor/Enigma-1.2.2/Enigma.app/Contents/Resources/Library          # En
 
 echo "== app (build PC)"
 (cd .. && BUILDPC=$HOST openaudio-mafw-bebob/scripts/sync-to-buildpc.sh >/dev/null)
-ssh "$HOST" 'mkdir -p ~/oa-build-riddle/riddle ~/oa-build-riddle/Definitions ~/oa-build-riddle/Library'
-rsync -a --delete --exclude build ./ "$HOST":oa-build-riddle/riddle/
-rsync -a --delete "$DEFS/Ozonic.eld" "$DEFS/Globals.xml" "$DEFS/Mac.xml" "$HOST":oa-build-riddle/Definitions/
-rsync -a --delete "$LIBS/" "$HOST":oa-build-riddle/Library/
-ssh "$HOST" 'cd ~/oa-build-riddle/riddle/app && rm -rf build && make app MAFW=$HOME/oa-build-mafw ENIGMA=$HOME/oa-build-riddle/Definitions ENIGMALIB=$HOME/oa-build-riddle/Library >/dev/null \
+ssh "$HOST" 'mkdir -p ~/Programming/OpenAudio/oa-build-riddle/riddle ~/Programming/OpenAudio/oa-build-riddle/Definitions ~/Programming/OpenAudio/oa-build-riddle/Library'
+rsync -a --delete --exclude build ./ "$HOST":Programming/OpenAudio/oa-build-riddle/riddle/
+rsync -a --delete "$DEFS/Ozonic.eld" "$DEFS/Globals.xml" "$DEFS/Mac.xml" "$HOST":Programming/OpenAudio/oa-build-riddle/Definitions/
+rsync -a --delete "$LIBS/" "$HOST":Programming/OpenAudio/oa-build-riddle/Library/
+ssh "$HOST" 'cd ~/Programming/OpenAudio/oa-build-riddle/riddle/app && rm -rf build && make app MAFW=$HOME/Programming/OpenAudio/oa-build-mafw ENIGMA=$HOME/Programming/OpenAudio/oa-build-riddle/Definitions ENIGMALIB=$HOME/Programming/OpenAudio/oa-build-riddle/Library >/dev/null \
   && /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString '"$VERSION"'" "build/OpenAudio Riddle.app/Contents/Info.plist" \
-  && ~/oa-build-mafw/scripts/check-self-contained.sh build \
+  && ~/Programming/OpenAudio/oa-build-mafw/scripts/check-self-contained.sh build \
   && tar -C build -czf build/app.tgz "OpenAudio Riddle.app"'
 STAGE=$ROOT/installer/build; rm -rf "$STAGE"; mkdir -p "$STAGE" dist
-scp -q "$HOST":oa-build-riddle/riddle/app/build/app.tgz "$STAGE/"
+scp -q "$HOST":Programming/OpenAudio/oa-build-riddle/riddle/app/build/app.tgz "$STAGE/"
 tar -C "$STAGE" -xzf "$STAGE/app.tgz"
 
 DMG=dist/OpenAudio-Riddle-$VERSION.dmg

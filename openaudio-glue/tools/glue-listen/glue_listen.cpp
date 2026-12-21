@@ -9,7 +9,7 @@
 //        a               Transformer, Tube and Tape to the next level together (Desk keeps its option)
 //        space           A/B: Glue <-> dry (the chain keeps running, so the switch is instant)
 //        , / .           compressor threshold -2 / +2 dB (0 dB = off)   (keys chosen for a Spanish keyboard, user 2026-10-28)
-//        s               compressor source: General, Drums (keeps transients), Vocals, Heavy guitar, Bass, Synth
+//        s               compressor source: the next of the eight (dsp/GlueComp.h)
 //        e               next EQ curve (flat, smile, low-mid cut, presence, low-end cut, scoop, punch, air)
 //        ' / ¡           output level -1 / +1 dB (both A and B); ¡ arrives as UTF-8 C2 A1, the A1 byte is taken
 //        q               quit
@@ -75,7 +75,7 @@ static OSStatus Render(void *, AudioUnitRenderActionFlags *, const AudioTimeStam
     for (int s = 0; s < kStageCount; s++) if (gS.level[s].load() != gApplied[s]) changed = true;
     const int th = gS.thresholdDb.load(), eq = gS.eqCurve.load(), src = gS.source.load();
     if (changed) {
-        GlobalSettings g;
+        GlobalSettings g; g.outputDb = 0;                       // this player has its own output level
         for (int s = 0; s < kStageCount; s++) { gApplied[s] = gS.level[s].load(); g.level[s] = (uint8_t)gApplied[s]; }
         gChain[0].setGlobal(g); gChain[1].setGlobal(g);
     }

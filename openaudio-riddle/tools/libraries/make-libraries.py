@@ -15,6 +15,8 @@ Messages (Ozonic manual Appendix B; definition `control` strings, A7 E2):
   MMC: "midicc=149 channel=127 lsb=<command>" (MMC commands.ell). An explicit channel= stays (Mackie channels, GM drums on 10).
 kind: fixed (the instrument's own default CCs) or learn (no fixed map: Riddle gives free CCs, the plug-in learns them).
 provenance per library: manual (vendor documentation / spec), community (forum reports), learn.
+preset=False: the library gives no ready-made preset (user, 2026-12-20: generic tables and tables that drive a host app rather than an
+instrument; their commands are in the Commands library, the library stays in the drawer for single controls).
 """
 import os, plistlib, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -37,9 +39,9 @@ def P(name, control=None, role=None, group="", learn=False, desc=""):
     return d
 
 LIBS = []
-def lib(uid, name, short, vendor, category, provenance, controls, layout, sources):
+def lib(uid, name, short, vendor, category, provenance, controls, layout, sources, preset=True):
     LIBS.append({"unique id": uid, "name": name, "short name": short, "vendor": vendor, "category": category,
-                 "priority": 400, "provenance": provenance, "sources": sources, "controls": controls, "layout": layout})
+                 "priority": 400, "provenance": provenance, "sources": sources, "controls": controls, "layout": layout, "preset": preset})
 
 # ---------------------------------------------------------------- generic / DAW
 lib(20001, "GM2 Sound Controllers", "GM2", "MIDI Association", "Generic", "manual", [
@@ -83,6 +85,13 @@ lib(20004, "MIDI Learn Controller", "Learn", "OpenAudio", "DAW", "learn",
      "joystick": ["joy-right", "joy-left", "joy-up", "joy-down"], "buttons": ["button%d" % i for i in range(1, 10)]},
     ["Every control on its own CC that no instrument uses by default (14-15, 20-31, 85-90, 102-119): MIDI-learn anything in the DAW or a plug-in"])
 
+lib(20005, "Commands", "Commands", "OpenAudio", "DAW", "learn",
+    [P("Previous Preset", None, "preset-prev", "Presets", True), P("Next Preset", None, "preset-next", "Presets", True),
+     P("Previous Page", None, "page-prev", "Pages", True), P("Next Page", None, "page-next", "Pages", True)],
+    {"buttons": ["preset-prev", "preset-next", "page-prev", "page-next"]},
+    ["Host and plug-in commands for the buttons (user, 2026-12-20): previous / next preset and parameter page, learned in the host or plug-in",
+     "(Komplete Kontrol pages and presets, Pianoteq Next preset, Kontakt, ...); Arturia Analog Lab's own CC28 / CC29 stay in its library"])
+
 # ---------------------------------------------------------------- keys
 lib(20010, "Piano Pedals", "Pedals", "MIDI Association", "Keys", "manual", [
     P("Sustain", pedal(64), "sustain-pedal", "Pedals"), P("Sostenuto", btn(66), "sostenuto", "Pedals"), P("Soft (una corda)", btn(67), "soft", "Pedals"),
@@ -108,7 +117,7 @@ lib(20013, "Electric Piano (learn)", "E.Piano", "Generic", "Keys", "learn", [
         ("Tone", "cutoff", "Amp"), ("Chorus", "chorus", "Effects"), ("Phaser", "phaser", "Effects"), ("Delay", "delay", "Effects"),
         ("Reverb", "reverb", "Effects"), ("Volume", "volume", "Output")]] + [P("Sustain", pedal(64), "sustain-pedal", "Pedals")],
     {"knobs": ["lfo-rate", "lfo-amount", "drive", "cutoff", "chorus", "phaser", "delay", "reverb"], "faders": ["volume"]},
-    ["Rhodes / Wurlitzer style instruments (Arturia Stage-73 / Wurli V, NI Scarbee, Keyscape EP patches, …): learn"])
+    ["Rhodes / Wurlitzer style instruments (Arturia Stage-73 / Wurli V, NI Scarbee, Keyscape EP patches, …): learn"], preset=False)
 
 # ---------------------------------------------------------------- orchestral
 lib(20020, "Spitfire Audio", "Spitfire", "Spitfire Audio", "Orchestral", "manual", [
@@ -145,7 +154,8 @@ lib(20030, "Arturia Analog Lab", "Analog Lab", "Arturia", "Synth", "community", 
     P("Movement", cc(77), "lfo-amount", "Macros"), P("Previous Preset", btn(28), "preset-prev", "Browse"), P("Next Preset", btn(29), "preset-next", "Browse"),
     P("Mod Wheel", cc(1), "modulation")],
     {"knobs": ["cutoff", "resonance", "attack", "lfo-amount"], "buttons": ["preset-prev", "preset-next"]},
-    ["Arturia forum: Analog Lab macros CC74 Brightness, CC71 Timbre, CC76 Time, CC77 Movement (generic controller); CC28 / CC29 = previous / next preset"])
+    ["Arturia forum: Analog Lab macros CC74 Brightness, CC71 Timbre, CC76 Time, CC77 Movement (generic controller); CC28 / CC29 = previous / next preset"],
+    preset=False)
 
 lib(20031, "Arturia Pigments", "Pigments", "Arturia", "Synth", "community", [
     P("Macro 1", cc(16), "macro1", "Macros"), P("Macro 2", cc(17), "macro2", "Macros"), P("Macro 3", cc(18), "macro3", "Macros"), P("Macro 4", cc(19), "macro4", "Macros"),
@@ -169,7 +179,7 @@ for uid, name, short, vendor, note_ in [
         (20046, "u-he Hive", "Hive", "u-he", "KVR (u-he): CC1 per voice; learn"),
         (20047, "Synth (learn)", "Synth", "Generic", "Any synth with MIDI Learn")]:
     lib(uid, name, short, vendor, "Synth", "learn", [P(n, None, r, g, True) for n, r, g in SYNTH] + [P("Mod Wheel", cc(1), "modulation")],
-        SYNTH_LAYOUT, [note_])
+        SYNTH_LAYOUT, [note_], preset=uid != 20047)
 
 lib(20050, "Pad (learn)", "Pad", "Generic", "Pad", "learn", [
     P(n, None, r, g, True) for n, r, g in [("Filter", "cutoff", "Tone"), ("Resonance", "resonance", "Tone"), ("Movement", "lfo-amount", "Motion"),
@@ -178,7 +188,7 @@ lib(20050, "Pad (learn)", "Pad", "Generic", "Pad", "learn", [
         ("Delay", "delay", "Space"), ("Volume", "volume", "Output")]] + [P("Mod Wheel", cc(1), "modulation")],
     {"knobs": ["cutoff", "resonance", "lfo-amount", "lfo-rate", "macro1", "macro2", "macro3", "macro4"],
      "faders": ["attack", "release", "reverb", "delay", "volume"]},
-    ["Pads in Omnisphere, Pigments, Serum, Kontakt: macro-style controls, learn"])
+    ["Pads in Omnisphere, Pigments, Serum, Kontakt: macro-style controls, learn"], preset=False)
 
 lib(20060, "GM Drums", "Drums", "MIDI Association", "Drums", "manual", [
     P(n, note(k, 10), r, "Pads") for n, k, r in [("Kick", 36, "kick"), ("Snare", 38, "snare"), ("Closed Hat", 42, "hat-closed"), ("Open Hat", 46, "hat-open"),
@@ -228,7 +238,8 @@ def main():
                              "evidence": "learn" if learn else L["provenance"]})
         write_ell(OUT, vendor=L["vendor"], name=L["name"], short=L["short name"], description="%s %s" % (L["vendor"], L["category"]),
                   uid=L["unique id"], priority=L["priority"], controls=controls,
-                  extra={"vendor": L["vendor"], "category": L["category"], "provenance": L["provenance"], "sources": L["sources"], "layout": L["layout"]})
+                  extra=dict({"vendor": L["vendor"], "category": L["category"], "provenance": L["provenance"], "sources": L["sources"], "layout": L["layout"]},
+                             **({} if L["preset"] else {"preset": False})))
     with open(os.path.join(OUT, "Starter.plist"), "wb") as f: plistlib.dump({"name": "Starter", "presets": STARTER}, f)
     assert len(STARTER) == 20
     print(len(LIBS), "libraries,", len(STARTER), "starter presets ->", os.path.normpath(OUT))

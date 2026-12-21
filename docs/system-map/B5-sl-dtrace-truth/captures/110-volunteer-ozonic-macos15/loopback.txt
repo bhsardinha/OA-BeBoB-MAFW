@@ -1,0 +1,5 @@
+== looplat 48 kHz / 256 frames, cable OUT 3/4 -> LINE IN 3/4
+set rate 48000 -> 0
+rate 48000  buffer 256 frames (5.3 ms)  - clicks on every output, watching every input
+no click came back (threshold 0.030). Loudest input sample per channel: 1:0.0000 2:0.0000 3:0.0000 4:0.0000
+check the loopback cable (OUT n -> IN n), the output level in the panel and the input gain

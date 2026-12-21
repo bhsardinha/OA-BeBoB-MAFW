@@ -12,15 +12,15 @@ These are BridgeCo BeBoB FireWire interfaces that M-Audio stopped supporting yea
 
 > **Homebrew and experimental.** A hobby project, not a product: the kernel extension is **unsigned and will stay unsigned**, so it runs only with **System Integrity Protection disabled**, and nothing is promised or supported.
 
-> **Current version: 0.7.1** (driver 0.5.1, panel 2.3) — [changelog](openaudio-mafw-bebob/CHANGELOG.md). New in 0.7.1: the **[M-Audio Ozonic](#ozonic)** (audio, mixer, MIDI; **not yet tested on a real unit**) and **[OpenAudio Riddle](#openaudio-riddle-ozonic-keyboard-editor) 0.1.0**, the editor for the Ozonic's keyboard presets that replaces M-Audio's Enigma. Previous: 0.6.0 (bus-reset panic fix, [OpenAudio Glue](#openaudio-glue-firewire-1814) 1.0.0).
+> **Current version: 0.7.1** (driver 0.5.1, panel 2.3) — [changelog](openaudio-mafw-bebob/CHANGELOG.md). New in 0.7.1: the **[M-Audio Ozonic](#ozonic)** (audio, mixer, MIDI; **first run on a real unit by a volunteer, macOS 15: works**) and **[OpenAudio Riddle](#openaudio-riddle-ozonic-keyboard-editor)**, the editor for the Ozonic's keyboard presets that replaces M-Audio's Enigma. Updated since: **Glue 1.1.0** (FX buses, filters, new compressor, drum phase align) and **Riddle 0.3.0** (MIDI output and Learn Sheet). Previous: 0.6.0 (bus-reset panic fix, [OpenAudio Glue](#openaudio-glue-firewire-1814) 1.0.0).
 
 ## Highlights
 
-- **Four interfaces, alone or together:** FireWire 1814, FireWire Audiophile, FireWire 410 and Ozonic (the Ozonic not yet tested on a unit), every rate and channel mode, MIDI, about 9 ms round trip at 48 kHz / 64 frames.
+- **Four interfaces, alone or together:** FireWire 1814, FireWire Audiophile, FireWire 410 and Ozonic, every rate and channel mode, MIDI, about 9 ms round trip at 48 kHz / 64 frames.
 - **Two editions from one source tree:** Classic (macOS 10.13 to 10.15) and Modern (macOS 11 to 15, Intel).
 - **A full control panel** for each model: mixer, outputs, phones, hardware page, presets, Level Controller, status menu, big meter, stereo pairs as separate CoreAudio devices, follow the external clock rate.
 - **The [Advanced window](#advanced-window-firewire-1814) for the FireWire 1814:** the panel organised by what you are doing — DAW, direct monitoring with cue mixes, the 1814 as converter for an analog console (with CUE), outboard loops — each mode with its own mixer scene, plus your own modes. The **Dual window** drives two FireWire 1814s as one 32-in / 24-out device.
-- **[OpenAudio Glue](#openaudio-glue-firewire-1814) (optional, FireWire 1814):** a second input device per unit that carries the inputs through a transformer, tube, EQ, compressor, desk and tape chain, with its own app. A separate download.
+- **[OpenAudio Glue](#openaudio-glue-firewire-1814) (optional, FireWire 1814):** a second input device per unit that carries the inputs through a transformer, tube, EQ, compressor, desk and tape chain, with three FX buses and a drum phase align, in its own app. A separate download.
 - **[OpenAudio Riddle](#openaudio-riddle-ozonic-keyboard-editor) (Ozonic):** the keyboard's presets, zones and controller assignments, with a library of modern instruments and ready-made presets. A separate download, no installer.
 - **Units can be switched on and off while the Mac runs:** audio on the other interface pauses for a few seconds and continues.
 - **An installer that updates in place** and keeps your settings, and an Uninstall app.
@@ -81,11 +81,25 @@ To remove everything, run **Uninstall OA BeBoB MAFW** from the disk image and re
 ### Audio and MIDI
 
 - **Every rate and channel mode** of each interface (see [Interfaces](#interfaces)), including the FireWire 1814's ADAT and S/PDIF modes and 176.4 / 192 kHz.
-- **Low latency:** about 9 ms round trip at 48 kHz with a 64-frame buffer; the latency reported to CoreAudio matches the measured one.
+- **Low latency:** about 9 ms round trip at 48 kHz with a 64-frame buffer ([table](#latency-and-buffer-size)); the latency reported to CoreAudio matches the measured one.
 - **MIDI** in and out on every interface, through M-Audio's own CoreMIDI plug-in.
 - **Plug and play:** the interface comes up by itself after power-up and after a restart, with its saved settings.
 - **Several units at once** on one FireWire bus; the panel switches between them.
 - **Factory reset** gives the official driver's factory state.
+
+### Latency and buffer size
+
+Round trip through the DAW at 48 kHz (256 measured on an Ozonic; the rest computed as 2 × buffer + 319 samples):
+
+| Buffer (samples) | Buffer (time) | Round trip (samples) | Round trip (time) |
+|---|---|---|---|
+| 32 | 0.7 ms | 383 | 8.0 ms |
+| 64 | 1.3 ms | 447 | 9.3 ms |
+| 128 | 2.7 ms | 575 | 12.0 ms |
+| 256 | 5.3 ms | 831 | 17.3 ms |
+| 512 | 10.7 ms | 1343 | 28.0 ms |
+| 1024 | 21.3 ms | 2367 | 49.3 ms |
+| 2048 | 42.7 ms | 4415 | 92.0 ms |
 
 ### Stereo pairs as separate CoreAudio devices
 
@@ -141,30 +155,32 @@ Two FireWire 1814s used as one macOS aggregate device (32 in / 24 out with ADAT,
 An optional spin-off, published with 0.6.0 as its own disk image. Glue gives each FireWire 1814 a second Core Audio **input** device ("FireWire 1814 Glue") with the same inputs, already processed by an analog-style chain, so the colour is recorded:
 
 ```
-Transformer → Tube → EQ (4 bands) → Compressor → Desk colour → Tape
+Transformer → Tube → HP/LP + EQ (4 bands) → Compressor → Desk colour → Tape → Output
 ```
 
-- **Global per unit:** transformer, tube and tape (Off / Soft / Medium / High / Full), desk colour (Neve, API or SSL flavour, Medium or High), and a Drive of 0 to +18 dB into the colour stages.
-- **Per channel:** ON (off is a bit-exact pass-through), a one-knob compressor with a Source voicing (General, Drums, Vocals, Heavy guitar, Bass, Synth), a 4-band EQ on an XY graph, stereo link per pair.
+- **Global per unit:** transformer, tube and tape (Off / Soft / Medium / High / Full), desk colour (Neve, API or SSL flavour, Medium or High), a Drive of 0 to +18 dB into the colour stages and an Output of 0 to −12 dB. Calibrated like analog gear: 0 VU = −18 dBFS, maximum colour at 0 dBFS.
+- **Per channel:** ON (off is a bit-exact pass-through), HP / LP filters, a 4-band EQ on an XY graph, a one-knob compressor with a Source voicing after classic units (General, Kick & Toms, Snare, Overheads, Rooms, Bass, Dst Guitars, Vocals), stereo link per pair, and three FX sends.
+- **FX buses:** Plate, Echo (lo-fi by default) and Room, four knobs each; their stereo returns are six more channels of the Glue device.
+- **Drum phase align** (channels 1–10): snare and kick hits line up the drum mics in time and polarity.
 - **The OpenAudio Glue app** sets it, in the style of the control panel; the panel has a menu item that opens it. With two FireWire 1814s the app creates a "Dual FireWire 1814 Glue" aggregate (processed inputs 1–32, raw inputs 33–64, outputs 1–24).
 - **How it works:** an AudioServerPlugIn reads the interface's inputs from the driver through a read-only tap and runs on the interface's own clock. The plain interface device is unchanged.
 
-<p align="center"><img src="openaudio-glue/docs/images/glue-app-demo-v1.png" width="820" alt="The OpenAudio Glue app (demo mode)"></p>
+<p align="center"><img src="openaudio-glue/docs/images/glue-app-demo-v3.png" width="820" alt="The OpenAudio Glue 1.1.0 app (demo mode)"></p>
 
-**Install:** first the main package 0.6.0 or later and a restart, then `OpenAudio-Glue-1.0.2-classic.dmg` (macOS 10.13 to 10.15) or `-modern.dmg` (macOS 11 to 15, Intel) from the same release. The colour stages are ports of [Airwindows](https://github.com/airwindows/airwindows) plug-ins by Chris Johnson (MIT). Everything else is in [`openaudio-glue/README.md`](openaudio-glue/README.md).
+**Install:** first the main package 0.6.0 or later and a restart, then `OpenAudio-Glue-1.1.0-classic.dmg` (macOS 10.13 to 10.15) or `-modern.dmg` (macOS 11 to 15, Intel) from the same release. The colour stages are ports of [Airwindows](https://github.com/airwindows/airwindows) plug-ins by Chris Johnson (MIT). Everything else is in [`openaudio-glue/README.md`](openaudio-glue/README.md).
 
 **Status:** used with two FireWire 1814s.
 
 ## Ozonic
 
-**Status: supported, not yet tested on a real Ozonic.** The driver and panel were built from the official 1.11.2 driver and panel (every table checked byte for byte against the official kext; the panel's controls mapped by running the official panel against a simulated Ozonic on Mac OS X 10.6). Nobody has run it with the keyboard yet: a volunteer run on macOS 15 is planned. If you own an Ozonic and want to help, open an issue.
+**Status: supported; first run on a real Ozonic by a volunteer (macOS 15.8.2, Modern edition, December 2026): it works.** The driver loads, the Ozonic appears in CoreAudio with 4 inputs and 4 outputs at 44.1 to 96 kHz, audio played out came back on the inputs through a loopback cable, the MIDI ports are there, the panel shows every page and OpenAudio Riddle read the keyboard's 20 presets; the volunteer uses it in a DAW. The driver and panel were built from the official 1.11.2 driver and panel (every table checked byte for byte against the official kext; the panel's controls mapped by running the official panel against a simulated Ozonic on Mac OS X 10.6). Other Ozonic owners: reports are welcome in an issue.
 
 - **Audio:** 4 inputs and 4 outputs at 44.1, 48, 88.2 and 96 kHz. The interface carries its channels on the wire in the order 1, 3, 2, 4; the driver reorders them as the official driver does, so CoreAudio sees 1, 2, 3, 4.
 - **MIDI:** two ports, **Keyboard** (the keys, knobs, faders and buttons of the Ozonic) and **External** (the MIDI In / Out jacks). OpenAudio Riddle uses the Keyboard port.
 - **Mixer (panel):** four stereo strips — software returns 1/2 and 3/4 (what applications play) and inputs 1/2 and 3/4 — each with level, mute, solo, link and an output pair (1/2 or 3/4); the inputs also have pan. What you hear of the inputs depends on these strips **and** on the analog **Direct Monitor Level** knob on the Ozonic.
 - **Direct monitoring (hidden setting):** the official driver has a "direct monitoring" switch that only ever turns on: it **unmutes every input strip** and sends their levels again (on Windows it serves ASIO Direct Monitoring). It has no "off": muting is done strip by strip in the mixer. The panel does not show it; a DAW that uses CoreAudio's "Thru" controls reaches the same function.
 - **Factory reset** (About page) restores the manual's defaults.
-- **Not known until a unit is tried:** whether the Ozonic starts in its bootloader (the driver then starts its firmware, as for the FireWire 1814) or straight from flash — the driver handles both, as the official one did.
+- **Start-up:** the volunteer's Ozonic started straight from flash; the driver also handles a unit that starts in its bootloader (it then starts the firmware, as for the FireWire 1814), as the official one did.
 
 ## OpenAudio Riddle (Ozonic keyboard editor)
 
@@ -175,7 +191,8 @@ A modern replacement for M-Audio's **Enigma** (2006), the editor for the Ozonic'
 - **Banks:** Factory and Starter (read only), Keyboard (what Receive brought in), your own banks; undo / redo; Enigma's drag and drop (a plain drag swaps, ⌥-drag copies).
 - **Library:** Enigma's original parameter libraries, plus libraries for modern instruments (Arturia, Spectrasonics, Native Instruments, u-he, Spitfire, Orchestral Tools, VSL, Cinematic Studio, Korg, Roland and more), each value marked as from the vendor's manual, from forum reports, or to be MIDI-learned. Drag a parameter onto a control, an instrument onto a row of controls.
 - **Presets:** a Starter bank of 20 multi-instrument presets and one ready-made preset per instrument, laid out by function: faders for levels, envelopes and drawbars (C9 = master volume), knobs for tone, the joystick only for real XY controls, buttons for switches, wheels and pedals for performance, transport as MMC.
-- **Not yet tested with a real Ozonic** (tested against an emulated one).
+- **Learn Sheet and MIDI output:** Riddle's own MIDI port sends a control's message, so a plug-in can MIDI-learn it without the keyboard; a Commands library holds previous / next preset and page for the buttons; the preset's layout prints as a card or PDF.
+- **With a real Ozonic:** a volunteer's keyboard was identified and its 20 presets received; sending presets to a real unit is not yet confirmed (it was tested against an emulated one).
 
 Riddle contains M-Audio's Ozonic definition, factory presets, artwork and Enigma's libraries inside the app (not in this repository); see [`NOTICE.md`](NOTICE.md).
 
@@ -241,7 +258,7 @@ The Advanced, Dual and Ozonic screenshots are the panel's demo mode; the Riddle 
 5. **Switching an interface on or off while another is in use** interrupts the audio of the one in use for a few seconds (the FireWire bus resets and the driver re-makes its connections); it then continues by itself. Before 0.6.0 this could panic the Mac with two FireWire 1814s.
 6. **Rough edges:** diagnostic logging is still compiled in; English only.
 7. **Advanced window (new in 0.5.0, fixed in 0.5.1):** each mode's interface scene was written and read back on two real FireWire 1814s, but some interactions inside the views have been checked only in the panel's demo mode (the 0.5.1 Aux changes: logic tests and demo snapshots only).
-8. **Ozonic (new in 0.7.1): not tested on a real unit.** Audio, mixer, MIDI and OpenAudio Riddle were checked against the official software, simulators and an emulated keyboard only.
+8. **Ozonic (new in 0.7.1): one real unit so far.** A volunteer's run on macOS 15 confirmed audio in and out, every rate, the MIDI ports, the panel and Riddle reading the presets. Not yet confirmed on a unit: MIDI from the keys, the mixer by ear, Riddle sending presets.
 
 ## Limitations
 
@@ -260,8 +277,7 @@ The Advanced, Dual and Ozonic screenshots are the panel's demo mode; the Riddle 
 ## Roadmap
 
 - **Other M-Audio BeBoB interfaces.** Each is a model module (tables, mixer map, status decode) on the shared base — [`docs/ARCHITECTURE_MAFW_v1.md`](docs/ARCHITECTURE_MAFW_v1.md) has the checklist, and the FireWire 410 ([`docs/BUILD_FW410_PLAN_v2.md`](docs/BUILD_FW410_PLAN_v2.md)) is the latest worked example. It needs people who own the hardware: captures, issues and pull requests are welcome.
-- **The Ozonic on real hardware.** The driver, panel and Riddle are written but untested on a unit; a volunteer run on macOS 15 is next (`openaudio-mafw-bebob/volunteer/ozonic/` holds the kit: one script that checks the Mac, installs, and collects a report). Ozonic owners: please open an issue.
-- **OpenAudio Riddle 0.2.0:** a learn sheet that sends each learn parameter's CC from a virtual MIDI port (to MIDI-learn plug-ins without the keyboard), print / PDF of a preset's layout.
+- **The Ozonic on real hardware.** A first volunteer run on macOS 15 worked (December 2026); more reports welcome (`openaudio-mafw-bebob/volunteer/ozonic/` holds the kit: one script that checks the Mac, installs, and collects a report). Ozonic owners: please open an issue.
 - **A guide for building the panel on other systems.**
 
 ---

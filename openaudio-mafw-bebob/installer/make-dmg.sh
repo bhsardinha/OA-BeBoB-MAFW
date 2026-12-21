@@ -17,9 +17,9 @@ installer/.venv/bin/python installer/make-art.py "$BAND"
 EDITION=$( [ "$BAND" = modern ] && echo Modern || echo Classic )
 
 echo "== uninstaller app (built on the build PC)"
-rsync -a installer/uninstaller installer/art/UninstallIcon.icns scripts/uninstall.sh scripts/launchpad.sh "$HOST":oa-build-mafw/installer/
-rsync -a scripts/bundle-swift-runtime.sh "$HOST":oa-build-mafw/scripts/
-ssh "$HOST" 'cd ~/oa-build-mafw/installer && rm -rf uapp && mkdir -p "uapp/Uninstall OA BeBoB MAFW.app/Contents/MacOS" "uapp/Uninstall OA BeBoB MAFW.app/Contents/Resources" \
+rsync -a installer/uninstaller installer/art/UninstallIcon.icns scripts/uninstall.sh scripts/launchpad.sh "$HOST":Programming/OpenAudio/oa-build-mafw/installer/
+rsync -a scripts/bundle-swift-runtime.sh "$HOST":Programming/OpenAudio/oa-build-mafw/scripts/
+ssh "$HOST" 'cd ~/Programming/OpenAudio/oa-build-mafw/installer && rm -rf uapp && mkdir -p "uapp/Uninstall OA BeBoB MAFW.app/Contents/MacOS" "uapp/Uninstall OA BeBoB MAFW.app/Contents/Resources" \
   && SDK=$(xcrun --sdk macosx --show-sdk-path) \
   && xcrun swiftc -sdk "$SDK" -target x86_64-apple-macosx10.13 -O -o "uapp/Uninstall OA BeBoB MAFW.app/Contents/MacOS/Uninstall OA BeBoB MAFW" uninstaller/Uninstaller.swift \
   && ../scripts/bundle-swift-runtime.sh "uapp/Uninstall OA BeBoB MAFW.app" "Uninstall OA BeBoB MAFW" \
@@ -30,11 +30,11 @@ ssh "$HOST" 'cd ~/oa-build-mafw/installer && rm -rf uapp && mkdir -p "uapp/Unins
   && install -m 755 launchpad.sh "uapp/Uninstall OA BeBoB MAFW.app/Contents/Resources/launchpad.sh" \
   && tar -C uapp -czf uapp.tgz "Uninstall OA BeBoB MAFW.app"'
 rm -rf "$STAGE"; mkdir -p "$STAGE"
-scp -q "$HOST":oa-build-mafw/installer/uapp.tgz "$STAGE/"
+scp -q "$HOST":Programming/OpenAudio/oa-build-mafw/installer/uapp.tgz "$STAGE/"
 tar -C "$STAGE" -xzf "$STAGE/uapp.tgz"
 echo "== self-contained check of the uninstaller app"
-rsync -a scripts/check-self-contained.sh "$HOST":oa-build-mafw/scripts/
-ssh "$HOST" 'cd ~/oa-build-mafw/installer && ../scripts/check-self-contained.sh uapp'
+rsync -a scripts/check-self-contained.sh "$HOST":Programming/OpenAudio/oa-build-mafw/scripts/
+ssh "$HOST" 'cd ~/Programming/OpenAudio/oa-build-mafw/installer && ../scripts/check-self-contained.sh uapp'
 # note: a missing Swift runtime shows up as a launch crash only on a Mac without Xcode; this check is the machine-independent proof
 
 DMG=dist/OA-BeBoB-MAFW-$VERSION-$BAND.dmg

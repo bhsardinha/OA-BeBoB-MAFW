@@ -78,14 +78,14 @@ int main(int argc, char **argv)
         r[k].data = calloc((size_t)MAXF * r[k].ch, 4);
         AudioDeviceCreateIOProcID(r[k].id, Proc, &r[k], &r[k].proc);
     }
-    if (r[0].ch != r[1].ch) { printf("channel counts differ: unit %u, Glue %u\n", r[0].ch, r[1].ch); return 1; }
+    if (r[0].ch > r[1].ch) { printf("channel counts differ: unit %u, Glue %u\n", r[0].ch, r[1].ch); return 1; }      // Glue has the FX returns after the inputs
     // The unit's engine takes seconds to start (the reference's start sequence): start it, wait until it streams, then Glue.
     AudioDeviceStart(r[0].id, r[0].proc);
     for (int i = 0; i < 200 && r[0].calls < 50; i++) usleep(100000);
     AudioDeviceStart(r[1].id, r[1].proc);
     sleep((unsigned)secs);
     AudioDeviceStop(r[0].id, r[0].proc); AudioDeviceStop(r[1].id, r[1].proc);
-    const UInt32 ch = r[0].ch;
+    const UInt32 ch = r[0].ch, gch = r[1].ch;
     printf("unit: %d buffers, %ld frames from sample %.0f; Glue: %d buffers, %ld frames from sample %.0f\n",
            r[0].calls, r[0].frames, r[0].first, r[1].calls, r[1].frames, r[1].first);
     // The devices count laps from different starts, but share ring positions (sample time mod 8192) and wrap times. Glue's first
@@ -104,7 +104,7 @@ int main(int argc, char **argv)
             const long u = t + offset - lag;
             if (u < 0 || u >= r[0].frames) continue;
             for (UInt32 c = 0; c < ch; c++) {
-                const float a = r[1].data[(size_t)t * ch + c], b = r[0].data[(size_t)u * ch + c];
+                const float a = r[1].data[(size_t)t * gch + c], b = r[0].data[(size_t)u * ch + c];
                 total++;
                 if (memcmp(&a, &b, 4) == 0) eq++;
                 else if (fabs(a - b) > maxd) maxd = fabs(a - b);
@@ -120,7 +120,7 @@ int main(int argc, char **argv)
             const long u = t + offset - bestLag;
             if (u < 0 || u >= r[0].frames) continue;
             tot++;
-            if (memcmp(&r[1].data[(size_t)t * ch + c], &r[0].data[(size_t)u * ch + c], 4) == 0) eqc++;
+            if (memcmp(&r[1].data[(size_t)t * gch + c], &r[0].data[(size_t)u * ch + c], 4) == 0) eqc++;
         }
         printf(" %u:%.2f%%", c + 1, tot ? 100.0 * eqc / tot : 0);
         if (tot && eqc != tot) {
@@ -130,7 +130,7 @@ int main(int argc, char **argv)
                     const long u = t + offset - lag;
                     if (u < 0 || u >= r[0].frames) continue;
                     t2++;
-                    if (memcmp(&r[1].data[(size_t)t * ch + c], &r[0].data[(size_t)u * ch + c], 4) == 0) e2++;
+                    if (memcmp(&r[1].data[(size_t)t * gch + c], &r[0].data[(size_t)u * ch + c], 4) == 0) e2++;
                 }
                 if (t2 && e2 == t2) { printf("(matches at lag %d)", lag); break; }
             }
@@ -140,7 +140,7 @@ int main(int argc, char **argv)
                     const long u = t + offset - bestLag;
                     if (u < 0 || u >= r[0].frames) continue;
                     t3++;
-                    if (memcmp(&r[1].data[(size_t)t * ch + c], &r[0].data[(size_t)u * ch + c2], 4) == 0) e3++;
+                    if (memcmp(&r[1].data[(size_t)t * gch + c], &r[0].data[(size_t)u * ch + c2], 4) == 0) e3++;
                 }
                 if (c2 != c && t3 && e3 == t3 && r[0].data[(size_t)60000 * ch + c2] != 0.0f) printf("(equals unit channel %u)", c2 + 1);
             }

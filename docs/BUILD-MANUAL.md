@@ -37,7 +37,7 @@
 | Q-MIDI-TX/RX decode | M-H | 🟡 decoded in `ghidra-exports/decomp/q-mb-dcl-callbacks.c` (`ScheduleMidiPacket`, `ProcessCompoundMIDIOutput`, `ProcessCompoundMIDIInputForPacket`), not yet written up | A3 M5/M6 |
 
 **Environment (updated 2026-10-15):**
-- Build PC `fw1814-build` (`192.168.100.20`): macOS 10.13.6 17G14042, Xcode 9.4.1, `MacOSX10.13.sdk`. **Installed by us:** `/Library/Extensions/OpenAudioFW1814.kext` (the M-FW build, 0.1.0), `/Library/PrivilegedHelperTools/com.openaudio.fw1814.helper` + LaunchDaemon `com.openaudio.fw1814.helper`; the pre-pivot daemon `com.openaudio.fw1814.fwhelper` was removed. No reference/M-Audio kext. Work area `~/oa-build` (rsynced from the dev Mac by `openaudio-fw1814/scripts/sync-to-buildpc.sh`; never edit there). Bare git remote `~/git/openaudio-fw1814.git` (local remote name `buildpc`).
+- Build PC `fw1814-build` (`192.168.100.20`): macOS 10.13.6 17G14042, Xcode 9.4.1, `MacOSX10.13.sdk`. **Installed by us:** `/Library/Extensions/OpenAudioFW1814.kext` (the M-FW build, 0.1.0), `/Library/PrivilegedHelperTools/com.openaudio.fw1814.helper` + LaunchDaemon `com.openaudio.fw1814.helper`; the pre-pivot daemon `com.openaudio.fw1814.fwhelper` was removed. No reference/M-Audio kext. Work area `~/Programming/OpenAudio/oa-build` (rsynced from the dev Mac by `openaudio-fw1814/scripts/sync-to-buildpc.sh`; never edit there). Bare git remote `~/git/openaudio-fw1814.git` (local remote name `buildpc`).
 - SL rig `fw1814-sl` (`192.168.100.17`): 10.6.8.
 - Dev Mac: Ghidra 12.1.4 + JDK 21 in `~/tools`, native decompiler built.
 - Evidence formerly in `/tmp` now lives in the repo or in `_refs/` (see `_refs/README.md`).

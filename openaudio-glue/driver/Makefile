@@ -1,11 +1,11 @@
 # OpenAudio Glue - the AudioServerPlugIn bundle build/OpenAudioGlue.driver. Built on the build PC (10.13.6, Xcode 9.4.1, 10.13 SDK):
 # C++17 language, C++14 library (Glue G2). KEXT_INC is the folder with the kext's GlueTap.h (the contract, main R-log R143); on the
-# build PC: make KEXT_INC=$HOME/oa-build-mafw/kext/src/base
+# build PC: make KEXT_INC=$HOME/Programming/OpenAudio/oa-build-mafw/kext/src/base
 CXX      ?= clang++
 KEXT_INC ?= ../../openaudio-mafw-bebob/kext/src/base
 CXXFLAGS ?= -std=c++17 -O2 -Wall -Wextra -arch x86_64 -mmacosx-version-min=10.13 -fvisibility=hidden -fvisibility-inlines-hidden
 INC      = -Isrc -I../dsp -I$(KEXT_INC)
-SRC      = src/GluePlugIn.cpp src/GlueDevice.cpp src/GlueTapClient.cpp src/GlueSettings.cpp src/GlueWorkers.cpp
+SRC      = src/GluePlugIn.cpp src/GlueDevice.cpp src/GlueTapClient.cpp src/GlueSettings.cpp src/GlueWorkers.cpp src/GlueAlignRun.cpp
 OBJ      = $(SRC:src/%.cpp=build/obj/%.o)
 BUNDLE   = build/OpenAudioGlue.driver
 DSPLIB   = ../dsp/build/libgluedsp.a

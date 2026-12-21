@@ -1,10 +1,10 @@
 #!/bin/bash
-# OpenAudio Glue package. Runs on the build PC (10.13.6, Xcode 9.4.1) in ~/oa-glue with MAFW=~/oa-build-mafw (synced by
+# OpenAudio Glue package. Runs on the build PC (10.13.6, Xcode 9.4.1) in ~/Programming/OpenAudio/oa-glue with MAFW=~/Programming/OpenAudio/oa-build-mafw (synced by
 # make-pkg.sh). Builds the DSP, the plug-in and the app, stages them, checks the payload is self-contained and the app starts,
 # then pkgbuild / productbuild with every bundle pinned to its path (as the main package does).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-MAFW=${MAFW:-$HOME/oa-build-mafw}
+MAFW=${MAFW:-$HOME/Programming/OpenAudio/oa-build-mafw}
 VERSION=${VERSION:-$(cat VERSION)}
 BAND=${BAND:-classic}                 # edition: same binaries, each package accepts only its own macOS range (as the main project's editions)
 case $BAND in

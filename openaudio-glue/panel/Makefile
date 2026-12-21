@@ -3,14 +3,14 @@
 #   make test        host tests of the pure logic (EQ maths vs the C++, settings plist, Dual routing)
 #   make app         build/OpenAudio Glue.app (Swift runtime bundled: 10.13 has none)
 # The look comes from the main panel's style sources, compiled unmodified (MAFW = the openaudio-mafw-bebob folder; on the build PC
-# make MAFW=$HOME/oa-build-mafw).
+# make MAFW=$HOME/Programming/OpenAudio/oa-build-mafw).
 MAFW   ?= ../../openaudio-mafw-bebob
 SDK    := $(shell xcrun --sdk macosx --show-sdk-path)
 SWIFTC := xcrun swiftc -sdk $(SDK) -target x86_64-apple-macosx10.13
 STYLE  := $(MAFW)/control-panel/Sources/Theme.swift $(MAFW)/control-panel/Sources/Widgets.swift \
           $(MAFW)/control-panel/Sources/FaderLaw.swift $(MAFW)/control-panel/Sources/MaKeys.swift
 SRCS   := $(wildcard Sources/*.swift)
-LOGIC  := Sources/GlueModel.swift Sources/GlueEQMath.swift
+LOGIC  := Sources/GlueModel.swift Sources/GlueEQMath.swift Sources/GlueAlignModel.swift
 BUILD  := build
 APP    := $(BUILD)/OpenAudio Glue.app
 

@@ -19,9 +19,9 @@ if [ "${1:-}" = "--remove" ]; then
 fi
 MEM="${1:-$HERE/../../app/build/ozonic-factory.syx}"
 [ -f "$MEM" ] || { echo "no memory file $MEM (make -C openaudio-riddle/app test writes build/ozonic-factory.syx)"; exit 1; }
-rsync -a --delete --exclude build "$HERE/" $BUILD:oa-ozemu/
-ssh $BUILD "cd ~/oa-ozemu && make 2>&1 | grep -E 'error|warning' || true; lipo -info build/OzonicEmu.plugin/Contents/MacOS/OzonicEmu"
-ssh $BUILD "cd ~/oa-ozemu/build && tar -cf - OzonicEmu.plugin" | ssh $SL "mkdir -p ~/Library/Audio/MIDI\\ Drivers && cd ~/Library/Audio/MIDI\\ Drivers && rm -rf OzonicEmu.plugin && tar -xf -"
+rsync -a --delete --exclude build "$HERE/" $BUILD:Programming/OpenAudio/oa-ozemu/
+ssh $BUILD "cd ~/Programming/OpenAudio/oa-ozemu && make 2>&1 | grep -E 'error|warning' || true; lipo -info build/OzonicEmu.plugin/Contents/MacOS/OzonicEmu"
+ssh $BUILD "cd ~/Programming/OpenAudio/oa-ozemu/build && tar -cf - OzonicEmu.plugin" | ssh $SL "mkdir -p ~/Library/Audio/MIDI\\ Drivers && cd ~/Library/Audio/MIDI\\ Drivers && rm -rf OzonicEmu.plugin && tar -xf -"
 ssh $SL "mkdir -p ~/Library/Application\\ Support/OzonicEmu"
 if ssh $SL "test -f ~/Library/Application\\ Support/OzonicEmu/memory.syx"; then echo "memory kept (already on the rig)"; else scp -q "$MEM" "$SL:Library/Application Support/OzonicEmu/memory.syx"; echo "memory installed"; fi
 restart

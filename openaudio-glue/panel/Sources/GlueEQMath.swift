@@ -58,18 +58,42 @@ enum GlueEQMath {
         return (b0 / a0, b1 / a0, b2 / a0, a1 / a0, a2 / a0)
     }
 
+    // The high-pass (0) and the low-pass (1), 24 dB/octave (kEQFilterHz; 4th-order Butterworth, dsp/GlueFilters.h Cut24)
+    static let filterPositions = 4
+    static let filterHz: [[Double]] = [[0, 60, 120, 240], [0, 12000, 8000, 5000]]
+    static func filterText(_ filter: Int, _ position: Int) -> String {
+        let hz = filterHz[filter][position]
+        return hz == 0 ? "Off" : (hz >= 1000 ? String(format: "%.0fk", hz / 1000) : String(format: "%.0f", hz))
+    }
+
+    static func filterMagnitudeDb(filter: Int, position: Int, rate: Double, at: Double) -> Double {
+        guard position > 0 && position < filterPositions else { return 0 }
+        let w0 = 2.0 * Double.pi * min(filterHz[filter][position], 0.47 * rate) / rate, cw = cos(w0)
+        var sum = 0.0
+        for q in [0.54119610014619698, 1.3065629648763766] {
+            let alpha = sin(w0) / (2.0 * q), a0 = 1 + alpha
+            let k = filter == 0 ? 1 + cw : 1 - cw
+            sum += magnitudeDb((0.5 * k / a0, (filter == 0 ? -k : k) / a0, 0.5 * k / a0, -2 * cw / a0, (1 - alpha) / a0), rate: rate, at: at)
+        }
+        return sum
+    }
+
     /// |H| in dB of one band at `at` Hz.
     static func bandMagnitudeDb(band: Int, freq: Double, gain: Double, rate: Double, at: Double) -> Double {
-        let (b0, b1, b2, a1, a2) = coefficients(band: band, freq: freq, gain: gain, rate: rate)
+        return magnitudeDb(coefficients(band: band, freq: freq, gain: gain, rate: rate), rate: rate, at: at)
+    }
+
+    private static func magnitudeDb(_ c: (Double, Double, Double, Double, Double), rate: Double, at: Double) -> Double {
+        let (b0, b1, b2, a1, a2) = c
         let w = 2.0 * Double.pi * at / rate
         let nr = b0 + b1 * cos(w) + b2 * cos(2 * w), ni = -(b1 * sin(w) + b2 * sin(2 * w))
         let dr = 1.0 + a1 * cos(w) + a2 * cos(2 * w), di = -(a1 * sin(w) + a2 * sin(2 * w))
-        return 10.0 * log10((nr * nr + ni * ni) / (dr * dr + di * di))
+        return 10.0 * log10((nr * nr + ni * ni) / (dr * dr + di * di) + 1e-30)
     }
 
     /// The whole EQ's response (bands at 0 dB are skipped, as the filter skips them).
-    static func magnitudeDb(bands: [GlueBand], rate: Double, at: Double) -> Double {
-        var sum = 0.0
+    static func magnitudeDb(bands: [GlueBand], highpass: Int = 0, lowpass: Int = 0, rate: Double, at: Double) -> Double {
+        var sum = filterMagnitudeDb(filter: 0, position: highpass, rate: rate, at: at) + filterMagnitudeDb(filter: 1, position: lowpass, rate: rate, at: at)
         for (i, b) in bands.enumerated() where b.gain != 0 { sum += bandMagnitudeDb(band: i, freq: b.freq, gain: b.gain, rate: rate, at: at) }
         return sum
     }
