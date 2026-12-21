@@ -1,6 +1,6 @@
 # Changelog — OpenAudio Glue
 
-## 1.1.0 — 2026-12-17 (not published)
+## 1.1.0 — 2026-12-17 (published 2026-12-21, release v0.7.1)
 **Colour calibrated like analog gear (user, 2026-12-17).** 0 VU = −18 dBFS: every colour stage starts to saturate and compress around there
 and reaches its maximum at 0 dBFS.
 - Every preset re-voiced to the same ladder (Soft 3 %, Medium 8 %, High 15 %, Full 20–25 % THD at 0 dBFS). Neve, API and SSL now differ in how early and how softly they start.

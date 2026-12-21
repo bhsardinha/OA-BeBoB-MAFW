@@ -4,6 +4,9 @@
 
 Read this first after a context clear, then `docs/project/NEW_PLAN.md` → `docs/STATE.md` → `docs/BUILD-MANUAL.md` §0 → `docs/system-map/README.md`.
 
+## 2026-12-21 - published: Glue 1.1.0, Riddle 0.3.0 (R165)
+Next, on the user's word: install Glue 1.1.0 on the iMac and listen (voicing and FX defaults are design values; the 22-channel device in a DAW); open Riddle 0.3.0. Later: Riddle for the other 14 Enigma keyboards (plan draft 2026-12-20). The volunteer may report more on issue #1.
+
 ## 2026-12-18 - Ozonic volunteer run works (R164)
 Done: the report read (capture 110); the Ozonic counts as working (user). Replied on issue #1 (2026-12-18, comment 7848329435): the Microphone explanation; asked about playing and recording in and outside the DAW, bugs, and suggestions for the panel and Riddle. Second report (Terminal allowed): 17.3 ms at 256 frames; answered on issue #1 (comment 7893096250: why 17 ms, 64 / 32 samples for live monitoring; the tool bug fixed). Next: the volunteer's further testing. Rebuild the kit with the fixed `looplat` when the build PC is back. The kit's README has the Microphone step (the v0.7.1 release asset still has the old README).
 

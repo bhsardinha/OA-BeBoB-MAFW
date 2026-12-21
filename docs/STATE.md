@@ -2,9 +2,12 @@
 
 > **Removal notice (2026-10-14):** all pre-pivot code and docs (`_legacy_pre_ghidra/`, `openaudio-fw1814/firmware-helper/`, `openaudio-fw1814/legacy-mod/`) were deleted from the working tree at the user's request. They are recoverable from git: `git show d1-approved-2026-10-14:<old path>` (tag `d1-approved-2026-10-14`, commit `a9cb63c`). References to those paths in this file or in `docs/system-map/` are historical. `openaudio-fw1814/` is intentionally empty; new code is built from scratch per `docs/BUILD-PLAN.md` once the user approves it.
 
-Snapshot as of **2026-12-18**. Updated with each Part A/B/C/D commit and each build milestone.
+Snapshot as of **2026-12-21**. Updated with each Part A/B/C/D commit and each build milestone.
 
 Resume anchor: `docs/project/NEW_PLAN.md` → this file → `system-map/README.md` → the in-progress Part N.
+
+## 2026-12-21 - Glue 1.1.0 and Riddle 0.3.0 published on release v0.7.1; project reorganized (R165)
+`glue-1.1` merged; plans and trackers in `docs/project/`, the macOS-range plan in `docs/compatibility/`, older log entries in `docs/archive/`. Glue 1.1.0 (both editions) and Riddle 0.3.0 built on the iMac and uploaded to release v0.7.1 (kit, Glue 1.0.2, Riddle 0.1.0 removed); public `38ea3c6`. Glue 1.1.0 not yet installed or heard; Riddle 0.3.0 not yet opened.
 
 ## 2026-12-18 - Ozonic: the volunteer's run works (R164)
 First run with a real Ozonic (volunteer on issue #1, macOS 15.8.2, Modern 0.7.1): starts from flash, 4 in / 4 out at 44.1-96 kHz, loopback clicks back on inputs 3/4 (the video's sound), MIDI ports Keyboard / External, panel 2.3 on every page, Riddle received the 20 presets, no panic. The kit's `looplat` / `aduplex` read zeros: Terminal had no Microphone permission (user: that was the issue; the products never need it). Capture 110; README, kit README, plan v3 and the Ozonic tracker updated. Not confirmed: MIDI from the keys, the mixer by ear, Riddle sending. Second run with Terminal allowed: 17.3 ms round trip at 256 frames (README latency table; `looplat`'s false "no click came back" fixed).
