@@ -253,10 +253,10 @@ adds to the kext and the panel.
 - **Not verified:** by ear; the 22-channel device in Core Audio, the DAW and the Dual aggregate; nothing was installed.
 
 ## G16 — Compressor v2: the units' published figures (2026-12-17, web search results, not the units themselves)
-- **1176:** attack 20–800 µs, release 50 ms–1.1 s, program-dependent release, ratios 4–20 (Universal Audio's 1176 manual). **LA-2A:** attack 10 ms; 60 ms to half, 0.5–5 s for the rest, depending on the
-  reduction before (Universal Audio; Vintage King quoting the original manual). **Fairchild 670:** position 1 = 0.2 ms / 0.3 s (Thomann's and Sweetwater's listings; Native Instruments gives other attack
-  values). **Distressor:** attack 50 µs–30 ms, release 0.05–3.5 s, Nuke = brick-wall limiting (Universal Audio's EL8 manual). **SSL E channel:** 30 ms per 20 dB or 3 ms, release 0.1–4 s, gate range
-  0–40 dB (SSL X-Rack listing; Waves says 1 ms for the fast attack). **SSL G bus:** release 0.1, 0.3, 0.6, 1.2 s, auto (Universal Audio).
+- **1176:** attack 20–800 µs, release 50 ms–1.1 s, program-dependent release, ratios 4–20 (the maker's manual). **LA-2A:** attack 10 ms; 60 ms to half, 0.5–5 s for the rest, depending on the
+  reduction before (the maker's manual; Vintage King quoting the original one). **Fairchild 670:** position 1 = 0.2 ms / 0.3 s (Thomann's and Sweetwater's listings; Native Instruments gives other attack
+  values). **Distressor:** attack 50 µs–30 ms, release 0.05–3.5 s, Nuke = brick-wall limiting (an emulation's manual). **SSL E channel:** 30 ms per 20 dB or 3 ms, release 0.1–4 s, gate range
+  0–40 dB (SSL X-Rack listing; an emulation's manual says 1 ms for the fast attack). **SSL G bus:** release 0.1, 0.3, 0.6, 1.2 s, auto (an emulation's manual).
 - **Not from a source:** which setting suits which instrument, the shape of the auto release, the grit, the expander, the clipper. Design values.
 - **Host tests:** `TestComp*` in `dsp/tests/glue_tests.cpp`. **Not verified:** by ear, or against a real unit.
 
