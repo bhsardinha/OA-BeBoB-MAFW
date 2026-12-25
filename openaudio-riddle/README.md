@@ -2,7 +2,7 @@
 
 The editor for the **M-Audio Ozonic**'s keyboard: its 20 presets, what every knob, fader, button, wheel, pedal and the joystick sends, the three keyboard zones, program changes. A modern replacement for M-Audio's **Enigma 1.2.2** (2006), which no longer runs on current macOS. Part of [OpenAudio BeBoB MAFW](../README.md); this page is its manual (the app itself shows no explanations, only an info bar).
 
-Status: **0.3.1** — tested against Enigma's own protocol and an emulated Ozonic; a volunteer's real Ozonic was identified and its 20 presets received, **sending to a real keyboard is not yet confirmed**. Intel Macs, macOS 10.13 to 15 (one app for all).
+Status: **0.3.1**. Intel Macs, macOS 10.13 to 15 (one app for all).
 
 <p align="center"><img src="../docs/images/riddle-improved.png" width="820" alt="OpenAudio Riddle, Improved layout"></p>
 

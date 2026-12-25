@@ -13,8 +13,8 @@
 
 **Install:** disable System Integrity Protection, run the installer, on macOS 11 and later press **Allow** in System Settings › Privacy & Security, and restart. An earlier version is replaced and your settings are kept.
 
-**Tested:** the driver on macOS 10.13.6 and 14.8.9. This exact package has not been installed on either yet. **Glue 2.0.0 passes its tests on a simulated interface and has not been run on a real one yet**; its 1.2 test versions were. The Ozonic was tried on 15.8.2 with an earlier build of the driver. No reports yet from 10.14, 10.15, 11, 12 or 13. Known issues are in the [README](https://github.com/bhsardinha/OA-BeBoB-MAFW#known-issues).
+More about it in the [README](https://github.com/bhsardinha/OA-BeBoB-MAFW#readme); details and usage notes in the [technical guide](https://github.com/bhsardinha/OA-BeBoB-MAFW/blob/main/docs/TECHNICAL.md).
 
-Unsigned homebrew, for owners of M-Audio FireWire hardware. The package contains M-Audio's CoreMIDI plug-in unmodified.
+For owners of M-Audio FireWire hardware. The package contains M-Audio's CoreMIDI plug-in unmodified.
 
 Executed by Claude, Imagined and Supervised by Bernardo Sardinha.

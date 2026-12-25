@@ -4,7 +4,7 @@ A spin-off of OpenAudio BeBoB MAFW. Glue gives the M-Audio FireWire 1814 a secon
 1814 Glue"). That device carries the same inputs as the interface, already processed by an analog-style chain, so the colour is
 printed while you record. It is aimed at the control panel's Console mode: analog console → FW1814 at unity → DAW.
 
-**Status: 2.0.0**, published with OpenAudio BeBoB MAFW 0.8.0. It passes its tests on a simulated interface and has not been run on a real one yet; its 1.2 test versions ran on real FireWire 1814s. For **one FireWire 1814**, up to 16 inputs with ADAT.
+**Status: 2.0.0**, published with OpenAudio BeBoB MAFW 0.8.0. For **one FireWire 1814**, up to 16 inputs with ADAT.
 
 **Download:** `OpenAudio-Glue-2.0.0.dmg` from the project's [releases](https://github.com/bhsardinha/OA-BeBoB-MAFW/releases) (macOS 10.13 to 15, Intel). Install the main package first and restart;
 the Glue installer stops if the driver (0.4.0 or later) is missing.

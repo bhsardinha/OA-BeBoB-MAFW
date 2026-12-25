@@ -1,5 +1,7 @@
 # docs — how the FireWire 1814 driver was reverse engineered and built
 
+**Start here:** [`TECHNICAL.md`](TECHNICAL.md), the technical guide: features in detail, latency, usage notes, building.
+
 Everything here supports the code in [`../openaudio-mafw-bebob/`](../openaudio-mafw-bebob/). The notes were written while the driver was being built, so they are dated and keep their corrections; this page tells you where to start and how to read them.
 
 ## Start here
