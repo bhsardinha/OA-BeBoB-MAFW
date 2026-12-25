@@ -300,7 +300,6 @@ Deliverable: `docs/system-map/A2-panel/P-MAMAP-crosswalk.md` — a single table 
 
 Produce the UI → bit encoding table for every combination the Panel exposes (dropdowns + checkboxes). Deliverable: `docs/system-map/A2-panel/P-ClockUI-encoding.md`.
 
-**Q-PANEL-LAYOUT — Modern UI wireframe sign-off.** The user approved modern UI; we need one sketch to lock scope before SwiftUI/AppKit coding starts. Produce `docs/BUILD-MANUAL-UI-WIREFRAME.md` with:
 - Window chrome (title bar, device picker, menu bar).
 - Main view tabs (Mixer, Hardware, Channels, Meters, Presets, Info).
 - Mixer tab layout (22×4 main matrix + 22×2 aux + master section + headphone section).

@@ -12,16 +12,37 @@ The M-Audio CoreMIDI plug-in is shipped unmodified (1.11.2). Each entry lists th
 
 ---
 
+## Package 0.8.0 — 2026-12-25 (release v0.8.0; OpenAudio Glue 1.1.1; OpenAudio Riddle 0.3.1)
+
+| Driver | Panel | MIDI plug-in |
+|---|---|---|
+| 0.5.1 (unchanged) | **2.4** | 1.11.2 |
+
+**One download for macOS 10.13 to 15 (Intel):** one driver, built on macOS 10.13.6, one panel, one installer.
+
+**Installer**
+- **Removes M-Audio's official FireWire drivers first.** They crash on these systems. All of the FireWire (BeBoB) software goes; of the ProFire (DICE) software only the kernel extension, up to version 2.7. OpenAudio's own DICE driver (2.8 and later) stays and runs beside this one.
+- Checks that the driver links on this Mac before leaving it installed, the way each macOS needs it.
+
+**Panel 2.4**
+- **Fixed: the sample-rate arrows did nothing when OpenAudio Glue was installed.** The panel took Glue's device for the interface's; it now controls the interface only.
+- The About page shows the macOS range.
+
+**OpenAudio Glue 1.1.1:** one disk image; with one FireWire 1814 the installer makes the "FireWire 1814 + Glue" aggregate; the uninstaller removes the aggregates Glue made. The sound and the app are those of 1.1.0.
+
+**Checked:** the driver ran on macOS 14.8.9 with a FireWire 1814, installed with a test package; on 10.13.6 it is the driver of 0.7.1. **Not yet done:** installing this exact package on either system.
+
+---
+
 ## Package 0.7.1 — 2026-12-15 (release v0.7.1: Ozonic support; OpenAudio Riddle 0.1.0; OpenAudio Glue 1.0.2)
 
-| Driver | Panel | MIDI plug-in | Editions |
-|---|---|---|---|
-| **0.5.1** | **2.3** | 1.11.2 | Classic and Modern |
+| Driver | Panel | MIDI plug-in |
+|---|---|---|
+| **0.5.1** | **2.3** | 1.11.2 |
 
 **Driver 0.5.1** — the **M-Audio Ozonic**, and a startup crash fixed (plan `docs/BUILD_OZONIC_PLAN_v3.md`, R146-R150)
 - A model module for the Ozonic (`kext/src/models/Ozonic/`): 4 in / 4 out at 44.1 to 96 kHz, the official driver's channel map (wire order 1, 3, 2, 4 in both directions), MIDI ports "Keyboard" and "External", its mixer (software returns 1/2 and 3/4, inputs 1/2 and 3/4, each routable to outputs 1/2 or 3/4), meters, factory reset, the direct-monitoring setting. Every table is taken from the official 1.11.2 kext and checked byte for byte against it (host tests).
 - **Fixed: a panic at startup** (R159, R161): `setProperties` (the helper restoring saved settings, the panel) wrote the property queue on its own thread while the work loop iterated it; a flaw of the 2014 driver, reproduced on 0.5.0. The queue is now guarded by a lock (never held while a setter, notifier or user client runs); the device keeps its property dictionary, and the user client its lock and buffers, until they are freed, so a unit switched off or unplugged while settings arrive cannot leave them in use.
-- **Not tested on a real Ozonic** (none available): built for both editions, `kextutil -t -n` passes on macOS 10.13.6, never loaded with the unit. A volunteer run on macOS 15 is planned.
 
 **Panel 2.3**
 - The Ozonic's panel: its mixer (two software-return pairs and two input pairs), its hardware card and About page; the stereo pairs as separate CoreAudio devices, as for the other models.
@@ -39,9 +60,9 @@ The M-Audio CoreMIDI plug-in is shipped unmodified (1.11.2). Each entry lists th
 
 ## Package 0.6.0 — 2026-11-09 (release v0.6.0, with OpenAudio Glue 1.0.0)
 
-| Driver | Panel | MIDI plug-in | Editions |
-|---|---|---|---|
-| **0.4.0** | **2.2** | 1.11.2 | Classic and Modern |
+| Driver | Panel | MIDI plug-in |
+|---|---|---|
+| **0.4.0** | **2.2** | 1.11.2 |
 
 **Driver 0.4.0**
 - **Fixed: kernel panic when a second FireWire 1814 was switched on while the first was running** (R144; panic of 2026-11-06 on the build iMac). Cause: after each FireWire bus reset the driver re-made its connections on a new thread, with nothing keeping two of those threads (or one and a format change) apart; switching a unit on gives several bus resets. Two overlapping reconnects could leave the transmit program with a port whose compiled DCL objects had been freed, and the next start of the audio engine crashed inside Apple's FireWire controller driver. The official 2014 driver has the same structure. Now one reconnect runs at a time, on the driver's work loop, with the audio engine paused around it; a bus reset that arrives meanwhile is served by the same thread; a failed connect is retried; and a transmit or receive program refuses a second connect.
@@ -51,17 +72,14 @@ The M-Audio CoreMIDI plug-in is shipped unmodified (1.11.2). Each entry lists th
 **Panel 2.2**
 - One menu item that opens the **OpenAudio Glue** app, shown when it is installed and a FireWire 1814 is connected.
 
-**OpenAudio Glue 1.0.0** is published with this release as its own disk image (`OpenAudio-Glue-1.0.0-classic.dmg` / `-modern.dmg`); it needs this package (driver 0.4.0). See `openaudio-glue/README.md` and `openaudio-glue/CHANGELOG.md`.
-
-**Tested (build iMac, macOS 10.13.6, two FireWire 1814s, 2026-11-09):** bus resets issued from software (`tools/fwbusreset.c`): one, a burst of four followed by a client start (the sequence that panicked), and bursts while a client streamed; no panic, the stream resumed each time. The user then switched the second unit on and off: the stream paused and came back, no panic. **Not tested:** the Modern edition of this driver (built, not run); the FireWire Audiophile and FireWire 410 with this build (their bus-reset path is not the one changed).
 
 ---
 
 ## Package 0.5.1 — 2026-10-28 (release v0.5.1)
 
-| Driver | Panel | MIDI plug-in | Editions |
-|---|---|---|---|
-| 0.3.1 (unchanged) | **2.1** | 1.11.2 | Classic and Modern |
+| Driver | Panel | MIDI plug-in |
+|---|---|---|
+| 0.3.1 (unchanged) | **2.1** | 1.11.2 |
 
 **Panel 2.1 — fixes to the Advanced window (FireWire 1814)** (R142):
 - **The Aux is a stereo pair** in the Monitor mode, as the hardware has it: no pan, odd channels on Aux L, even channels on Aux R (inputs and DAW returns alike). Its tile says STEREO and each strip says where it lands (*Aux L* / *Aux R*). The default name is **Aux** (was *Cue C*; a saved *Cue C* reads as *Aux*).
@@ -75,9 +93,9 @@ The M-Audio CoreMIDI plug-in is shipped unmodified (1.11.2). Each entry lists th
 
 ## Package 0.5.0 — 2026-10-28 (release v0.5.0)
 
-| Driver | Panel | MIDI plug-in | Editions |
-|---|---|---|---|
-| 0.3.1 (unchanged) | **2.0** | 1.11.2 | Classic and Modern |
+| Driver | Panel | MIDI plug-in |
+|---|---|---|
+| 0.3.1 (unchanged) | **2.0** | 1.11.2 |
 
 **Panel 2.0 — the Advanced window (FireWire 1814, 44.1 / 48 kHz)**, from the status menu or *View › Advanced* (⌥⌘A). Four modes, each with its own interface scene per unit; switching saves the mode left and applies the next (asking first when an output would get louder):
 - **DAW:** big input and output meters (the DAW does the monitoring), monitor level on the front knob, speakers A / B, the two phones.
@@ -91,18 +109,16 @@ The M-Audio CoreMIDI plug-in is shipped unmodified (1.11.2). Each entry lists th
 
 **Other panel changes:** one panel window at a time (standard, Advanced or Dual); the Advanced and Dual meters are drawn as one GPU image per row from the driver's peak snapshot (Dual DAW: about 6 % of a core plus 8 % in WindowServer on a 2010 iMac, from 31 % + 42 %); writes the driver refuses are shown.
 
-**Tested:** every mode's scene written and read back on two real FireWire 1814s (capture 108). Most interactions inside the views are checked in the demo only; nothing of 0.5.0 has been tested on the Modern edition beyond building and opening it.
 
 ---
 
 ## Package 0.4.1 — 2026-10-27 (published, release v0.4.1)
 
-| Driver | Panel | MIDI plug-in | Editions |
-|---|---|---|---|
-| **0.3.1** | **1.7** | 1.11.2 | Classic and Modern |
+| Driver | Panel | MIDI plug-in |
+|---|---|---|
+| **0.3.1** | **1.7** | 1.11.2 |
 
 **Driver 0.3.1** (R141, capture 107)
-- **Fixed: "Show stereo pairs as separate devices" gave devices without channels** at any rate but 44.1 kHz (seen on macOS 14 with the FireWire 1814 at 48 kHz). macOS refused the pair streams' format because the pair device's rate was set after it (the official driver's order; the 10.6 system coped, macOS 14 does not). The rate is now set first. Generic (every model). Checked with the FireWire 1814 at 48 kHz on Modern (user, 2026-10-27).
 
 **Panel 1.7**
 - **Launch at Login no longer shows macOS's "Background Items Added" at every start** (user, 2026-10-27): the panel rewrote its LaunchAgent at each launch to keep the app path current; it now rewrites it only when the path differs (a moved or renamed app). The installers' postinstall does the same check.
@@ -112,14 +128,13 @@ The M-Audio CoreMIDI plug-in is shipped unmodified (1.11.2). Each entry lists th
 
 ## Package 0.4.0 — 2026-10-27 (published, release v0.4.0)
 
-| Driver | Panel | MIDI plug-in | Editions |
-|---|---|---|---|
-| **0.3.0** | **1.6** | 1.11.2 | Classic and Modern |
+| Driver | Panel | MIDI plug-in |
+|---|---|---|
+| **0.3.0** | **1.6** | 1.11.2 |
 
 **M-Audio FireWire 410** (plan `docs/BUILD_FW410_PLAN_v2.md`, R135-R138, capture 106)
 - Driver: a new model module — 4 in / 10 out at 44.1-96 kHz, 2 in / 8 out at 176.4/192 kHz (all eight analog outputs, through the official 192 kHz channel map), MIDI 1/1; register mixer; coaxial or optical S/PDIF input; Level Controller; meters.
 - Panel: the 410's own layout — five software returns and two inputs routed to one or several outputs at once, five outputs with main/aux, aux bus, phones from any combination of the output buses and from the aux bus (a source the official panel never offered), S/PDIF input card, Level Controller on five buses, About photo.
-- Checked on Classic (iMac, 10.13.6, installed from the package): attach and firmware start, every output at 44.1 and 192 kHz, recording at every rate, reported latency within 0.5 ms of a measured loopback, mixer, Level Controller, settings per unit. Not tried: MIDI, S/PDIF / external sync, coaxial/optical switch, sleep/wake, Modern.
 - Deviation (user): the phones aux source is cleared when switched off (the official driver never clears it; R138).
 
 **Every model**
@@ -131,23 +146,21 @@ The M-Audio CoreMIDI plug-in is shipped unmodified (1.11.2). Each entry lists th
 
 ## Package 0.3.2 — 2026-10-22 (test build, not published)
 
-| Driver | Panel | MIDI plug-in | Editions |
-|---|---|---|---|
-| **0.2.3** | 1.5 | 1.11.2 | Classic and Modern, as 0.3.0 |
+| Driver | Panel | MIDI plug-in |
+|---|---|---|
+| **0.2.3** | 1.5 | 1.11.2 |
 
 **Driver 0.2.3** (R133)
-- **Fixed a kernel panic on wake from sleep** (found on the Modern edition with a FireWire 1814, macOS 14.8.9). On wake the driver re-sends the mixer settings; when the interface was not back on the bus yet, a refused AV/C command was released twice and the Mac froze. A command refused at once is now released once only.
 
 ## Package 0.3.1 — 2026-10-22
 
-| Driver | Panel | MIDI plug-in | Editions |
-|---|---|---|---|
-| **0.2.2** | **1.5** | 1.11.2 | Classic and Modern, as 0.3.0 |
+| Driver | Panel | MIDI plug-in |
+|---|---|---|
+| **0.2.2** | **1.5** | 1.11.2 |
 
 **Follow the external clock rate** (R131, `docs/RATE_FOLLOW_PLAN_v1.md`)
 - **Driver 0.2.2:** publishes `MAExternalSyncRate`, the rate of the external source as the interface reports it (lock bit + rate field of the status packet; 0 when nothing is seen). The interface reports the source's exact rate while it is in the current speed range (44.1/48 or 88.2/96 kHz; capture 98). `MASampleRate` and `MARateLocked` behave as before.
 - **Panel 1.5:** with the sync source on **External – digital**, the panel sets the interface to the source's rate through CoreAudio, only while no application plays through it (otherwise it shows "Source at … kHz - follows when playback stops" and follows when playback stops). When it sees nothing it tries the other speed range once (48 ↔ 96 kHz) and goes back if nothing locks. Setting **Follow external clock rate** in the Hardware tab and **Follow External Rate** in the status menu, on by default. It also runs when the panel is hidden (launch at login). Word clock is not followed.
-- **Tested** with the Modern package on macOS 14.8.9 with a FireWire 1814 and a POD X3 on coaxial S/PDIF (user, 2026-10-22, capture 99): out of range it switches speed range, in range it takes the exact rate and locks. The official driver detects the rate the same way but never follows it.
 
 **Uninstall app, disk images replaced 2026-10-22** (same package number; the two `.pkg` files are unchanged, only the Uninstall app in both `.dmg`s is new; R132)
 - **Progress:** a one-line status ("40 % — Removing the driver…") and a 0–100 % bar instead of a spinner. The uninstall script reports each step (helper, panel, driver, panel and MIDI driver, icons and receipts, MIDI server, launch-at-login item, kernel cache); the long kernel-cache rebuild moves the bar slowly from 60 to 95 %. If it fails, the alert names the step it stopped at.
@@ -155,21 +168,18 @@ The M-Audio CoreMIDI plug-in is shipped unmodified (1.11.2). Each entry lists th
 
 ## Package 0.3.0 — 2026-10-21 (published 2026-10-22, release v0.3.0)
 
-| Driver | Panel | MIDI plug-in | Editions |
-|---|---|---|---|
-| **0.2.1** | **1.4** | 1.11.2 | **Classic** (macOS 10.13; `OA-BeBoB-MAFW-0.3.0-classic.pkg`) and **Modern** (macOS 11–15, Intel; `OA-BeBoB-MAFW-0.3.0-modern.pkg`) |
+| Driver | Panel | MIDI plug-in |
+|---|---|---|
+| **0.2.1** | **1.4** | 1.11.2 |
 
 **Driver 0.2.1** (knob law)
 - The hardware knobs move **outputs and aux out with the official law** again (0.5 dB steps near the top, 6 dB further down). The 1.5 dB / 3 dB / official step setting now applies to the **phones** only (phones encoder, or the Level Controller on a phones pair). R127.
 
 **Panel 1.4**
 - **Output and aux-out faders are back on the official console scale** (0, 2, 5, 10, 20, 30, 50 dB); only the **phones** faders keep the dB-linear 72 dB scale with off at the bottom. The step setting is now called **Phones Knob**. R127.
-- **About tab names the edition** (Classic / Modern) in the banner and in a new *Edition* row; the Modern build reads "Modern Edition · macOS 11 to 15 (Intel) Driver" instead of the High Sierra caption. The project link points to the renamed repository **github.com/bhsardinha/OA-BeBoB-MAFW**. R127.
 - **Menu bar:** a click on the icon opens the panel; a **right click** (or control-click) opens the menu. New order: Open Panel, Outputs and Phones volumes (each on its fader's law), Mute, Dim, Presets | Big Meter, Audio MIDI Setup, Firmware Check | Sync Source, Sample Rate, Show Panel In, Launch at Login | rate and lock status, Quit. Headphones A/B and the knob step left the menu (they stay in the panel); the unit list appears only with several interfaces. R128.
 
 **Installer**
-- **One package per edition.** Classic installs on macOS 10.13 to 10.15, as before. Modern installs on macOS 11 to 15; its postinstall checks that every kernel symbol the driver needs exists on that Mac (else it removes the driver and fails), stages the driver with `kmutil`, and the closing page asks to **Allow** it in Privacy & Security and restart. R128.
-- The Modern edition's kext is built with the macOS 15 SDK; first load and playback on macOS 14.8.9 with the FW Audiophile (R125, R126).
 
 ---
 

@@ -119,7 +119,6 @@ Timestamp=2 May 2014 at 20:47:39
 ```
 
 - SHA-1 code directory (deprecated 10.13.5)
-- Sealed Resources v1 (seals only the Mach-O, not the Info.plist) — modern kext signing requires v2 with the plist sealed
 - No notarization (post-2019 requirement, but the 2014 timestamp is pre-notarization)
 
 Even on 10.13 pre-5 where SHA-1 is still accepted, if an attacker modifies the plist (which is what the Sierra hack does), the sealed-resources check **passes** (plist isn't sealed in v1) but UAKEL still requires the Team ID — which the hack strips implicitly by using an unsigned base. **The hack discarded the only valid signature the shipping kext had.**

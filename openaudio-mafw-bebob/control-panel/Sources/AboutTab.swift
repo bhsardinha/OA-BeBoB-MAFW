@@ -26,7 +26,7 @@ private final class Banner: FlippedView {
         } else {
             Theme.draw(profile.aboutTitle, in: NSRect(x: 0, y: 40, width: bounds.width, height: 40), font: Theme.font(30, .semibold), color: Theme.text)
         }
-        Theme.draw(profile.aboutCaption + "  \u{00B7}  " + PanelEdition.current.caption, in: caption, font: Theme.font(12), color: Theme.text3)
+        Theme.draw(profile.aboutCaption + "  \u{00B7}  " + "macOS 10.13 to 15 (Intel) Driver", in: caption, font: Theme.font(12), color: Theme.text3)
     }
 }
 
@@ -39,10 +39,10 @@ final class AboutTab: FlippedView, PanelTab {
     private let rule = Rule()
     private let creditsLabel = makeLabel("", size: 12, color: Theme.text2)
     private let projectButton = FlatButton(AboutTab.projectURL.replacingOccurrences(of: "https://", with: ""))
-    /// Version fields, two per line: Package + Panel, Driver + Hardware, Bootloader + Firmware, GUID + Edition. The package (the installer's release
+    /// Version fields, two per line: Package + Panel, Driver + Hardware, Bootloader + Firmware, GUID. The package (the installer's release
     /// number, VERSION in the tree) and the components have separate numbers (user, 2026-10-21); the Makefile writes the package one as
-    /// OAPackageVersion and the edition as OAEdition (Edition.swift).
-    private static let names = ["package", "panel", "driver", "hardware", "bootloader", "firmware", "GUID", "edition"]
+    /// OAPackageVersion.
+    private static let names = ["package", "panel", "driver", "hardware", "bootloader", "firmware", "GUID"]
 
     /// The public repository (published 2026-10-17 as bhsardinha/openaudio-fw1814, renamed by the user to OA-BeBoB-MAFW on 2026-10-21).
     static let projectURL = "https://github.com/bhsardinha/OA-BeBoB-MAFW"
@@ -50,7 +50,7 @@ final class AboutTab: FlippedView, PanelTab {
     /// `com.m-audio.driver.firewire` 1.11.3, panel 1.5.2, MIDI plug-in 1.11.2) and of the Snow Leopard rig (driver 1.9, panel 1.4) used for the live
     /// DTrace/ioreg captures; the tools are the ones of NEW_PLAN Parts A/B.
     static let creditsText = "Based on the M-Audio FireWire driver 1.11.2 (kext 1.11.3, panel 1.5.2, MIDI plug-in 1.11.2, 2014), with its behaviour "
-        + "checked against driver 1.9 (panel 1.4). Created by Bernardo Sardinha with Claude (Anthropic). Reverse engineered with Ghidra 12.1.4, otool "
+        + "checked against driver 1.9 (panel 1.4). Executed by Claude, Imagined and Supervised by Bernardo Sardinha. Reverse engineered with Ghidra 12.1.4, otool "
         + "and DTrace (live captures from a Snow Leopard rig), and cross-checked with FFADO, Linux snd-bebob and macfw."
     private static let versionRowH: CGFloat = 25, bannerH: CGFloat = 176, inset: CGFloat = 18
     private static let ruleGap: CGFloat = 14, textGap: CGFloat = 14, buttonGap: CGFloat = 18, buttonH: CGFloat = 28, bottom: CGFloat = 20
@@ -58,8 +58,7 @@ final class AboutTab: FlippedView, PanelTab {
 
     private static let creditsAttributed: NSAttributedString = {
         let ps = NSMutableParagraphStyle(); ps.lineSpacing = 4; ps.alignment = .natural
-        let text = PanelEdition.current.creditsNote.map { creditsText + " " + $0 } ?? creditsText
-        return NSAttributedString(string: text, attributes: [.font: Theme.font(12), .foregroundColor: Theme.text2, .paragraphStyle: ps])
+        return NSAttributedString(string: creditsText, attributes: [.font: Theme.font(12), .foregroundColor: Theme.text2, .paragraphStyle: ps])
     }()
     /// Height of the credits paragraph laid out across a card of width `cardWidth` (NSTextField keeps 2 pt of line-fragment padding each side).
     private static func creditsTextHeight(cardWidth: CGFloat) -> CGFloat {
@@ -142,7 +141,6 @@ final class AboutTab: FlippedView, PanelTab {
         fields["panel"]?.stringValue = "\(ver) (build \(build))"
         fields["package"]?.stringValue = (bundle.object(forInfoDictionaryKey: "OAPackageVersion") as? String) ?? "-"
         fields["driver"]?.stringValue = AboutTab.driverVersion() ?? "-"
-        fields["edition"]?.stringValue = PanelEdition.current.versionText
         let data = ctx.model.cache["MAFirmwareInfo"] as? Data
         if let d = data, let info = FirmwareInfo.parse(d) {
             fields["bootloader"]?.stringValue = FirmwareInfo.display(date: info.bootloaderDate, time: info.bootloaderTime)

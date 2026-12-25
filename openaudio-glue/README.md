@@ -4,12 +4,12 @@ A spin-off of OpenAudio BeBoB MAFW. Glue gives each M-Audio FireWire interface a
 1814 Glue"). That device carries the same inputs as the interface, already processed by an analog-style chain, so the colour is
 printed while you record. It is aimed at the control panel's Console mode: analog console → FW1814 at unity → DAW.
 
-**Status: 1.1.0 (analog calibration, Output, FX buses) is built and passes its host tests on both Macs; not yet run on the interface, not published. The published version is 1.0.2 (the new app icon, installer checks), published 2026-12-15 with OpenAudio BeBoB MAFW 0.7.1; 1.0.0 was published 2026-11-09 with 0.6.0.** For the **FireWire 1814 only**. It runs with two FW1814s: both Glue devices are live; with every stage off the output is bit-identical to
-the interface's own inputs; the app's settings reach the device (the user's report of 2026-11-02, and use since). Details: [`docs/STATE.md`](docs/STATE.md).
+**Status: 1.1.1 is the published version** (2026-12-25, with OpenAudio BeBoB MAFW 0.8.0). For the **FireWire 1814 only**. It runs with two FW1814s: both Glue devices are live; with every stage off the output is bit-identical to
+the interface's own inputs; the app's settings reach the device (the user's report of 2026-11-02, and use since).
 
-**Download:** `OpenAudio-Glue-1.0.2-classic.dmg` (macOS 10.13 to 10.15) or `OpenAudio-Glue-1.0.2-modern.dmg` (macOS 11 to 15,
-Intel) from the project's [release v0.6.0](https://github.com/bhsardinha/OA-BeBoB-MAFW/releases/tag/v0.6.0). Install the main
-package 0.6.0 first and restart; the Glue installer stops if the driver (0.4.0 or later) is missing.
+**Download:** `OpenAudio-Glue-1.1.1.dmg` (macOS 10.13 to 15, Intel) from the project's
+[releases](https://github.com/bhsardinha/OA-BeBoB-MAFW/releases). Install the main package first and restart; the Glue installer stops if
+the driver (0.4.0 or later) is missing.
 
 ## The chain (per input channel)
 
@@ -88,3 +88,5 @@ moment). It never touches the main OpenAudio package's files.
 
 The only hook outside this folder is the kext tap in `openaudio-mafw-bebob/kext/` (main R-log R143). The main control panel (2.2) has a menu item that
 opens the app. See [`docs/ARCHITECTURE_v1.md`](docs/ARCHITECTURE_v1.md).
+
+**Executed by Claude, Imagined and Supervised by Bernardo Sardinha.**

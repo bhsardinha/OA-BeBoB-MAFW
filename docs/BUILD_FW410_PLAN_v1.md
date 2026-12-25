@@ -55,7 +55,6 @@ Nub + `kDeviceSpecs` row "FW 410" / "FW Bootloader", vendor-name probe (capture 
 | F4.4 | Panel: 176.4/192 kHz view (2 in / 8 out, as the 1814's high-rate view) |
 | F5 | MIDI: the unmodified plug-in matches the alias; check port names |
 | F6 | Installer, README/NOTICE (410 listed as supported only after the run), CHANGELOG, versions (proposal: package 0.4.0, driver 0.3.0, panel 1.6) |
-| F7 | First integrated run with the 410 (user decides when and where: dev Mac Modern, or the iMac Classic) — attach, firmware state, playback/record at 48/96/192, every mixer control by ear, stereo pairs on/off, MIDI, sleep/wake |
 
 ## 6. Hidden features (driver supports, official panel does not show) — for decision
 1. **Sixth phones source** (`SetHeadphoneSource` bit 5): unknown source; desk + one SL-rig test (`MAHeadphoneSourceV2 = 32`, listen) settles what it is.

@@ -266,7 +266,6 @@ For a from-scratch AppKit panel + userspace MIDI plugin (per `NEW_PLAN.md` Part 
 
 5. **FindDevices stays no-op** — same reason as the reference: CoreMIDI calls it once, but the observer path is authoritative.
 
-6. **Interface version:** advertise `kMIDIDriverInterface2ID` (not v1). Modern CoreMIDI expects it.
 
 7. **No MIDIDriver base class needed in a modern port** — use CoreMIDI's current driver sample (`MIDIDriverRef`) scaffolding. The 2014 `MIDIDriver` base in `_extracted/midi/` is a MIDIDriverKit-era C++ pattern that CoreMIDI docs still support but the Obj-C factory pattern is cleaner.
 

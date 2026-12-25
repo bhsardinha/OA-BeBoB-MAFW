@@ -10,6 +10,15 @@ func clock(adatIn: Bool, adatOut: Bool, smux: Bool = false) -> MAClockSource {
     return c
 }
 
+// A unit's Core Audio device: its own engine, never the Glue device or a pair engine, whatever order Core Audio lists them in.
+let unitGUID = "0xD6C040012337F"
+check(UnitUID.matches("com_m_audio_FWEngine2:0xD6C040012337F", guid: unitGUID), "unit UID: FWEngine2")
+check(UnitUID.matches("com_m_audio_FWEngine1:0xD6C040012337F", guid: unitGUID), "unit UID: FWEngine1 (FW410)")
+check(!UnitUID.matches("com.openaudio.glue:0xD6C040012337F", guid: unitGUID), "unit UID: not Glue")
+check(!UnitUID.matches("m_audio_b_FWPairEngine:0", guid: unitGUID), "unit UID: not a pair engine")
+check(!UnitUID.matches("com_m_audio_FWEngine2:0xD6C040074B9FB", guid: unitGUID), "unit UID: not another unit")
+check(!UnitUID.matches("com_m_audio_FWEngine2:0xD6C040012337F", guid: ""), "unit UID: no GUID, no match")
+
 // 48 kHz, ADAT/ADAT: 8 input strips, nothing greyed, S/MUX user-set and enabled.
 var l = ChannelLayout(rate: 48000, clock: clock(adatIn: true, adatOut: true))
 check(l.inputStrips.count == 8 && l.inputStrips.filter { !$0.enabled }.isEmpty, "48k adat strips")
@@ -152,11 +161,6 @@ check(DeviceModel.law(MAKeys.headphoneLevels) == .monitor && DeviceModel.law(MAK
       && DeviceModel.law(MAKeys.auxOutputLevels) == .console && DeviceModel.law(MAKeys.inputLevels) == .console, "monitor law: phones only")
 check(DeviceModel.floor(MAKeys.auxOutputLevels) == MARange.levelMin && DeviceModel.floor(MAKeys.headphoneLevels) == FaderLaw.off,
       "floors: aux out -129, phones off")
-// Editions (About tab): no OAEdition key = Classic with the 0.2.x caption; Modern names its OS range and has no 10.13.6 text
-check(PanelEdition.current == .classic && PanelEdition.classic.caption == "macOS High Sierra (10.13.6) Driver" && PanelEdition.classic.creditsNote == nil,
-      "edition: default Classic, 0.2.x caption")
-check(PanelEdition(rawValue: "modern") == .modern && !PanelEdition.modern.caption.contains("10.13") && PanelEdition.modern.caption.contains("macOS 11 to 15"),
-      "edition: Modern caption")
 // Status menu / big meter logic (plan v8 AP-5.5 / AP-5.6)
 check(StatusIconState.of(nil) == .offline, "status icon: no unit = offline")
 let stMock = Mock()

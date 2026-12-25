@@ -1,4 +1,4 @@
-# Capture 110 — first run with a real Ozonic (volunteer, macOS 15.8.2, Modern 0.7.1) — 2026-12-18
+# Capture 110 — first run with a real Ozonic (volunteer, macOS 15.8.2,  0.7.1) — 2026-12-18
 
 Source: the report zip `ozonic-report-20261218-1603.zip` and a screen video `loopback.mov`, posted by the volunteer (GitHub `doczelig`) on issue #1 of
 `bhsardinha/OA-BeBoB-MAFW` on 2026-12-18 with: "It seems all right, even if loopback.txt doesn't measure any latencies nor loopbacks. Anyway in my DAW it's ok."

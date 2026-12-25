@@ -109,7 +109,6 @@ Full-parity (per the scope memory) means **every** function in `_extracted/` shi
 | Stereo-pair engines (`MAEnableStereoPairEngines`, Q13 4-engine family, C1 §2) | Zero | Full 4-engine family (FWEngine1 + FWEngine2 + FWPairEngine + FWTimeSlaveEngine) | As D1 |
 | Firmware upload (A4) | Not in reference kext — in helper, which survives D1 unchanged | Full `.bcd` chunking + verification (A4 wire protocol A4-H4/H9/H10) | Same as D2 |
 | Multi-interface (several FW1814s on one bus) | Polymorphic `FWMetaNub` already supports it (A1-Q7) | Mirror the same polymorphic nub pattern | As D1 |
-| Modern UI | Reference panel is Carbon (32-bit, dead on 10.13); UI must be re-written anyway | New AppKit + Swift panel + modern UX | Same as D2 |
 
 The panel is a forced rewrite in every option (Carbon is 32-bit, 10.13 is 64-bit only). So the "zero-cost UI" column for D1/D3 is a myth — they also require a new panel.
 
@@ -227,7 +226,6 @@ Everything below is a decoded primitive. The map is the spec.
 
 Only what the user explicitly approved under the scope memory + Proposal.md:
 
-- Modern panel UX (visual only, no capability drop).
 - `os_log` + `os_signpost` tracing throughout (replaces the ad-hoc printf trail in `_extracted/`).
 - `core/` C++17 library hosting all transport-agnostic protocol code (AV/C, HSCI, mixer model, `.bcd` parser) so a future 10.15+ `AudioServerPlugIn` port relinks `core/` without touching protocol logic.
 - XPC (replacing NSConnection DO) only if a future helper-panel RPC path is needed; not needed in D2 since the panel talks to the kext directly per B5 §10.

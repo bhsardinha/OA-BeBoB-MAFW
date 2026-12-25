@@ -100,7 +100,7 @@ step 55 "Removing the launch-at-login item…"
 CU=$(stat -f %Su /dev/console 2>/dev/null); [ -n "$CU" ] && X $SUDO rm -f "/Users/$CU/Library/LaunchAgents/$LOGIN_AGENT"
 step 60 "Rebuilding the kernel cache (this takes a while)…"
 if [ "$(sw_vers -productVersion | cut -d. -f1)" -ge 11 ]; then
-  # macOS 11+ (Modern edition): the kext stays in the auxiliary kernel collection until it is rebuilt without it (man kmutil, "To uninstall a kext
+  # macOS 11+: the kext stays in the auxiliary kernel collection until it is rebuilt without it (man kmutil, "To uninstall a kext
   # from the Auxiliary kext collection": delete the bundle, kmutil rebuild, confirm, authorize, reboot). kmutil asks the confirmation on stdin.
   # **Unverified** (R128, 2026-10-21): that "y" is the answer it takes, and whether macOS also asks for an authorization in System Settings.
   if [ -n "$DRY" ]; then (echo "dry-run: kmutil rebuild"; sleep 5) & else (printf 'y\n' | $SUDO /usr/bin/kmutil rebuild >/tmp/openaudio-kmutil-rebuild.log 2>&1) & fi

@@ -1,5 +1,5 @@
 // Dual (PANEL_REDESIGN_PLAN_v3 §4, M7): the Core Audio side of the "Dual FireWire 1814" aggregate — find it, read its composition, create and
-// remove it — and the HAL UID of a unit (the UID ends with the unit's GUID, as HALRate matches it). AudioHardwareCreateAggregateDevice /
+// remove it — and the HAL UID of a unit (UnitUID, as HALRate matches it). AudioHardwareCreateAggregateDevice /
 // AudioHardwareDestroyAggregateDevice and the "uid" / "name" / "subdevices" / "master" / "private" / "drift" keys: 10.13 SDK AudioHardware.h
 // (available since 10.9). The panel creates or removes the aggregate only when the user presses the button.
 import CoreAudio
@@ -26,8 +26,7 @@ enum DualAggregate {
 
     /// The HAL UID of the unit whose GUID is `guid` ("0xD6C040012337F"); nil until Core Audio lists it.
     static func unitUID(guid: String) -> String? {
-        let g = guid.lowercased()
-        for id in devices() { if let u = string(id, kAudioDevicePropertyDeviceUID), u.lowercased().hasSuffix(g) { return u } }
+        for id in devices() { if let u = string(id, kAudioDevicePropertyDeviceUID), UnitUID.matches(u, guid: guid) { return u } }
         return nil
     }
 

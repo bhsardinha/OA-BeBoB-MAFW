@@ -5,6 +5,11 @@
 # a host PCR plug registered and panic at the next bus reset); the old kext leaves memory at the restart the package asks for.
 # Then (user, 2026-12-15, R160) it checks that nothing of an earlier install is left in /Applications, /Library/Application Support and the other
 # install places (uninstall.sh --check, also copies of the panel under another name): if something is, the install stops before writing a file.
+# First M-Audio's official FireWire drivers (user, 2026-12-25): they panic on these systems. If one cannot be removed the install stops here.
+if ! "$(dirname "$0")/remove-official.sh"; then
+  echo "M-Audio's official FireWire driver could not be removed. Remove it with M-Audio's uninstaller and install again." >&2
+  exit 1
+fi
 "$(dirname "$0")/uninstall.sh" --update || true
 if ! LEFT=$("$(dirname "$0")/uninstall.sh" --check); then
   echo "An earlier OpenAudio install could not be removed: $LEFT. Remove it (or run the Uninstall app) and install again." >&2

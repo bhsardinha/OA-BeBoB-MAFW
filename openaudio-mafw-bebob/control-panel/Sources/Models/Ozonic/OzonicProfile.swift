@@ -12,7 +12,7 @@ final class OzonicProfile: DeviceProfile {
     let windowTitle = "M-Audio Ozonic"
     let aboutPhoto = "ozonic-front"                     // Resources/ozonic-front.png: cut-out of docs/ozonic front panel.jpg (user-supplied), 118 px high like the other models
     let aboutTitle = "Ozonic"
-    let aboutCaption = "M-Audio Ozonic"                 // the About banner adds the edition (PanelEdition.caption)
+    let aboutCaption = "M-Audio Ozonic"                 // the About banner adds the macOS range
     let counts = TranslatorCounts(outputs: 4, mixer: 8, inputs: 4, headphone: 2)   // CXOzonicDevice @0x73032-0x73050 (PNOZ §1)
     /// kSupportedInputRatesArray @0x2faa0 (kext OzonicTables.h): 44.1-96 kHz
     let defaultRates: [UInt32] = [44100, 48000, 88200, 96000]

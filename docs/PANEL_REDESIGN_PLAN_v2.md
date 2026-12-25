@@ -79,7 +79,6 @@ Details:
   0 dB" and "Hear return in cue" per loop. The DAW measures the loop latency (ping); the panel shows the bench round trip (≈ 9 ms at
   48 kHz / 64 frames, CLAUDE.md) as a reference only. A free-sends note says which outputs are left.
 
-A **Classic** mode (today's tabs) stays available during the transition so nothing is lost at any step (§7).
 
 ## 5. Other models
 

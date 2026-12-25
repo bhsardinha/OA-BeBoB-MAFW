@@ -160,8 +160,6 @@ Dual (hw, user: two breakout cables)
 - [ ] Stream through the aggregate in a DAW (playback and record on both units), listen for drift artefacts.
 - [ ] Dual DAW / Console on the pair; a mode switch applies to both units (read back as in capture 108).
 Platforms
-- [ ] **Modern edition** (macOS 11–15): `make app BAND=modern` on the build PC and run it on the dev Mac (14.8.9) — the Advanced code has
-      only been built for Classic.
 - [ ] CPU of the Advanced and Dual windows with meters running (GPU-first rule: measure, compare with the standard panel).
 - [ ] Window fits the 11-inch MacBook Air (1366 × 768, not measured; the minimum is 1280 × 720 of content, fitted to the screen).
 
@@ -171,12 +169,10 @@ Platforms
 - [ ] Plan v3: mark M1–M5 and M7 built; the decisions taken on the way (unity lock = warn + Restore; Console knob mask empty; Hybrid
       without "hear return").
 - [x] **(user)** Merge `panel-redesign` into `main` (2026-10-28, for release 0.5.0).
-- [x] Version (2026-10-28, user: release): package 0.5.0, panel 2.0 (driver 0.3.1 unchanged); CHANGELOG, README (Advanced and Dual, what is
-      not tested), installer welcome pages, release notes; both editions' `.pkg` / `.dmg`; the Modern panel 2.0 opened in demo on the dev Mac
-      (macOS 14.8.9); `sync-to-public.sh --tag v0.5.0 --push`; GitHub release with `gh`.
 
 ## 5. Driver follow-ups found on the way (driver, user)
 - [ ] Put the unit's GUID in LOCK-DIAG / CMP / HSCI / AVC log lines (with two units the log cannot say which one).
+  LOCK-DIAG also needs its last values per unit: they are function statics shared by both (capture 111).
 - [ ] Both units report "host plug 0, slot 0" in their CMP traces (channels 0 and 1): check against the reference's multi-unit handling
       whether that is one shared host PCR (memory: check the reference for multi-device handling; R117 history).
 - [ ] After the 2026-10-27 reboot 12337F came back with S/PDIF optical in (`0x40000013`) instead of ADAT in: confirm whether the user changed

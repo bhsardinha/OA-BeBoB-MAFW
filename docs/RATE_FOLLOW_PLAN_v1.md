@@ -1,6 +1,5 @@
 # RATE_FOLLOW_PLAN v1: follow the rate of an external clock
 
-**Status:** v1, 2026-10-22. **Implemented and working** (package 0.3.1, driver 0.2.2, panel 1.5; Modern edition on 14.8.9 with a FW1814 + POD X3, user report, capture 99, R131). Decisions by the user (2026-10-22): follow only while no client runs the device's IO; a "Follow external clock rate" setting, on by default; one automatic try of the other speed range per change. A clone feature: the official driver detects the source's rate but never follows it (capture 98). Evidence: `docs/system-map/B5-sl-dtrace-truth/captures/98-sl-1814-spdif-follow/README.md`.
 
 ## 1. What the hardware reports (capture 98, FW1814 + official driver 1.9, S/PDIF coaxial, POD X3 as master)
 

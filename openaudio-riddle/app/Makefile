@@ -1,5 +1,5 @@
 # OpenAudio Riddle (plan docs/BUILD_OZONIC_PLAN_v3.md §5; openaudio-riddle/docs/RIDDLE_PLAN_v1.md). Built on the build PC for Classic (Xcode 9.4.1 /
-# Swift 4.1 / 10.13 SDK) and Modern; the logic and tests also build on the dev Mac.
+# Swift 4.1 / 10.13 SDK); the logic and tests also build on the dev Mac.
 #   make test        host tests of the protocol, definition, transfers and files against M-Audio's Ozonic definition (private ENIGMA copy)
 # ENIGMA = the Enigma 1.2.2 Definitions folder (private, _vendor/): the app bundles the Ozonic definition from there; the public tree has none.
 ENIGMA ?= ../../_vendor/Enigma-1.2.2/Enigma.app/Contents/Resources/Definitions

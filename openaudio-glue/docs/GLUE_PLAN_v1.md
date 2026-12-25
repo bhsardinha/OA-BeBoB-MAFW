@@ -6,11 +6,6 @@ Advanced window's Console mode (analog console → FW1814 at unity → DAW). It 
 own before it reaches the DAW. Desk colour, transformer, tube and tape are global, with fixed character. Each channel gets a
 threshold-only auto compressor and a 4-band EQ edited on an XY graph.
 
-**Hard requirement (user, 2026-10-28): Glue MUST work on macOS 10.13.6 High Sierra (Classic edition).** Every Glue binary is
-built on the build PC (`fw1814-build`, 10.13.6, Xcode 9.4.1, 10.13 SDK) with `-mmacosx-version-min=10.13`; nothing may use an API
-newer than the 10.13 SDK. The Modern edition (11–15 Intel) is secondary: same binaries, checked there afterwards. Toolchain limits
-found on the build PC (G2): C++17 language is accepted (Apple LLVM 9.1.0, clang-902.0.39.2), but libc++ has **no `<optional>`,
-`<variant>`, `<filesystem>`**, so Glue code uses C++17 language with the C++14 library; the panel stays Swift 4.1.
 
 Decisions (AskUserQuestion, 2026-10-28):
 - **EQ:** 4 bands per channel (low shelf, low-mid, high-mid, high shelf). Every band is a dot on the XY graph (frequency, gain).
@@ -150,12 +145,10 @@ already holds. The device reports the FW1814's input latency and safety offset.
 - Live fields are written with plain stores from the existing callbacks: the RX copy in `FWDCLProgram.cpp:822-866` and the
   `takeTimeStamp` site at `:475-478`. No new locks.
 - The map is published by a generic model virtual next to `ResetRearrangementProcs`, with no 1814 tables in shared code.
-- Build both editions (`make -C kext` on the build PC, `BAND=modern` here); `scripts/stage-kext.sh` / `kextutil -t -n` only.
 
 ## Phase 3 — HAL plug-in `openaudio-glue/driver/` → `OpenAudioGlue.driver`
 - C++ (standard per phase 0), written from scratch on the `AudioServerPlugIn.h` interface; Apple's NullAudio sample is used as a
   structure reference only.
-  - Build: x86_64, `-mmacosx-version-min=10.13`, on the build PC; the same binary goes into both editions.
   - Info.plist: `AudioServerPlugIn_IOKitUserClients = [com_openaudio_FWUserClient]`.
 - **Devices.** Watch `com_openaudio_FWAudioDevice` with IOKit matching notifications and publish one input-only device per unit.
   - Name "<model> Glue", UID `com.openaudio.glue.<GUID>`.
@@ -262,8 +255,6 @@ or 48 kHz. Unit A is the clock master; B is locked to A's word clock; drift corr
 
 ## Verification
 - **Phase 1:** the host test binary passes; port-vs-original diffs within tolerance; CPU bench recorded (16 channels, dev Mac).
-- **Phase 2:** `kextutil -t -n` passes for both editions; the M-Audio MIDI plug-in path (selectors 500–507) is unchanged by
-  diff review.
 - **Phase 3:** `plutil -lint`; the plug-in builds on the build PC; `check-self-contained.sh` passes.
 - **Phase 4:** `make -C control-panel typecheck test app` on the build PC; `--demo --advanced --snapshot` PNGs of Console with
   the GLUE column and the EQ editor, inspected before reporting.

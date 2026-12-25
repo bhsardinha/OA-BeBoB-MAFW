@@ -34,3 +34,6 @@ unverified: the A/B button on the second unit after the fix; streaming on both u
   put the unit's GUID in LOCK-DIAG / CMP / HSCI log lines.
 * Both units publish "host plug 0, slot 0" in their CMP traces (channels 0 and 1): **unverified** whether that is one shared host PCR;
   to check against the reference's multi-unit handling before any driver change (memory: check the reference for multi-device handling).
+
+**Correction (2026-12-22, capture 111):** "LOCK-DIAG alternating ~600 times a minute" above is not a lock that toggles. The line's last-value variables
+are function statics shared by both units (`FW1814Device.cpp`, `ReadHSCIData`), so with one unit locked and the other not, every status read logs a line.

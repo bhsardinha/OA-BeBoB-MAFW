@@ -1,15 +1,33 @@
 #!/bin/bash
-# Gate: the installed kext must pass kextutil -t -n (static load test, nothing is loaded). A kext that fails it must never stay in
-# /Library/Extensions (autoload boot loop, memory feedback_stage_kext_before_autoload), so it is removed and the install fails.
+# One package for macOS 10.13 to 15. Gate: a kext that cannot link on this Mac must never stay in /Library/Extensions (it would be tried at every
+# start), so it is removed and the install fails. Up to 10.15 kextutil -t -n tells; from 11 on kmutil does, and macOS loads the kext after the user
+# allows it in Privacy & Security and restarts.
 KEXT=/Library/Extensions/OpenAudioBeBoBMAFW.kext
 /usr/sbin/chown -R root:wheel "$KEXT" "/Library/Audio/MIDI Drivers/MAudioFireWireMIDI.plugin" /Library/PrivilegedHelperTools/com.openaudio.bebobmafw.helper \
     /Library/LaunchDaemons/com.openaudio.bebobmafw.helper.plist "/Library/Application Support/M-Audio/DeviceIcons"
-if ! /usr/bin/kextutil -t -n "$KEXT" >/tmp/openaudio-kextutil.log 2>&1; then
-  /bin/rm -rf "$KEXT"
-  echo "kextutil -t -n failed; kext removed. See /tmp/openaudio-kextutil.log" >&2
-  exit 1
+if [ "$(/usr/bin/sw_vers -productVersion | /usr/bin/cut -d. -f1)" -ge 11 ]; then
+  # Every kernel symbol the kext imports (imports.txt, written when the package was built) must be found by `kmutil libraries`, whose exit status is 0
+  # even with symbols missing (R128). The list leaves out the reserved slots: the linker patches those (R168).
+  FOUND=$(/usr/bin/mktemp)
+  /usr/bin/kmutil libraries -p "$KEXT" -a x86_64 -z 2>/dev/null | /usr/bin/awk '/ in \//{print $1}' | LC_ALL=C /usr/bin/sort -u > "$FOUND"
+  MISSING=$(LC_ALL=C /usr/bin/comm -23 "$(dirname "$0")/imports.txt" "$FOUND")
+  /bin/rm -f "$FOUND"
+  if [ ! -s "$(dirname "$0")/imports.txt" ] || [ -n "$MISSING" ]; then
+    /bin/rm -rf "$KEXT"
+    { echo "kernel symbols not found on this system; kext removed:"; echo "$MISSING"; } > /tmp/openaudio-kmutil-gate.log
+    echo "the driver does not link on this macOS; kext removed. See /tmp/openaudio-kmutil-gate.log" >&2
+    exit 1
+  fi
+  # Until the user allows it, kmutil answers KMErrorDomain Code=27 "not approved to load" (expected, R127).
+  /usr/bin/kmutil load -p "$KEXT" >/tmp/openaudio-kmutil.log 2>&1
+else
+  if ! /usr/bin/kextutil -t -n "$KEXT" >/tmp/openaudio-kextutil.log 2>&1; then
+    /bin/rm -rf "$KEXT"
+    echo "kextutil -t -n failed; kext removed. See /tmp/openaudio-kextutil.log" >&2
+    exit 1
+  fi
+  /usr/sbin/kextcache -system-caches >/dev/null 2>&1
 fi
-/usr/sbin/kextcache -system-caches >/dev/null 2>&1
 /bin/launchctl load -w /Library/LaunchDaemons/com.openaudio.bebobmafw.helper.plist 2>/dev/null
 # Launch at login: the agent holds the panel's executable path; point it at this release's panel (0.2.2 renamed it to OA BeBoB MAFW.app).
 CU=$(stat -f %Su /dev/console 2>/dev/null)

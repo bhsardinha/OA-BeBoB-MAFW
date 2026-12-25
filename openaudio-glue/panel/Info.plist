@@ -21,7 +21,7 @@
 	<key>CFBundleVersion</key>
 	<string>1.0.0</string>
 	<key>NSHumanReadableCopyright</key>
-	<string>Colour stages ported from Airwindows by Chris Johnson (MIT). See NOTICE.md in the app's Resources.</string>
+	<string>Executed by Claude, Imagined and Supervised by Bernardo Sardinha. Colour stages ported from Airwindows by Chris Johnson (MIT). See NOTICE.md in the app's Resources.</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>10.13</string>
 	<key>NSHighResolutionCapable</key>

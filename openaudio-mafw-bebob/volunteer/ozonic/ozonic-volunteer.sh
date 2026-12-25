@@ -2,7 +2,7 @@
 # OpenAudio BeBoB MAFW -- first run with an M-Audio Ozonic (plan docs/BUILD_OZONIC_PLAN_v3.md, V-1). For a volunteer on macOS 15 (11 to 15
 # accepted), Intel Mac. No Xcode needed: the tools are in ./bin. Steps:
 #   ./ozonic-volunteer.sh check                      is this Mac ready? (macOS, Intel, SIP, FireWire, the Ozonic, other M-Audio drivers)
-#   ./ozonic-volunteer.sh install <package.pkg>      installs the Modern package (asks for your password); then allow it and restart
+#   ./ozonic-volunteer.sh install <package.pkg>      installs the package (asks for your password); then allow it and restart
 #   ./ozonic-volunteer.sh collect [--loopback]       after the restart: what the driver, CoreAudio, CoreMIDI, the panel and Riddle see;
 #                                                    a zip on the Desktop to send back. --loopback: a cable from Ozonic OUT 3/4 to LINE IN 3/4
 #   ./ozonic-volunteer.sh uninstall                  removes everything the package installed (then restart)
@@ -33,7 +33,7 @@ check() {
     FAIL=0
     say "OpenAudio Ozonic volunteer run -- check"
     local v; v=$(sw_vers -productVersion); local major=${v%%.*}
-    if [ "$major" = 15 ]; then ok "macOS $v"; elif [ "$major" -ge 11 ] 2>/dev/null && [ "$major" -le 15 ]; then warn "macOS $v (the run is planned for 15; 11 to 15 should work)"; else bad "macOS $v: the Modern edition needs macOS 11 to 15"; fi
+    if [ "$major" = 15 ]; then ok "macOS $v"; elif [ "$major" -ge 11 ] 2>/dev/null && [ "$major" -le 15 ]; then warn "macOS $v (the run is planned for 15; 11 to 15 should work)"; else bad "macOS $v: this kit needs macOS 11 to 15"; fi
     if [ "$(sysctl -n hw.optional.arm64 2>/dev/null)" = 1 ]; then bad "an Apple Silicon Mac: the driver is for Intel Macs only"; else ok "Intel Mac ($(sysctl -n hw.model))"; fi
     # unsigned kexts load when SIP is off, or when its kext part is off (custom configurations, e.g. OpenCore Legacy Patcher)
     local sip; sip=$(csrutil status 2>/dev/null)
@@ -59,7 +59,7 @@ check() {
 
 install_pkg() {
     local pkg="${1:-}"
-    [ -f "$pkg" ] || { say "usage: $0 install <OA-BeBoB-MAFW-...-modern.pkg>"; exit 1; }
+    [ -f "$pkg" ] || { say "usage: $0 install <OA-BeBoB-MAFW-....pkg>"; exit 1; }
     check || exit 1
     say ""; say "Installing $(basename "$pkg") (your password is asked by macOS)..."
     sudo installer -pkg "$pkg" -target / || { say "The installer failed."; exit 1; }

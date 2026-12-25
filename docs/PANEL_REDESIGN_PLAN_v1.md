@@ -152,8 +152,6 @@ Decide in phase F2 from the captures before drawing it.
 
 ## 6. Constraints
 
-- AppKit, Swift 4.1, Xcode 9.4.1 / 10.13 SDK for the Classic panel (no SwiftUI; `NSView` + layers as today). The Modern panel builds from
-  the same source.
 - GPU-first meters (memory "Panel: GPU-first"): meters and wires are layers (`CALayer` / `CAShapeLayer`), static parts drawn once; measure
   CPU before/after as for 0.2.x.
 - Smallest screen: the MacBook Air (MacBookAir5,1, 11-inch). **unverified:** 1366 × 768 is Apple's spec for that model, not measured here

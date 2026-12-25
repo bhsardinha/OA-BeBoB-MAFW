@@ -74,7 +74,6 @@ The Ozonic factory ROM stays available in the Presets tab ("Factory").
 
 ## 6. Phases
 1. **L1 model:** `.ell` + `.riddlelib` readers, slots / links / allocation / conflicts in the preset, Enigma-compatible files; host tests.
-2. **L2 drawer:** library tree + search, drag parameter / instrument / preset, picture labels and instrument chips (Classic + Modern).
 3. **L3 content:** the modern libraries of §5 with provenance per entry; starter bank as the default start (no autosave yet).
 4. **L4 tools:** virtual MIDI source + learn sheet, print / PDF.
 5. Close-out: README / manual section, CHANGELOG (Riddle 0.2.0), provenance rows, rebuilt `.dmg`.

@@ -41,7 +41,7 @@ extension PanelBackend {
 }
 
 
-/// CoreAudio rate access for one FW1814, matched by GUID (the HAL device UID ends with the GUID: `...:0xD6C040012337F`). The device appears in the HAL
+/// CoreAudio rate access for one FW1814, matched by its engine UID (UnitUID: `com_m_audio_FWEngine2:0xD6C040012337F`). The device appears in the HAL
 /// a few seconds after the kext's registry object, so it is looked up lazily; a listener on the device list re-looks it up when it (re)appears.
 final class HALRate: RateBackend {
     private let guid: String
@@ -74,7 +74,7 @@ final class HALRate: RateBackend {
         var ids = [AudioObjectID](repeating: 0, count: Int(size) / MemoryLayout<AudioObjectID>.size)
         guard AudioObjectGetPropertyData(AudioObjectID(kAudioObjectSystemObject), &a, 0, nil, &size, &ids) == noErr else { return nil }
         for id in ids {
-            if let u = uid(id)?.lowercased(), u.hasSuffix(guid) {
+            if let u = uid(id), UnitUID.matches(u, guid: guid) {
                 deviceID = id
                 if listening != id {
                     listening = id

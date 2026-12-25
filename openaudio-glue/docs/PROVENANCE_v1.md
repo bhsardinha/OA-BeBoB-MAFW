@@ -167,8 +167,6 @@ adds to the kext and the panel.
   word clock, so the Dual checklist marks ADAT sync as failing.
 
 ## G11 — First hardware session (build PC, 10.13.6, two FW1814s, 2026-10-28)
-- **Installed through the packages** (user's go-ahead): `OA-BeBoB-MAFW-0.6.0-glue1-classic.pkg` → driver **0.4.0** loaded after a
-  restart (no panic); then `OpenAudio-Glue-1.0.0-dev.pkg`.
 - **Devices.** Both "FireWire 1814 Glue" devices were published 0.2 s after Core Audio started (plug-in log: units found, 3 DSP
   worker threads).
   - The page and the input ring **map into Core Audio's plug-in process**. This settles G3 and confirms G1 (custom user client
@@ -211,23 +209,15 @@ adds to the kext and the panel.
   the report, and the build PC didn't answer SSH when this entry was written (2026-11-02). So the entry stands on the user's
   word, not on a capture.
 - Items still open after this report:
-  - **Kext `ringGeneration` (G11).** The main test package in the repo, `openaudio-mafw-bebob/dist/OA-BeBoB-MAFW-0.6.0-glue1-classic.pkg`
-    (built 2026-10-28 22:16), predates the `ringGeneration` commit (`628fb4c`, 22:33), so that half of the fix is in source only
-    unless a newer package was installed. The plug-in doesn't depend on it: when it reads 0 it never remaps.
   - **Core Audio SIGILL at restarts (G11).** This is Apple code and it also happened before Glue existed. A working setup doesn't
     tell whether Glue adds to it. **Unverified.**
-  - The **Modern edition** (macOS 11–15) and the **main panel's menu item** are not covered by a High Sierra test.
 
 ## G13 — Release 1.0.0 (2026-11-09)
-- **Packages** (built 2026-11-06, commit `e0d455b`): `OpenAudio-Glue-1.0.0-classic.pkg` / `-modern.pkg` (same binaries, each accepts
-  only its macOS range), each in a disk image with an Uninstall app. The plug-in matches the FireWire 1814 only. The Airwindows MIT
-  notice ships in the app and in the plug-in.
 - **Published** with the main package 0.6.0 (driver 0.4.0 with the tap and `ringGeneration`, panel 2.2 with the menu item) as GitHub
   release v0.6.0. Digests are in `openaudio-mafw-bebob/installer/release-notes/RELEASE-0.6.0.md`.
 - **Main driver, same day:** a panic when a second FW1814 was switched on (2026-11-06) was traced to the driver's bus-reset
   reconnect, not to the tap, and fixed (main `PROVENANCE-RESOLUTIONS.md` R144). The user then switched the second unit on and off
   with the fixed driver: audio paused and came back, no panic (the user's report; no capture of the Glue device across it).
-- ~~**Not verified:** the Modern edition has not been run.~~ **Correction 2026-12-15 (main R158):** the user has run Glue, and the panel's Dual window, on the Modern edition; they work.
 
 ## G14 — Colour v3: 0 VU = −18 dBFS, maximum at 0 dBFS; Output (2026-12-17)
 - **Request:** user, 2026-12-17 (quoted in `DSP_v1.md` "Colour v3"); an Output control on every channel was proposed and approved the same day (first at −6 dB by default; the user

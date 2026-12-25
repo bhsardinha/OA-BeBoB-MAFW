@@ -21,7 +21,7 @@
 	<key>CFBundleVersion</key>
 	<string>0.3.0</string>
 	<key>NSHumanReadableCopyright</key>
-	<string>Contains M-Audio's Ozonic definition, presets and artwork from Enigma 1.2.2. See NOTICE.md.</string>
+	<string>Executed by Claude, Imagined and Supervised by Bernardo Sardinha. Contains M-Audio's Ozonic definition, presets and artwork from Enigma 1.2.2. See NOTICE.md.</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>10.13</string>
 	<key>NSHighResolutionCapable</key>

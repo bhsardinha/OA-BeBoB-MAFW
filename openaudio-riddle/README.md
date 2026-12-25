@@ -2,7 +2,7 @@
 
 The editor for the **M-Audio Ozonic**'s keyboard: its 20 presets, what every knob, fader, button, wheel, pedal and the joystick sends, the three keyboard zones, program changes. A modern replacement for M-Audio's **Enigma 1.2.2** (2006), which no longer runs on current macOS. Part of [OpenAudio BeBoB MAFW](../README.md); this page is its manual (the app itself shows no explanations, only an info bar).
 
-Status: **0.3.0** — tested against Enigma's own protocol and an emulated Ozonic; a volunteer's real Ozonic was identified and its 20 presets received, **sending to a real keyboard is not yet confirmed**. Intel Macs, macOS 10.13 to 15 (one app for all).
+Status: **0.3.1** — tested against Enigma's own protocol and an emulated Ozonic; a volunteer's real Ozonic was identified and its 20 presets received, **sending to a real keyboard is not yet confirmed**. Intel Macs, macOS 10.13 to 15 (one app for all).
 
 <p align="center"><img src="../docs/images/riddle-improved.png" width="820" alt="OpenAudio Riddle, Improved layout"></p>
 
@@ -33,7 +33,6 @@ Riddle talks to the Ozonic through its **Keyboard** MIDI port, which the OpenAud
 Switch with the buttons at the top right or **⌘1 / ⌘2**; Riddle remembers your choice.
 
 - **Improved** (default): the bank menu and presets A1–B10 on the left; the preset's name and its **instruments** (coloured chips) above the keyboard; the keyboard picture or the list (⌘B); below it the **Control**, **Zones** and **Global** tabs; the library on the right (⌘L).
-- **Classic**: Enigma's arrangement — bank list over a numbered preset list, the keyboard picture with the three zone rows under it, the library drawer on the right, and a floating **Editor** (⌘I) for the selected control.
 
 **The info bar** at the bottom shows what is under the mouse (or, when the mouse is elsewhere, the selection): a control's name, message, channel, the parameter and instrument it is linked to; a library entry's message and where its value comes from; a hint and the shortcut for what you can do with it.
 
@@ -50,7 +49,6 @@ Click a control on the picture (or a row in the list). The editor shows:
 
 ## Zones and global settings
 
-- **Zones** (tab, or the three rows in Classic): each of the three zones has a key range, a MIDI channel, an octave and transpose, a program and bank sent when the preset is chosen, and on/off. Overlapping ranges make a **layer**, adjacent ranges a **split**. The coloured bars under the keyboard show the ranges.
 - **Global**: the preset's global channel, which zones are active, the drawbar mode of the faders, and the other settings of the preset.
 
 ## The library — parameters of real instruments
@@ -140,3 +138,5 @@ Design notes: `docs/RIDDLE_PLAN_v1.md`, `docs/RIDDLE_LIBRARY_PLAN_v2.md`, `docs/
 ## Ownership
 
 M-Audio's Ozonic definition, factory presets, controller names, the keyboard drawing and Enigma's libraries are M-Audio's / Avid's and ship unmodified inside the app only, so that Riddle can edit the keyboard as Enigma did — see [`NOTICE.md`](../NOTICE.md). Product names in the library belong to their makers; the library only lists which MIDI messages their products respond to.
+
+**Executed by Claude, Imagined and Supervised by Bernardo Sardinha.**

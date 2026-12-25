@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Disk-image artwork for OpenAudio Glue: uninstaller icon, volume icon and one background per edition, in the style of the main project's image (its
+"""Disk-image artwork for OpenAudio Glue: uninstaller icon, volume icon and the background, in the style of the main project's image (its
 installer/make-art.py supplies the fonts and the uninstall badge). Run with the main project's venv:
-  ../openaudio-mafw-bebob/installer/.venv/bin/python installer/make-art.py [classic|modern]"""
+  ../openaudio-mafw-bebob/installer/.venv/bin/python installer/make-art.py"""
 import importlib.util, os, shutil, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -13,14 +13,11 @@ _spec = importlib.util.spec_from_file_location("mainart", os.path.join(HERE, "..
 _main = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_main)
 font, uninstall_icon, iconset_from_icns, RED = _main.font, _main.uninstall_icon, _main.iconset_from_icns, _main.RED
 
-EDITIONS = {
-    "classic": dict(chip="CLASSIC", chip_fill=(96, 104, 116), macos="10.13 High Sierra to 10.15 Catalina", driver="OA BeBoB MAFW Classic 0.6.0 or later, installed and the Mac restarted"),
-    "modern": dict(chip="MODERN", chip_fill=RED, macos="11 Big Sur to 15 Sequoia, Intel only; no Apple Silicon", driver="OA BeBoB MAFW Modern 0.6.0 or later, installed and the Mac restarted"),
-}
+TEXT = dict(macos="10.13 High Sierra to 15 Sequoia, Intel only; no Apple Silicon", driver="OA BeBoB MAFW 0.6.0 or later, installed and the Mac restarted")
 PLATES = (170, 470)     # icon centres (dmg-settings.py)
 
-def background(scale, edition, logo):
-    e = EDITIONS[edition]
+def background(scale, logo):
+    e = TEXT
     s = scale
     W, H = 640 * s, 500 * s
     top, bot = (36, 39, 45), (13, 14, 16)
@@ -37,15 +34,11 @@ def background(scale, edition, logo):
     im = im.convert("RGB")
     d = ImageDraw.Draw(im, "RGBA")
     d.rectangle((0, 0, W, 4 * s), fill=RED + (255,))
-    ft, fv, fc = font(27 * s, True), font(27 * s), font(11 * s, True)
+    ft, fv = font(27 * s, True), font(27 * s)
     x, y = 32 * s, 22 * s
     d.text((x, y), "OpenAudio Glue", font=ft, fill=(242, 244, 247))
     x += d.textlength("OpenAudio Glue ", font=ft)
     d.text((x, y), VERSION, font=fv, fill=(150, 156, 166))
-    x += d.textlength(VERSION, font=fv) + 12 * s
-    cw = d.textlength(e["chip"], font=fc) + 18 * s
-    d.rounded_rectangle((x, y + 8 * s, x + cw, y + 28 * s), radius=10 * s, fill=e["chip_fill"] + (255,))
-    d.text((x + cw / 2, y + 18 * s), e["chip"], font=fc, fill=(255, 255, 255), anchor="mm")
     d.text((32 * s, 60 * s), "An analog-style input device for each M-Audio FireWire 1814", font=font(13 * s), fill=(160, 166, 176))
     for cx, cap, col in ((PLATES[0], "INSTALL", RED), (PLATES[1], "REMOVE", (110, 116, 126))):
         d.rounded_rectangle(((cx - 108) * s, 146 * s, (cx + 108) * s, 330 * s), radius=16 * s, fill=(244, 245, 248, 240), outline=(255, 255, 255, 60), width=s)
@@ -65,7 +58,6 @@ def background(scale, edition, logo):
     return im
 
 def main():
-    editions = sys.argv[1:] or list(EDITIONS)
     os.makedirs(ART, exist_ok=True)
     tmp = tempfile.mkdtemp()
     src = os.path.join(tmp, "app.iconset"); iconset_from_icns(APP_ICNS, src)
@@ -75,12 +67,11 @@ def main():
     subprocess.check_call(["iconutil", "-c", "icns", dst, "-o", os.path.join(ART, "UninstallIcon.icns")])
     shutil.copy(APP_ICNS, os.path.join(ART, "VolumeIcon.icns"))
     logo = os.path.join(src, "icon_512x512.png")
-    for ed in editions:
-        b1, b2 = os.path.join(tmp, ed + "-bg.png"), os.path.join(tmp, ed + "-bg@2x.png")
-        background(1, ed, logo).save(b1); background(2, ed, logo).save(b2)
-        for p, dpi in ((b1, "72"), (b2, "144")): subprocess.check_call(["sips", "-s", "dpiHeight", dpi, "-s", "dpiWidth", dpi, p], stdout=subprocess.DEVNULL)
-        subprocess.check_call(["tiffutil", "-cathidpicheck", b1, b2, "-out", os.path.join(ART, "dmg-background-" + ed + ".tiff")])
-        shutil.copy(b2, os.path.join(ART, "dmg-background-" + ed + "-preview@2x.png"))
+    b1, b2 = os.path.join(tmp, "bg.png"), os.path.join(tmp, "bg@2x.png")
+    background(1, logo).save(b1); background(2, logo).save(b2)
+    for p, dpi in ((b1, "72"), (b2, "144")): subprocess.check_call(["sips", "-s", "dpiHeight", dpi, "-s", "dpiWidth", dpi, p], stdout=subprocess.DEVNULL)
+    subprocess.check_call(["tiffutil", "-cathidpicheck", b1, b2, "-out", os.path.join(ART, "dmg-background.tiff")])
+    shutil.copy(b2, os.path.join(ART, "dmg-background-preview@2x.png"))
     shutil.rmtree(tmp)
     print("art written to", ART)
 

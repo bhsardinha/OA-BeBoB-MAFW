@@ -1,6 +1,5 @@
 # BUILD_FW410_PLAN v2 — FireWire 410 in OpenAudio BeBoB MAFW
 
-Status: **v2, 2026-10-26, approved by the user** ("go ahead, run it non stop"). Decisions (user, 2026-10-26): versions package **0.4.0** / driver **0.3.0** / panel **1.6**; **add all hidden features** (§6); **Classic edition first** (build PC, 10.13); R134 (sleep/power-loss mixer recovery) is treated as quasi-finished and stays in the tree. v1 kept as `BUILD_FW410_PLAN_v1.md`. Since v1 the open points were worked (R136): the 192 kHz remap is decoded (B-3a done), all 8 outputs stream at 192 kHz (capture 105), `[+0x34b]` has no reader (B-5 done: stored, unused), phones bit 5 is inconclusive on v1.9 (capture 104: implement as v1.11.2, identify by ear in F7); the manual reference is `docs/fw410-manual-reference.md`. Branch `fw410`. Tracker: `PROVENANCE-MATRIX-FW410.xlsx` (Itens = findings, Build = the tasks below, Flags = audit). Evidence so far: R135; `A1-ghidra/Q-410-0-reference-map.md`, `A2-panel/PN410-control-key-map.md`, captures 102 (baseline) and 103 (panel, stereo pairs, controls, rates).
 
 ## 0. Decisions in force
 | Topic | Decision |
@@ -10,7 +9,6 @@ Status: **v2, 2026-10-26, approved by the user** ("go ahead, run it non stop"). 
 | Panel | **The 410 gets its own panel layout** (user, 2026-10-26), in the style of our 1814/Audiophile panel; the official 410 screens (capture 103) are the checklist of controls; plus the generic stereo-pairs checkbox |
 | Hidden features | **All added** (user, 2026-10-26): sixth phones source, per-strip level-controller membership on every group, `SetInputLevel` reachable (§6) |
 | Firmware | Check only (the catalog already has FW 410 `20070504102656` = the user's unit); nothing writes flash |
-| Testing | No formal testing (R123). First integrated run with the 410 on the **Classic** edition (iMac build PC, 10.13) when the user decides (§5 F7) |
 | Signing | Unsigned, SIP off (unchanged) |
 
 ## 1. What the 410 is (summary of the evidence)
@@ -55,7 +53,6 @@ Nub + `kDeviceSpecs` row "FW 410" / "FW Bootloader", vendor-name probe (capture 
 | F4.4 | Panel: 176.4/192 kHz view (2 in / 8 out, as the 1814's high-rate view) |
 | F5 | MIDI: the unmodified plug-in matches the alias; check port names |
 | F6 | Installer, README/NOTICE (410 listed as supported only after the run), CHANGELOG, versions (proposal: package 0.4.0, driver 0.3.0, panel 1.6) |
-| F7 | First integrated run with the 410 (user decides when and where: dev Mac Modern, or the iMac Classic) — attach, firmware state, playback/record at 48/96/192, every mixer control by ear, stereo pairs on/off, MIDI, sleep/wake |
 
 ## 6. Hidden features (driver supports, official panel does not show) — for decision
 1. **Sixth phones source** (`SetHeadphoneSource` bit 5): unknown source; desk + one SL-rig test (`MAHeadphoneSourceV2 = 32`, listen) settles what it is.

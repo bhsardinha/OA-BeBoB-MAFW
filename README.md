@@ -1,6 +1,6 @@
 # OpenAudio BeBoB MAFW
 
-**A native driver, control panel and installer for the M-Audio FireWire 1814, FireWire Audiophile, FireWire 410 and Ozonic — on macOS 10.13 to 10.15 (Classic edition) and macOS 11 to 15 on Intel Macs (Modern edition).**
+**A native driver, control panel and installer for the M-Audio FireWire 1814, FireWire Audiophile, FireWire 410 and Ozonic — on Intel Macs from macOS 10.13 to 15.**
 
 <p align="center"><a href="https://www.youtube.com/watch?v=8KF8jSjwMV0"><img src="docs/images/video-thumbnail.png" width="720" alt="Watch the video: M-Audio FireWire on modern macOS"></a><br><sub><a href="https://www.youtube.com/watch?v=8KF8jSjwMV0">▶ Watch the 76-second overview on YouTube</a></sub></p>
 
@@ -12,18 +12,18 @@ These are BridgeCo BeBoB FireWire interfaces that M-Audio stopped supporting yea
 
 > **Homebrew and experimental.** A hobby project, not a product: the kernel extension is **unsigned and will stay unsigned**, so it runs only with **System Integrity Protection disabled**, and nothing is promised or supported.
 
-> **Current version: 0.7.1** (driver 0.5.1, panel 2.3) — [changelog](openaudio-mafw-bebob/CHANGELOG.md). New in 0.7.1: the **[M-Audio Ozonic](#ozonic)** (audio, mixer, MIDI; **first run on a real unit by a volunteer, macOS 15: works**) and **[OpenAudio Riddle](#openaudio-riddle-ozonic-keyboard-editor)**, the editor for the Ozonic's keyboard presets that replaces M-Audio's Enigma. Updated since: **Glue 1.1.0** (FX buses, filters, new compressor, drum phase align) and **Riddle 0.3.0** (MIDI output and Learn Sheet). Previous: 0.6.0 (bus-reset panic fix, [OpenAudio Glue](#openaudio-glue-firewire-1814) 1.0.0).
+> **Current version: 0.8.0** (driver 0.5.1, panel 2.4) — [changelog](openaudio-mafw-bebob/CHANGELOG.md). One download for macOS 10.13 to 15; the installer removes M-Audio's official drivers, which crash on these systems; the sample-rate arrows work with Glue installed. Companions: **[Glue](#openaudio-glue-firewire-1814) 1.1.1** and **[Riddle](#openaudio-riddle-ozonic-keyboard-editor) 0.3.1**.
 
 ## Highlights
 
 - **Four interfaces, alone or together:** FireWire 1814, FireWire Audiophile, FireWire 410 and Ozonic, every rate and channel mode, MIDI, about 9 ms round trip at 48 kHz / 64 frames.
-- **Two editions from one source tree:** Classic (macOS 10.13 to 10.15) and Modern (macOS 11 to 15, Intel).
+- **One download for macOS 10.13 to 15** (Intel): the same driver, panel and installer on every system.
 - **A full control panel** for each model: mixer, outputs, phones, hardware page, presets, Level Controller, status menu, big meter, stereo pairs as separate CoreAudio devices, follow the external clock rate.
 - **The [Advanced window](#advanced-window-firewire-1814) for the FireWire 1814:** the panel organised by what you are doing — DAW, direct monitoring with cue mixes, the 1814 as converter for an analog console (with CUE), outboard loops — each mode with its own mixer scene, plus your own modes. The **Dual window** drives two FireWire 1814s as one 32-in / 24-out device.
 - **[OpenAudio Glue](#openaudio-glue-firewire-1814) (optional, FireWire 1814):** a second input device per unit that carries the inputs through a transformer, tube, EQ, compressor, desk and tape chain, with three FX buses and a drum phase align, in its own app. A separate download.
 - **[OpenAudio Riddle](#openaudio-riddle-ozonic-keyboard-editor) (Ozonic):** the keyboard's presets, zones and controller assignments, with a library of modern instruments and ready-made presets. A separate download, no installer.
 - **Units can be switched on and off while the Mac runs:** audio on the other interface pauses for a few seconds and continues.
-- **An installer that updates in place** and keeps your settings, and an Uninstall app.
+- **An installer that updates in place**, keeps your settings and removes M-Audio's official FireWire drivers, which crash on these systems; and an Uninstall app.
 
 ## Interfaces
 
@@ -41,26 +41,25 @@ Each interface has its own panel layout, drawn from the official panel's control
 
 ## Compatibility
 
-Two editions, one source tree. Download the `.dmg` of your edition; each installer accepts only its own macOS range.
+| | |
+|---|---|
+| **macOS** | 10.13 High Sierra to 15 Sequoia, Intel Macs only |
+| **Mac** | An Intel Mac with FireWire, or with Thunderbolt and Apple's Thunderbolt-to-FireWire adapter |
+| **Interfaces** | FireWire 1814, FireWire Audiophile, FireWire 410 and Ozonic, alone or together |
+| **Security** | System Integrity Protection disabled (Recovery, `csrutil disable`). On macOS 11 and later, also **Allow** in System Settings › Privacy & Security, then a restart |
+| **Run on** | macOS 10.13.6 (iMac 2010, MacBook Air 2012) and 14.8.9 (MacBook Air). The Ozonic on 15.8.2, with an earlier build of the driver. macOS 10.14, 10.15, 11, 12 and 13 are accepted by the installer but nobody has reported a run yet |
 
-| | **Classic** | **Modern** |
-|---|---|---|
-| **Download** | `…-classic.dmg` | `…-modern.dmg` |
-| **Ozonic keyboard editor** | `OpenAudio-Riddle-….dmg` (one image for macOS 10.13 to 15, Intel) | the same |
-| **macOS** | 10.13 High Sierra to 10.15 Catalina | 11 Big Sur to 15 Sequoia, Intel Macs only |
-| **Mac** | An Intel Mac with FireWire, or with Thunderbolt and Apple's Thunderbolt-to-FireWire adapter | the same |
-| **Interfaces** | FireWire 1814, FireWire Audiophile, FireWire 410 and Ozonic, alone or together | the same |
-| **Security** | System Integrity Protection disabled (Recovery, `csrutil disable`) | SIP set so unsigned kexts load, then **Allow** in System Settings › Privacy & Security and a restart |
+It runs beside **OpenAudio DICE MAFW**, the driver for the ProFire 2626 and 610 (in development).
 
-Not supported: macOS 26 Tahoe, Apple Silicon, and the other models of the official driver (FireWire Solo, ProFire Lightbridge, ProjectMix I/O, NRV10). The differences between the editions are in [`docs/EDITIONS.md`](docs/EDITIONS.md).
+Not supported: macOS 26 Tahoe, Apple Silicon, and the other models of the official driver (FireWire Solo, ProFire Lightbridge, ProjectMix I/O, NRV10).
 
 ## Install
 
-1. Download the `.dmg` of your edition from the [Releases](https://github.com/bhsardinha/OA-BeBoB-MAFW/releases) page: `…-classic.dmg` for macOS 10.13 to 10.15, `…-modern.dmg` for macOS 11 to 15 on Intel.
-2. Quit audio and MIDI applications. Remove the official M-Audio (and Avid/DICE) FireWire drivers first; they conflict. An earlier OpenAudio version does **not** need to be removed: the installer replaces it and keeps your settings.
-3. Set the security level: **Classic** needs System Integrity Protection disabled (Recovery mode, `csrutil disable`); **Modern** needs SIP set so unsigned kexts load.
+1. Download `OA-BeBoB-MAFW-….dmg` from the [Releases](https://github.com/bhsardinha/OA-BeBoB-MAFW/releases) page.
+2. Quit audio and MIDI applications. **The installer removes M-Audio's official FireWire drivers by itself:** all of the FireWire (BeBoB) software, and the ProFire (DICE) kernel extension up to version 2.7. They crash on these systems. An earlier OpenAudio version is replaced and your settings are kept.
+3. Disable System Integrity Protection (Recovery mode, `csrutil disable`).
 4. Open the `.dmg`, run **Install OA BeBoB MAFW.pkg**. (The package contains M-Audio's CoreMIDI plug-in unmodified, so that MIDI works; see [`NOTICE.md`](NOTICE.md).)
-5. **Modern only:** when the installer says so, open System Settings › Privacy & Security and press **Allow** (the developer shows as *unidentified*, because the driver is unsigned).
+5. **macOS 11 and later:** open System Settings › Privacy & Security and press **Allow** (the developer shows as *unidentified*, because the driver is unsigned).
 6. **Restart**, power on the interface. It appears in Audio MIDI Setup; the panel **OA BeBoB MAFW** is in `/Applications`.
 7. **Ozonic:** also open `OpenAudio-Riddle-….dmg` and drag **OpenAudio Riddle** into Applications.
 
@@ -152,7 +151,7 @@ Two FireWire 1814s used as one macOS aggregate device (32 in / 24 out with ADAT,
 
 ## OpenAudio Glue (FireWire 1814)
 
-An optional spin-off, published with 0.6.0 as its own disk image. Glue gives each FireWire 1814 a second Core Audio **input** device ("FireWire 1814 Glue") with the same inputs, already processed by an analog-style chain, so the colour is recorded:
+An optional spin-off. Glue gives each FireWire 1814 a second Core Audio **input** device ("FireWire 1814 Glue") with the same inputs, already processed by an analog-style chain, so the colour is recorded:
 
 ```
 Transformer → Tube → HP/LP + EQ (4 bands) → Compressor → Desk colour → Tape → Output
@@ -167,13 +166,13 @@ Transformer → Tube → HP/LP + EQ (4 bands) → Compressor → Desk colour →
 
 <p align="center"><img src="openaudio-glue/docs/images/glue-app-demo-v3.png" width="820" alt="The OpenAudio Glue 1.1.0 app (demo mode)"></p>
 
-**Install:** first the main package 0.6.0 or later and a restart, then `OpenAudio-Glue-1.1.0-classic.dmg` (macOS 10.13 to 10.15) or `-modern.dmg` (macOS 11 to 15, Intel) from the same release. The colour stages are ports of [Airwindows](https://github.com/airwindows/airwindows) plug-ins by Chris Johnson (MIT). Everything else is in [`openaudio-glue/README.md`](openaudio-glue/README.md).
+**Install:** first the main package 0.6.0 or later and a restart, then `OpenAudio-Glue-1.1.1.dmg` from the same release. With one FireWire 1814 the installer also makes "FireWire 1814 + Glue", an aggregate device with Glue's inputs, the plain inputs and the interface's outputs; the uninstaller removes every aggregate Glue made. The colour stages are ports of [Airwindows](https://github.com/airwindows/airwindows) plug-ins by Chris Johnson (MIT). Everything else is in [`openaudio-glue/README.md`](openaudio-glue/README.md).
 
 **Status:** used with two FireWire 1814s.
 
 ## Ozonic
 
-**Status: supported; first run on a real Ozonic by a volunteer (macOS 15.8.2, Modern edition, December 2026): it works.** The driver loads, the Ozonic appears in CoreAudio with 4 inputs and 4 outputs at 44.1 to 96 kHz, audio played out came back on the inputs through a loopback cable, the MIDI ports are there, the panel shows every page and OpenAudio Riddle read the keyboard's 20 presets; the volunteer uses it in a DAW. The driver and panel were built from the official 1.11.2 driver and panel (every table checked byte for byte against the official kext; the panel's controls mapped by running the official panel against a simulated Ozonic on Mac OS X 10.6). Other Ozonic owners: reports are welcome in an issue.
+**Status: supported; first run on a real Ozonic by a volunteer (macOS 15.8.2, December 2026): it works.** The driver loads, the Ozonic appears in CoreAudio with 4 inputs and 4 outputs at 44.1 to 96 kHz, audio played out came back on the inputs through a loopback cable, the MIDI ports are there, the panel shows every page and OpenAudio Riddle read the keyboard's 20 presets; the volunteer uses it in a DAW. The driver and panel were built from the official 1.11.2 driver and panel (every table checked byte for byte against the official kext; the panel's controls mapped by running the official panel against a simulated Ozonic on Mac OS X 10.6). Other Ozonic owners: reports are welcome in an issue.
 
 - **Audio:** 4 inputs and 4 outputs at 44.1, 48, 88.2 and 96 kHz. The interface carries its channels on the wire in the order 1, 3, 2, 4; the driver reorders them as the official driver does, so CoreAudio sees 1, 2, 3, 4.
 - **MIDI:** two ports, **Keyboard** (the keys, knobs, faders and buttons of the Ozonic) and **External** (the MIDI In / Out jacks). OpenAudio Riddle uses the Keyboard port.
@@ -186,7 +185,6 @@ Transformer → Tube → HP/LP + EQ (4 bands) → Compressor → Desk colour →
 
 A modern replacement for M-Audio's **Enigma** (2006), the editor for the Ozonic's 20 keyboard presets — what each knob, fader, button, wheel and pedal sends, the three keyboard zones (splits and layers), program changes. A separate download: a drag-and-drop disk image, no installer, macOS 10.13 and later on Intel. It speaks Enigma's own protocol (its upload is byte-for-byte Enigma's) and reads Enigma's files and libraries.
 
-- **Two layouts:** *Classic*, arranged as Enigma (bank list, numbered presets, the keyboard picture or a list, zone rows, library drawer, floating Editor), and *Improved* (default).
 - **Info bar** at the bottom: what is under the mouse.
 - **Banks:** Factory and Starter (read only), Keyboard (what Receive brought in), your own banks; undo / redo; Enigma's drag and drop (a plain drag swaps, ⌥-drag copies).
 - **Library:** Enigma's original parameter libraries, plus libraries for modern instruments (Arturia, Spectrasonics, Native Instruments, u-he, Spitfire, Orchestral Tools, VSL, Cinematic Studio, Korg, Roland and more), each value marked as from the vendor's manual, from forum reports, or to be MIDI-learned. Drag a parameter onto a control, an instrument onto a row of controls.
@@ -258,7 +256,8 @@ The Advanced, Dual and Ozonic screenshots are the panel's demo mode; the Riddle 
 5. **Switching an interface on or off while another is in use** interrupts the audio of the one in use for a few seconds (the FireWire bus resets and the driver re-makes its connections); it then continues by itself. Before 0.6.0 this could panic the Mac with two FireWire 1814s.
 6. **Rough edges:** diagnostic logging is still compiled in; English only.
 7. **Advanced window (new in 0.5.0, fixed in 0.5.1):** each mode's interface scene was written and read back on two real FireWire 1814s, but some interactions inside the views have been checked only in the panel's demo mode (the 0.5.1 Aux changes: logic tests and demo snapshots only).
-8. **Ozonic (new in 0.7.1): one real unit so far.** A volunteer's run on macOS 15 confirmed audio in and out, every rate, the MIDI ports, the panel and Riddle reading the presets. Not yet confirmed on a unit: MIDI from the keys, the mixer by ear, Riddle sending presets.
+8. **Ozonic: one real unit so far.** A volunteer's run on macOS 15 confirmed audio in and out, every rate, the MIDI ports, the panel and Riddle reading the presets. Not yet confirmed on a unit: MIDI from the keys, the mixer by ear, Riddle sending presets.
+9. **The recording offset is not exactly the same at every start:** at 48 kHz it differs by up to 8 samples (0.17 ms) from one start to the next, and can move by 8 samples while running (measured on a FireWire 1814). Two interfaces used as one aggregate device can therefore be apart by about that much.
 
 ## Limitations
 
@@ -271,7 +270,7 @@ The Advanced, Dual and Ozonic screenshots are the panel's demo mode; the Riddle 
 - **ASIO and a driver-side buffer size:** Windows-only features of the official driver; on macOS the buffer size belongs to the application.
 - **Firmware update:** the panel's firmware check only reads. Nothing writes the interface's flash.
 - **Word clock:** the rate of a word-clock source is not followed; set it yourself.
-- **OS X 10.9 to macOS 10.12:** not done (the Classic installer starts at 10.13). On Mac OS X 10.6.8 to 10.8.5 the official M-Audio drivers work.
+- **OS X 10.9 to macOS 10.12:** not done (the installer starts at 10.13). On Mac OS X 10.6.8 to 10.8.5 the official M-Audio drivers work.
 - **Other M-Audio BeBoB interfaces and other makers' interfaces:** not implemented.
 
 ## Roadmap
@@ -284,7 +283,7 @@ The Advanced, Dual and Ozonic screenshots are the panel's demo mode; the Riddle 
 
 ## Build from source
 
-You need **macOS 10.13.6 with Xcode 9.4.1** (the last Xcode with the 10.13 SDK).
+You need **macOS 10.13.6 with Xcode 9.4.1** (the last Xcode with the 10.13 SDK), for every system the driver runs on.
 
 ```sh
 cd openaudio-mafw-bebob
@@ -296,7 +295,7 @@ tests/host/run.sh            # host tests of the kernel-free parts (frames, tabl
 ```
 
 - **Never copy an untested kext into `/Library/Extensions`** (a panicking kext there boot-loops).
-- **Modern edition:** the kext is built on a macOS 14/15 Mac with the 15.2 SDK (`make -C kext BAND=modern`); see [`docs/EDITIONS.md`](docs/EDITIONS.md).
+- **Always build the kext there:** one built with a newer SDK does not load on 10.13. The 10.13 build loads up to macOS 15.
 - **Installer:** it also needs M-Audio's `MAudioFireWireMIDI.plugin` from your own copy of the official 1.11.2 installer, placed in `openaudio-mafw-bebob/installer/assets/` (see the README there); `installer/make-dmg.sh` builds the package and the disk image.
 - **Version numbers:** the package has its own number (`VERSION`), the driver and the panel keep theirs (see the top of [`CHANGELOG.md`](openaudio-mafw-bebob/CHANGELOG.md)).
 - **Bench tools:** described in [`openaudio-mafw-bebob/tools/README.md`](openaudio-mafw-bebob/tools/README.md).
@@ -307,24 +306,22 @@ tests/host/run.sh            # host tests of the kernel-free parts (frames, tabl
 
 | Path | What |
 |---|---|
-| [`openaudio-mafw-bebob/`](openaudio-mafw-bebob/) | **Current code (0.7.x):** `kext/` (`src/base/` + `src/models/FW1814`, `FWAudiophile`, `FW410`, `Ozonic`), `firmware-helper/`, `control-panel/` (`Sources/Models/<Model>/`), `installer/`, `tools/`, `tests/`, `scripts/`, `CHANGELOG.md`, `VERSION` |
+| [`openaudio-mafw-bebob/`](openaudio-mafw-bebob/) | **Current code:** `kext/` (`src/base/` + `src/models/FW1814`, `FWAudiophile`, `FW410`, `Ozonic`), `firmware-helper/`, `control-panel/` (`Sources/Models/<Model>/`), `installer/`, `tools/`, `tests/`, `scripts/`, `CHANGELOG.md`, `VERSION` |
 | [`openaudio-riddle/`](openaudio-riddle/README.md) | **OpenAudio Riddle** (the Ozonic keyboard editor): `app/` (sources, tests, `Library/` with Riddle's libraries and the researched catalog), `installer/`, `tools/` (`ozemu` emulated keyboard, the library generators and the research files), `docs/` |
 | [`openaudio-glue/`](openaudio-glue/) | **OpenAudio Glue:** `dsp/` (the chain), `driver/` (the AudioServerPlugIn), `panel/` (the app), `installer/`, `tools/`, `docs/` |
-| [`openaudio-fw1814/`](openaudio-fw1814/) | The 0.1.0 tree (FireWire 1814 only), kept as released (tag `v0.1.0`); its `tools/` hold the bench tools |
+| [`openaudio-fw1814/`](openaudio-fw1814/) | The 0.1.0 tree (FireWire 1814 only), kept as released; its `tools/` hold the bench tools |
 | [`docs/system-map/`](docs/system-map/README.md) | Reverse-engineering notes: class chain, DCL rings, clocking, AV/C and HSCI commands, mixer model, panel, MIDI plug-in, helper, captures |
-| [`docs/system-map/PROVENANCE-RESOLUTIONS.md`](docs/system-map/PROVENANCE-RESOLUTIONS.md) | Dated log of every finding, correction and fix (R1 … R156) |
+| [`docs/system-map/PROVENANCE-RESOLUTIONS.md`](docs/system-map/PROVENANCE-RESOLUTIONS.md) | Dated log of every finding, correction and fix  |
 | [`docs/ARCHITECTURE_MAFW_v1.md`](docs/ARCHITECTURE_MAFW_v1.md) | Driver layers and how a model plugs in |
 | [`docs/BUILD_AUDIOPHILE_PLAN_v9.md`](docs/BUILD_AUDIOPHILE_PLAN_v9.md), [`docs/BUILD_FW410_PLAN_v2.md`](docs/BUILD_FW410_PLAN_v2.md), [`docs/BUILD_OZONIC_PLAN_v3.md`](docs/BUILD_OZONIC_PLAN_v3.md) | The plans for the Audiophile, the FireWire 410 and the Ozonic |
 | [`docs/ozonic-manual-reference.md`](docs/ozonic-manual-reference.md), [`docs/fw410-manual-reference.md`](docs/fw410-manual-reference.md), [`docs/audiophile-manual-reference.md`](docs/audiophile-manual-reference.md), [`docs/manual-reference.md`](docs/manual-reference.md) | Developer notes on each interface's manual, against the driver |
-| [`docs/EDITIONS.md`](docs/EDITIONS.md), [compatibility plan](docs/compatibility/BROAD_COMPATIBILITY_PLAN_v4.md) | Classic vs Modern edition; the plan for macOS 10.9 to 15 |
-| [`docs/STATE.md`](docs/STATE.md), [`NEXT_STEPS.md`](docs/project/NEXT_STEPS.md) | Current state and what is next |
 | `PROVENANCE-MATRIX*.xlsx` | Project trackers (tasks, per-claim evidence, dashboards; in Portuguese) |
 
 ## How it was made
 
 Everything the driver does is traced to evidence: the official 2014 driver (kext, panel, MIDI plug-in, helper, firmware loader) analysed with **Ghidra** and `otool`, plus live **DTrace**, `ioreg` and FCP captures from a Snow Leopard Mac running the official driver against all three interfaces. The wire protocol was cross-checked with [FFADO](https://github.com/ojsl1/libffado), the Linux [snd-bebob](https://github.com/torvalds/linux/tree/master/sound/firewire/bebob) driver, [snd-firewire-ctl-services](https://github.com/alsa-project/snd-firewire-ctl-services) and [macfw](https://github.com/mbprado/macfw). Where the original and the current macOS kernel disagree, the original is mirrored and the difference is commented in the code with what forced it.
 
-Created by Bernardo Sardinha, with Claude (Anthropic).
+**Executed by Claude, Imagined and Supervised by Bernardo Sardinha.**
 
 ## Acknowledgements, ownership and license
 

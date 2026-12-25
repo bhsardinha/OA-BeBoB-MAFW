@@ -29,7 +29,6 @@
 1. DSP: port both reverbs, check them against the originals, write the echo, add tests and a CPU bench.
 2. Driver: sends, buses, six channels, channel names, saved settings, tests.
 3. App: send row on each card, FX card with the knobs, demo snapshots.
-4. Build and test on the High Sierra iMac, make the Classic and Modern packages, update the docs.
 
 **To know**
 - In the Dual Glue aggregate, input numbers move: unit B starts at 23 instead of 17, and the raw copies start at 45 instead of 33. Existing DAW sessions need re-mapping.

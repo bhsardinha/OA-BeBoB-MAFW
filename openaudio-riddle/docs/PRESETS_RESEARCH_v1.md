@@ -22,9 +22,6 @@ research became Riddle's 25 libraries and the Starter bank (R155), then a 100-pr
   9 knobs + 9 faders layout fader CCs **73, 75, 79, 72, …, 85** (AstroLab forum post); **CC28 / CC29 = previous / next preset** for generic
   controllers (forum). Pigments: **CC1 mod wheel, CC11 expression, macros CC16-19** (forum). Frans Absil publishes a full V Collection
   default table (PDF, not read).
-* **Transport:** the Ozonic's transport buttons send MMC. Modern DAWs mostly use their own integrations (Mackie / HUI, NI's Komplete Kontrol);
-  Logic's transport is reachable through control-surface / MMC settings; no current source confirmed MMC receive in Ableton Live. → A CC
-  transport preset (buttons as CC on/off, learned in the DAW) is the portable option.
 
 ## 2. Ozonic controls a preset can use (definition / manual)
 9 faders (C1-C9) and 9 buttons under them (C32-C40), 8 knobs (B10-B17), joystick 4 directions (B18-B21), 5 transport buttons (A27-A31),

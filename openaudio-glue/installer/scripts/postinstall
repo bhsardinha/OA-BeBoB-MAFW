@@ -3,6 +3,11 @@
 # moment, the welcome page says so).
 /usr/sbin/chown -R root:wheel /Library/Audio/Plug-Ins/HAL/OpenAudioGlue.driver "/Applications/OpenAudio Glue.app"
 /usr/bin/killall coreaudiod 2>/dev/null
+# one unit: the aggregate Glue + interface, made as the logged-in user (user, 2026-12-25). Never fails the install; with the unit off, the app
+# makes it when the unit appears.
+U=$(/usr/bin/stat -f %Su /dev/console)
+AGG="/Library/Application Support/OpenAudio Glue/glue-aggregate"
+if [ -n "$U" ] && [ "$U" != root ]; then /bin/launchctl asuser "$(/usr/bin/id -u "$U")" /usr/bin/sudo -u "$U" "$AGG" ensure 15 || true; fi
 # Launchpad for the logged-in user (user, 2026-12-15, main R160)
 "$(dirname "$0")/launchpad.sh" add "/Applications/OpenAudio Glue.app" || true
 exit 0

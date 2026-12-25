@@ -4,7 +4,6 @@ Opened 2026-12-14 (Ozonic phase 0, branch `ozonic`). Enigma is not part of the M
 
 ## Bundle
 * **Enigma 1.2.2**, `co.uk.evolution.enigma`, "© 2006 Avid Technology", principal class `LibrarianApp`, signature `EvLb`. Executable universal **ppc750 + i386**, 958,420 bytes, sha256 `0bd665d46caae875a1202265d0d3985bcc50966e483d094cbfb16d20a4dcfaf9`. Copied byte-for-byte from the SL rig (`/Applications/Enigma.app`, 611 files, hashes equal) to `_vendor/Enigma-1.2.2/` (**private**; `sync-to-public.sh` removes `_vendor/`).
-* Cocoa/Objective-C UI over a C core (an `XNode` tree that mirrors the plist definitions). 32-bit: runs on 10.6-10.14 Intel, **not** on macOS 10.15+ (no 32-bit) — hence the modern rewrite for the Modern edition.
 
 ## Ghidra
 * Project `ghidra-project/enigma-1.2.2` (program `Enigma.i386.bin` = the i386 slice extracted with `lipo -thin i386`; auto-analysed headless 2026-12-14, `ghidra-project/import.log`). Private (the public sync removes `ghidra-project/`).

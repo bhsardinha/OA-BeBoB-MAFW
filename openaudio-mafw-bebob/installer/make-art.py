@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Artwork for the disk image: the uninstaller's icon (the app icon in steel with a red x badge), the dmg background (1x + 2x -> one TIFF) and the
-volume icon. Run with the repo venv:  installer/.venv/bin/python installer/make-art.py [classic|modern]   (needs Pillow; iconutil/tiffutil
-from macOS). One background per edition (R128): art/dmg-background-<edition>.tiff."""
+volume icon. Run with the repo venv:  installer/.venv/bin/python installer/make-art.py   (needs Pillow; iconutil/tiffutil
+from macOS)."""
 import os, subprocess, sys, shutil, tempfile
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 
@@ -47,32 +47,22 @@ def uninstall_icon(src_png):
     bd.line((c[0] - k, c[1] + k, c[0] + k, c[1] - k), fill=(255, 255, 255, 255), width=t)
     return Image.alpha_composite(out, badge)
 
-# Per-edition text (R128): title chip, subtitle, the step after the install, the notes at the bottom.
-EDITIONS = {
-    "classic": dict(chip="CLASSIC", chip_fill=(96, 104, 116),
-                    sub="Driver for the M-Audio FireWire 1814, Audiophile and 410  \u00b7  macOS High Sierra 10.13.6",
-                    step2="Restart the Mac, then power on the interface",
-                    reqs=(("macOS", "10.13 High Sierra to 10.15 Catalina"),
-                          ("Mac", "Intel, with FireWire, or Thunderbolt + Apple Thunderbolt to FireWire Adapter"),
-                          ("Interfaces", "FireWire 1814, Audiophile and 410, alone or together"),
-                          ("Security", "System Integrity Protection disabled (csrutil disable)"))),
-    "modern": dict(chip="MODERN", chip_fill=RED,
-                   sub="Driver for the M-Audio FireWire 1814, Audiophile and 410  \u00b7  macOS 11 to 15, Intel Macs",
-                   step2="Allow it in System Settings \u203a Privacy & Security, then restart",
-                   reqs=(("macOS", "11 Big Sur to 15 Sequoia, Intel only; no Apple Silicon"),
-                         ("Mac", "Intel, with FireWire, or Thunderbolt + Apple Thunderbolt to FireWire Adapter"),
-                         ("Interfaces", "FireWire 1814, Audiophile and 410, alone or together"),
-                         ("Security", "SIP allowing unsigned kexts (csrutil disable, or enable --without kext)"))),
-}
+# Subtitle, the step after the install, the notes at the bottom.
+TEXT = dict(sub="Driver for the M-Audio FireWire 1814, Audiophile, 410 and Ozonic  \u00b7  macOS 10.13 to 15, Intel Macs",
+            step2="Restart (macOS 11 and later: first Allow it in Privacy & Security)",
+            reqs=(("macOS", "10.13 High Sierra to 15 Sequoia, Intel only; no Apple Silicon"),
+                  ("Mac", "Intel, with FireWire, or Thunderbolt + Apple Thunderbolt to FireWire Adapter"),
+                  ("Interfaces", "FireWire 1814, Audiophile, 410 and Ozonic, alone or together"),
+                  ("Security", "System Integrity Protection disabled (csrutil disable)")))
 FOOT = "Experimental and unsigned. Quit audio and MIDI applications before installing or removing."
 PHOTOS = [os.path.join(HERE, "..", "control-panel", "Resources", n) for n in ("fw1814-front.png", "fwap-front.png")]
 PLATES = (170, 470)                                      # icon centres (dmg-settings.py icon_locations), plate captions above them
 
-def background(scale, edition):
+def background(scale):
     """Dark panel-like background (the About banner's gradient), red accent, the two interfaces, light plates under the icons so Finder's
-    dark labels stay readable, the step after the install, the requirements of the edition (user, 2026-10-21) and a footer.
+    dark labels stay readable, the step after the install, the requirements (user, 2026-10-21) and a footer.
     640 x 500 pt (dmg-settings.py window_rect)."""
-    e = EDITIONS[edition]
+    e = TEXT
     s = scale
     W, H = 640 * s, 500 * s
     top, bot = (36, 39, 45), (13, 14, 16)
@@ -87,16 +77,12 @@ def background(scale, edition):
     im = Image.alpha_composite(im.convert("RGBA"), glow.filter(ImageFilter.GaussianBlur(28 * s)))
     d = ImageDraw.Draw(im, "RGBA")
     d.rectangle((0, 0, W, 4 * s), fill=RED + (255,))
-    # title: name, version, edition chip
-    ft, fv, fc = font(27 * s, True), font(27 * s), font(11 * s, True)
+    # title: name, version
+    ft, fv = font(27 * s, True), font(27 * s)
     x, y = 32 * s, 22 * s
     d.text((x, y), "OA BeBoB MAFW", font=ft, fill=(242, 244, 247))
     x += d.textlength("OA BeBoB MAFW ", font=ft)
     d.text((x, y), VERSION, font=fv, fill=(150, 156, 166))
-    x += d.textlength(VERSION, font=fv) + 12 * s
-    cw = d.textlength(e["chip"], font=fc) + 18 * s
-    d.rounded_rectangle((x, y + 8 * s, x + cw, y + 28 * s), radius=10 * s, fill=e["chip_fill"] + (255,))
-    d.text((x + cw / 2, y + 18 * s), e["chip"], font=fc, fill=(255, 255, 255), anchor="mm")
     d.text((32 * s, 60 * s), e["sub"], font=font(13 * s), fill=(160, 166, 176))
     # the two interfaces, scaled to one height, centred
     ph = 34 * s
@@ -141,7 +127,6 @@ def background(scale, edition):
     return im
 
 def main():
-    editions = sys.argv[1:] or list(EDITIONS)          # make-art.py [classic|modern ...]; default both
     os.makedirs(ART, exist_ok=True)
     tmp = tempfile.mkdtemp()
     src = os.path.join(tmp, "app.iconset")
@@ -152,12 +137,11 @@ def main():
         if name.endswith(".png"): uninstall_icon(os.path.join(src, name)).save(os.path.join(dst, name))
     subprocess.check_call(["iconutil", "-c", "icns", dst, "-o", os.path.join(ART, "UninstallIcon.icns")])
     shutil.copy(APP_ICNS, os.path.join(ART, "VolumeIcon.icns"))
-    for ed in editions:
-        b1, b2 = os.path.join(tmp, ed + "-bg.png"), os.path.join(tmp, ed + "-bg@2x.png")
-        background(1, ed).save(b1); background(2, ed).save(b2)
-        for p in (b1, b2): subprocess.check_call(["sips", "-s", "dpiHeight", "72" if p == b1 else "144", "-s", "dpiWidth", "72" if p == b1 else "144", p], stdout=subprocess.DEVNULL)
-        subprocess.check_call(["tiffutil", "-cathidpicheck", b1, b2, "-out", os.path.join(ART, "dmg-background-" + ed + ".tiff")])
-        shutil.copy(b2, os.path.join(ART, "dmg-background-" + ed + "-preview@2x.png"))
+    b1, b2 = os.path.join(tmp, "bg.png"), os.path.join(tmp, "bg@2x.png")
+    background(1).save(b1); background(2).save(b2)
+    for p, dpi in ((b1, "72"), (b2, "144")): subprocess.check_call(["sips", "-s", "dpiHeight", dpi, "-s", "dpiWidth", dpi, p], stdout=subprocess.DEVNULL)
+    subprocess.check_call(["tiffutil", "-cathidpicheck", b1, b2, "-out", os.path.join(ART, "dmg-background.tiff")])
+    shutil.copy(b2, os.path.join(ART, "dmg-background-preview@2x.png"))
     shutil.rmtree(tmp)
     print("art written to", ART)
 

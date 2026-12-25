@@ -18,13 +18,14 @@ final class Controller: NSObject, NSApplicationDelegate {
         let title = NSTextField(labelWithString: "Remove OpenAudio Glue?")
         title.font = NSFont.boldSystemFont(ofSize: 16); title.frame = NSRect(x: 104, y: 216, width: 372, height: 24); v.addSubview(title)
         let sub = NSTextField(wrappingLabelWithString: "Quit any application that uses a Glue device first. Core Audio restarts, so audio stops for a moment. The OpenAudio driver and control panel stay installed.")
-        sub.frame = NSRect(x: 104, y: 164, width: 372, height: 50); v.addSubview(sub)
+        sub.frame = NSRect(x: 104, y: 166, width: 372, height: 50); v.addSubview(sub)
         let list = NSTextField(wrappingLabelWithString:
             "This will remove:\n" +
             "   \u{2022}  the Glue device (/Library/Audio/Plug-Ins/HAL/OpenAudioGlue.driver)\n" +
+            "   \u{2022}  the aggregate devices Glue made (FireWire 1814 + Glue, Dual FireWire 1814 Glue)\n" +
             "   \u{2022}  the app (/Applications/OpenAudio Glue.app)\n" +
             "   \u{2022}  /Library/Application Support/OpenAudio Glue")
-        list.frame = NSRect(x: 24, y: 76, width: 452, height: 76); v.addSubview(list)
+        list.frame = NSRect(x: 24, y: 74, width: 452, height: 88); v.addSubview(list)
         status.frame = NSRect(x: 24, y: 54, width: 452, height: 18); status.textColor = .secondaryLabelColor; v.addSubview(status)
         go.frame = NSRect(x: 372, y: 14, width: 104, height: 32); go.bezelStyle = .rounded; go.keyEquivalent = "\r"; go.target = self; go.action = #selector(run); v.addSubview(go)
         cancel.frame = NSRect(x: 262, y: 14, width: 100, height: 32); cancel.bezelStyle = .rounded; cancel.keyEquivalent = "\u{1b}"; cancel.target = self; cancel.action = #selector(quit); v.addSubview(cancel)

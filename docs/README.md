@@ -7,25 +7,21 @@ Everything here supports the code in [`../openaudio-fw1814/`](../openaudio-fw181
 | If you want to… | Read |
 |---|---|
 | use or build the driver | the project [`README`](../README.md) |
-| know what the **Classic** (macOS 10.13) and **Modern** (macOS 11 to 15) editions do differently | [`EDITIONS.md`](EDITIONS.md) |
-| see the plan for other macOS versions (10.9 to 15, Apple Silicon) and the evidence behind it | [`compatibility plan v4`](compatibility/BROAD_COMPATIBILITY_PLAN_v4.md), its workbook and `evidence/` |
 | understand how the interface and the original driver work | [`system-map/README.md`](system-map/README.md) — the index of the reverse-engineering notes, and the **C1–C6** summaries (lifecycle, clocking, communication, transport/control, user client, latency) |
-| see why things are the way they are | [`system-map/PROVENANCE-RESOLUTIONS.md`](system-map/PROVENANCE-RESOLUTIONS.md) — dated log of every finding, correction and test result (R1 … R129) |
+| see why things are the way they are | [`system-map/PROVENANCE-RESOLUTIONS.md`](system-map/PROVENANCE-RESOLUTIONS.md) — dated log of every finding, correction and test result |
 | see how the multi-model driver is layered, and how to add a model | [`ARCHITECTURE_MAFW_v1.md`](ARCHITECTURE_MAFW_v1.md) |
-| see what was decided and what is next | [`STATE.md`](STATE.md), [`NEXT_STEPS.md`](project/NEXT_STEPS.md), the current build plan [`BUILD_AUDIOPHILE_PLAN_v9.md`](BUILD_AUDIOPHILE_PLAN_v9.md) |
+| see how a model was planned and added | [`BUILD_AUDIOPHILE_PLAN_v9.md`](BUILD_AUDIOPHILE_PLAN_v9.md), [`BUILD_FW410_PLAN_v2.md`](BUILD_FW410_PLAN_v2.md), [`BUILD_OZONIC_PLAN_v3.md`](BUILD_OZONIC_PLAN_v3.md) |
 | look at hardware captures | [`system-map/B5-sl-dtrace-truth/`](system-map/B5-sl-dtrace-truth/) — DTrace, `ioreg` and screenshots from a Snow Leopard Mac running the official driver; and [`system-map/build-pc-runs/`](system-map/build-pc-runs/), [`system-map/build-pc-panics/`](system-map/build-pc-panics/) — what this driver did on 10.13.6, including kernel panic reports |
 
 ## How this folder is organised
 
 | Where | What |
 |---|---|
-| `docs/` (top level) | Current documents: this index, `EDITIONS.md`, `STATE.md`, `ARCHITECTURE_MAFW_v1.md`, `BUILD_AUDIOPHILE_PLAN_v9.md` (current plan), `BUILD-MANUAL.md`, the notes distilled from the user manuals, `MACOS12_PORT_PERSPECTIVE.md` (the 2026-10-19 assessment of a macOS 12+ port, with its status note), `images/` |
+| `docs/` (top level) | Current documents: this index, `ARCHITECTURE_MAFW_v1.md`, the build plans, `BUILD-MANUAL.md`, the notes distilled from the user manuals |
 | [`system-map/`](system-map/README.md) | The reverse-engineering notes and the resolutions log (below) |
-| [`compatibility/`](compatibility/) | The plan for the whole macOS range: `BROAD_COMPATIBILITY_PLAN_v1` to `v3` (v3 is current; each version is kept), the matching workbooks, and `evidence/` (raw outputs of the static reads and the first run on macOS 14) |
-| [`project/`](project/NEXT_STEPS.md) | The working files: `NEXT_STEPS.md`, `NEW_PLAN.md`, `PROVENANCE-AUDIT.md` and the two trackers (`PROVENANCE-MATRIX.xlsx` for 0.1.0, `PROVENANCE-MATRIX-AUDIOPHILE.xlsx` for 0.2.x; in Portuguese) |
+| `project/` | `NEW_PLAN.md`, `PROVENANCE-AUDIT.md` and the trackers (`PROVENANCE-MATRIX*.xlsx`, in Portuguese) |
 | [`archive/`](archive/) | Superseded or historical documents, kept as written: the earlier Audiophile plans `v2` to `v8`, the 0.1.0 build plan, the early proposal, the conformance and readiness notes, the plan flowchart |
 
-In the working repository the `compatibility/`, `project/` and `archive/` contents live at the repository root and in `docs/` under the names the dated notes use (`BROAD_COMPATIBILITY/`, `NEXT_STEPS.md`, `docs/BUILD-PLAN.md` …); the published repository gathers them as above. Paths written as text inside dated notes keep the working names.
 
 ## What is in `system-map/`
 

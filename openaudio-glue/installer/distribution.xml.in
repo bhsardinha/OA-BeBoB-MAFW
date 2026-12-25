@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <installer-gui-script minSpecVersion="1">
-    <title>OpenAudio Glue @VERSION@ @EDITION@</title>
+    <title>OpenAudio Glue @VERSION@</title>
     <welcome file="welcome.html" mime-type="text/html"/>
     <options customize="never" require-scripts="false" rootVolumeOnly="true" hostArchitectures="x86_64"/>
     <allowed-os-versions>@OSVERSIONS@</allowed-os-versions>

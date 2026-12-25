@@ -1,7 +1,7 @@
 // OpenAudio BeBoB MAFW uninstaller: a one-window AppKit app. It lists what the installer put on the Mac, asks for the administrator password through the
 // standard macOS dialog (osascript "with administrator privileges") and runs the uninstall script that is bundled inside the app (Resources/uninstall.sh,
 // the same file the package installs at /Library/Application Support/OpenAudio/uninstall.sh). Optionally it also deletes the saved interface settings
-// (the helper's per-user preferences file). Built with Xcode 9.4.1 / Swift 4.1 for 10.13; the same app ships in the Classic and the Modern disk image.
+// (the helper's per-user preferences file). Built with Xcode 9.4.1 / Swift 4.1 for 10.13; the same app ships in the disk image.
 // Progress (user, 2026-10-22): the script appends "<percent>|<text>" lines to a file in this user's temporary folder (--progress); the app reads it ten
 // times a second and shows the last line as the status and the bar. `--dry-run` (command line) runs the script without the password and changes nothing.
 import AppKit

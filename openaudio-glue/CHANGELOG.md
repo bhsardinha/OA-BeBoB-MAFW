@@ -1,5 +1,10 @@
 # Changelog — OpenAudio Glue
 
+## 1.1.1 — 2026-12-25 (published with OpenAudio BeBoB MAFW v0.8.0)
+One disk image for macOS 10.13 to 15 (Intel): `OpenAudio-Glue-1.1.1.dmg`. The sound, the driver and the app are those of 1.1.0.
+- **One FireWire 1814: the installer makes the aggregate "FireWire 1814 + Glue"** (Glue's inputs, then the raw inputs, and the interface's outputs; the interface is the clock). The interface must be on during the install.
+- **Fixed: uninstalling left Glue's aggregate devices behind.** The uninstaller removes "FireWire 1814 + Glue" and "Dual FireWire 1814 Glue"; an update keeps them.
+
 ## 1.1.0 — 2026-12-17 (published 2026-12-21, release v0.7.1)
 **Colour calibrated like analog gear (user, 2026-12-17).** 0 VU = −18 dBFS: every colour stage starts to saturate and compress around there
 and reaches its maximum at 0 dBFS.
@@ -29,11 +34,8 @@ and reaches its maximum at 0 dBFS.
 - The Glue device has 22 channels instead of 16 (ADAT mode). In the Dual Glue aggregate, unit B starts at input 23 (was 17) and the raw copies at 45 (was 33).
 - Drive makes the sound louder than it did in 1.0, because its level is no longer taken back.
 
-## 1.0.2 — 2026-12-15 (published with OpenAudio BeBoB MAFW v0.7.1)
-The new app icon (the user's `glue.png`), also on the Uninstall app and the disk image. Installer: the app always appears in Launchpad; before installing, it checks that no earlier Glue (or a copy of the app under another name) is left and stops if one is; the package carries its own copy of the uninstall list (main R160). Same driver, plug-in and app code as 1.0.0. Disk images `OpenAudio-Glue-1.0.2-classic.dmg` and `-modern.dmg`.
 
 ## 1.0.0 — 2026-11-09 (published with OpenAudio BeBoB MAFW v0.6.0)
-Disk images `OpenAudio-Glue-1.0.0-classic.dmg` (macOS 10.13 to 10.15) and `-modern.dmg` (macOS 11 to 15, Intel). FireWire 1814 only. Needs the main package 0.6.0 (driver 0.4.0). History of the development:
 - 2026-10-28: project started on branch `glue`; plan v1 approved (`docs/GLUE_PLAN_v1.md`).
 - 2026-10-28: phase 0 (G1–G6); phase 1: DSP chain in `dsp/` (Airwindows Interstage/Tube2/Channel9/ToTape9 mono ports, verified equal to the originals; RBJ 4-band EQ with proportional Q; threshold-only compressor; Off/Soft/Medium/High/Full presets with level matching), host tests, `tools/glue-bench`, `tools/port-diff`.
 - 2026-10-28: Desk options are now Off + Neve/API/SSL × Medium/High (user); `glue-listen` (plays a file through the chain, live keys; threshold `,` `.`, volume `'` `¡` for a Spanish keyboard).
@@ -50,5 +52,4 @@ Disk images `OpenAudio-Glue-1.0.0-classic.dmg` (macOS 10.13 to 10.15) and `-mode
 - 2026-10-28: Colour v2 (user): the stages re-voiced to be heard at tracking level (glue-voice); global Drive 0…+18 dB (DSP, driver, app); colour-path driver test.
 - 2026-10-28: app icon from docs/images/glue_logo.jpg (transparent background, panel/Resources/make-icon.py).
 - 2026-11-02: the user reports the tests on the High Sierra iMac pass, everything works as it should (G12); README, STATE and ARCHITECTURE updated (the app is standalone; the main panel only gets a menu item).
-- 2026-11-06: release candidate: FireWire 1814 only (the plug-in matched every model); every bundle stamped with the version; the Airwindows MIT notice in the app and the plug-in; Classic and Modern packages with their macOS ranges; a disk image with an Uninstall app; the main panel (2.2) has a menu item that opens the app.
 - 2026-11-09: published. The main driver's bus-reset fix (main R144) is in package 0.6.0; Glue itself is unchanged since 2026-11-06. New tool `tools/glue-probe/glue_settings.c` (prints a Glue device's settings, sets only its bypass).

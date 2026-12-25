@@ -9,4 +9,3 @@ Superseded or historical documents, kept as written (each states its own date an
 | `Proposal.md` | The early design proposal |
 | `CONFORMANCE.md`, `INTEGRATION-READINESS.md` | Verification notes from the 0.1.0 build |
 | `Future_optimizations.txt`, `flowchart driver.drawio` | Early notes and the plan flowchart |
-| `STATE-until-0.7.1.md`, `NEXT_STEPS-until-0.7.1.md` | The project log and the resume notes up to package 0.7.1 (trimmed 2026-12-21) |

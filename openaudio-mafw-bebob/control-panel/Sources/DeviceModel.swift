@@ -9,6 +9,17 @@ protocol PropertyTransport: AnyObject {
     @discardableResult func setProperties(_ properties: [String: Any]) -> kern_return_t
 }
 
+/// The Core Audio UID of a unit's own (multichannel) device: "com_m_audio_FWEngine1:" or "...FWEngine2:" + the GUID (kext
+/// FWBaseEngine::getGlobalUniqueID). The GUID alone is not enough: OpenAudio Glue's device is "com.openaudio.glue:<GUID>", offers one rate and
+/// refuses any other, so a panel that took it for the unit had dead sample-rate arrows.
+enum UnitUID {
+    static let enginePrefix = "com_m_audio_fwengine"
+    static func matches(_ uid: String, guid: String) -> Bool {
+        let u = uid.lowercased()
+        return !guid.isEmpty && u.hasPrefix(enginePrefix) && u.hasSuffix(":" + guid.lowercased())
+    }
+}
+
 /// The sample rate as the reference panel handles it (A2-P8 §6, Correction 2026-10-17): the panel never writes `MASampleRate`; 1 s after the last
 /// pick (CXDevice::SendNewSampleRateTimer @0x6c8c8) it calls CoreAudio `setNominalSampleRate:` on the device's audio object (CXDevice+0x60), and the
 /// displayed rate follows CoreAudio. The lock colour comes from `MARateLocked` (kext). A write through setProperties applies the rate to the engine
