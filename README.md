@@ -2,7 +2,7 @@
 
 **Your M-Audio FireWire interface, back on your Mac. One download, macOS 10.13 to 15.**
 
-<p align="center"><a href="https://www.youtube.com/watch?v=8KF8jSjwMV0"><img src="docs/images/video-thumbnail.png" width="720" alt="Watch the video: M-Audio FireWire on modern macOS"></a><br><sub><a href="https://www.youtube.com/watch?v=8KF8jSjwMV0">▶ Watch the 76-second overview on YouTube</a></sub></p>
+<p align="center"><a href="https://www.youtube.com/watch?v=4kA1oz5M6MU"><img src="docs/images/video-thumbnail.png" width="720" alt="Watch the video: M-Audio FireWire on modern macOS"></a><br><sub><a href="https://www.youtube.com/watch?v=4kA1oz5M6MU">▶ Watch the 95-second overview on YouTube</a></sub></p>
 
 M-Audio left these interfaces behind in 2014. The converters, the preamps and the I/O are as good as ever, so we gave them a new driver, a new control panel and features the original never had.
 
