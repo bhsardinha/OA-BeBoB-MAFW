@@ -1,6 +1,6 @@
 #!/bin/bash
 # FW410 at 192 kHz: which outputs carry audio (official v1.9, SL rig; capture 105). For each rate (96 kHz reference, then 192 kHz) and each
-# output channel: openaudio-fw1814/tools/chtone plays a -40 dBFS 1 kHz tone on that device channel only (default device = FireWire 410
+# output channel: tools/chtone plays a -40 dBFS 1 kHz tone on that device channel only (default device = FireWire 410
 # Multichannel; afplay folds multichannel files to 2 channels, first attempt), and the status packet's hardware output peaks (quadlets 4-17)
 # are read. Rate set with the panel arrows (engine idle between plays).
 cd ~/fw1814-captures/tools; O=$HOME/fw1814-captures/105; mkdir -p $O

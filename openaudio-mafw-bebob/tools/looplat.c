@@ -2,6 +2,7 @@
 // Sends one click per second on every output channel and watches every input channel; the delay is counted in frames between the output
 // sample's index and the input sample's index in the same IOProc stream (independent of any latency the driver reports).
 //   looplat [RATE [BUFFER [SECONDS]]]     defaults: current rate, current buffer, 8 s
+//   LOOPLAT_OUT=n: click on output channel n only (1-based; default every output) -- e.g. a loop OUT 3 -> IN 1 without clicks on the monitors
 // Build: cc -o looplat looplat.c -framework CoreAudio -framework CoreFoundation
 #include <CoreAudio/CoreAudio.h>
 #include <stdio.h>
@@ -15,10 +16,12 @@ static UInt32 gOutCh, gInCh, gBuf;
 static volatile UInt64 gOutFrame, gInFrame;            // frames delivered so far (start of the current callback)
 static UInt64 gClickAt = 0;                            // output frame index of the click in flight
 static volatile int gSeen[64];
+static volatile int gHits;                           // every click that came back, on any channel (the end check: gSeen holds only the last click's)
 static volatile double gDelay[64];
 static volatile int gArmed;
 static Float64 gRate;
-static float gThresh = 0.03f;                         // a quiet loopback (input gain low) still clears it; LOOPLAT_THRESH overrides
+static float gThresh = 0.03f;
+static int gOutOnly = 0;                             // LOOPLAT_OUT, 0 = every output                         // a quiet loopback (input gain low) still clears it; LOOPLAT_THRESH overrides
 static volatile float gPeak[64];
 
 static OSStatus ioproc(AudioObjectID dev, const AudioTimeStamp *now, const AudioBufferList *in, const AudioTimeStamp *it,
@@ -32,7 +35,7 @@ static OSStatus ioproc(AudioObjectID dev, const AudioTimeStamp *now, const Audio
         for (UInt32 i = 0; i < frames; i++) {
             UInt64 idx = gOutFrame + i;
             if (idx % (UInt64)gRate == 100) {           // one click per second
-                for (UInt32 c = 0; c < oc; c++) o[i * oc + c] = 0.9f;
+                for (UInt32 c = 0; c < oc; c++) if (!gOutOnly || (int)c == gOutOnly - 1) o[i * oc + c] = 0.9f;
                 gClickAt = idx; gArmed = 1; memset((void *)gSeen, 0, sizeof gSeen);
             }
         }
@@ -44,7 +47,7 @@ static OSStatus ioproc(AudioObjectID dev, const AudioTimeStamp *now, const Audio
             for (UInt32 c = 0; c < ic && c < 64; c++) {
                 if (fabsf(x[i * ic + c]) > gPeak[c]) gPeak[c] = fabsf(x[i * ic + c]);
                 if (!gSeen[c] && fabsf(x[i * ic + c]) > gThresh && gInFrame + i >= gClickAt) {
-                    gSeen[c] = 1; gDelay[c] = (double)(gInFrame + i - gClickAt);
+                    gSeen[c] = 1; gHits++; gDelay[c] = (double)(gInFrame + i - gClickAt);
                     printf("in ch %2u  round trip %6.0f frames = %6.1f ms\n", c + 1, gDelay[c], gDelay[c] * 1000 / gRate); fflush(stdout);
                 }
             }
@@ -65,7 +68,7 @@ int main(int argc, char **argv) {
         AudioObjectPropertyAddress ua = { kAudioDevicePropertyDeviceUID, kAudioObjectPropertyScopeGlobal, 0 };
         AudioObjectGetPropertyData(ids[i], &ua, 0, NULL, &n, &uid);
         char buf[256] = ""; if (uid) CFStringGetCString(uid, buf, sizeof buf, kCFStringEncodingUTF8);
-        if (strstr(buf, "FWEngine2") && (!getenv("OA_DEV") || strcasestr(buf, getenv("OA_DEV")))) gDev = ids[i];  // OA_DEV=<text of the UID, e.g. the GUID> picks one unit
+        if (strstr(buf, "com_m_audio_FWEngine") && (!getenv("OA_DEV") || strcasestr(buf, getenv("OA_DEV")))) gDev = ids[i];   // FWEngine2 (FW1814, Audiophile) or FWEngine1 (FW410 UID, R135)
     }
     if (!gDev) { puts("no FW1814 in CoreAudio"); return 1; }
     UInt32 n;
@@ -84,14 +87,16 @@ int main(int argc, char **argv) {
     { UInt32 sz = 0; AudioObjectPropertyAddress sa = { kAudioDevicePropertyStreamConfiguration, kAudioObjectPropertyScopeInput, 0 };
       AudioObjectGetPropertyDataSize(gDev, &sa, 0, NULL, &sz); AudioBufferList *l = malloc(sz); AudioObjectGetPropertyData(gDev, &sa, 0, NULL, &sz, l); gInCh = l->mBuffers[0].mNumberChannels; }
     if (getenv("LOOPLAT_THRESH")) gThresh = atof(getenv("LOOPLAT_THRESH"));
+    if (getenv("LOOPLAT_OUT")) gOutOnly = atoi(getenv("LOOPLAT_OUT"));
     printf("rate %.0f  buffer %u frames (%.1f ms)  - clicks on every output, watching every input\n", gRate, gBuf, gBuf * 1000 / gRate);
     AudioDeviceIOProcID pid;
     AudioDeviceCreateIOProcID(gDev, ioproc, NULL, &pid);
     AudioDeviceStart(gDev, pid);
     sleep(argc > 3 ? atoi(argv[3]) : 8);
     AudioDeviceStop(gDev, pid);
-    int any = 0; for (int c = 0; c < 64; c++) any |= gSeen[c];
-    if (!any) {
+    // 2026-12-18 (R164): this checked gSeen, which is cleared at each click sent; the click sent just before the stop never returns in
+    // time, so every run ended with "no click came back" after printing its round trips. Count every returned click instead.
+    if (!gHits) {
         printf("no click came back (threshold %.3f). Loudest input sample per channel:", gThresh);
         for (UInt32 c = 0; c < gInCh && c < 64; c++) printf(" %u:%.4f", c + 1, gPeak[c]);
         puts("\ncheck the loopback cable (OUT n -> IN n), the output level in the panel and the input gain");

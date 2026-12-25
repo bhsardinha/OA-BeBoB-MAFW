@@ -1,8 +1,4 @@
 # --- build artifacts ---
-openaudio-fw1814/build/
-openaudio-fw1814/**/build/
-openaudio-fw1814/**/*.o
-openaudio-fw1814/**/*.dSYM/
 openaudio-mafw-bebob/build/
 openaudio-mafw-bebob/**/build/
 openaudio-mafw-bebob/**/*.o
@@ -44,8 +40,6 @@ _refs/*
 !_refs/README.md
 # Office lock files
 ~$*
-openaudio-fw1814/dist/
-openaudio-fw1814/installer/.venv/
 openaudio-mafw-bebob/dist/
 openaudio-mafw-bebob/installer/.venv/
 openaudio-riddle/**/build/

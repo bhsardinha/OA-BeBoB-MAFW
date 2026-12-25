@@ -311,7 +311,6 @@ tests/host/run.sh            # host tests of the kernel-free parts (frames, tabl
 | [`openaudio-mafw-bebob/`](openaudio-mafw-bebob/) | **Current code:** `kext/` (`src/base/` + `src/models/FW1814`, `FWAudiophile`, `FW410`, `Ozonic`), `firmware-helper/`, `control-panel/` (`Sources/Models/<Model>/`), `installer/`, `tools/`, `tests/`, `scripts/`, `CHANGELOG.md`, `VERSION` |
 | [`openaudio-riddle/`](openaudio-riddle/README.md) | **OpenAudio Riddle** (the Ozonic keyboard editor): `app/` (sources, tests, `Library/` with Riddle's libraries and the researched catalog), `installer/`, `tools/` (`ozemu` emulated keyboard, the library generators and the research files), `docs/` |
 | [`openaudio-glue/`](openaudio-glue/) | **OpenAudio Glue:** `dsp/` (the chain), `driver/` (the AudioServerPlugIn), `panel/` (the app), `installer/`, `tools/`, `docs/` |
-| [`openaudio-fw1814/`](openaudio-fw1814/) | The 0.1.0 tree (FireWire 1814 only), kept as released; its `tools/` hold the bench tools |
 | [`docs/system-map/`](docs/system-map/README.md) | Reverse-engineering notes: class chain, DCL rings, clocking, AV/C and HSCI commands, mixer model, panel, MIDI plug-in, helper, captures |
 | [`docs/system-map/PROVENANCE-RESOLUTIONS.md`](docs/system-map/PROVENANCE-RESOLUTIONS.md) | Dated log of every finding, correction and fix  |
 | [`docs/ARCHITECTURE_MAFW_v1.md`](docs/ARCHITECTURE_MAFW_v1.md) | Driver layers and how a model plugs in |

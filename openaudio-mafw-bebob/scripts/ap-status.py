@@ -1,6 +1,6 @@
 #!/usr/bin/python3 -W ignore
 """Update task status/notes on the `Build` tab of PROVENANCE-MATRIX-AUDIOPHILE.xlsx (the Audiophile-phase tracker).
-Copy of openaudio-fw1814/scripts/plan-status.py (that tree is not edited by the multi-model work), with the
+From plan-status.py, with the
 workbook path and the extra status "Aguarda o usuário".
 
 Usage:

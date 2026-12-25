@@ -21,6 +21,10 @@ Ozonic** for Riddle and Enigma (`openaudio-riddle/tools/ozemu/`).
 | `ratecycle` | walks the interface through a list of rates with CoreAudio and prints status + in/out channel counts after each; **the same tool runs on the SL rig** |
 | `midiprobe` | CoreMIDI list/send/listen/loop, shows the device image path, `removedev` drops a stale device from the MIDI setup |
 | `mafw-start.c` | firmware start helper from the early bring-up |
+| `chtone` | a quiet 1 kHz sine on one output channel of the default device, or of one named in DEVICE (capture 105); `tonech` is the one that picks our unit by `OA_DEV` |
+| `fwmixwrite` | writes zeros to the FW1814 mixer window from user space (R134): tells a device that refuses mixer writes from a kext object that fails |
+| `slwakewatch.d` | DTrace on the SL rig: the official driver's log lines across sleep, wake and power loss (R134) |
+| `startoffset.sh`, `startstamp.c` | recording offset at each start of a stream, Out n to In n (R166, capture 112) |
 
 ## Two units attached
 `halinfo`, `ratecycle`, `loopcheck`, `looplat` and `aduplex` take the first CoreAudio device whose UID contains `FWEngine2`; with both units attached set

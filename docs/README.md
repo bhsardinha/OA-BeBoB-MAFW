@@ -1,6 +1,6 @@
 # docs — how the FireWire 1814 driver was reverse engineered and built
 
-Everything here supports the code in [`../openaudio-fw1814/`](../openaudio-fw1814/). The notes were written while the driver was being built, so they are dated and keep their corrections; this page tells you where to start and how to read them.
+Everything here supports the code in [`../openaudio-mafw-bebob/`](../openaudio-mafw-bebob/). The notes were written while the driver was being built, so they are dated and keep their corrections; this page tells you where to start and how to read them.
 
 ## Start here
 
@@ -59,3 +59,5 @@ JAVA_HOME=<jdk>/Contents/Home <ghidra>/support/analyzeHeadless <project dir> <pr
 ```
 
 `DecompList.java` decompiles the function that contains each address; addresses in the notes are virtual addresses of the 1.11.2 x86_64 kext slice (`otool -tV` listings in `system-map/A1-ghidra/otool-exports/` show the same code).
+
+Paths under `openaudio-fw1814/` in the older notes belong to the 0.1.0 tree, removed on 2026-12-25; the same files continue under `openaudio-mafw-bebob/`.
