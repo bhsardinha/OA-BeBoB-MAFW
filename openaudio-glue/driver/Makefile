@@ -5,18 +5,19 @@ CXX      ?= clang++
 KEXT_INC ?= ../../openaudio-mafw-bebob/kext/src/base
 CXXFLAGS ?= -std=c++17 -O2 -Wall -Wextra -arch x86_64 -mmacosx-version-min=10.13 -fvisibility=hidden -fvisibility-inlines-hidden
 INC      = -Isrc -I../dsp -I$(KEXT_INC)
-SRC      = src/GluePlugIn.cpp src/GlueDevice.cpp src/GlueTapClient.cpp src/GlueSettings.cpp src/GlueWorkers.cpp src/GlueAlignRun.cpp
+SRC      = src/GluePlugIn.cpp src/GlueDevice.cpp src/GlueTapClient.cpp src/GlueSettings.cpp src/GlueWorkers.cpp src/GlueAlignRun.cpp src/GlueMixPlist.cpp
 OBJ      = $(SRC:src/%.cpp=build/obj/%.o)
 BUNDLE   = build/OpenAudioGlue.driver
 DSPLIB   = ../dsp/build/libgluedsp.a
 
 all: $(BUNDLE)
 
-build/obj/%.o: src/%.cpp src/*.h $(KEXT_INC)/GlueTap.h
+# the DSP headers too: the device holds the DSP objects by value, so an object built against an older header is a broken plug-in
+build/obj/%.o: src/%.cpp $(wildcard src/*.h ../dsp/*.h) $(KEXT_INC)/GlueTap.h
 	@mkdir -p build/obj
 	$(CXX) $(CXXFLAGS) $(INC) -c $< -o $@
 
-$(DSPLIB):
+$(DSPLIB): $(wildcard ../dsp/*.cpp ../dsp/*.h)
 	$(MAKE) -C ../dsp
 
 $(BUNDLE): $(OBJ) $(DSPLIB) Info.plist
@@ -34,7 +35,13 @@ build/driver-tests: tests/driver_tests.cpp $(filter-out build/obj/GluePlugIn.o,$
 test: build/driver-tests
 	./build/driver-tests
 
+build/driver-timing: tests/driver_timing.cpp $(filter-out build/obj/GluePlugIn.o,$(OBJ)) $(DSPLIB)
+	$(CXX) $(CXXFLAGS) $(INC) $< $(filter-out build/obj/GluePlugIn.o,$(OBJ)) $(DSPLIB) -framework CoreAudio -framework CoreFoundation -framework IOKit -o $@
+
+timing: build/driver-timing
+	./build/driver-timing
+
 clean:
 	rm -rf build
 
-.PHONY: all test clean
+.PHONY: all test timing clean

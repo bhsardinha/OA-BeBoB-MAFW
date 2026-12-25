@@ -1,8 +1,9 @@
 // OpenAudio Glue driver - one Glue device (one unit): its Core Audio properties, its timeline and its IO.
-// The device carries the unit's inputs, then the returns of the three FX buses (kFxReturns channels: Plate, Echo, Room, left and right). Timeline: sample time = wrapCount * 8192 + ring frame, at the wrap times the kext
+// The device carries the unit's inputs, then the returns of the three FX buses (kFxReturns channels: Plate, Echo, Room, left and right), then the
+// stereo mix (Mix L, Mix R; GlueMix.h), which comes MixBus::latency() after the rest. Timeline: sample time = wrapCount * 8192 + ring frame, at the wrap times the kext
 // stamps (GlueTap.h), so a frame has the same sample time here as in the unit's own Core Audio device; ReadInput reads the ring at
 // those frames with the kext's underrun rule (FWBaseEngine::ConvertInputSamplesCore), the model's map and the same int->float
-// multiply (FWInt24ScaledToFloat32), then runs each channel through glue::ChannelChain.
+// multiply (FWInt24ScaledToFloat32), then runs each channel through glue::Strip.
 #pragma once
 #include <CoreAudio/AudioServerPlugIn.h>
 #include <atomic>
@@ -11,14 +12,18 @@
 #include <string>
 #include "GlueAlignRun.h"
 #include "GlueFilters.h"
+#include "GlueMixPlist.h"
 #include "GlueSettings.h"
+#include "GlueStrip.h"
 #include "GlueTapClient.h"
 #include "GlueWorkers.h"
 
 namespace gluedrv {
 
-// Custom properties (CFPropertyList): settings (settable), meters (read-only), the phase align's run (GlueAlignRun.h).
-enum : AudioObjectPropertySelector { kGluePropertySettings = 'glst', kGluePropertyMeters = 'glmt', kGluePropertyAlign = 'glal' };
+// Custom properties (CFPropertyList): settings (settable), meters (read-only), the phase align's run (GlueAlignRun.h), the stereo mix
+// (GlueMixPlist.h) and its meters (set { "restart": 1 } to clear the holds and the integrated loudness).
+enum : AudioObjectPropertySelector { kGluePropertySettings = 'glst', kGluePropertyMeters = 'glmt', kGluePropertyAlign = 'glal', kGluePropertyMix = 'glmx',
+                                      kGluePropertyMixMeters = 'glmm' };
 
 class Device {
 public:
@@ -64,21 +69,28 @@ public:
     void readInput(Float64 sampleTime, UInt32 frames, float *out);
 
 private:
-    static const UInt32 kFxReturns = 2 * glue::kFxCount;
+    static const UInt32 kFxReturns = 2 * glue::kFxCount, kMixChannels = 2, kExtra = kFxReturns + kMixChannels;
     struct Published {                                   // what Core Audio was told; changed only at publish / configuration change
-        UInt32 rate = 0, inputs = 0, channels = 0,       // channels = inputs + kFxReturns
+        UInt32 rate = 0, inputs = 0, channels = 0,       // channels = inputs + kExtra
                latency = 0, safety = 0, domain = 0;
+        int quality = -1;                                // the Quality the presets are for; it sets the latency
         UInt32 wait = 0;                                 // frames every channel is held back for the phase align; part of the latency
         std::string name, uid;
         std::vector<std::string> channelNames;
     };
-    struct Job { Device *dev; UInt32 first, frames, outOffset, channels; float *out; const uint32_t *ring; const GlueTapPage *page; };
+    struct Job { Device *dev; UInt32 first, frames, outOffset, channels; float *out; const uint32_t *ring; const GlueTapPage *page; int64_t sample; };
     struct RetiredTap { TapClient *tap; uint64_t at; };
-    static void ChannelPart(void *ctx, int channel);
-    void processChannel(const Job &j, int c);
+    static void ChannelPart(void *ctx, int pair);
+    void processPair(const Job &j, int c);               // channels c (even) and c + 1, side by side
+    void keepTapeClock(const GlueTapPage *g, bool start);
     void unpack(const Job &j, int c);                    // the ring -> fScratch, polarity and the phase align's delay applied
     UInt32 wantedWait() const;                           // the settings' wait at the published rate, in frames
     void store(const Job &j, int c);
+    static void SetPart(void *ctx, int channel);
+    int wantedQuality() const;
+    void processMix(const Job &j);
+    void applyMix(bool force);
+    CFDictionaryRef copyMixMeters() const;
     static void FxPart(void *ctx, int bus);
     bool mixSends(const Job &j);                         // every channel's send -> fFxIn; true if anything is being sent
     void processFx(const Job &j);
@@ -111,11 +123,30 @@ private:
     std::atomic<bool> fResetDSP{ true };
     bool fRealTimeline = false;
     uint64_t fLastWrap = 0;
+    int64_t fTapeShift = 0;                              // this unit's sample time -> the tape's, which every unit shares
+    uint64_t fTapeWrap = 0;
     UInt64 fSeed = 1;
     UInt64 fSynthAnchor = 0;
     double fHostTicksPerFrame = 0;
-    glue::ChannelChain fChain[kGlueTapMaxChannels];
-    const glue::Presets *fPresets = nullptr;
+    glue::Strip fChain[kGlueTapMaxChannels];
+    glue::StripSettings fStripSet[kGlueTapMaxChannels];
+    const glue::ProtoPresets *fPresets = nullptr;
+    // The stereo mix: this unit's half of it (GlueMixPlist.h). Always running, so its tape, compressor and meters are warm when it is recorded.
+    struct MixMeters { glue::MeterReading r; float compGr, variMuGr, limiterGr; };
+    std::unique_ptr<glue::MixBus> fMix;
+    float *fMixOut = nullptr;                            // 2 x kGlueTapRingFrames
+    MixState fMixApplied;                                // IO thread
+    float fMixGain[glue::kMixTracksPerUnit] = {}, fMixFxGain[glue::kFxCount] = {};     // for the strips' meters
+    Box<MixState> fMixBox;
+    std::atomic<uint32_t> fMixVersion{ 0 };
+    uint32_t fMixAppliedVersion = 0xffffffff;
+    bool fMixFresh = true;                               // IO thread
+    MixState fMixState;                                  // fSetLock
+    CFPropertyListRef fMixPlist = nullptr;               // fSetLock: as the app sent it
+    Box<MixMeters> fMixMeters;
+    mutable std::atomic<bool> fMixMetersRead{ true };    // the peaks are held until someone has read them
+    std::atomic<bool> fMixRestart{ false };
+    mutable std::atomic<float> fMixTrackPeak[glue::kMixTracksPerUnit], fMixFxPeak[glue::kFxCount];     // linear, the highest since the last read
     float *fScratch = nullptr;                           // kGlueTapMaxChannels x kGlueTapRingFrames
     // FX buses. The sends are taken after each channel's chain and before the Output, so the effects work at the analog level; the Output
     // then applies to the returns as to every channel. Gains ramp over a block.
@@ -140,7 +171,7 @@ private:
     bool fLinked[kGlueTapMaxChannels] = {};               // channel c (even) and c + 1 run as a stereo-linked pair
     uint32_t fAppliedVersion = 0xffffffff;
     std::atomic<float> fGr[kGlueTapMaxChannels];
-    std::atomic<float> fHit[kGlueTapMaxChannels];
+    std::atomic<float> fHit[kGlueTapMaxChannels], fVari[kGlueTapMaxChannels];
     std::atomic<float> fFxPeak[glue::kFxCount];
 
     // settings (property threads)

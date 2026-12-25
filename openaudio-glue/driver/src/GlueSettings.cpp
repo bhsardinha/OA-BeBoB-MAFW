@@ -30,6 +30,9 @@ bool SettingsFromPlist(CFPropertyListRef plist, UnitSettings &s)
     GetNum(d, CFSTR("version"), version);
     if (GetNum(d, CFSTR("bypass"), x)) s.bypass = (x != 0.0);
     if (GetNum(d, CFSTR("drive"), x)) s.global.driveDb = (float)(x < 0 ? 0 : (x > 18 ? 18 : x));
+    if (GetNum(d, CFSTR("quality"), x)) s.quality = x >= 0 && x < glue::kQualityCount ? (int)x : glue::kQualityStudio;
+    if (GetNum(d, CFSTR("vari"), x)) s.variMu = x >= 0 && x < glue::kLevelCount ? (int)x : 0;
+    if (GetNum(d, CFSTR("ips"), x)) s.ips = x == 15 ? 15 : 30;
     if (GetNum(d, CFSTR("align"), x)) s.alignOn = (x != 0.0);
     if (GetNum(d, CFSTR("wait"), x)) s.waitMs = (float)(x > 0 ? (x < kMaxWaitMs ? x : kMaxWaitMs) : 0);
     if (GetNum(d, CFSTR("out"), x)) s.global.outputDb = (float)(x > 0 ? 0 : (x < glue::kOutputMinDb ? glue::kOutputMinDb : x));
@@ -92,10 +95,13 @@ static void Put(CFMutableDictionaryRef d, CFStringRef k, CFTypeRef v) { CFDictio
 CFDictionaryRef SettingsToPlist(const UnitSettings &s, uint32_t channels)
 {
     CFMutableDictionaryRef d = CFDictionaryCreateMutable(kCFAllocatorDefault, 0, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
-    Put(d, CFSTR("version"), N(2));
+    Put(d, CFSTR("version"), N(3));
     Put(d, CFSTR("bypass"), N(s.bypass ? 1 : 0));
     Put(d, CFSTR("drive"), N(s.global.driveDb));
     Put(d, CFSTR("out"), N(s.global.outputDb));
+    Put(d, CFSTR("quality"), N(s.quality));
+    Put(d, CFSTR("vari"), N(s.variMu));
+    Put(d, CFSTR("ips"), N(s.ips));
     Put(d, CFSTR("align"), N(s.alignOn ? 1 : 0));
     Put(d, CFSTR("wait"), N(s.waitMs));
     CFMutableArrayRef fx = CFArrayCreateMutable(kCFAllocatorDefault, 0, &kCFTypeArrayCallBacks);

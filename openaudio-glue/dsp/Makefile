@@ -5,9 +5,11 @@
 #   make listen     -> build/glue-listen (plays a file through the chain; see ../tools/README.md)
 CXX      ?= clang++
 CXXFLAGS ?= -std=c++17 -O2 -Wall -Wextra -arch x86_64 -mmacosx-version-min=10.13
-SRC      = AirwindowsMono.cpp AirwindowsVerbs.cpp GlueTransformer.cpp GlueEQ.cpp GlueComp.cpp GluePresets.cpp GlueChain.cpp GlueEcho.cpp GlueFX.cpp GlueAlign.cpp
+SRC      = AirwindowsMono.cpp AirwindowsVerbs.cpp GlueTransformer.cpp GlueEQ.cpp GlueComp.cpp GluePresets.cpp GlueChain.cpp GlueEcho.cpp GlueFX.cpp GlueAlign.cpp \
+           GlueOversample.cpp GlueTriode.cpp GlueVariMu.cpp GlueMatched.cpp GlueTapeContour.cpp GlueTransport.cpp GlueProto.cpp GlueMaster.cpp GlueBusComp.cpp GlueMix.cpp GlueStrip.cpp
 OBJ      = $(SRC:%.cpp=build/%.o)
-HDR      = Glue.h AirwindowsMono.h AirwindowsVerbs.h GlueTransformer.h GlueEQ.h GlueComp.h GlueFX.h GlueEcho.h GlueFilters.h GlueAlign.h
+HDR      = Glue.h AirwindowsMono.h AirwindowsVerbs.h GlueTransformer.h GlueEQ.h GlueComp.h GlueFX.h GlueEcho.h GlueFilters.h GlueAlign.h \
+           GlueOversample.h GlueTriode.h GlueVariMu.h GlueMatched.h GlueTapeContour.h GlueLevelMatch.h GlueTransport.h GlueProto.h GlueMaster.h GlueBusComp.h GlueMix.h GlueStrip.h GlueFast.h GlueStages.h
 
 all: build/libgluedsp.a
 
@@ -36,10 +38,26 @@ build/align-tests: tests/align_tests.cpp build/libgluedsp.a
 
 listen: build/glue-listen
 
-test: build/glue-tests build/fx-tests build/align-tests
+build/mix-tests: tests/mix_tests.cpp build/libgluedsp.a
+	$(CXX) $(CXXFLAGS) $< build/libgluedsp.a -o $@
+
+build/strip-tests: tests/strip_tests.cpp build/libgluedsp.a
+	$(CXX) $(CXXFLAGS) $< build/libgluedsp.a -o $@
+
+build/strip-dump: tests/strip_dump.cpp build/libgluedsp.a
+	$(CXX) $(CXXFLAGS) $< build/libgluedsp.a -o $@
+
+build/strip-cost: tests/strip_cost.cpp build/libgluedsp.a
+	$(CXX) $(CXXFLAGS) $< build/libgluedsp.a -o $@
+cost: build/strip-cost
+	./build/strip-cost
+
+test: build/glue-tests build/fx-tests build/align-tests build/mix-tests build/strip-tests
 	./build/glue-tests
 	./build/fx-tests
 	./build/align-tests
+	./build/mix-tests
+	./build/strip-tests
 
 bench: build/glue-bench
 	./build/glue-bench

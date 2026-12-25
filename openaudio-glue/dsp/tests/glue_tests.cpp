@@ -281,12 +281,12 @@ static void TestOutput()
     std::vector<float> x(128, 0.5f);
     for (int i = 0; i < 4; i++) { std::fill(x.begin(), x.end(), 0.5f); c.process(x.data(), x.data(), 128); }
     check(x[127] == 0.5f, "output: exact at 0 dB");
-    GlobalSettings g; g.outputDb = -12.0f; c.setGlobal(g);
+    GlobalSettings g; g.outputDb = -18.0f; c.setGlobal(g);
     std::fill(x.begin(), x.end(), 0.5f); c.process(x.data(), x.data(), 128);
     float step = 0; for (int i = L + 1; i < 128; i++) step = std::max(step, std::fabs(x[(size_t)i] - x[(size_t)i - 1]));
     check(step < 0.5f * 0.75f / 100, "output: a change ramps over the block, no click");
     std::fill(x.begin(), x.end(), 0.5f); c.process(x.data(), x.data(), 128);
-    checkNear(20 * log10(x[127] / 0.5), -12.0, 0.001, "output: -12 dB reached after the ramp");
+    checkNear(20 * log10(x[127] / 0.5), -18.0, 0.001, "output: -18 dB, the lowest, reached after the ramp");
 }
 
 // The case this was made for (user, 2026-12-17: "a smashed snare ... peaking around -6 with mediums of -12 dBFS"): a snare recorded at -10

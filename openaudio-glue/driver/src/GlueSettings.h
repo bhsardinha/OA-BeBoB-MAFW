@@ -1,9 +1,10 @@
 // OpenAudio Glue driver - one unit's settings: what the panel sets through the device's custom property 'glst' (a CFDictionary),
 // what is persisted per unit with the host's storage, and how it reaches the IO thread (a seqlock box: no locks on the IO thread).
 //
-// Plist (version 2; in version 1, "src" 5 was the Synth voicing, read as General):
+// Plist (version 3: Quality, Vari-mu and ips, all optional; version 2; in version 1, "src" 5 was the Synth voicing, read as General):
 //   { "version": 2, "bypass": 0|1, "stages": [transformer, tube, desk, tape],              option indices (glue::StageOptionCount)
-//     "drive": dB (0...18, the global Drive), "out": dB (-12...0, the Output; -6 when never set),
+//     "drive": dB (0...18, the global Drive), "out": dB (-18...0, the Output; -6 when never set),
+//     "quality": 0 Live, 1 Studio, 2 Max, "vari": 0...4 (Off, Soft ... Full), "ips": 15|30,
 //     "align": 0|1 (the drum phase align on), "wait": ms every channel waits for it,
 //     "fx": [ plate, echo, room ], each [ 4 values in the parameters' own units, glue::FxParam ],
 //     "channels": [ { "on": 0|1, "thr": dB, "src": CompSource, "eq": [f1, g1, f2, g2, f3, g3, f4, g4], "link": 0|1,
@@ -17,7 +18,7 @@
 #include <CoreFoundation/CoreFoundation.h>
 #include <atomic>
 #include <cstring>
-#include "Glue.h"
+#include "GlueProto.h"
 #include "GlueTap.h"
 
 namespace gluedrv {
@@ -26,6 +27,7 @@ struct UnitSettings {
     uint32_t version = 0;                                  // bumped by every write
     bool bypass = false;
     glue::GlobalSettings global;
+    int quality = glue::kQualityStudio, variMu = 0, ips = 30;
     glue::FxSettings fx;
     glue::ChannelSettings channel[kGlueTapMaxChannels];
     // Polarity and the phase align (GlueAlignRun.h). Kept apart from ChannelSettings: a stereo link doesn't share them.
@@ -40,9 +42,9 @@ bool SettingsFromPlist(CFPropertyListRef plist, UnitSettings &s);
 CFDictionaryRef SettingsToPlist(const UnitSettings &s, uint32_t channels);
 
 // Single writer (serialised by the caller), many readers; a reader that sees a write in progress keeps what it had.
-class SettingsBox {
+template <class T> class Box {
 public:
-    void write(const UnitSettings &s)
+    void write(const T &s)
     {
         fSeq.fetch_add(1, std::memory_order_acq_rel);     // odd: writing
         std::atomic_thread_fence(std::memory_order_release);
@@ -50,7 +52,7 @@ public:
         std::atomic_thread_fence(std::memory_order_release);
         fSeq.fetch_add(1, std::memory_order_acq_rel);     // even: done
     }
-    bool read(UnitSettings &out) const
+    bool read(T &out) const
     {
         const uint32_t a = fSeq.load(std::memory_order_acquire);
         if (a & 1) return false;
@@ -59,10 +61,10 @@ public:
         std::atomic_thread_fence(std::memory_order_acquire);
         return fSeq.load(std::memory_order_acquire) == a;
     }
-    uint32_t version() const { return fData.version; }    // informational (racy)
 private:
     std::atomic<uint32_t> fSeq{ 0 };
-    UnitSettings fData;
+    T fData;
 };
+typedef Box<UnitSettings> SettingsBox;
 
 } // namespace gluedrv

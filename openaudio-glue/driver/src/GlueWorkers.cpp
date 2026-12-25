@@ -1,5 +1,6 @@
 // OpenAudio Glue driver - real-time worker threads (see GlueWorkers.h).
 #include "GlueWorkers.h"
+#include "GlueFast.h"
 #include <mach/mach_time.h>
 #include <mach/thread_policy.h>
 
@@ -62,6 +63,7 @@ void Workers::doParts()
 
 void Workers::loop(int index)
 {
+    glue::NoDenormals quick;
     for (;;) {
         semaphore_wait(fGo[index]);
         if (fQuit.load()) return;

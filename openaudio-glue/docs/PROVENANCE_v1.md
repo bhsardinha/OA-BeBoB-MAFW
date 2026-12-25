@@ -254,3 +254,23 @@ adds to the kext and the panel.
 - Plan: `GLUE_ALIGN_PLAN_v1.md`. Host tests: `dsp/tests/align_tests.cpp` (simulated kit) and `driver/tests/driver_tests.cpp` 6e, 6f (delay, polarity, latency, and a run through a simulated ring).
 - 2026-12-18: the groups and the kick pass (user); host tests "groups" in `align_tests`.
 - **Not verified:** with a real kit; with the tap of a real unit; the audio restart when the wait changes; two units (the user left Dual for later).
+
+## G18 — The bus compressor's API mode (2026-12-22)
+- **From the maker's operator manual** (text, and three pages of graphs): the steps of ratio, attack and release; an RMS detector per side; Loud = -15 dB at 20 Hz to +15 dB at 20 kHz, 10 dB a decade; Med
+  flat between about 200 Hz and 2.4 kHz, read off the graph; the three knees as drawings without figures; New and Old as block diagrams that differ only in the detector's tap; the link mixing the two
+  sides' control voltages; automatic makeup that holds +4 dBu (0 VU). A magazine review and an emulation's manual say the same of the makeup being inside Old's loop.
+- **Drawn from the diagram, not measured:** Old's ratio is 2 - 1/R.
+- **Not from a source (design values):** the detector's 5 ms and its faster start with short attacks, knee 5 and 10 dB, the link mixing in dB, everything about Drive.
+- **Host tests:** "api" in `dsp/tests/mix_tests.cpp` (curves, tilt, times, link, 0 VU kept, no DC, bounded peaks), `driver/tests/driver_tests.cpp` 6g, `panel/Tests/GlueTests.swift`. They pass on the dev Mac and on
+  the 10.13.6 iMac. Measured times to 90 % of 15 dB: 0.16 ms at 0.03, 4.6 at 1, 26 at 10, 71 at 30.
+- **Cost on the iMac**, a 32-track mix at Studio, share of one core: compressor off 3.5 %, SSL 5.0 %, API 4.2 to 4.6 %.
+- **Not verified:** by ear, or against a real unit or an emulation.
+
+## G19 — The aggregates: made at install for one unit, removed at uninstall (user, 2026-12-25)
+- **Found:** nothing ever made an aggregate for one unit (only Create Dual Glue; the manual had the user build it), and `glue-uninstall.sh` never removed one. The iMac, with Glue uninstalled, still listed
+  "Dual FireWire 1814 Glue" (`com.openaudio.glue.dual`) in Core Audio and in `com.apple.audio.SystemSettings.plist`.
+- **Now:** `installer/aggregate/glue-aggregate.c` (`ensure`, `remove`, `list`), run by the postinstall and the uninstaller as the logged-in user; `remove` also as root after that. The app makes the aggregate once per unit
+  when it was off during the install. UID `com.openaudio.glue.single.<GUID>.io`: it must not end with the GUID, or panel 2.3 takes it for the unit (main R167). With a Dual setup present nothing is made.
+- **Checked on the iMac (10.13.6, Xcode 9.4.1), test UID, no unit connected:** created with Glue and the unit as members and the unit as clock; removed as root through the user, and as root alone; nothing
+  stays in the settings file. App tests and type-check pass.
+- **The leftover on the iMac** ("Dual FireWire 1814 Glue") was removed with the real helper, interfaces off (user, 2026-12-25); the main panel's "Dual FireWire 1814" stayed.

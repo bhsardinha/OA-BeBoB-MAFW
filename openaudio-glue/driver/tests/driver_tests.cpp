@@ -6,6 +6,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <functional>
 #include <vector>
 
 using namespace gluedrv;
@@ -30,7 +31,7 @@ static AudioServerPlugInHostInterface gHostIf = { HPropertiesChanged, HCopy, HWr
 
 // ---- the simulated unit: FW1814, ADAT mode, 48 kHz ----
 static const uint32_t kCh = 16, kFQ = 17;                  // 16 audio quadlets + 1 MIDI per wire frame
-static const uint32_t kOut = kCh + 6;                      // the device's channels: the inputs, then Plate, Echo and Room returns (L, R)
+static const uint32_t kFxEnd = kCh + 6, kOut = kFxEnd + 2; // the device's channels: the inputs, then Plate, Echo and Room returns (L, R), then Mix L, R
 struct Sim {
     GlueTapPage page;
     std::vector<uint32_t> ring;
@@ -137,7 +138,7 @@ int main()
     UInt32 latency = 0, lsz = 0;
     d->get(d->deviceID(), lat, 0, nullptr, sizeof latency, lsz, &latency);
     const uint32_t L = latency - 113;                      // Glue's fixed delay compensation at this rate
-    check(L >= 1 && L <= 8, "latency: the unit's 113 plus the fixed compensation");
+    check(L == 52, "latency: the unit's 113 plus the fixed compensation");
     std::vector<float> out(512 * kOut);
     d->readInput(st + 1000 - L, L, out.data());            // prime the compensation delay with the frames before 1000
     d->readInput(st + 1000, 512, out.data());
@@ -147,7 +148,7 @@ int main()
         if (memcmp(&got, &want, 4) != 0) { if (exact) printf("first mismatch: frame %u channel %u: got %.9g want %.9g\n", 1000 + i, c, got, want); exact = false; }
     }
     bool returnsSilent = true;
-    for (uint32_t i = 0; i < 512; i++) for (uint32_t c = kCh; c < kOut; c++) if (out[(size_t)i * kOut + c] != 0.0f) returnsSilent = false;
+    for (uint32_t i = 0; i < 512; i++) for (uint32_t c = kCh; c < kFxEnd; c++) if (out[(size_t)i * kOut + c] != 0.0f) returnsSilent = false;
     check(returnsSilent, "fx: with no sends the returns are exact silence");
     check(exact, "bypass: bit-identical to the kext's WorkaroundFor1814InputDelay + FWInt24ScaledToFloat32, delayed by the fixed latency");
 
@@ -285,7 +286,7 @@ int main()
                 sd->readInput(s0 + b * 256, 256, so.data());
                 if (b < 2) continue;
                 for (uint32_t i = 0; i < 256; i++) for (uint32_t c = 0; c < kCh; c++)
-                    if (so[(size_t)i * kOut + c] != rref[(size_t)(b * 256 + i - 1) * kCh + c]) changed[c] = true;
+                    if (so[(size_t)i * kOut + c] != rref[(size_t)(b * 256 + i - L) * kCh + c]) changed[c] = true;
             }
             for (uint32_t c = 0; c < kCh; c++) changedChannels += changed[c];
             char msg[96]; snprintf(msg, sizeof msg, "colour: %s changes every channel (%d of 16)", what[k], changedChannels);
@@ -445,6 +446,150 @@ int main()
         CFRelease(st); CFRelease(rq); CFRelease(ra);
     }
 
+    // 6g. The stereo mix: Mix L and R after the FX returns. A 1.5 kHz sine at -20 dBFS on channel 9; levels in dB over that channel's own.
+    {
+        Sim t;
+        for (auto &q : t.ring) q = 0x40u;
+        for (uint32_t f = 0; f < kGlueTapRingFrames; f++) {
+            const int32_t v = (int32_t)(0.1 * 8388607.0 * sin(2 * 3.14159265358979 * 1500.0 * f / 48000.0));
+            const uint32_t be = (uint32_t)v & 0xffffffu;
+            t.ring[(size_t)f * kFQ + 8] = 0x40u | ((be >> 16) & 0xff) << 8 | ((be >> 8) & 0xff) << 16 | (be & 0xff) << 24;
+        }
+        struct M { double l, r; CFDictionaryRef meters; };
+        auto prop = [](AudioObjectPropertySelector sel) { return AudioObjectPropertyAddress{ sel, kAudioObjectPropertyScopeGlobal, kAudioObjectPropertyElementMaster }; };
+        auto num = [](double v) { return CFNumberCreate(kCFAllocatorDefault, kCFNumberDoubleType, &v); };
+        // the mix as the app sends it: every track at 0 dB in the middle but `at`, the limiter off
+        auto plist = [&](int at, double db, double pan, double mute, double solo, int soloOther, bool unitB) {
+            CFMutableDictionaryRef d = CFDictionaryCreateMutable(kCFAllocatorDefault, 0, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
+            CFMutableArrayRef tr = CFArrayCreateMutable(kCFAllocatorDefault, 0, &kCFTypeArrayCallBacks);
+            for (int i = 0; i < 32; i++) {
+                const double v[4] = { i == at ? db : 0, i == at ? pan : 0, i == at ? mute : 0, i == at ? solo : (i == soloOther ? 1.0 : 0.0) };
+                CFMutableArrayRef a = CFArrayCreateMutable(kCFAllocatorDefault, 0, &kCFTypeArrayCallBacks);
+                for (double x : v) { CFNumberRef n = num(x); CFArrayAppendValue(a, n); CFRelease(n); }
+                CFArrayAppendValue(tr, a); CFRelease(a);
+            }
+            CFDictionarySetValue(d, CFSTR("track"), tr); CFRelease(tr);
+            const void *u[2] = { unitB ? CFSTR("0xOTHER") : CFSTR("0xD6C040012337F"), unitB ? CFSTR("0xD6C040012337F") : CFSTR("0xOTHER") };
+            CFArrayRef us = CFArrayCreate(kCFAllocatorDefault, u, 2, &kCFTypeArrayCallBacks); CFDictionarySetValue(d, CFSTR("units"), us); CFRelease(us);
+            CFMutableDictionaryRef m = CFDictionaryCreateMutable(kCFAllocatorDefault, 0, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
+            CFNumberRef z = num(0); CFDictionarySetValue(m, CFSTR("limiter"), z); CFRelease(z);
+            CFDictionarySetValue(d, CFSTR("master"), m); CFRelease(m);
+            return (CFDictionaryRef)d;
+        };
+        auto at = [](CFDictionaryRef d, CFStringRef k, CFIndex i) { float x = -999; CFArrayRef a = d ? (CFArrayRef)CFDictionaryGetValue(d, k) : nullptr; if (a && i < CFArrayGetCount(a)) CFNumberGetValue((CFNumberRef)CFArrayGetValueAtIndex(a, i), kCFNumberFloatType, &x); return x; };
+        auto run = [&](CFDictionaryRef mix, double outDb, std::vector<float> *keep) {
+            Device *md = NewDevice(t, &three, 90);
+            SetNumber(md, CFSTR("out"), outDb);
+            if (mix) { CFPropertyListRef p = mix; check(md->set(md->deviceID(), prop(kGluePropertyMix), 0, nullptr, sizeof p, &p) == noErr, "mix: set accepted"); }
+            md->startIO(); Float64 m0; UInt64 mh, mz; md->zeroTimeStamp(m0, mh, mz);
+            std::vector<float> o(256 * kOut); M res = { 0, 0, nullptr }; double dry = 0;
+            for (int b = 0; b < 64; b++) {
+                t.page.writeOff = (uint32_t)(((b + 1) * 256 + 60) % kGlueTapRingFrames) * kFQ * 4;
+                md->readInput(m0 + b * 256, 256, o.data());
+                if (b == 40) { CFPropertyListRef first = nullptr; md->get(md->deviceID(), prop(kGluePropertyMixMeters), 0, nullptr, sizeof first, sz, &first); if (first) CFRelease(first); }   // like the app: each read asks for the next
+                if (keep) keep->insert(keep->end(), o.begin(), o.end());
+                if (b >= 48) for (uint32_t i = 0; i < 256; i++) { const float *x = &o[(size_t)i * kOut]; dry += x[8] * x[8]; res.l += x[kFxEnd] * x[kFxEnd]; res.r += x[kFxEnd + 1] * x[kFxEnd + 1]; }
+            }
+            res.l = 10 * log10(res.l / dry + 1e-20) + outDb; res.r = 10 * log10(res.r / dry + 1e-20) + outDb;          // over the channel before the Output
+            CFPropertyListRef mp = nullptr; md->get(md->deviceID(), prop(kGluePropertyMixMeters), 0, nullptr, sizeof mp, sz, &mp);
+            res.meters = (CFDictionaryRef)mp;
+            // the audio stops: the bars empty, the loudness and the true peak stay until Reset
+            md->stopIO(); CFPropertyListRef idle = nullptr, cleared = nullptr, one = kCFBooleanTrue;
+            md->get(md->deviceID(), prop(kGluePropertyMixMeters), 0, nullptr, sizeof idle, sz, &idle);
+            check(at((CFDictionaryRef)idle, CFSTR("rms"), 0) == -120 && at((CFDictionaryRef)idle, CFSTR("k12"), 0) == -120 && at((CFDictionaryRef)idle, CFSTR("lufs"), 0) == -120 && at((CFDictionaryRef)idle, CFSTR("gr"), 0) == 0, "mix meters: empty when nothing plays");
+            check(at((CFDictionaryRef)idle, CFSTR("tp"), 0) == at(res.meters, CFSTR("tp"), 0) && at((CFDictionaryRef)idle, CFSTR("lufs"), 2) == at(res.meters, CFSTR("lufs"), 2), "mix meters: the results stay when nothing plays");
+            md->set(md->deviceID(), prop(kGluePropertyMixMeters), 0, nullptr, sizeof one, &one);
+            md->get(md->deviceID(), prop(kGluePropertyMixMeters), 0, nullptr, sizeof cleared, sz, &cleared);
+            check(at((CFDictionaryRef)cleared, CFSTR("tp"), 0) == -120 && at((CFDictionaryRef)cleared, CFSTR("lufs"), 2) == -120, "mix meters: Reset works when nothing plays");
+            if (idle) CFRelease(idle);
+            if (cleared) CFRelease(cleared);
+            delete md;
+            return res;
+        };
+        auto go = [&](int i, double db, double pan, double mute, double solo, int other, bool b, double outDb) {
+            CFDictionaryRef p = plist(i, db, pan, mute, solo, other, b); M m = run(p, outDb, nullptr); CFRelease(p); if (m.meters) CFRelease(m.meters); m.meters = nullptr; return m;
+        };
+        M m = go(8, 0, 0, 0, 0, -1, false, 0);
+        printf("mix: a centred track %.2f / %.2f dB\n", m.l, m.r);
+        check(fabs(m.l + 3) < 0.15 && fabs(m.r + 3) < 0.15, "mix: a track in the middle is 3 dB down on each side");
+        m = go(8, 6, -100, 0, 0, -1, false, 0);  check(fabs(m.l - 6) < 0.3 && m.r < -90, "mix: the fader goes to +6 dB, hard left is only left");
+        m = go(8, -20, 100, 0, 0, -1, false, 0); check(fabs(m.r + 20) < 0.15 && m.l < -90, "mix: -20 dB, hard right");
+        m = go(8, 0, 0, 1, 0, -1, false, 0);     check(m.l < -90 && m.r < -90, "mix: mute");
+        m = go(8, -64.5, 0, 0, 0, -1, false, 0); check(m.l < -90, "mix: a fader at the bottom is silent");
+        m = go(8, 0, 0, 0, 0, 3, false, 0);      check(m.l < -90, "mix: another track's solo silences it");
+        m = go(8, 0, 0, 0, 0, 20, false, 0);     check(m.l < -90, "mix: a solo on the other unit silences it too");
+        m = go(24, -10, 0, 0, 0, -1, true, 0);   check(fabs(m.l + 13) < 0.15, "mix: unit B takes tracks 17-32");
+        m = go(8, 0, 0, 0, 0, -1, false, -12);   check(fabs(m.l + 3) < 0.15, "mix: the Output is the level into the DAW, the mix doesn't move with it");
+
+        for (int api = 1; api >= 0; api--) {   // the bus compressor's API mode by its keys: infinite over -40 dBFS brings any level to 0 VU, 2 dB over this tone. Then back to SSL
+            CFDictionaryRef one = plist(8, 0, 0, 0, 0, -1, false); CFMutableDictionaryRef two = CFDictionaryCreateMutableCopy(kCFAllocatorDefault, 0, one);
+            CFMutableDictionaryRef ms = CFDictionaryCreateMutableCopy(kCFAllocatorDefault, 0, (CFDictionaryRef)CFDictionaryGetValue(one, CFSTR("master")));
+            const struct { CFStringRef k; double v; } set[4] = { { CFSTR("compMode"), (double)api }, { CFSTR("apiThreshold"), -40 }, { CFSTR("apiRatio"), 6 }, { CFSTR("apiDrive"), 0 } };
+            for (auto &x : set) { CFNumberRef n = num(x.v); CFDictionarySetValue(ms, x.k, n); CFRelease(n); }
+            CFDictionarySetValue(two, CFSTR("master"), ms); CFRelease(ms); CFRelease(one);
+            const M a = run(two, 0, nullptr); CFRelease(two);
+            printf("mix: %s mode: %+.2f / %+.2f dB\n", api ? "API" : "SSL", a.l, a.r);
+            check(fabs(a.l - (api ? 2 : -3)) < 0.4 && fabs(a.r - (api ? 2 : -3)) < 0.4, "mix: the API mode's settings arrive, and SSL is back after it"); if (a.meters) CFRelease(a.meters);
+        }
+
+        CFDictionaryRef p = plist(8, 0, -100, 0, 0, -1, false); std::vector<float> all; M k = run(p, 0, &all);
+        glue::ProtoPresets pre; pre.build(48000, glue::kQualityStudio); glue::MixBus bus; bus.reset(&pre, 1); const int late = bus.latency();
+        double best = -1; int bestAt = -1;
+        const size_t frames = all.size() / kOut;
+        for (int lag = late - 15; lag <= late + 15; lag++) { double c = 0; for (size_t i = 8000; i + 64 < frames; i++) c += all[i * kOut + kFxEnd] * all[(i - (size_t)lag) * kOut + 8]; if (c > best) { best = c; bestAt = lag; } }   // under one period of 32 samples
+        printf("mix: comes %d samples after the channels (told: %d)\n", bestAt, late);
+        check(bestAt == late, "mix: arrives its told latency after the channels");
+        check(fabs(at(k.meters, CFSTR("track"), 8) + 20) < 0.2 && at(k.meters, CFSTR("track"), 7) < -100, "mix meters: the track's peak");
+        printf("mix meters: peak %.2f / %.2f, true peak %.2f, rms %.2f, k12 %.2f\n", at(k.meters, CFSTR("peak"), 0), at(k.meters, CFSTR("peak"), 1), at(k.meters, CFSTR("tp"), 0), at(k.meters, CFSTR("rms"), 0), at(k.meters, CFSTR("k12"), 0));
+        check(fabs(at(k.meters, CFSTR("peak"), 0) + 20) < 0.3 && at(k.meters, CFSTR("peak"), 1) < -90, "mix meters: left and right");
+        CFRelease(k.meters);
+
+        // read back, stored, and loaded again by the next device; the settings of 1.2
+        Device *st = NewDevice(t, &none, 94); CFPropertyListRef sp = p, back = nullptr;
+        st->set(st->deviceID(), prop(kGluePropertyMix), 0, nullptr, sizeof sp, &sp);
+        st->get(st->deviceID(), prop(kGluePropertyMix), 0, nullptr, sizeof back, sz, &back);
+        check(back && CFEqual(back, p), "mix: reads back as it was sent"); if (back) CFRelease(back);
+        check(CFDictionaryContainsKey(gStore, CFSTR("mix-0xD6C040012337F")), "mix: stored for its unit");
+        CFStringRef junk = CFSTR("junk"); sp = junk;
+        check(st->set(st->deviceID(), prop(kGluePropertyMix), 0, nullptr, sizeof sp, &sp) != noErr, "mix: something else is refused");
+        AudioObjectPropertyAddress la = { kAudioDevicePropertyLatency, kAudioObjectPropertyScopeInput, kAudioObjectPropertyElementMaster };
+        UInt32 l0 = 0, l1 = 0; st->get(st->deviceID(), la, 0, nullptr, sizeof l0, sz, &l0);
+        SetNumber(st, CFSTR("quality"), glue::kQualityLive); st->performConfigurationChange();
+        st->get(st->deviceID(), la, 0, nullptr, sizeof l1, sz, &l1);
+        printf("quality: latency Studio %u, Live %u samples (the unit's 113 included)\n", l0, l1);
+        check(l1 < l0, "quality: Live is shorter, and the DAW is told");
+        delete st; CFRelease(p);
+        CFDictionaryRemoveValue(gStore, CFSTR("mix-0xD6C040012337F"));
+        UnitSettings a12, b12; a12.quality = 2; a12.variMu = 3; a12.ips = 15;
+        CFDictionaryRef q = SettingsToPlist(a12, kCh); SettingsFromPlist(q, b12); CFRelease(q);
+        check(b12.quality == 2 && b12.variMu == 3 && b12.ips == 15, "settings: Quality, Vari-mu and ips round-trip");
+    }
+
+    // 6g. Two units, each with its own sample count from its own start: what enters both at the same time leaves both at the same time, tape on.
+    {
+        Sim sa, sb; sb.page.wrapCount = 1234; sb.page.wrapHostTime = sa.page.wrapHostTime;
+        for (uint32_t f = 0; f < kGlueTapRingFrames; f++) for (uint32_t c = 0; c < kCh; c++) {           // quiet: the tape's clip noise is each channel's own
+            const uint32_t v = (uint32_t)(int32_t)(200000 * sin(2 * 3.14159265358979 * (f % 64) * (c % 4 + 1) / 64.0)); uint32_t q = 0x40u | ((v >> 16) & 0xffu) << 8 | ((v >> 8) & 0xffu) << 16 | (v & 0xffu) << 24;
+            sa.ring[(size_t)f * kFQ + c] = sb.ring[(size_t)f * kFQ + c] = q;
+        }
+        Device *a = NewDevice(sa, &none, 100), *b = NewDevice(sb, &three, 104); UnitSettings ts; ts.global.outputDb = 0; ts.global.level[glue::kStageTape] = 2; ts.variMu = 1;
+        CFDictionaryRef tp = SettingsToPlist(ts, kCh); std::vector<float> oa(1024 * kOut), ob(1024 * kOut); double worst = 0, moved = 0; std::vector<float> still(1024);
+        Float64 za = 0, zb = 0; UInt64 h = 0, sd = 0;
+        for (Device *x : { a, b }) { SetSettings(x, tp); x->startIO(); }
+        a->zeroTimeStamp(za, h, sd); b->zeroTimeStamp(zb, h, sd);
+        for (int k = 0; k < 60; k++) {
+            for (Sim *x : { &sa, &sb }) x->page.writeOff = ((((uint32_t)k + 1) * 1024 + 64) % kGlueTapRingFrames) * kFQ * 4;
+            a->readInput(za + k * 1024.0, 1024, oa.data()); b->readInput(zb + k * 1024.0, 1024, ob.data());
+            if (k < 20) continue;
+            for (uint32_t i = 0; i < 1024; i++) for (uint32_t c = 0; c < kCh; c++) worst = fmax(worst, fabs(oa[i * kOut + c] - ob[i * kOut + c]));
+            if (k == 20) for (uint32_t i = 0; i < 1024; i++) still[i] = oa[i * kOut + 3];
+            else for (uint32_t i = 0; i < 1024; i++) moved = fmax(moved, fabs(oa[i * kOut + 3] - still[i]));
+        }
+        printf("two units, one tape: they differ by %.1e; the tape itself moves the sound by %.1e\n", worst, moved);
+        check(moved > 1e-4 && worst < moved / 50, "two units: one tape clock, the same moment on both");
+        CFRelease(tp); delete a; delete b;
+    }
+
     // 7. Properties Core Audio needs.
     AudioObjectPropertyAddress p = { kAudioDevicePropertyLatency, kAudioObjectPropertyScopeInput, kAudioObjectPropertyElementMaster };
     UInt32 v = 0;
@@ -456,13 +601,13 @@ int main()
     check(v == 210538784, "properties: clock domain = the unit's");
     AudioStreamBasicDescription f = {};
     p.mSelector = kAudioStreamPropertyVirtualFormat; d->get(d->streamID(), p, 0, nullptr, sizeof f, sz, &f);
-    check(f.mChannelsPerFrame == kOut && f.mSampleRate == 48000 && f.mBitsPerChannel == 32, "properties: 16 inputs + 6 FX returns, float32 at 48 kHz");
-    for (uint32_t c = 0; c < 6; c++) {
-        static const char *want[6] = { "Plate L", "Plate R", "Echo L", "Echo R", "Room L", "Room R" };
+    check(f.mChannelsPerFrame == kOut && f.mSampleRate == 48000 && f.mBitsPerChannel == 32, "properties: 16 inputs + 6 FX returns + the mix, float32 at 48 kHz");
+    for (uint32_t c = 0; c < 8; c++) {
+        static const char *want[8] = { "Plate L", "Plate R", "Echo L", "Echo R", "Room L", "Room R", "Mix L", "Mix R" };
         AudioObjectPropertyAddress na = { kAudioObjectPropertyElementName, kAudioObjectPropertyScopeInput, kCh + 1 + c };
         CFStringRef n = nullptr; char b[64] = {};
         if (d->hasProperty(d->deviceID(), na) && d->get(d->deviceID(), na, 0, nullptr, sizeof n, sz, &n) == noErr && n) { CFStringGetCString(n, b, sizeof b, kCFStringEncodingUTF8); CFRelease(n); }
-        check(strcmp(b, want[c]) == 0, "properties: the FX returns are named");
+        check(strcmp(b, want[c]) == 0, "properties: the FX returns and the mix are named");
     }
     UnitSettings fresh, round;
     CFDictionaryRef empty = CFDictionaryCreate(kCFAllocatorDefault, nullptr, nullptr, 0, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);

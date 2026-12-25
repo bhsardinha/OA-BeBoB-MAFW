@@ -12,7 +12,7 @@ These are BridgeCo BeBoB FireWire interfaces that M-Audio stopped supporting yea
 
 > **Homebrew and experimental.** A hobby project, not a product: the kernel extension is **unsigned and will stay unsigned**, so it runs only with **System Integrity Protection disabled**, and nothing is promised or supported.
 
-> **Current version: 0.8.0** (driver 0.5.1, panel 2.4) — [changelog](openaudio-mafw-bebob/CHANGELOG.md). One download for macOS 10.13 to 15; the installer removes M-Audio's official drivers, which crash on these systems; the sample-rate arrows work with Glue installed. Companions: **[Glue](#openaudio-glue-firewire-1814) 1.1.1** and **[Riddle](#openaudio-riddle-ozonic-keyboard-editor) 0.3.1**.
+> **Current version: 0.8.0** (driver 0.5.1, panel 2.4) — [changelog](openaudio-mafw-bebob/CHANGELOG.md). One download for macOS 10.13 to 15; the installer removes M-Audio's official drivers, which crash on these systems; the sample-rate arrows work with Glue installed. Companions: **[Glue](#openaudio-glue-firewire-1814) 2.0.0** and **[Riddle](#openaudio-riddle-ozonic-keyboard-editor) 0.3.1**.
 
 ## Highlights
 
@@ -20,7 +20,7 @@ These are BridgeCo BeBoB FireWire interfaces that M-Audio stopped supporting yea
 - **One download for macOS 10.13 to 15** (Intel): the same driver, panel and installer on every system.
 - **A full control panel** for each model: mixer, outputs, phones, hardware page, presets, Level Controller, status menu, big meter, stereo pairs as separate CoreAudio devices, follow the external clock rate.
 - **The [Advanced window](#advanced-window-firewire-1814) for the FireWire 1814:** the panel organised by what you are doing — DAW, direct monitoring with cue mixes, the 1814 as converter for an analog console (with CUE), outboard loops — each mode with its own mixer scene, plus your own modes. The **Dual window** drives two FireWire 1814s as one 32-in / 24-out device.
-- **[OpenAudio Glue](#openaudio-glue-firewire-1814) (optional, FireWire 1814):** a second input device per unit that carries the inputs through a transformer, tube, EQ, compressor, desk and tape chain, with three FX buses and a drum phase align, in its own app. A separate download.
+- **[OpenAudio Glue](#openaudio-glue-firewire-1814) (optional, FireWire 1814):** a second input device that carries the inputs through a transformer, tube, vari-mu, EQ, compressor, desk and tape chain, with three FX buses, a stereo mix and a drum phase align, in its own app. A separate download.
 - **[OpenAudio Riddle](#openaudio-riddle-ozonic-keyboard-editor) (Ozonic):** the keyboard's presets, zones and controller assignments, with a library of modern instruments and ready-made presets. A separate download, no installer.
 - **Units can be switched on and off while the Mac runs:** audio on the other interface pauses for a few seconds and continues.
 - **An installer that updates in place**, keeps your settings and removes M-Audio's official FireWire drivers, which crash on these systems; and an Uninstall app.
@@ -151,24 +151,27 @@ Two FireWire 1814s used as one macOS aggregate device (32 in / 24 out with ADAT,
 
 ## OpenAudio Glue (FireWire 1814)
 
-An optional spin-off. Glue gives each FireWire 1814 a second Core Audio **input** device ("FireWire 1814 Glue") with the same inputs, already processed by an analog-style chain, so the colour is recorded:
+An optional spin-off. Glue gives the FireWire 1814 a second Core Audio **input** device ("FireWire 1814 Glue") with the same inputs, already processed by an analog-style chain, so the colour is recorded:
 
 ```
-Transformer → Tube → HP/LP + EQ (4 bands) → Compressor → Desk colour → Tape → Output
+Transformer → Tube → Vari-mu → HP/LP + EQ (4 bands) → Compressor → Desk colour → Tape → Output
 ```
 
-- **Global per unit:** transformer, tube and tape (Off / Soft / Medium / High / Full), desk colour (Neve, API or SSL flavour, Medium or High), a Drive of 0 to +18 dB into the colour stages and an Output of 0 to −12 dB. Calibrated like analog gear: 0 VU = −18 dBFS, maximum colour at 0 dBFS.
+- **Global:** transformer, tube, vari-mu and tape at 15 or 30 ips (Off / Soft / Medium / High / Full), desk colour (Neve, API or SSL flavour, Medium or High), a Drive of 0 to +18 dB into the colour stages and an Output of 0 to −18 dB. Quality is Live or Studio (oversampled). Calibrated like analog gear: 0 VU = −18 dBFS, maximum colour at 0 dBFS.
 - **Per channel:** ON (off is a bit-exact pass-through), HP / LP filters, a 4-band EQ on an XY graph, a one-knob compressor with a Source voicing after classic units (General, Kick & Toms, Snare, Overheads, Rooms, Bass, Dst Guitars, Vocals), stereo link per pair, and three FX sends.
 - **FX buses:** Plate, Echo (lo-fi by default) and Room, four knobs each; their stereo returns are six more channels of the Glue device.
+- **Stereo mix:** two more channels, Mix L and Mix R. A SUMMING screen (faders, pan, mute, solo) and a MASTER screen (EQ, desk, bus compressor, vari-mu, tape, limiter, loudness meters). The recorded inputs are not touched by it.
 - **Drum phase align** (channels 1–10): snare and kick hits line up the drum mics in time and polarity.
-- **The OpenAudio Glue app** sets it, in the style of the control panel; the panel has a menu item that opens it. With two FireWire 1814s the app creates a "Dual FireWire 1814 Glue" aggregate (processed inputs 1–32, raw inputs 33–64, outputs 1–24).
+- **The OpenAudio Glue app** sets it, in the style of the control panel; the panel has a menu item that opens it. Glue 2.0 is for one FireWire 1814, up to 16 inputs with ADAT.
 - **How it works:** an AudioServerPlugIn reads the interface's inputs from the driver through a read-only tap and runs on the interface's own clock. The plain interface device is unchanged.
 
-<p align="center"><img src="openaudio-glue/docs/images/glue-app-demo-v3.png" width="820" alt="The OpenAudio Glue 1.1.0 app (demo mode)"></p>
+<p align="center"><img src="openaudio-glue/docs/images/glue-app-2.0-channels.png" width="820" alt="OpenAudio Glue 2.0, CHANNELS screen (demo mode)"></p>
+<p align="center"><img src="openaudio-glue/docs/images/glue-app-2.0-summing.png" width="820" alt="OpenAudio Glue 2.0, SUMMING screen (demo mode)"></p>
+<p align="center"><img src="openaudio-glue/docs/images/glue-app-2.0-master.png" width="820" alt="OpenAudio Glue 2.0, MASTER screen (demo mode)"></p>
 
-**Install:** first the main package 0.6.0 or later and a restart, then `OpenAudio-Glue-1.1.1.dmg` from the same release. With one FireWire 1814 the installer also makes "FireWire 1814 + Glue", an aggregate device with Glue's inputs, the plain inputs and the interface's outputs; the uninstaller removes every aggregate Glue made. The colour stages are ports of [Airwindows](https://github.com/airwindows/airwindows) plug-ins by Chris Johnson (MIT). Everything else is in [`openaudio-glue/README.md`](openaudio-glue/README.md).
+**Install:** first the main package 0.6.0 or later and a restart, then `OpenAudio-Glue-2.0.0.dmg` from the same release. The installer also makes "FireWire 1814 + Glue", an aggregate device with Glue's inputs, the plain inputs and the interface's outputs; the uninstaller removes every aggregate Glue made. The colour stages build on [Airwindows](https://github.com/airwindows/airwindows) plug-ins by Chris Johnson (MIT). Everything else is in [`openaudio-glue/README.md`](openaudio-glue/README.md).
 
-**Status:** used with two FireWire 1814s.
+**Status:** 2.0.0 passes its tests on a simulated interface; it has not been run on a real one yet. Its 1.2 test versions ran on real FireWire 1814s.
 
 ## Ozonic
 
@@ -206,8 +209,7 @@ Riddle contains M-Audio's Ozonic definition, factory presets, artwork and Enigma
 <td align="center"><img src="docs/images/panel-fw410-output.png" width="400" alt="FW410 output page"><br><sub>FireWire 410: outputs and phones</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="docs/images/panel-fw410-hardware.png" width="400" alt="FW410 hardware page"><br><sub>FireWire 410: hardware page (S/PDIF input, CoreAudio devices)</sub></td>
-<td align="center"><img src="docs/images/panel-fw410-about.png" width="400" alt="FW410 about page"><br><sub>FireWire 410: about page</sub></td>
+<td align="center" colspan="2"><img src="docs/images/panel-fw410-hardware.png" width="400" alt="FW410 hardware page"><br><sub>FireWire 410: hardware page (S/PDIF input, CoreAudio devices)</sub></td>
 </tr>
 <tr>
 <td align="center"><img src="docs/images/panel-audiophile-mixer.png" width="400" alt="Audiophile mixer page"><br><sub>FireWire Audiophile: mixer</sub></td>

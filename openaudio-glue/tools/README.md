@@ -66,6 +66,13 @@ clang++ -std=c++17 -O2 -mmacosx-version-min=10.13 -I../dsp glue-voice/glue_voice
 ```
 Finds the drives (and the tape's tilt) that put each preset's maximum at 0 dBFS, and prints the THD and gain curves (`../docs/DSP_v1.md` "Colour v3").
 
+## glue-manual — the figures of the manual
+```
+clang++ -std=c++17 -O2 -mmacosx-version-min=10.13 -I../dsp glue-manual/glue_manual.cpp ../dsp/build/libgluedsp.a -o glue-manual/glue-manual && glue-manual/glue-manual [rate]
+```
+Every colour option alone: THD, H2, H3 and level change at six input levels, and the small-signal response; Drive on Tube Medium; the compressor
+sources' static reduction and makeup; the fixed latency per rate (`../docs/MANUAL_v1.md`, Appendix A).
+
 ## glue-fx — the FX buses
 ```
 clang++ -std=c++17 -O2 -mmacosx-version-min=10.13 -I../dsp glue-fx/glue_fx.cpp ../dsp/build/libgluedsp.a -o glue-fx/glue-fx

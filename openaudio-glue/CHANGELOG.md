@@ -1,9 +1,18 @@
 # Changelog — OpenAudio Glue
 
-## 1.1.1 — 2026-12-25 (published with OpenAudio BeBoB MAFW v0.8.0)
-One disk image for macOS 10.13 to 15 (Intel): `OpenAudio-Glue-1.1.1.dmg`. The sound, the driver and the app are those of 1.1.0.
-- **One FireWire 1814: the installer makes the aggregate "FireWire 1814 + Glue"** (Glue's inputs, then the raw inputs, and the interface's outputs; the interface is the clock). The interface must be on during the install.
-- **Fixed: uninstalling left Glue's aggregate devices behind.** The uninstaller removes "FireWire 1814 + Glue" and "Dual FireWire 1814 Glue"; an update keeps them.
+One disk image for macOS 10.13 to 15 (Intel) since 2.0.0.
+
+## 2.0.0 — 2026-12-25 (published with OpenAudio BeBoB MAFW v0.8.0)
+For **one FireWire 1814**, up to 16 inputs with ADAT. Developed as 1.2 (test packages 1.2.0b1 to b3).
+- **Stereo mix:** Mix L and Mix R, two more inputs of the Glue device after the FX returns (24 in ADAT mode, was 22). SUMMING (faders to +6 dB, pan, mute, solo) and MASTER (EQ, desk, bus compressor, Vari-mu, tape, limiter to -0.1 dBFS, K-12 and loudness meters) screens. The recorded inputs are not touched by the mix.
+- **Vari-mu** as a global colour stage; tape at **15 or 30 ips**; a new tube with even harmonics first; colour stages keep the level of what goes in; Drive only for the colour stages; Output down to -18 dB.
+- **Quality, Live or Studio:** Studio (to start with) oversamples the saturating stages; Live does not, and costs less.
+- **Bus compressor: SSL or API,** a switch on the MASTER screen; each keeps its own settings. API: ratio 1.5:1 to infinite, attack 0.03 to 30 ms, knee, side-chain tilt, New (feed-forward) or Old (feedback), link, and Drive, its own output saturation.
+- **Everything leaves at the same moment:** a pulse that enters all channels together comes out of all channels together, within 2 µs, whatever is on or off on each. Every channel comes 52 samples later at 48 kHz in Studio (12 in Live), and the DAW is told; the mix 131 samples after the channels.
+- **The aggregate "FireWire 1814 + Glue"** (Glue's inputs, then the raw inputs, and the interface's outputs; the interface is the clock) is made by the installer, or by the app when the interface appears. The app's header has Create / Remove Aggregate.
+- **Fixed:** uninstalling left Glue's aggregate devices behind.
+- Changes glide without clicks. Meters are empty when nothing plays; Integrated and True peak stay until Reset.
+- **Dual Glue is not in this version.** The update removes the "Dual FireWire 1814 Glue" aggregate. The control panel's Dual window is not affected. With two FireWire 1814s each has its own Glue device, settings and mix, chosen in the app's header.
 
 ## 1.1.0 — 2026-12-17 (published 2026-12-21, release v0.7.1)
 **Colour calibrated like analog gear (user, 2026-12-17).** 0 VU = −18 dBFS: every colour stage starts to saturate and compress around there

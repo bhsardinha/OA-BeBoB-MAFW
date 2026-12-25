@@ -1,8 +1,8 @@
 // OpenAudio Glue app - entry point. An autonomous app (user, 2026-10-28: "like the firmware tool: can be opened from the panel,
 // but is an autonomous thing"). Arguments:
-//   --demo            two simulated FW1814 Glue devices instead of Core Audio
+//   --demo            a simulated FW1814 Glue device instead of Core Audio
 //   --fullhd          open in the Full HD layout (8 cards per row), without remembering it
-//   --snapshot DIR    write the window as PNGs (unit A, unit B, unit A with the Dual Glue aggregate) and quit; with --demo this needs
+//   --snapshot DIR    write the window as PNGs and quit; with --demo this needs
 //                     no hardware (the layout check, as the main panel's --demo --snapshot)
 import AppKit
 
@@ -21,13 +21,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         controller = c
         c.fitToContent()
         if args.contains("--fullhd") { c.setFullHD(true, remember: false) }
-        else if UserDefaults.standard.bool(forKey: GlueWindowController.fullHDKey) && c.canFullHD { c.setFullHD(true) }
+        else if GluePrefs.store.bool(forKey: GlueWindowController.fullHDKey) && c.canFullHD { c.setFullHD(true) }
         c.window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
         buildMenu()
-        if let t = value(after: "--template") {                       // demo / snapshot aid: band16 or dual32
-            if t == "dual32" { c.applyDual32() } else { c.applyBand16() }
-        }
+        if args.contains("--template") { c.applyBand16() }              // demo / snapshot aid
         if args.contains("--rename-test") {                             // test aid: start renaming card 1 (then type, or snapshot)
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { c.debugBeginRename(0) }
         }
@@ -63,12 +61,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let namesItem = NSMenuItem(); main.addItem(namesItem)
         let names = NSMenu(title: "Names")
         names.autoenablesItems = true
-        names.addItem(item("Band \u{2014} 16 Inputs (This Unit)", #selector(band16)))
-        names.addItem(item("Band \u{2014} 32 Inputs (Dual: A + B)", #selector(dual32)))
+        names.addItem(item("Band \u{2014} 16 Inputs", #selector(band16)))
         names.addItem(.separator())
         names.addItem(item("Also Set Sources, On/Off and Stereo Links", #selector(toggleAlso)))
         names.addItem(.separator())
-        names.addItem(item("Use the Device's Names (This Unit)", #selector(resetNames)))
+        names.addItem(item("Use the Device's Names", #selector(resetNames)))
         namesItem.submenu = names
         // View: how many cards per row (user, 2026-12-17)
         let viewItem = NSMenuItem(); main.addItem(viewItem)
@@ -82,12 +79,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc private func standardLayout() { controller?.setFullHD(false) }
     @objc private func fullHDLayout() { controller?.setFullHD(true) }
     @objc private func band16() { controller?.applyBand16() }
-    @objc private func dual32() { controller?.applyDual32() }
     @objc private func resetNames() { controller?.resetNames() }
     @objc private func toggleAlso() { controller?.templatesAlsoSetSettings = !(controller?.templatesAlsoSetSettings ?? true) }
 
     override func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
-        if menuItem.action == #selector(dual32) { return controller?.hasTwoUnits ?? false }
         if menuItem.action == #selector(toggleAlso) { menuItem.state = (controller?.templatesAlsoSetSettings ?? true) ? .on : .off }
         if menuItem.action == #selector(standardLayout) { menuItem.state = (controller?.isFullHD ?? false) ? .off : .on }
         if menuItem.action == #selector(fullHDLayout) {
@@ -112,20 +107,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func snapshots(_ c: GlueWindowController, dir: String, backend: GlueBackend) {
         try? FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true, attributes: nil)
-        write(c.window, dir + "/glue-unit-a.png")
-        c.selectForSnapshot(unit: 1)
+        write(c.window, dir + "/glue-channels.png")
+        if args.contains("--mix") {                                              // only the SUMMING and MASTER screens
+            c.debugShowMix(master: false)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
+                self.write(c.window, dir + "/glue-summing.png")
+                c.debugShowMix(master: true)
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { self.write(c.window, dir + "/glue-master.png"); NSApp.terminate(nil) }
+            }
+            return
+        }
+        c.debugTouchFilter(0, 0); c.debugTouchFilter(1, 1)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
-            self.write(c.window, dir + "/glue-unit-b.png")
-            c.selectForSnapshot(unit: 0, dual: true)
-            c.debugTouchFilter(0, 0); c.debugTouchFilter(1, 1)
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
-                self.write(c.window, dir + "/glue-unit-a-dual.png")
-                let panel = c.debugAlign()                                        // the demo's snare and kick hits take 11.2 s
-                DispatchQueue.main.asyncAfter(deadline: .now() + 2.6) { if let w = panel { self.write(w, dir + "/glue-align-listening.png") } }
-                DispatchQueue.main.asyncAfter(deadline: .now() + 11.8) {
-                    if let w = panel { self.write(w, dir + "/glue-align-done.png") }
-                    NSApp.terminate(nil)
-                }
+            self.write(c.window, dir + "/glue-channels-filters.png")
+            let panel = c.debugAlign()                                            // the demo's snare and kick hits take 11.2 s
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2.6) { if let w = panel { self.write(w, dir + "/glue-align-listening.png") } }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 11.8) {
+                if let w = panel { self.write(w, dir + "/glue-align-done.png") }
+                NSApp.terminate(nil)
             }
         }
     }

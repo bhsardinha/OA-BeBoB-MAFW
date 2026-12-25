@@ -1,5 +1,5 @@
 // OpenAudio Glue - the transformer stage (see GlueTransformer.h).
-#include "GlueTransformer.h"
+#include "GlueStages.h"
 #include <cmath>
 
 namespace glue {
@@ -18,21 +18,10 @@ void Transformer::prepare(double cornerHz)
 {
     a = 1.0 - exp(-2.0 * 3.14159265358979323846 * cornerHz / rate);
     offset = tanh(kRemanence);
+    slope = kSaturatedSlope; remanence = kRemanence; scale = (1.0 - kSaturatedSlope) / (1.0 - offset * offset); invA = 1.0 / a; keep = (1.0 - a) / a;
 }
 
 // Slope 1 around zero: tanh'(kRemanence) = 1 - offset^2 is divided out.
-double Transformer::core(double f) const
-{
-    return kSaturatedSlope * f + (1.0 - kSaturatedSlope) * (tanh(f + kRemanence) - offset) / (1.0 - offset * offset);
-}
-
-double Transformer::process(double x)
-{
-    flux += a * (x - flux);
-    const double c = core(flux);
-    const double y = (c - (1.0 - a) * last) / a;
-    last = c;
-    return y;
-}
+double Transformer::process(double x) { return Step(*this, *this, V1(x)).v; }
 
 } // namespace glue

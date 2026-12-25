@@ -118,6 +118,7 @@ void Channel9::prepare(int type, double B, double Cout)
     if (density > 1.0) density = 1.0;
     if (phattity < 0.0) phattity = 0.0;
     nonLin = 5.0 - density;
+    invNonLin = 1.0 / nonLin;
     C = Cout;
 
     bqB[0] = bqA[0] = cutoff / sampleRate;

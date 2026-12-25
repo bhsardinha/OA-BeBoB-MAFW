@@ -34,7 +34,7 @@ echo "== self-contained check + clean launch of the app"
 "$MAFW/scripts/check-self-contained.sh" "$ROOT"
 caffeinate -u -t 30 & sleep 1.5                 # with the display asleep the window picture never arrives
 SNAP=$(mktemp -d); "$ROOT/Applications/OpenAudio Glue.app/Contents/MacOS/OpenAudio Glue" --demo --snapshot "$SNAP" >/dev/null 2>&1 || { echo "the staged app does not launch"; exit 1; }
-[ -f "$SNAP/glue-unit-a.png" ] || { echo "the staged app did not render"; exit 1; }; rm -rf "$SNAP"
+[ -f "$SNAP/glue-channels.png" ] || { echo "the staged app did not render"; exit 1; }; rm -rf "$SNAP"
 SCRIPTS=$OUT/scripts; mkdir -p "$SCRIPTS"
 cp installer/scripts/preinstall installer/scripts/postinstall "$SCRIPTS/"
 install -m 755 installer/glue-uninstall.sh "$MAFW/scripts/launchpad.sh" "$SCRIPTS/"   # the preinstall's list and check, the postinstall's Launchpad step

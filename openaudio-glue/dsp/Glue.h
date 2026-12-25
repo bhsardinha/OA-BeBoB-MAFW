@@ -26,14 +26,14 @@ const char *StageOptionName(int stage, int option);
 // Operating level (user, 2026-12-17): 0 VU = -18 dBFS. Every colour stage starts to saturate and compress around it and reaches its
 // maximum at 0 dBFS (the targets: docs/DSP_v1.md "Colour v3"); presets are level-matched at 0 VU.
 const double kZeroVUDb = -18.0;
-const float kDriveMaxDb = 18.0f, kOutputMinDb = -12.0f, kOutputDefaultDb = 0.0f;
+const float kDriveMaxDb = 18.0f, kOutputMinDb = -18.0f, kOutputDefaultDb = 0.0f;
 
 struct GlobalSettings {                       // one per unit; level[s] is an option index of stage s
     uint8_t level[kStageCount] = { kLevelOff, kLevelOff, kLevelOff, kLevelOff };
     float driveDb = 0.0f;                     // Drive: 0...+18 dB more into the colour stages, like hotter console gain. It is not taken back, so
                                               // the saturation ceiling stays put (user, 2026-12-17; v2 took it back). The EQ and the compressor's
                                               // threshold don't see it. No effect while every stage is Off.
-    float outputDb = kOutputDefaultDb;        // Output: -12...0 dB after the last stage, on every channel (switched off and bypassed ones too):
+    float outputDb = kOutputDefaultDb;        // Output: -18...0 dB after the last stage, on every channel (switched off and bypassed ones too):
                                               // the converter's reference level, how loud the result lands in the DAW (user, 2026-12-17)
 };
 

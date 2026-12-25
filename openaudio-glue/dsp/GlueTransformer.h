@@ -14,9 +14,11 @@ struct Transformer {
     void reset(double sampleRate);
     void prepare(double cornerHz);
     double process(double x);
+    template <class V> static V Step(Transformer &a, Transformer &b, V x);     // GlueStages.h
+    static bool Same(const Transformer &, const Transformer &) { return true; }
 private:
-    double core(double flux) const;
     double rate = 48000, a = 0.03, offset = 0.0;
+    double slope = 0.12, scale = 1, remanence = 0.12, invA = 1, keep = 0;     // from the corner, for Step()
     double flux = 0, last = 0;
 };
 

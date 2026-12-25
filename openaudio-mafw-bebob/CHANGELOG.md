@@ -12,7 +12,7 @@ The M-Audio CoreMIDI plug-in is shipped unmodified (1.11.2). Each entry lists th
 
 ---
 
-## Package 0.8.0 — 2026-12-25 (release v0.8.0; OpenAudio Glue 1.1.1; OpenAudio Riddle 0.3.1)
+## Package 0.8.0 — 2026-12-25 (release v0.8.0; OpenAudio Glue 2.0.0; OpenAudio Riddle 0.3.1)
 
 | Driver | Panel | MIDI plug-in |
 |---|---|---|
@@ -28,7 +28,7 @@ The M-Audio CoreMIDI plug-in is shipped unmodified (1.11.2). Each entry lists th
 - **Fixed: the sample-rate arrows did nothing when OpenAudio Glue was installed.** The panel took Glue's device for the interface's; it now controls the interface only.
 - The About page shows the macOS range.
 
-**OpenAudio Glue 1.1.1:** one disk image; with one FireWire 1814 the installer makes the "FireWire 1814 + Glue" aggregate; the uninstaller removes the aggregates Glue made. The sound and the app are those of 1.1.0.
+**OpenAudio Glue 2.0.0:** for one FireWire 1814: vari-mu, tape at 15 or 30 ips, oversampling, a stereo mix with SUMMING and MASTER screens. See `openaudio-glue/CHANGELOG.md`.
 
 **Checked:** the driver ran on macOS 14.8.9 with a FireWire 1814, installed with a test package; on 10.13.6 it is the driver of 0.7.1. **Not yet done:** installing this exact package on either system.
 

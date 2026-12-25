@@ -33,7 +33,11 @@ struct Channel9 {
     void reset(double sampleRate, uint32_t seed = 2463534242u);
     void prepare(int type, double B, double C);
     double process(double x);
+    template <class V> static V Step(Channel9 &a, Channel9 &b, V x);          // the 1.2 chain's (GlueStages.h)
+    static bool Same(const Channel9 &a, const Channel9 &b);
+    double lag() const;                                                      // how late it comes out, samples of its rate: its two lowpasses
 private:
+    double invNonLin = 0.2;
     double sampleRate = 44100, overallscale = 1;
     double localiirAmount = 0, localthreshold = 0, density = 0, phattity = 0, nonLin = 5, C = 1;
     double bqA[15] = {}, bqB[15] = {};
@@ -48,8 +52,14 @@ struct ToTape9 {
     void reset(double sampleRate, uint32_t seed = 2463534242u);
     void prepare(const Params &p);
     double process(double x);
+    template <class V> static V Step(ToTape9 &a, ToTape9 &b, V x);            // the 1.2 chain's (GlueStages.h)
+    static bool Same(const ToTape9 &a, const ToTape9 &b);
+    static const int kLag = 1;                                               // it comes out one sample late, at any rate (GlueStages.h, clip)
+    bool Plain() const;
     double headBumpHz() const { return hdbA[hdb_freq] * sampleRate; }
 private:
+    template <class V> static V Dubly(V high, V &x, V &comp, V freq, V amount);
+    double clip(double x);
     enum { prevSamp1, unusedR1, threshold1, prevSamp2, unusedR2, threshold2, prevSamp3, unusedR3, threshold3,
            prevSamp4, unusedR4, threshold4, prevSamp5, unusedR5, threshold5, prevSamp6, unusedR6, threshold6,
            prevSamp7, unusedR7, threshold7, prevSamp8, unusedR8, threshold8, prevSamp9, unusedR9, threshold9, gslew_total };

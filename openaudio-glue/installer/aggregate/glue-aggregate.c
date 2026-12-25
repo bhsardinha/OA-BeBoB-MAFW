@@ -1,7 +1,8 @@
 // OpenAudio Glue - glue-aggregate: the aggregate devices Glue makes, for the installer and the uninstaller (user, 2026-12-25).
 //   glue-aggregate ensure [seconds]   one FireWire 1814: make "FireWire 1814 + Glue" (Glue, then the unit; the unit is the clock) if it is not
 //                                     there. Waits up to `seconds` (default 15) for the devices, as Core Audio has just been restarted. With no unit
-//                                     or two units it makes nothing: the app does it when a unit appears, and has Create Dual Glue.
+//                                     or two units it makes nothing: the app does it when a unit appears, or by its button.
+//                                     Also removes "Dual FireWire 1814 Glue" (Glue 1.x): 2.0 is for one unit and its channels are numbered anew.
 //   glue-aggregate remove             remove every aggregate Glue made (single and Dual), also with the interfaces off
 //   glue-aggregate list               print them
 // Only the UIDs below are touched, never an aggregate the user built or the main panel's Dual. The same UIDs, name and preference are in the app
@@ -103,10 +104,12 @@ static OSStatus create(const char *guid)
 static int ensure(int seconds)
 {
     char guid[256] = "", uid[256], key[256]; int n = 0;
+    AudioObjectID old = 0;
     for (int t = 0; t < seconds * 2 && !(n = units(guid, sizeof guid)); t++) usleep(500000);
     if (n == 1) { sleep(3); n = units(guid, sizeof guid); }                  // a second unit may come a moment later
+    if ((old = find(DUAL_UID))) printf("Dual Glue aggregate of Glue 1.x: %s\n", AudioHardwareDestroyAggregateDevice(old) == noErr ? "removed" : "could not remove it");
     if (n != 1) { printf("%d unit(s): nothing made\n", n); return 0; }
-    if (find(DUAL_UID) || find(PANEL_DUAL_UID)) { printf("a Dual setup is there: nothing made\n"); return 0; }
+    if (find(PANEL_DUAL_UID)) { printf("the panel's Dual setup is there: nothing made\n"); return 0; }
     snprintf(uid, sizeof uid, SINGLE_PRE "%s.io", guid);
     if (!find(uid)) {
         const OSStatus r = create(guid);

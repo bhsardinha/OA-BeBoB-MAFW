@@ -13,7 +13,7 @@ enum GlueOptions {
     static func options(_ stage: Int) -> [String] { return stage == deskStage ? deskNames : levelNames }
     static let maxChannels = 32                                                                  // kGlueTapMaxChannels
     static let thresholdRange: ClosedRange<Double> = -40...0                                    // CompDesign::kMinThresholdDb .. off
-    static let outputRange: ClosedRange<Double> = -12...0                                       // kOutputMinDb
+    static let outputRange: ClosedRange<Double> = -18...0                                       // kOutputMinDb
     static let outputDefault = 0.0                                                               // kOutputDefaultDb
     static let sendRange: ClosedRange<Double> = -48...6                                         // kSendOffDb (off) .. kSendMaxDb
     static let sendFirst = -12.0                                                                 // kSendFirstDb
@@ -93,10 +93,13 @@ struct GlueChannel: Equatable {
 struct GlueSettings: Equatable {
     var bypass = false
     var stages = [0, 0, 0, 0]
+    var variMu = 0                             // 1.2: the fifth colour stage, GlueOptions.levelNames
+    var ips = 30                               // 1.2: the tape's speed, 15 or 30
+    var quality = 1                            // 1.2: 0 Live, 1 Studio. It sets the latency
     var drive = 0.0                            // dB, 0...18: the global Drive (more into every colour stage, level-compensated)
     var alignOn = false                        // the drum phase align (GlueAlignModel.swift)
     var waitMs = 0.0                           // what every channel waits for it, on or off
-    var output = GlueOptions.outputDefault     // dB, -12...0: how loud the result lands in the DAW (every channel, after the last stage)
+    var output = GlueOptions.outputDefault     // dB, -18...0: how loud the result lands in the DAW (every channel, after the last stage)
     var fx = GlueFx.defaults                   // per bus, its four parameters in their own units
     var channels: [GlueChannel] = Array(repeating: GlueChannel(), count: GlueOptions.maxChannels)
 
@@ -123,6 +126,9 @@ struct GlueSettings: Equatable {
                 stages[k] = (o >= 0 && o < GlueOptions.options(k).count) ? o : 0
             }
         }
+        if let v = plist["vari"] as? NSNumber { variMu = GlueOptions.levelNames.indices.contains(v.intValue) ? v.intValue : 0 }
+        if let v = plist["ips"] as? NSNumber { ips = v.intValue == 15 ? 15 : 30 }
+        if let v = plist["quality"] as? NSNumber { quality = v.intValue == 0 ? 0 : 1 }
         let version = (plist["version"] as? NSNumber)?.intValue ?? 2                     // 1: before the eight sources; its 5 was Synth, now General
         if let ch = plist["channels"] as? [[String: Any]] {
             for (c, e) in ch.enumerated() where c < GlueOptions.maxChannels {
@@ -165,18 +171,7 @@ struct GlueSettings: Equatable {
                          "inv": g.invert ? 1 : 0, "al": g.alignMs, "hp": g.highpass, "lp": g.lowpass, "send": g.sends.map { $0.level },
                          "to": g.sends.enumerated().reduce(0) { $0 + ($1.element.on ? 1 << $1.offset : 0) }, "lofi": g.echoLofi ? 1 : 0])
         }
-        return ["version": 2, "bypass": bypass ? 1 : 0, "stages": stages, "drive": drive, "out": output, "align": alignOn ? 1 : 0, "wait": waitMs, "fx": fx, "channels": list]
-    }
-}
-
-/// Routing shown on a card: the channel's number in its Glue device and, with the Dual Glue aggregate, its number there. Each Glue device is
-/// its inputs and then its six FX returns, so unit B's channels follow all of unit A's, and the plain inputs follow every Glue channel.
-enum GlueRouting {
-    static func dualInput(unitIndex: Int, channel: Int, channelsA: Int) -> Int {
-        return (unitIndex == 0 ? 0 : channelsA) + channel + 1
-    }
-    static func rawCopyInput(unitIndex: Int, channel: Int, channelsA: Int, channelsB: Int, inputsA: Int) -> Int {
-        return channelsA + channelsB + (unitIndex == 0 ? 0 : inputsA) + channel + 1
+        return ["version": 2, "bypass": bypass ? 1 : 0, "stages": stages, "vari": variMu, "ips": ips, "quality": quality, "drive": drive, "out": output, "align": alignOn ? 1 : 0, "wait": waitMs, "fx": fx, "channels": list]
     }
 }
 
@@ -215,23 +210,6 @@ enum GlueTemplates {
         GlueTemplateEntry("Guitar L", 3, link: true), GlueTemplateEntry("Guitar R", 3), GlueTemplateEntry("Guitar Lead", 3),
         GlueTemplateEntry("Lead Vocal", 2), GlueTemplateEntry("Backing Vocal 1", 2, link: true), GlueTemplateEntry("Backing Vocal 2", 2),
     ]
-    // Dual, 32 inputs: the 16 most important sources on the 16 analog inputs (A 1-8: the kit close mics; B 1-8: overheads, bass,
-    // guitars, lead and first backing vocal), the rest on the ADAT inputs (A 9-16, B 9-16).
-    static let dualA: [GlueTemplateEntry] = [
-        GlueTemplateEntry("Kick In", 1, link: true), GlueTemplateEntry("Kick Out", 1), GlueTemplateEntry("Snare Top", 5, link: true), GlueTemplateEntry("Snare Bottom", 5),
-        GlueTemplateEntry("Hi-Hat", 6), GlueTemplateEntry("Tom 1", 1), GlueTemplateEntry("Tom 2", 1), GlueTemplateEntry("Floor Tom", 1),
-        GlueTemplateEntry("Room L", 7, link: true), GlueTemplateEntry("Room R", 7), GlueTemplateEntry("Ride", 6), GlueTemplateEntry("Guitar 3", 3),
-        GlueTemplateEntry("Acoustic L", 0, link: true), GlueTemplateEntry("Acoustic R", 0),
-        GlueTemplateEntry("Backing Vocal 2", 2, link: true), GlueTemplateEntry("Backing Vocal 3", 2),
-    ]
-    static let dualB: [GlueTemplateEntry] = [
-        GlueTemplateEntry("OH L", 6, link: true), GlueTemplateEntry("OH R", 6), GlueTemplateEntry("Bass DI", 4, link: true), GlueTemplateEntry("Bass Amp", 4),
-        GlueTemplateEntry("Guitar 1", 3, link: true), GlueTemplateEntry("Guitar 2", 3), GlueTemplateEntry("Lead Vocal", 2), GlueTemplateEntry("Backing Vocal 1", 2),
-        GlueTemplateEntry("Keys L", 0, link: true), GlueTemplateEntry("Keys R", 0), GlueTemplateEntry("Synth L", 0, link: true), GlueTemplateEntry("Synth R", 0),
-        GlueTemplateEntry("Percussion", 5), GlueTemplateEntry("Lead Vocal Double", 2),
-        GlueTemplateEntry("Click", 0, on: false), GlueTemplateEntry("Talkback", 0, on: false),
-    ]
-
     /// Applies names (returned) and, with `settings`, the sources, on/off and stereo links to `s` (thresholds and EQ are kept).
     static func apply(_ t: [GlueTemplateEntry], to s: inout GlueSettings, channels: Int, settings: Bool) -> [String] {
         var names: [String] = []

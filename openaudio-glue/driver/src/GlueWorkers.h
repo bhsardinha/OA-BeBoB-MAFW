@@ -1,6 +1,6 @@
 // OpenAudio Glue driver - real-time worker threads for the per-channel DSP (GLUE_PLAN_v1.md "Dual": in an aggregate the HAL calls
 // every Glue device on one IO thread; 32 channels are ~86 % of one core on the build PC). run() splits a job into parts that the
-// workers and the calling IO thread take in any order and returns when all are done. Each part is one channel with its own state,
+// workers and the calling IO thread take in any order and returns when all are done. Each part is two channels with their own state,
 // so the result is identical to running the parts one after another. Mach semaphores only; no locks, no allocation in run().
 #pragma once
 #include <atomic>

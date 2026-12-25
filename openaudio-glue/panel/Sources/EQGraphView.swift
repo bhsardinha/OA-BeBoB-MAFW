@@ -13,6 +13,7 @@ final class EQGraphView: FlippedView {
     var highpass = 0 { didSet { if highpass != oldValue { updateCurve() } } }      // the two filters, drawn into the curve
     var lowpass = 0 { didSet { if lowpass != oldValue { updateCurve() } } }
     var onChange: (([GlueBand]) -> Void)?
+    var detailed = false { didSet { for d in dots { let s: CGFloat = detailed ? 14 : 10; d.bounds.size = CGSize(width: s, height: s); d.cornerRadius = s / 2 }; needsDisplay = true } }    // the MASTER screen's size
     var isEnabled = true { didSet { alphaValue = isEnabled ? 1 : Theme.disabledAlpha } }
 
     private let curve = CAShapeLayer(), fill = CAShapeLayer()
@@ -85,6 +86,15 @@ final class EQGraphView: FlippedView {
         let zero = NSBezierPath()
         zero.move(to: NSPoint(x: plot.minX, y: y(0))); zero.line(to: NSPoint(x: plot.maxX, y: y(0)))
         NSColor(white: 1, alpha: 0.12).setStroke(); zero.stroke()
+        if detailed {
+            for (hz, t) in [(50.0, "50"), (100, "100"), (200, "200"), (500, "500"), (1000, "1k"), (2000, "2k"), (5000, "5k"), (10000, "10k")] {
+                Theme.draw(t, in: NSRect(x: x(hz) - 20, y: plot.maxY - 17, width: 40, height: 12), font: Theme.mono(10), color: Theme.text3)
+            }
+            for (d, t) in [(12.0, "+12"), (6, "+6"), (0, "0"), (-6, "-6"), (-12, "-12")] {
+                Theme.draw(t, in: NSRect(x: plot.minX + 6, y: min(max(y(d) - 6, plot.minY + 4), plot.maxY - 16), width: 26, height: 12), font: Theme.mono(10), color: d == 0 ? Theme.text2 : Theme.text3, align: .left)
+            }
+            return
+        }
         for (hz, t) in [(100.0, "100"), (1000.0, "1k"), (10000.0, "10k")] {        // frequencies along the bottom
             Theme.caption(t, in: NSRect(x: x(hz) + 2, y: plot.maxY - 11, width: 30, height: 10), color: Theme.text4, align: .left, size: 8)
         }

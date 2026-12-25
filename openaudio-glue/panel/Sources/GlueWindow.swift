@@ -1,4 +1,4 @@
-// OpenAudio Glue app - the window (GLUE_PLAN_v1.md phase 4): header (unit tabs, the unit's bypass, state, Dual Glue aggregate),
+// OpenAudio Glue app - the window (GLUE_PLAN_v1.md phase 4): header (screens, the unit's bypass, state, its aggregate),
 // the global colour card (the four stage selectors, Drive, Output), the three FX buses and the channel matrix, 6 cards per row (user, 2026-10-28)
 // or, from a window 1700 points wide up, 8 wider ones ("full HD mode", user, 2026-12-17). Settings go to the
 // device as one plist, at most every 33 ms while dragging; meters are read at 15 Hz.
@@ -33,10 +33,20 @@ final class GlueWindowController: NSObject, NSWindowDelegate {
     private let outputCaption = makeLabel("OUTPUT", size: 9, weight: .medium, color: Theme.text3)
     private let outputValue = makeLabel("", size: 11, color: Theme.text2, align: .right)
     private var fxCards: [FxCard] = []
-    private static let colourHeight: CGFloat = 120
+    private var colourHeight: CGFloat { return backend.hasMix ? 158 : 120 }          // with Vari-mu and the tape speed: three rows
+    private let variBar = SegmentedBar(items: GlueOptions.levelNames.map { SegmentedBar.Item.text($0) }, segmentWidth: 62)
+    private let variCaption = makeLabel("VARI-MU", size: 9, weight: .medium, color: Theme.text3)
+    private let ipsBar = SegmentedBar(items: [.text("15 ips"), .text("30 ips")], segmentWidth: 46)
+    private let qualityBar = SegmentedBar(items: [.text("Live"), .text("Studio")], segmentWidth: 62)
+    private let qualityCaption = makeLabel("QUALITY", size: 9, weight: .medium, color: Theme.text3)
+    // The screens beside the units: the stereo mix's strips, and its master section
+    private enum Screen { case channels, summing, master }
+    private var screen = Screen.channels
+    private let summing = SummingView(), master = MasterView(), masterScroll = NSScrollView()
+    private var mixDirty = false
     private let status = makeLabel("", size: 11, color: Theme.text3)
     private let title = makeLabel("OpenAudio Glue", size: 14, weight: .semibold, color: Theme.text)
-    private let dualButton = FlatButton("Create Dual Glue")
+    private let aggregateButton = FlatButton("Create Aggregate")
     private let empty = makeLabel("No Glue device. Glue needs the OpenAudio driver with the Glue tap and the Glue plug-in.", size: 12, color: Theme.text3)
     private var cards: [ChannelCard] = []
     private var unitIndex = 0
@@ -57,7 +67,7 @@ final class GlueWindowController: NSObject, NSWindowDelegate {
         window.delegate = self
         root.wantsLayer = true
         window.contentView = root
-        for v in [title, status, bypass, align, alignOpen, dualButton, globalCard, empty] as [NSView] { root.addSubview(v) }
+        for v in [title, status, bypass, align, alignOpen, aggregateButton, globalCard, empty] as [NSView] { root.addSubview(v) }
         align.onColor = Theme.green
         align.solid = true
         align.onClick = { [weak self] b in self?.alignClicked(b.isOn) }
@@ -65,7 +75,7 @@ final class GlueWindowController: NSObject, NSWindowDelegate {
         bypass.onColor = Theme.solo
         bypass.solid = true
         bypass.onClick = { [weak self] b in guard let s = self else { return }; s.settings.bypass = b.isOn; s.dirty = true }
-        dualButton.onAction = { [weak self] in self?.toggleDual() }
+        aggregateButton.onAction = { [weak self] in self?.toggleAggregate() }
         drive.range = 0...18
         drive.fillFromLeft = true
         drive.onChange = { [weak self] v in guard let s = self else { return }; s.settings.drive = v; s.updateDriveLabel(); s.dirty = true }
@@ -91,6 +101,18 @@ final class GlueWindowController: NSObject, NSWindowDelegate {
             cap.tag = 100 + k
             globalCard.addSubview(cap)
         }
+        do {                                                             // always: the devices may appear after the window
+            variBar.onSelect = { [weak self] i in guard let s = self else { return }; s.settings.variMu = i; s.dirty = true }
+            ipsBar.onSelect = { [weak self] i in guard let s = self else { return }; s.settings.ips = i == 0 ? 15 : 30; s.dirty = true }
+            qualityBar.onSelect = { [weak self] i in guard let s = self else { return }; s.settings.quality = i; s.dirty = true }
+            for v in [variBar, variCaption, ipsBar, qualityBar, qualityCaption] as [NSView] { globalCard.addSubview(v) }
+            summing.onChange = { [weak self] m in self?.mixChanged(m) }
+            master.onChange = { [weak self] m in self?.mixChanged(m) }
+            master.onRestart = { [weak self] in guard let s = self, let u = s.currentUnit() else { return }; s.backend.restartMixMeters(u) }
+            summing.isHidden = true; masterScroll.isHidden = true
+            masterScroll.drawsBackground = false; masterScroll.hasVerticalScroller = true; masterScroll.autohidesScrollers = true; masterScroll.documentView = master
+            root.addSubview(summing); root.addSubview(masterScroll)
+        }
         scroll.drawsBackground = false
         scroll.hasVerticalScroller = true
         scroll.autohidesScrollers = true
@@ -105,26 +127,21 @@ final class GlueWindowController: NSObject, NSWindowDelegate {
 
 
     // MARK: units
-    private func unitTitle(_ u: GlueUnit, _ i: Int) -> String {
+    private func unitTitle(_ u: GlueUnit) -> String {
         let tail = String(u.guidHex.suffix(4))
-        return backend.units.count > 1 ? "\(i == 0 ? "A" : "B")  \u{00B7}  \u{2026}\(tail)" : "\u{2026}\(tail)"
-    }
-
-    /// Units in the main panel's Dual order (A first) when there is one, else by GUID.
-    private func orderedUnits() -> [GlueUnit] {
-        let order = backend.dualOrder()
-        return backend.units.sorted { a, b in
-            let ia = order.index(of: a.guidHex) ?? Int.max, ib = order.index(of: b.guidHex) ?? Int.max
-            return ia != ib ? ia < ib : a.guidHex < b.guidHex
-        }
+        return backend.units.count > 1 ? "\u{2026}\(tail)" : "CHANNELS"
     }
 
     private func reloadUnits() {
+        for v in [variBar, variCaption, ipsBar, qualityBar, qualityCaption] as [NSView] { v.isHidden = !backend.hasMix }
+        if !backend.hasMix && screen != .channels { summing.isHidden = true; masterScroll.isHidden = true; screen = .channels }
         unitBar?.removeFromSuperview()
-        let units = orderedUnits()
-        if units.count > 1 {
-            let bar = SegmentedBar(items: units.enumerated().map { SegmentedBar.Item.text(unitTitle($0.element, $0.offset)) }, segmentWidth: 120)
-            bar.onSelect = { [weak self] i in self?.selectUnit(i) }
+        let units = backend.units
+        if units.count > 1 || (backend.hasMix && !units.isEmpty) {
+            var items = units.map { SegmentedBar.Item.text(unitTitle($0)) }
+            if backend.hasMix { items += [.text("SUMMING"), .text("MASTER")] }
+            let bar = SegmentedBar(items: items, segmentWidth: backend.hasMix ? 88 : 120)
+            bar.onSelect = { [weak self] i in self?.selectSegment(i) }
             root.addSubview(bar)
             unitBar = bar
         } else {
@@ -132,51 +149,84 @@ final class GlueWindowController: NSObject, NSWindowDelegate {
         }
         unitIndex = min(unitIndex, max(0, units.count - 1))
         selectUnit(unitIndex)
+        singleTimer?.invalidate()                                        // 5 s after the last change: a second unit may be on its way
+        singleTimer = Timer.scheduledTimer(withTimeInterval: 5, repeats: false) { [weak self] _ in self?.ensureSingle() }
+    }
+
+    /// One unit: its aggregate with Glue, made once (the installer makes it when the unit is on; user, 2026-12-25). Not made again after the
+    /// user removes it.
+    private var singleTimer: Timer?
+    private func ensureSingle() {
+        guard backend.units.count == 1, let g = backend.units.first?.guidHex, backend.singleGlueReady(g) else { return }
+        if !backend.singleGlueExists(g) {
+            if GluePrefs.store.bool(forKey: GlueIDs.madeKey(g)) { return }
+            guard backend.createSingleGlue(g) == noErr else { return }
+        }
+        GluePrefs.store.set(true, forKey: GlueIDs.madeKey(g))
+        layout()
+    }
+
+    private func selectSegment(_ i: Int) {
+        let n = backend.units.count
+        if i < n { selectUnit(i) } else { show(i == n ? .summing : .master); unitBar?.selected = i }
+    }
+
+    // MARK: the stereo mix
+    private func show(_ s: Screen) {
+        flush()
+        screen = s
+        guard backend.hasMix else { return }
+        if let u = currentUnit() {
+            let m = backend.mix(u)
+            if s == .summing { summing.build(names: (0..<u.inputs).map { label(u, $0) }) }
+            summing.mix = m; master.mix = m; master.rate = u.rate
+        }
+        summing.isHidden = s != .summing; masterScroll.isHidden = s != .master
+        for v in [globalCard, scroll] as [NSView] { v.isHidden = s != .channels || currentUnit() == nil }
+        updateFxCards(currentUnit())
+        updateStatus(); updateMixMeters(); layout()
+    }
+    private func mixChanged(_ m: GlueMix) { summing.mix = m; master.mix = m; mixDirty = true }
+    private func updateMixMeters() {
+        guard screen != .channels, let u = currentUnit() else { return }
+        let m = backend.mixMeters(u)
+        if screen == .summing { summing.setMeters(m) } else { master.setMeters(m) }
+    }
+    /// The sides of the pairs, from the names: after a names template that also sets the settings.
+    private func panByName() {
+        guard backend.hasMix, let u = currentUnit() else { return }
+        var m = backend.mix(u)
+        for c in 0..<min(u.inputs, GlueMix.tracks) { m.track[c].pan = GlueMix.pan(forName: label(u, c)) }
+        backend.setMix(u, m)
+        if screen != .channels { show(screen) }
     }
 
     private func selectUnit(_ i: Int) {
         flush()
+        show(.channels)
         unitIndex = i
         unitBar?.selected = i
-        let units = orderedUnits()
+        let units = backend.units
         guard i < units.count else { buildCards(nil); return }
         let u = units[i]
         settings = backend.settings(u)
         buildCards(u)
     }
 
-    private func currentUnit() -> GlueUnit? { let u = orderedUnits(); return unitIndex < u.count ? u[unitIndex] : nil }
+    private func currentUnit() -> GlueUnit? { let u = backend.units; return unitIndex < u.count ? u[unitIndex] : nil }
 
     // MARK: cards
     private func labelKey(_ u: GlueUnit, _ c: Int) -> String { return "label.\(u.guidHex).\(c)" }
     private func label(_ u: GlueUnit, _ c: Int) -> String {
-        return UserDefaults.standard.string(forKey: labelKey(u, c)) ?? (c < u.channelNames.count ? u.channelNames[c] : "Input \(c + 1)")
+        return GluePrefs.store.string(forKey: labelKey(u, c)) ?? (c < u.channelNames.count ? u.channelNames[c] : "Input \(c + 1)")
     }
 
-    private func routing(_ u: GlueUnit, _ c: Int) -> String {
-        var r = "In \(c + 1)"
-        let units = orderedUnits()
-        if units.count > 1, backend.dualGlueExists() {
-            r = "Dual \(GlueRouting.dualInput(unitIndex: unitIndex, channel: c, channelsA: units[0].channels))"
-            r += " \u{00B7} raw \(GlueRouting.rawCopyInput(unitIndex: unitIndex, channel: c, channelsA: units[0].channels, channelsB: units[1].channels, inputsA: units[0].inputs))"
-        }
-        return r
-    }
-
-    /// An FX return's two channels: in the Glue device and, with the Dual aggregate, there.
-    private func fxRouting(_ u: GlueUnit, _ bus: Int) -> String {
-        let c = u.inputs + 2 * bus, units = orderedUnits()
-        var r = "In \(c + 1)\u{2013}\(c + 2)"
-        if units.count > 1, backend.dualGlueExists() {
-            let d = GlueRouting.dualInput(unitIndex: unitIndex, channel: c, channelsA: units[0].channels)
-            r += "  \u{00B7}  Dual \(d)\u{2013}\(d + 1)"
-        }
-        return r
-    }
+    /// An FX return's two channels in the Glue device.
+    private func fxRouting(_ u: GlueUnit, _ bus: Int) -> String { let c = u.inputs + 2 * bus; return "In \(c + 1)\u{2013}\(c + 2)" }
 
     private func updateFxCards(_ u: GlueUnit?) {
         for (k, card) in fxCards.enumerated() {
-            card.isHidden = !hasFx(u)
+            card.isHidden = !hasFx(u) || screen != .channels
             guard let u = u else { continue }
             card.values = settings.fx[k]
             card.routing = fxRouting(u, k)
@@ -190,31 +240,32 @@ final class GlueWindowController: NSObject, NSWindowDelegate {
         cards.forEach { $0.removeFromSuperview() }
         cards = []
         empty.isHidden = u != nil
-        globalCard.isHidden = u == nil
+        globalCard.isHidden = u == nil || screen != .channels
         updateFxCards(u)
         guard let u = u else { layout(); return }
         invertSnareBottoms(u)
         for c in 0..<u.inputs {
             let card = ChannelCard(index: c, label: label(u, c))
             card.rate = u.rate
-            card.routing = routing(u, c)
+            card.routing = "In \(c + 1)"
             card.channel = settings.channels[c]
             card.onChange = { [weak self] ch in self?.channelChanged(c, ch) }
             card.onResetName = { [weak self, weak card] in
                 guard let s = self, let u = s.currentUnit() else { return }
-                UserDefaults.standard.removeObject(forKey: s.labelKey(u, c))
+                GluePrefs.store.removeObject(forKey: s.labelKey(u, c))
                 card?.label = c < u.channelNames.count ? u.channelNames[c] : "Input \(c + 1)"
             }
             card.onRename = { [weak self, weak card] t in
                 guard let s = self, let u = s.currentUnit() else { return }
-                if t.isEmpty { UserDefaults.standard.removeObject(forKey: s.labelKey(u, c)); card?.label = c < u.channelNames.count ? u.channelNames[c] : "Input \(c + 1)" }
-                else { UserDefaults.standard.set(t, forKey: s.labelKey(u, c)); card?.label = t; s.nameChanged(u) }
+                if t.isEmpty { GluePrefs.store.removeObject(forKey: s.labelKey(u, c)); card?.label = c < u.channelNames.count ? u.channelNames[c] : "Input \(c + 1)" }
+                else { GluePrefs.store.set(t, forKey: s.labelKey(u, c)); card?.label = t; s.nameChanged(u) }
             }
             matrix.addSubview(card)
             cards.append(card)
         }
         refreshLinks()
         for (k, bar) in stageBars.enumerated() { bar.selected = settings.stages[k] }
+        variBar.selected = settings.variMu; ipsBar.selected = settings.ips == 15 ? 0 : 1; qualityBar.selected = settings.quality
         drive.value = settings.drive
         output.value = settings.output
         updateDriveLabel()
@@ -271,11 +322,11 @@ final class GlueWindowController: NSObject, NSWindowDelegate {
     private func invertSnareBottoms(_ u: GlueUnit) {
         for c in 0..<min(u.inputs, settings.channels.count) {
             let key = "snareBottom.\(u.guidHex).\(c)", named = GlueAlign.isSnareBottom(label(u, c))
-            if named && !UserDefaults.standard.bool(forKey: key) {
-                UserDefaults.standard.set(true, forKey: key)
+            if named && !GluePrefs.store.bool(forKey: key) {
+                GluePrefs.store.set(true, forKey: key)
                 if !settings.channels[c].invert { settings.channels[c].invert = true; dirty = true }
             } else if !named {
-                UserDefaults.standard.removeObject(forKey: key)
+                GluePrefs.store.removeObject(forKey: key)
             }
         }
     }
@@ -287,15 +338,14 @@ final class GlueWindowController: NSObject, NSWindowDelegate {
     // MARK: names (the Names menu)
     static let alsoSettingsKey = "templates.alsoSettings"
     var templatesAlsoSetSettings: Bool {
-        get { return UserDefaults.standard.object(forKey: GlueWindowController.alsoSettingsKey) as? Bool ?? true }
-        set { UserDefaults.standard.set(newValue, forKey: GlueWindowController.alsoSettingsKey) }
+        get { return GluePrefs.store.object(forKey: GlueWindowController.alsoSettingsKey) as? Bool ?? true }
+        set { GluePrefs.store.set(newValue, forKey: GlueWindowController.alsoSettingsKey) }
     }
-    var hasTwoUnits: Bool { return backend.units.count >= 2 }
 
     private func applyTemplate(_ t: [GlueTemplateEntry], to u: GlueUnit) {
         var s = (u.key == currentUnit()?.key) ? settings : backend.settings(u)
         let names = GlueTemplates.apply(t, to: &s, channels: u.inputs, settings: templatesAlsoSetSettings)
-        for (c, n) in names.enumerated() { UserDefaults.standard.set(n, forKey: labelKey(u, c)) }
+        for (c, n) in names.enumerated() { GluePrefs.store.set(n, forKey: labelKey(u, c)) }
         backend.setSettings(u, s)                                                  // names alone still invert the snare bottom
         if u.key == currentUnit()?.key { settings = s }
     }
@@ -305,20 +355,12 @@ final class GlueWindowController: NSObject, NSWindowDelegate {
         flush()
         applyTemplate(GlueTemplates.band16, to: u)
         buildCards(u)
-    }
-
-    func applyDual32() {
-        let units = orderedUnits()
-        guard units.count >= 2 else { return }
-        flush()
-        applyTemplate(GlueTemplates.dualA, to: units[0])
-        applyTemplate(GlueTemplates.dualB, to: units[1])
-        if let u = currentUnit() { buildCards(u) }
+        if templatesAlsoSetSettings { panByName() }
     }
 
     func resetNames() {
         guard let u = currentUnit() else { return }
-        for c in 0..<u.inputs { UserDefaults.standard.removeObject(forKey: labelKey(u, c)) }
+        for c in 0..<u.inputs { GluePrefs.store.removeObject(forKey: labelKey(u, c)) }
         buildCards(u)
     }
 
@@ -333,7 +375,7 @@ final class GlueWindowController: NSObject, NSWindowDelegate {
     var isFullHD: Bool { return isWide }
     var canFullHD: Bool { return (window.screen ?? NSScreen.main)?.visibleFrame.width ?? 0 >= GlueWindowController.wideFrom }
     func setFullHD(_ on: Bool, remember: Bool = true) {
-        if remember { UserDefaults.standard.set(on, forKey: GlueWindowController.fullHDKey) }
+        if remember { GluePrefs.store.set(on, forKey: GlueWindowController.fullHDKey) }
         guard on, canFullHD, let screen = window.screen ?? NSScreen.main else {
             var f = window.frame
             f.size.width = window.minSize.width
@@ -350,36 +392,41 @@ final class GlueWindowController: NSObject, NSWindowDelegate {
         let w = root.bounds.width, pad = Theme.pad
         title.frame = NSRect(x: pad, y: 16, width: 140, height: 20)
         if let bar = unitBar { bar.frame.origin = NSPoint(x: pad + 150, y: 11) }
-        dualButton.isHidden = backend.units.count < 2
-        dualButton.title = backend.dualGlueExists() ? "Remove Dual Glue" : "Create Dual Glue"
-        dualButton.setFrameSize(dualButton.intrinsicContentSize)
-        dualButton.frame.origin = NSPoint(x: w - pad - dualButton.frame.width, y: 13)
+        aggregateButton.isHidden = backend.units.isEmpty
+        if let u = currentUnit() { aggregateButton.title = backend.singleGlueExists(u.guidHex) ? "Remove Aggregate" : "Create Aggregate" }
+        aggregateButton.setFrameSize(aggregateButton.intrinsicContentSize)
+        aggregateButton.frame.origin = NSPoint(x: w - pad - aggregateButton.frame.width, y: 13)
         bypass.setFrameSize(NSSize(width: 62, height: 22))
-        bypass.frame.origin = NSPoint(x: (dualButton.isHidden ? w - pad : dualButton.frame.minX - 12) - 62, y: 15)
+        bypass.frame.origin = NSPoint(x: (aggregateButton.isHidden ? w - pad : aggregateButton.frame.minX - 12) - 62, y: 15)
         // ALIGN switches the phase align on and off; the button beside it opens its window (before the first measurement, ALIGN does)
         alignOpen.frame = NSRect(x: bypass.frame.minX - 12 - 24, y: 15, width: 24, height: 22)
         align.frame = NSRect(x: alignOpen.frame.minX - 2 - 54, y: 15, width: 54, height: 22)
-        align.isHidden = currentUnit() == nil; alignOpen.isHidden = align.isHidden
+        align.isHidden = currentUnit() == nil || screen != .channels; alignOpen.isHidden = align.isHidden; bypass.isHidden = screen != .channels
+        let edge = align.isHidden ? (aggregateButton.isHidden ? w - pad : aggregateButton.frame.minX - 12) : align.frame.minX - 12
         let left = (unitBar?.frame.maxX ?? title.frame.maxX) + 16
-        let sw = min(Theme.textWidth(status.stringValue, font: Theme.font(11)) + 8, max(0, align.frame.minX - 12 - left))
-        status.frame = NSRect(x: align.frame.minX - 12 - sw, y: 18, width: sw, height: 16)
+        let sw = min(Theme.textWidth(status.stringValue, font: Theme.font(11)) + 8, max(0, edge - left))
+        status.frame = NSRect(x: edge - sw, y: 18, width: sw, height: 16)
         status.alignment = .right
+        for v in [summing, masterScroll] as [NSView] where backend.hasMix { v.frame = NSRect(x: 0, y: Theme.headerHeight, width: w, height: max(0, root.bounds.height - Theme.headerHeight)) }
+        master.frame = NSRect(x: 0, y: 0, width: w, height: max(MasterView.minHeight, masterScroll.frame.height))
         let gy = Theme.headerHeight + pad
-        globalCard.frame = NSRect(x: pad, y: gy, width: w - pad * 2, height: GlueWindowController.colourHeight)
+        globalCard.frame = NSRect(x: pad, y: gy, width: w - pad * 2, height: colourHeight)
         // Two columns: Transformer / Desk on the left, Tube / Tape on the right, captions centred on their bars; then Drive and Output.
         let capW: CGFloat = 92
         let colW = capW + stageBars.reduce(0) { max($0, $1.frame.width) }
         let dw: CGFloat = isWide ? 420 : 120                                // Drive and Output
         let pitch = max(colW + 16, (globalCard.frame.width - 36 - dw - 24) / 2)
-        let order = [0, 1, 2, 3]                                          // row 0: Transformer, Tube; row 1: Desk, Tape
-        for k in order {
-            let bar = stageBars[k]
-            let row = k < 2 ? 0 : 1, col = k % 2
+        // Transformer, Tube / Desk, Tape; with Vari-mu, in the signal's order: Transformer, Tube / Vari-mu, Desk / Tape and its speed, Quality
+        let all: [(SegmentedBar, NSView?)] = stageBars.enumerated().map { ($0.element, globalCard.viewWithTag(100 + $0.offset)) }
+        let order = backend.hasMix ? [all[0], all[1], (variBar, variCaption), all[2], all[3], (qualityBar, qualityCaption)] : all
+        for (k, (bar, cap)) in order.enumerated() {
+            let row = k / 2, col = k % 2
             let x = 18 + CGFloat(col) * pitch
             let y: CGFloat = Card.contentTop - 4 + CGFloat(row) * 38
             bar.frame.origin = NSPoint(x: x + capW, y: y)
-            if let cap = globalCard.viewWithTag(100 + k) { cap.frame = NSRect(x: x, y: y + (bar.frame.height - 14) / 2 + 1, width: capW, height: 14) }
+            cap?.frame = NSRect(x: x, y: y + (bar.frame.height - 14) / 2 + 1, width: capW, height: 14)
         }
+        ipsBar.frame.origin = NSPoint(x: stageBars[3].frame.maxX + 6, y: stageBars[3].frame.minY)
         // Drive and Output: right of the stage columns, each a caption and value with its slider under them
         let dx = globalCard.frame.width - 18 - dw
         for (caption, value, slider, y) in [(driveCaption, driveValue, drive, CGFloat(30)), (outputCaption, outputValue, output, CGFloat(72))] {
@@ -406,7 +453,7 @@ final class GlueWindowController: NSObject, NSWindowDelegate {
 
     /// Fits the window to the matrix (up to the screen's height).
     func fitToContent() {
-        let want = Theme.headerHeight + Theme.pad + GlueWindowController.colourHeight + Theme.pad + fxBlock + CGFloat(rows) * (ChannelCard.height + GlueWindowController.gap) + Theme.pad
+        let want = Theme.headerHeight + Theme.pad + colourHeight + Theme.pad + fxBlock + CGFloat(rows) * (ChannelCard.height + GlueWindowController.gap) + Theme.pad
         let screenH = (window.screen ?? NSScreen.main)?.visibleFrame.height ?? 1000
         var f = window.frame
         let content = window.contentRect(forFrameRect: f)
@@ -421,7 +468,7 @@ final class GlueWindowController: NSObject, NSWindowDelegate {
         guard let u = currentUnit() else { status.stringValue = ""; return }
         let m = backend.meters(u)
         let rate = u.rate.truncatingRemainder(dividingBy: 1000) == 0 ? String(format: "%.0f", u.rate / 1000) : String(format: "%.1f", u.rate / 1000)
-        let text = "\(u.name)  \u{00B7}  \(m.running ? "running" : "idle")  \u{00B7}  \(rate) kHz  \u{00B7}  \(u.inputs) inputs  \u{00B7}  latency \(u.latency)"
+        let text = "\(u.name)  \u{00B7}  \(m.running ? "running" : "idle")  \u{00B7}  \(rate) kHz  \u{00B7}  \(u.inputs) inputs  \u{00B7}  latency \(backend.latency(u))"
         if text != status.stringValue { status.stringValue = text; layout() }
     }
 
@@ -433,38 +480,34 @@ final class GlueWindowController: NSObject, NSWindowDelegate {
         }
         for (k, card) in fxCards.enumerated() { card.setMeter(k < m.fx.count ? m.fx[k] : 0) }
         updateStatus()
+        updateMixMeters()
     }
 
     private func flush() {
+        if mixDirty { mixDirty = false; if let u = currentUnit() { backend.setMix(u, summing.mix) } }
         guard dirty, let u = currentUnit() else { return }
         dirty = false
         backend.setSettings(u, settings)
     }
 
-    private func toggleDual() {
-        if backend.dualGlueExists() { backend.removeDualGlue() }
+    private func toggleAggregate() {
+        guard let g = currentUnit()?.guidHex else { return }
+        GluePrefs.store.set(true, forKey: GlueIDs.madeKey(g))            // from here on it is the user's choice
+        if backend.singleGlueExists(g) { backend.removeSingleGlue(g) }
         else {
-            let units = orderedUnits()
-            guard units.count >= 2 else { return }
-            let r = backend.createDualGlue(guidA: units[0].guidHex, guidB: units[1].guidHex)
+            let r = backend.createSingleGlue(g)
             if r != noErr {
-                let a = NSAlert(); a.messageText = "Could not create the Dual Glue aggregate"; a.informativeText = "Core Audio error \(r)."
+                let a = NSAlert(); a.messageText = "Could not create the aggregate"; a.informativeText = "Core Audio error \(r)."
                 a.runModal()
             }
         }
-        for (c, card) in cards.enumerated() { if let u = currentUnit() { card.routing = routing(u, c) } }
-        updateFxCards(currentUnit())
         layout()
     }
 
     func debugTouchFilter(_ c: Int, _ filter: Int) { if c < cards.count { cards[c].debugTouchFilter(filter) } }
     func debugBeginRename(_ c: Int) { if c < cards.count { cards[c].beginRename() } }
 
-    /// --snapshot: show another unit, optionally with the Dual Glue aggregate created (demo backend only changes memory).
-    func selectForSnapshot(unit i: Int, dual: Bool = false) {
-        if dual && !backend.dualGlueExists() { toggleDual() }
-        selectUnit(min(i, max(0, backend.units.count - 1)))
-    }
+    func debugShowMix(master m: Bool) { selectSegment(backend.units.count + (m ? 1 : 0)) }
 
     func windowWillClose(_ notification: Notification) { flush(); timers.forEach { $0.invalidate() }; NSApp.terminate(nil) }
 }

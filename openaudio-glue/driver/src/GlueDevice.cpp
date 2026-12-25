@@ -9,17 +9,18 @@
 
 namespace gluedrv {
 
-// ---- presets per rate: calibrated once off the IO thread, kept for the life of the plug-in --------------------------------
-static const glue::Presets *PresetsForRate(uint32_t rate)
+// ---- presets per rate and Quality: measured once off the IO thread, kept for the life of the plug-in ----------------------
+static const glue::ProtoPresets *PresetsFor(uint32_t rate, int quality)
 {
     static std::mutex lock;
-    static std::map<uint32_t, glue::Presets *> cache;
+    static std::map<uint64_t, glue::ProtoPresets *> cache;
+    const uint64_t key = ((uint64_t)quality << 32) | rate;
     std::lock_guard<std::mutex> g(lock);
-    auto it = cache.find(rate);
+    auto it = cache.find(key);
     if (it != cache.end()) return it->second;
-    glue::Presets *p = new glue::Presets();
-    p->calibrate((double)rate);
-    cache[rate] = p;
+    glue::ProtoPresets *p = new glue::ProtoPresets();
+    p->build((double)rate, quality);
+    cache[key] = p;
     return p;
 }
 
@@ -48,8 +49,15 @@ Device::Device(AudioObjectID deviceID, io_service_t service, AudioServerPlugInHo
     IOObjectRetain(fService);
     fScratch = static_cast<float *>(calloc((size_t)kGlueTapMaxChannels * kGlueTapRingFrames, sizeof(float)));
     fFxMem = static_cast<float *>(calloc((size_t)(glue::kFxCount * 4 + 2) * kGlueTapRingFrames, sizeof(float)));
-    for (uint32_t c = 0; c < kGlueTapMaxChannels; c++) { fGr[c].store(0); fHit[c].store(0); }
-    for (int k = 0; k < glue::kFxCount; k++) { fFx[k].reset(new glue::FxBus(k)); fFxPeak[k].store(0); }
+    for (uint32_t c = 0; c < kGlueTapMaxChannels; c++) { fGr[c].store(0); fHit[c].store(0); fVari[c].store(0); }
+    for (int k = 0; k < glue::kFxCount; k++) { fFx[k].reset(new glue::FxBus(k)); fFxPeak[k].store(0); fMixFxPeak[k].store(0); }
+    for (auto &p : fMixTrackPeak) p.store(0);
+    fMix.reset(new glue::MixBus());
+    fMixOut = static_cast<float *>(calloc((size_t)2 * kGlueTapRingFrames, sizeof(float)));
+    MixMeters none = {};
+    for (int c = 0; c < 2; c++) none.r.peakDb[c] = none.r.truePeakDb[c] = none.r.rmsDb[c] = none.r.k12[c] = glue::MasterMeter::kSilence;
+    none.r.momentary = none.r.shortTerm = none.r.integrated = glue::MasterMeter::kSilence;
+    fMixMeters.write(none);
 }
 
 Device::~Device()
@@ -60,6 +68,8 @@ Device::~Device()
     for (auto &r : fRetiredTaps) delete r.tap;
     free(fScratch);
     free(fFxMem);
+    free(fMixOut);
+    if (fMixPlist) CFRelease(fMixPlist);
     IOObjectRelease(fService);
 }
 
@@ -120,7 +130,8 @@ bool Device::pollLocked(bool &request)
         fPublished.store(true);
         return true;
     }
-    if (!fConfigPending.load() && (g->rateHz != fPub.rate || g->inChannels != fPub.inputs || wantedWait() != fPub.wait)) {
+    if (!fConfigPending.load() && (g->rateHz != fPub.rate || g->inChannels != fPub.inputs || wantedWait() != fPub.wait || wantedQuality() != fPub.quality)) {
+        PresetsFor(g->rateHz, wantedQuality());         // seconds the first time: before the host stops the IO, not while it waits
         fConfigPending.store(true);
         request = true;
     }
@@ -131,19 +142,27 @@ void Device::takeGeometry()
 {
     TapClient *tap = fTap.load();
     const GlueTapPage *g = tap ? tap->page() : nullptr;
-    if (g) { fPub.rate = g->rateHz; fPub.inputs = g->inChannels; fPub.channels = g->inChannels + kFxReturns; }
+    if (g) { fPub.rate = g->rateHz; fPub.inputs = g->inChannels; fPub.channels = g->inChannels + kExtra; }
     fPub.safety = fInfo.inputSafetyOffset;
     fPub.domain = fInfo.clockDomain;
     fPub.name = fInfo.name;
     fPub.uid = "com.openaudio.glue:" + fInfo.guidHex;
     fPub.channelNames = fInfo.channelNames;
     fHostTicksPerFrame = fPub.rate ? HostTicksPerSecond() / (double)fPub.rate : 0;
-    fPresets = fPub.rate ? PresetsForRate(fPub.rate) : nullptr;     // calibration (~130 ms) here, never on the IO thread
+    // The presets and the chains' copies of them: here, never on the IO thread. No IO runs now: the device is being published, or the host has
+    // stopped it for the configuration change.
+    fPub.quality = wantedQuality();
+    const glue::ProtoPresets *was = fPresets;
+    fPresets = fPub.rate ? PresetsFor(fPub.rate, fPub.quality) : nullptr;
+    if (fPresets && fPresets != was) {
+        for (uint32_t c = 0; c < kGlueTapMaxChannels; c++) fChain[c].prepare(fPresets, c + 1);
+        fMix->reset(fPresets, 1);
+    }
     // The unit's latency plus Glue's fixed delay compensation (the same for every channel and setting at this rate), so the DAW
     // aligns Glue's inputs with the unit's own ones.
     // The phase align's wait is in it too, also while the align is off: every channel waits as long either way.
     fPub.wait = wantedWait();
-    fPub.latency = fInfo.inputLatency + (fPresets ? (UInt32)fPresets->maxLatency() : 0) + fPub.wait;
+    fPub.latency = fInfo.inputLatency + (fPresets ? (UInt32)fPresets->latency() : 0) + fPub.wait;
     fResetDSP.store(true);
 }
 
@@ -151,6 +170,12 @@ UInt32 Device::wantedWait() const
 {
     std::lock_guard<std::mutex> g(fSetLock);
     return (UInt32)lround(fSettings.waitMs * 0.001 * fPub.rate);
+}
+
+int Device::wantedQuality() const
+{
+    std::lock_guard<std::mutex> g(fSetLock);
+    return fSettings.quality;
 }
 
 void Device::performConfigurationChange()
@@ -182,6 +207,15 @@ void Device::loadSettings()
     CFPropertyListRef p = nullptr;
     if (fHost->CopyFromStorage(fHost, key, &p) == noErr && p) { SettingsFromPlist(p, fSettings); CFRelease(p); }
     CFRelease(key);
+    key = CFStringCreateWithFormat(kCFAllocatorDefault, nullptr, CFSTR("mix-%s"), fInfo.guidHex.c_str());
+    p = nullptr;
+    if (fHost->CopyFromStorage(fHost, key, &p) == noErr && p) {
+        if (MixFromPlist(p, fInfo.guidHex, fMixState)) { if (fMixPlist) CFRelease(fMixPlist); fMixPlist = p; }
+        else CFRelease(p);
+    }
+    CFRelease(key);
+    fMixBox.write(fMixState);
+    fMixVersion.fetch_add(1, std::memory_order_release);
     fSettings.version++;
     fBox.write(fSettings);
     fSettingsVersion.store(fSettings.version, std::memory_order_release);
@@ -195,6 +229,8 @@ void Device::saveSettings()
     CFRelease(p);
     CFRelease(key);
 }
+
+void Device::SetPart(void *ctx, int c) { Device *d = static_cast<Device *>(ctx); d->fChain[c].set(d->fStripSet[c]); }
 
 void Device::applySettingsOnIOThread(bool force)
 {
@@ -210,10 +246,16 @@ void Device::applySettingsOnIOThread(bool force)
     fApplied = s;
     fAppliedVersion = s.version;
     for (uint32_t c = 0; c < kGlueTapMaxChannels; c++) {
-        fChain[c].setBypassAll(s.bypass);                // bypass still passes through the compensation delay
-        fChain[c].setGlobal(s.global);
-        fChain[c].setChannel(s.channel[c]);
+        glue::StripSettings &t = fStripSet[c];
+        t.bypassAll = s.bypass;                          // bypass still passes through the compensation delay
+        t.outputDb = s.global.outputDb;
+        t.chain.quality = fPub.quality;
+        t.chain.transformer = s.global.level[glue::kStageTransformer]; t.chain.tube = s.global.level[glue::kStageTube];
+        t.chain.desk = s.global.level[glue::kStageDesk]; t.chain.tape = s.global.level[glue::kStageTape];
+        t.chain.variMu = s.variMu; t.chain.ips = s.ips; t.chain.driveDb = s.global.driveDb;
+        t.chain.channel = s.channel[c];
     }
+    fWorkers->run((int)fPub.inputs, &SetPart, this);     // on every core: switching all channels on starts all their chains at once
     // FX sends: a channel on its own sits in the middle (-3 dB to each side), a linked pair sends left and right. The unit's bypass stops the
     // sends and lets the tails ring out; a channel that is switched off still sends (off only skips its processing).
     const float output = powf(10.0f, s.global.outputDb / 20.0f);
@@ -276,6 +318,7 @@ bool Device::hasProperty(AudioObjectID obj, const AudioObjectPropertyAddress &a)
         case kAudioDevicePropertyAvailableNominalSampleRates: case kAudioDevicePropertyIsHidden:
         case kAudioDevicePropertyPreferredChannelsForStereo: case kAudioDevicePropertyZeroTimeStampPeriod:
         case kAudioObjectPropertyCustomPropertyInfoList: case kGluePropertySettings: case kGluePropertyMeters: case kGluePropertyAlign:
+        case kGluePropertyMix: case kGluePropertyMixMeters:
             return true;
         case kAudioObjectPropertyElementName:
             return a.mScope == kAudioObjectPropertyScopeInput && a.mElement >= 1 && a.mElement <= fPub.channels;
@@ -299,7 +342,8 @@ bool Device::hasProperty(AudioObjectID obj, const AudioObjectPropertyAddress &a)
 OSStatus Device::isSettable(AudioObjectID obj, const AudioObjectPropertyAddress &a, Boolean &out) const
 {
     if (!hasProperty(obj, a)) return kAudioHardwareUnknownPropertyError;
-    out = (obj == fDeviceID && (a.mSelector == kGluePropertySettings || a.mSelector == kGluePropertyAlign));
+    out = (obj == fDeviceID && (a.mSelector == kGluePropertySettings || a.mSelector == kGluePropertyAlign ||
+                                a.mSelector == kGluePropertyMix || a.mSelector == kGluePropertyMixMeters));
     return noErr;
 }
 
@@ -320,8 +364,8 @@ OSStatus Device::getSize(AudioObjectID obj, const AudioObjectPropertyAddress &a,
     case kAudioDevicePropertyAvailableNominalSampleRates: out = sizeof(AudioValueRange); return noErr;
     case kAudioDevicePropertyNominalSampleRate: out = sizeof(Float64); return noErr;
     case kAudioDevicePropertyPreferredChannelsForStereo: out = 2 * sizeof(UInt32); return noErr;
-    case kAudioObjectPropertyCustomPropertyInfoList: out = 3 * sizeof(AudioServerPlugInCustomPropertyInfo); return noErr;
-    case kGluePropertySettings: case kGluePropertyMeters: case kGluePropertyAlign: out = sizeof(CFPropertyListRef); return noErr;
+    case kAudioObjectPropertyCustomPropertyInfoList: out = 5 * sizeof(AudioServerPlugInCustomPropertyInfo); return noErr;
+    case kGluePropertySettings: case kGluePropertyMeters: case kGluePropertyAlign: case kGluePropertyMix: case kGluePropertyMixMeters: out = sizeof(CFPropertyListRef); return noErr;
     case kAudioStreamPropertyVirtualFormat: case kAudioStreamPropertyPhysicalFormat: out = sizeof(AudioStreamBasicDescription); return noErr;
     case kAudioStreamPropertyAvailableVirtualFormats: case kAudioStreamPropertyAvailablePhysicalFormats:
         out = sizeof(AudioStreamRangedDescription); return noErr;
@@ -372,6 +416,8 @@ OSStatus Device::get(AudioObjectID obj, const AudioObjectPropertyAddress &a, UIn
             i[0] = { kGluePropertySettings, kAudioServerPlugInCustomPropertyDataTypeCFPropertyList, kAudioServerPlugInCustomPropertyDataTypeNone };
             i[1] = { kGluePropertyMeters, kAudioServerPlugInCustomPropertyDataTypeCFPropertyList, kAudioServerPlugInCustomPropertyDataTypeNone };
             i[2] = { kGluePropertyAlign, kAudioServerPlugInCustomPropertyDataTypeCFPropertyList, kAudioServerPlugInCustomPropertyDataTypeNone };
+            i[3] = { kGluePropertyMix, kAudioServerPlugInCustomPropertyDataTypeCFPropertyList, kAudioServerPlugInCustomPropertyDataTypeNone };
+            i[4] = { kGluePropertyMixMeters, kAudioServerPlugInCustomPropertyDataTypeCFPropertyList, kAudioServerPlugInCustomPropertyDataTypeNone };
             return noErr;
         }
         case kGluePropertySettings: {
@@ -380,22 +426,33 @@ OSStatus Device::get(AudioObjectID obj, const AudioObjectPropertyAddress &a, UIn
             return noErr;
         }
         case kGluePropertyAlign: *(CFPropertyListRef *)out = fAlign.copyStatus(); return noErr;
+        case kGluePropertyMix: {
+            std::lock_guard<std::mutex> g(fSetLock);
+            *(CFPropertyListRef *)out = fMixPlist ? CFRetain(fMixPlist)
+                : (CFPropertyListRef)CFDictionaryCreate(kCFAllocatorDefault, nullptr, nullptr, 0, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
+            return noErr;
+        }
+        case kGluePropertyMixMeters: *(CFPropertyListRef *)out = copyMixMeters(); return noErr;
         case kGluePropertyMeters: {
+            const bool live = fIORefs.load() > 0;        // idle: empty, not the last reading
             CFMutableDictionaryRef d = CFDictionaryCreateMutable(kCFAllocatorDefault, 0, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
             CFMutableArrayRef gr = CFArrayCreateMutable(kCFAllocatorDefault, 0, &kCFTypeArrayCallBacks);
             CFMutableArrayRef hit = CFArrayCreateMutable(kCFAllocatorDefault, 0, &kCFTypeArrayCallBacks);
+            CFMutableArrayRef vari = CFArrayCreateMutable(kCFAllocatorDefault, 0, &kCFTypeArrayCallBacks);
+            for (UInt32 c = 0; c < fPub.inputs; c++) { float x = live ? fVari[c].load() : 0; CFNumberRef n = CFNumberCreate(kCFAllocatorDefault, kCFNumberFloatType, &x); CFArrayAppendValue(vari, n); CFRelease(n); }
+            CFDictionarySetValue(d, CFSTR("vari"), vari); CFRelease(vari);
             for (UInt32 c = 0; c < fPub.inputs; c++) {
-                float x = fGr[c].load(), y = fHit[c].load();
+                float x = live ? fGr[c].load() : 0, y = live ? fHit[c].load() : 0;
                 CFNumberRef nx = CFNumberCreate(kCFAllocatorDefault, kCFNumberFloatType, &x), ny = CFNumberCreate(kCFAllocatorDefault, kCFNumberFloatType, &y);
                 CFArrayAppendValue(gr, nx); CFArrayAppendValue(hit, ny); CFRelease(nx); CFRelease(ny);
             }
             CFDictionarySetValue(d, CFSTR("gr"), gr); CFDictionarySetValue(d, CFSTR("hit"), hit); CFRelease(gr); CFRelease(hit);
             CFMutableArrayRef fx = CFArrayCreateMutable(kCFAllocatorDefault, 0, &kCFTypeArrayCallBacks);      // each return's peak, linear
-            for (int k = 0; k < glue::kFxCount; k++) { float x = fFxPeak[k].load(); CFNumberRef n = CFNumberCreate(kCFAllocatorDefault, kCFNumberFloatType, &x); CFArrayAppendValue(fx, n); CFRelease(n); }
+            for (int k = 0; k < glue::kFxCount; k++) { float x = live ? fFxPeak[k].load() : 0; CFNumberRef n = CFNumberCreate(kCFAllocatorDefault, kCFNumberFloatType, &x); CFArrayAppendValue(fx, n); CFRelease(n); }
             CFDictionarySetValue(d, CFSTR("fx"), fx); CFRelease(fx);
             const SInt32 inputs = (SInt32)fPub.inputs;                                      // the channels after these are the FX returns
             CFNumberRef ni = CFNumberCreate(kCFAllocatorDefault, kCFNumberSInt32Type, &inputs); CFDictionarySetValue(d, CFSTR("inputs"), ni); CFRelease(ni);
-            CFDictionarySetValue(d, CFSTR("running"), fIORefs.load() > 0 ? kCFBooleanTrue : kCFBooleanFalse);
+            CFDictionarySetValue(d, CFSTR("running"), live ? kCFBooleanTrue : kCFBooleanFalse);
             *(CFPropertyListRef *)out = d;
             return noErr;
         }
@@ -403,6 +460,7 @@ OSStatus Device::get(AudioObjectID obj, const AudioObjectPropertyAddress &a, UIn
             const UInt32 c = a.mElement - 1;
             if (c >= fPub.inputs) {                                                         // "Plate L", "Plate R", "Echo L" ...
                 const UInt32 r = c - fPub.inputs;
+                if (r >= kFxReturns) { *(CFStringRef *)out = r == kFxReturns ? CFSTR("Mix L") : CFSTR("Mix R"); return noErr; }
                 *(CFStringRef *)out = CF(std::string(glue::FxName((int)(r / 2))) + (r % 2 ? " R" : " L"));
                 return noErr;
             }
@@ -453,6 +511,22 @@ OSStatus Device::set(AudioObjectID obj, const AudioObjectPropertyAddress &a, UIn
         }
         const AudioObjectPropertyAddress changed = { kGluePropertySettings, kAudioObjectPropertyScopeGlobal, kAudioObjectPropertyElementMaster };
         fHost->PropertiesChanged(fHost, fDeviceID, 1, &changed);
+        return noErr;
+    }
+    if (obj == fDeviceID && a.mSelector == kGluePropertyMixMeters) { fMixRestart.store(true); return noErr; }
+    if (obj == fDeviceID && a.mSelector == kGluePropertyMix) {
+        if (inSize < sizeof(CFPropertyListRef) || !in) return kAudioHardwareBadPropertySizeError;
+        CFPropertyListRef p = *(const CFPropertyListRef *)in;
+        std::lock_guard<std::mutex> g(fSetLock);
+        if (!MixFromPlist(p, fInfo.guidHex, fMixState)) return kAudioHardwareIllegalOperationError;
+        CFPropertyListRef mine = CFPropertyListCreateDeepCopy(kCFAllocatorDefault, p, kCFPropertyListImmutable);
+        if (fMixPlist) CFRelease(fMixPlist);
+        fMixPlist = mine;
+        fMixBox.write(fMixState);
+        fMixVersion.fetch_add(1, std::memory_order_release);
+        CFStringRef key = CFStringCreateWithFormat(kCFAllocatorDefault, nullptr, CFSTR("mix-%s"), fInfo.guidHex.c_str());
+        if (mine) fHost->WriteToStorage(fHost, key, mine);
+        CFRelease(key);
         return noErr;
     }
     if (obj == fDeviceID && a.mSelector == kGluePropertyAlign) {
@@ -546,10 +620,26 @@ bool Device::enoughInput(const GlueTapPage *g, UInt32 first, UInt32 num)
     return alt >= 0;
 }
 
-void Device::ChannelPart(void *ctx, int channel)
+// Two units are one tape machine: the tape's movement follows one clock, or the same drum would wander between the units (user, 2026-12-22: everything
+// that enters at the same time leaves at the same time). Each unit counts its own samples from its own start, so a unit that starts takes the tape's
+// time from the host's clock and from what the running ones left here. After that the units' clocks run together, so nothing is corrected.
+static std::atomic<double> gTapeEpoch{ 0 };             // seconds: the tape's time minus the host's
+
+void Device::keepTapeClock(const GlueTapPage *g, bool start)
+{
+    uint64_t count = 0, host = 0;
+    if (!readWrap(g, count, host) || (!start && count == fTapeWrap)) return;
+    fTapeWrap = count;
+    const double now = (double)host / HostTicksPerSecond(), rate = fPub.rate;
+    const int64_t mine = (int64_t)(count * kGlueTapRingFrames);
+    if (start) fTapeShift = (int64_t)llround((gTapeEpoch.load(std::memory_order_relaxed) + now) * rate) - mine;
+    gTapeEpoch.store((double)(mine + fTapeShift) / rate - now, std::memory_order_relaxed);
+}
+
+void Device::ChannelPart(void *ctx, int pair)
 {
     const Job *j = static_cast<const Job *>(ctx);
-    j->dev->processChannel(*j, channel);
+    j->dev->processPair(*j, 2 * pair);
 }
 
 void Device::unpack(const Job &j, int c)
@@ -580,22 +670,22 @@ void Device::store(const Job &j, int c)
     for (UInt32 i = 0; i < j.frames; i++) j.out[(size_t)(j.outOffset + i) * ch + (UInt32)c] = s[i];
     fGr[c].store(fChain[c].gainReductionDb(), std::memory_order_relaxed);
     fHit[c].store(fChain[c].hitLiftDb(), std::memory_order_relaxed);
+    fVari[c].store(fChain[c].variMuGainReductionDb(), std::memory_order_relaxed);
 }
 
-void Device::processChannel(const Job &j, int c)
+// Two channels cost little more than one side by side (GlueFast.h). Linked, they also share one side-chain. Bypassed and switched-off channels: exact
+// values, delay-compensated.
+void Device::processPair(const Job &j, int c)
 {
-    if (c > 0 && fLinked[c - 1]) return;                 // the follower of a linked pair: its leader's part does it
+    float *s = fScratch + (size_t)c * kGlueTapRingFrames, *t = s + kGlueTapRingFrames;
     unpack(j, c);
-    float *s = fScratch + (size_t)c * kGlueTapRingFrames;
-    if (fLinked[c]) {
+    fChain[c].setClock(j.sample + fTapeShift);
+    if (c + 1 < (int)fPub.inputs) {
         unpack(j, c + 1);
-        float *t = fScratch + (size_t)(c + 1) * kGlueTapRingFrames;
-        glue::ChannelChain::processPair(fChain[c], fChain[c + 1], s, t, s, t, (int)j.frames);
-        store(j, c);
+        fChain[c + 1].setClock(j.sample + fTapeShift);
+        glue::Strip::processPair(fChain[c], fChain[c + 1], s, t, s, t, (int)j.frames, fLinked[c]);
         store(j, c + 1);
-        return;
-    }
-    fChain[c].process(s, s, (int)j.frames);             // bypassed and switched-off channels: exact values, delay-compensated
+    } else fChain[c].process(s, s, (int)j.frames);
     store(j, c);
 }
 
@@ -660,8 +750,95 @@ void Device::processFx(const Job &j)
     fReturnGain = fReturnTarget;
 }
 
+// ---- the stereo mix -------------------------------------------------------------------------------------------------------------
+
+void Device::applyMix(bool force)
+{
+    const uint32_t v = fMixVersion.load(std::memory_order_acquire);
+    if (!force && v == fMixAppliedVersion) return;
+    MixState s;
+    if (!fMixBox.read(s)) return;
+    fMixAppliedVersion = v;
+    fMixApplied = s;
+    // The tracks arrive after the Output, which is the level into the DAW, not into the mix: taken back here.
+    glue::MixSettings m = s.mix;
+    m.crosstalk = fApplied.global.level[glue::kStageTape] > 0;                    // the channels' multitrack machine
+    bool solo = false;
+    for (const glue::MixStrip &t : m.track) solo = solo || t.solo;
+    const int t0 = s.unit * glue::kMixTracksPerUnit, f0 = s.unit * glue::kFxCount;
+    for (int i = 0; i < glue::kMixTracksPerUnit; i++) {
+        glue::MixStrip &t = m.track[t0 + i];
+        fMixGain[i] = t.mute || (solo && !t.solo) ? 0.0f : powf(10.0f, (t.levelDb - fApplied.global.outputDb) / 20.0f);
+        t.levelDb -= fApplied.global.outputDb;
+    }
+    for (int k = 0; k < glue::kFxCount; k++) fMixFxGain[k] = m.fx[f0 + k].mute ? 0.0f : powf(10.0f, m.fx[f0 + k].levelDb / 20.0f);
+    if (fMixFresh) fMix->reset(fPresets, 1, m);                                    // from these settings: a muted or panned track must not glide in
+    else fMix->set(m);
+    fMixFresh = false;
+}
+
+static float PeakOf(const float *x, UInt32 n) { float p = 0; for (UInt32 i = 0; i < n; i++) { const float a = fabsf(x[i]); if (a > p) p = a; } return p; }
+static void Raise(std::atomic<float> &a, float v) { if (v > a.load(std::memory_order_relaxed)) a.store(v, std::memory_order_relaxed); }
+
+void Device::processMix(const Job &j)
+{
+    const float *track[glue::kMixTracks] = {}, *fx[2 * glue::kMixReturns] = {};
+    const int t0 = fMixApplied.unit * glue::kMixTracksPerUnit, f0 = fMixApplied.unit * glue::kFxCount;
+    const int n = fPub.inputs < (UInt32)glue::kMixTracksPerUnit ? (int)fPub.inputs : glue::kMixTracksPerUnit;
+    for (int i = 0; i < n; i++) {
+        track[t0 + i] = fScratch + (size_t)i * kGlueTapRingFrames;
+        Raise(fMixTrackPeak[i], PeakOf(track[t0 + i], j.frames) * fMixGain[i]);
+    }
+    for (int k = 0; k < glue::kFxCount; k++) {                                     // the buses' own outputs: before the Output
+        fx[2 * (f0 + k)] = fxOut(k, 0); fx[2 * (f0 + k) + 1] = fxOut(k, 1);
+        Raise(fMixFxPeak[k], fmaxf(PeakOf(fxOut(k, 0), j.frames), PeakOf(fxOut(k, 1), j.frames)) * fMixFxGain[k]);
+    }
+    if (fMixRestart.exchange(false)) fMix->meter().restart();
+    fMix->setClock(j.sample + fTapeShift);
+    float *l = fMixOut, *r = fMixOut + kGlueTapRingFrames;
+    fMix->process(track, t0 + n, fx, f0 + glue::kFxCount, l, r, (int)j.frames);
+    float *o = j.out + (size_t)j.outOffset * j.channels + fPub.inputs + kFxReturns;
+    for (UInt32 i = 0; i < j.frames; i++, o += j.channels) { o[0] = l[i]; o[1] = r[i]; }
+    if (fMixMetersRead.exchange(false)) {
+        MixMeters m;
+        m.r = fMix->meter().read();
+        m.compGr = fMix->compGainReductionDb(); m.variMuGr = fMix->variMuGainReductionDb(); m.limiterGr = fMix->limiterGainReductionDb();
+        fMixMeters.write(m);
+    }
+}
+
+CFDictionaryRef Device::copyMixMeters() const
+{
+    MixMeters m = {};
+    for (int i = 0; i < 100 && !fMixMeters.read(m); i++) {}
+    fMixMetersRead.store(true);
+    if (fIORefs.load() <= 0) {                           // nothing plays: the last reading would stand there like a stuck meter. The results stay until Reset
+        glue::MeterReading r;
+        for (int i = 0; i < 2; i++) { r.peakDb[i] = r.truePeakDb[i] = r.rmsDb[i] = r.k12[i] = glue::MasterMeter::kSilence; }
+        r.momentary = r.shortTerm = r.integrated = glue::MasterMeter::kSilence; r.correlation = r.crestDb = 0;
+        if (!fMixRestart.load()) { r.truePeakDb[0] = m.r.truePeakDb[0]; r.truePeakDb[1] = m.r.truePeakDb[1]; r.integrated = m.r.integrated; }
+        m = MixMeters{ r, 0, 0, 0 };
+    }
+    CFMutableDictionaryRef d = CFDictionaryCreateMutable(kCFAllocatorDefault, 0, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
+    auto put = [&](CFStringRef k, const float *v, int n) {
+        CFMutableArrayRef a = CFArrayCreateMutable(kCFAllocatorDefault, 0, &kCFTypeArrayCallBacks);
+        for (int i = 0; i < n; i++) { CFNumberRef x = CFNumberCreate(kCFAllocatorDefault, kCFNumberFloatType, &v[i]); CFArrayAppendValue(a, x); CFRelease(x); }
+        CFDictionarySetValue(d, k, a); CFRelease(a);
+    };
+    auto db = [](std::atomic<float> &a) { const float p = a.exchange(0); return p > 1e-6f ? 20.0f * log10f(p) : glue::MasterMeter::kSilence; };
+    float t[glue::kMixTracksPerUnit], f[glue::kFxCount];
+    for (int i = 0; i < glue::kMixTracksPerUnit; i++) t[i] = db(fMixTrackPeak[i]);
+    for (int k = 0; k < glue::kFxCount; k++) f[k] = db(fMixFxPeak[k]);
+    put(CFSTR("track"), t, glue::kMixTracksPerUnit); put(CFSTR("fx"), f, glue::kFxCount);
+    put(CFSTR("peak"), m.r.peakDb, 2); put(CFSTR("tp"), m.r.truePeakDb, 2); put(CFSTR("rms"), m.r.rmsDb, 2); put(CFSTR("k12"), m.r.k12, 2);
+    const float lufs[3] = { m.r.momentary, m.r.shortTerm, m.r.integrated }, st[2] = { m.r.correlation, m.r.crestDb }, gr[3] = { m.compGr, m.variMuGr, m.limiterGr };
+    put(CFSTR("lufs"), lufs, 3); put(CFSTR("stereo"), st, 2); put(CFSTR("gr"), gr, 3);
+    return d;
+}
+
 void Device::readInput(Float64 sampleTime, UInt32 frames, float *out)
 {
+    glue::NoDenormals quick;                             // the host's thread gets its own mode back
     const UInt32 ch = fPub.channels, inputs = fPub.inputs;
     TapClient *t = fTap.load();
     const GlueTapPage *g = t ? t->page() : nullptr;
@@ -669,16 +846,22 @@ void Device::readInput(Float64 sampleTime, UInt32 frames, float *out)
     const bool ok = fAlive.load() && fRealTimeline && g && ring && fPresets && g->state == kGlueTapRunning && g->inChannels == inputs &&
                     (uint64_t)g->frameQuads * 4 * kGlueTapRingFrames <= ring->bytes && inputs > 0 && inputs <= kGlueTapMaxChannels;
     if (!ok) { memset(out, 0, (size_t)frames * ch * sizeof(float)); return; }
-    if (fResetDSP.exchange(false)) {
-        for (UInt32 c = 0; c < kGlueTapMaxChannels; c++) fChain[c].reset(fPresets, c + 1);
+    const bool fresh = fResetDSP.exchange(false);
+    keepTapeClock(g, fresh);
+    if (fresh) {
+        for (UInt32 c = 0; c < kGlueTapMaxChannels; c++) fChain[c].reset();
+        fMixFresh = true;
         for (auto &f : fFx) f->reset(fPub.rate);
         for (int side = 0; side < 2; side++) {
             fEchoLofi[side].set(4000.0, fPub.rate, false); fEchoLofi[side].clear();
             fEchoLow[side].set(80.0, fPub.rate, true); fEchoLow[side].clear();
         }
         applySettingsOnIOThread(true);
+        applyMix(true);
     } else {
+        const uint32_t was = fAppliedVersion;
         applySettingsOnIOThread(false);
+        applyMix(was != fAppliedVersion);                                          // the mix follows the Output and the Tape
     }
     const int64_t t0 = (int64_t)llround(sampleTime);
     UInt32 done = 0;
@@ -689,9 +872,10 @@ void Device::readInput(Float64 sampleTime, UInt32 frames, float *out)
         if (!enoughInput(g, first, seg)) {
             memset(out + (size_t)done * ch, 0, (size_t)seg * ch * sizeof(float));
         } else {
-            Job j = { this, first, seg, done, ch, out, ring->base, g };
-            fWorkers->run((int)inputs, &ChannelPart, &j);
+            Job j = { this, first, seg, done, ch, out, ring->base, g, t0 + (int64_t)done };
+            fWorkers->run((int)(inputs + 1) / 2, &ChannelPart, &j);
             processFx(j);
+            processMix(j);
         }
         done += seg;
     }
