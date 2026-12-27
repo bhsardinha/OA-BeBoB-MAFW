@@ -1,0 +1,5 @@
+#!/bin/bash
+# The kit's own Python (Pillow, dmgbuild), made on first use in oakit/.venv, which git ignores.
+set -euo pipefail; H=$(cd "$(dirname "$0")" && pwd)
+[ -f "$H/.venv/ok" ] || { rm -rf "$H/.venv"; python3 -m venv "$H/.venv" && "$H/.venv/bin/pip" install -q -r "$H/requirements.txt" >&2 && touch "$H/.venv/ok"; }
+exec "$H/.venv/bin/python" "$@"

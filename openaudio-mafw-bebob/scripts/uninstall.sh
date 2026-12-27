@@ -37,7 +37,10 @@ APPS=("/Applications/OA BeBoB MAFW.app"                                         
       "/Applications/OpenAudio BeBoB MAFW.app" "/Applications/OpenAudio Firmware Tool.app"    # 0.2.0, 0.2.1
       "/Applications/OpenAudio FW1814.app")                                                   # 0.1.0
 OTHER_FILES=("/Library/Audio/MIDI Drivers/MAudioFireWireMIDI.plugin"                          # M-Audio plug-in (every release)
-             "/Library/Application Support/OpenAudio")                                         # installed copy of this script
+             "/Library/Application Support/OpenAudio/uninstall.sh"                             # installed copy of this script
+             "/Library/Application Support/OpenAudio/launchpad.sh")
+# Folders shared with OpenAudio DICE MAFW (the ProFire driver; user, 2026-12-25): only this project's own files go, and the folder only when it is empty.
+SHARED_DIRS=("/Library/Application Support/OpenAudio" "/Library/Application Support/M-Audio")
 RECEIPTS=(com.openaudio.bebobmafw.pkg com.openaudio.fw1814.pkg)
 ICON_DIR="/Library/Application Support/M-Audio/DeviceIcons"
 ICONS=("FW 1814.png" "FW 410.png" "FW Audiophile.png" "Ozonic.tif" "ProFire Lightbridge.png" "ProjectMix.png")
@@ -86,7 +89,8 @@ while IFS= read -r a; do [ -n "$a" ] && X $SUDO rm -rf "$a"; done < <(strays)
 for a in "${APPS[@]}" "${OTHER_FILES[@]}"; do X $SUDO rm -rf "$a"; done
 step 45 "Removing the device icons and the package receipts…"
 for f in "${ICONS[@]}"; do X $SUDO rm -f "$ICON_DIR/$f"; done                  # the icons are the reference files: removed by name
-X $SUDO rmdir "$ICON_DIR" 2>/dev/null; X $SUDO rmdir "/Library/Application Support/M-Audio" 2>/dev/null
+X $SUDO rmdir "$ICON_DIR" 2>/dev/null
+for d in "${SHARED_DIRS[@]}"; do X $SUDO rm -f "$d/.DS_Store"; X $SUDO rmdir "$d" 2>/dev/null; done
 for r in "${RECEIPTS[@]}"; do X $SUDO pkgutil --forget "$r" >/dev/null 2>&1; done
 step 50 "Restarting the MIDI server…"
 X $SUDO killall MIDIServer 2>/dev/null

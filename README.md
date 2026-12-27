@@ -51,7 +51,7 @@ A new editor for the keyboard: every knob, fader, button and zone, with ready-ma
 
 1. **Download** the disk image from the [latest release](https://github.com/bhsardinha/OA-BeBoB-MAFW/releases/latest).
 2. **Disable System Integrity Protection:** start in Recovery mode and run `csrutil disable` in Terminal. The driver is an unsigned kernel extension, and macOS loads it only this way.
-3. **Run the installer.** On macOS 11 and later, press **Allow** in System Settings › Privacy & Security.
+3. **Run the installer:** Control-click it and choose Open; on macOS 15, double-click it, then System Settings › Privacy & Security › Open Anyway. On macOS 11 and later, press **Allow** in System Settings › Privacy & Security.
 4. **Restart**, and play.
 
 Glue and Riddle are separate, optional downloads on the same page. To remove everything, run the Uninstall app from the disk image.

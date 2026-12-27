@@ -1,7 +1,7 @@
 #!/bin/bash
 # IN.5 - the distributable disk image: Install OA BeBoB MAFW.pkg + Uninstall OA BeBoB MAFW.app on a styled background.
 # Run on the dev Mac. Steps: (1) installer/make-pkg.sh builds the .pkg on the build PC (10.13 toolchain); (2) the uninstaller app is built on the build PC
-# too and fetched; (3) installer/art/ (icons, background) comes from make-art.py (Pillow, in installer/.venv); (4) dmgbuild lays the image out.
+# too and fetched; (3) installer/oakit, the kit every OpenAudio project shares, makes the icons and lays the image out from installer/dmg.json.
 # Usage: installer/make-dmg.sh [--skip-pkg]       output: dist/OA-BeBoB-MAFW-<version>.dmg
 set -euo pipefail
 HOST=${BUILDPC:-bernardosardinha@192.168.100.20}
@@ -9,13 +9,13 @@ cd "$(dirname "$0")/.."
 ROOT=$PWD
 VERSION=$(cat VERSION)                            # the package version (user, 2026-10-21); components keep their own numbers
 STAGE=$ROOT/installer/build/dmg
-[ -x installer/.venv/bin/python ] || { python3 -m venv installer/.venv && installer/.venv/bin/pip install -q -r installer/requirements.txt; }
 
 [ "${1:-}" = "--skip-pkg" ] || installer/make-pkg.sh
-installer/.venv/bin/python installer/make-art.py
+KIT=installer/oakit; ICON=control-panel/Resources/AppIcon.png
+$KIT/python $KIT/icon.py badge $ICON installer/build/icons
 
 echo "== uninstaller app (built on the build PC)"
-rsync -a installer/uninstaller installer/art/UninstallIcon.icns scripts/uninstall.sh scripts/launchpad.sh "$HOST":Programming/OpenAudio/oa-build-mafw/installer/
+rsync -a installer/uninstaller installer/build/icons/UninstallIcon.icns scripts/uninstall.sh scripts/launchpad.sh "$HOST":Programming/OpenAudio/oa-build-mafw/installer/
 rsync -a scripts/bundle-swift-runtime.sh "$HOST":Programming/OpenAudio/oa-build-mafw/scripts/
 ssh "$HOST" 'cd ~/Programming/OpenAudio/oa-build-mafw/installer && rm -rf uapp && mkdir -p "uapp/Uninstall OA BeBoB MAFW.app/Contents/MacOS" "uapp/Uninstall OA BeBoB MAFW.app/Contents/Resources" \
   && SDK=$(xcrun --sdk macosx --show-sdk-path) \
@@ -36,8 +36,5 @@ ssh "$HOST" 'cd ~/Programming/OpenAudio/oa-build-mafw/installer && ../scripts/ch
 # note: a missing Swift runtime shows up as a launch crash only on a Mac without Xcode; this check is the machine-independent proof
 
 DMG=dist/OA-BeBoB-MAFW-$VERSION.dmg
-rm -f "$DMG"
-installer/.venv/bin/dmgbuild -s installer/dmg-settings.py \
-  -D pkg="$ROOT/dist/OA-BeBoB-MAFW-$VERSION.pkg" -D app="$STAGE/Uninstall OA BeBoB MAFW.app" -D art="$ROOT/installer/art" \
-  -D background="$ROOT/installer/art/dmg-background.tiff" "OA BeBoB MAFW $VERSION" "$DMG"
+$KIT/python $KIT/dmg.py installer/dmg.json --version "$VERSION" --icon $ICON --pkg "dist/OA-BeBoB-MAFW-$VERSION.pkg" --uninstaller "$STAGE/Uninstall OA BeBoB MAFW.app" --out "$DMG"
 echo "built $DMG"; ls -l "$DMG"; shasum -a 256 "$DMG"

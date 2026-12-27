@@ -10,7 +10,7 @@ Thank you for helping. Nobody has run this driver with a real Ozonic yet: your r
 - If an M-Audio or Avid FireWire driver is installed, remove it first.
 - Three downloads from the release page (they land in your **Downloads** folder):
   - `ozonic-volunteer-kit.zip` (this kit),
-  - `OA-BeBoB-MAFW-0.8.0.dmg` (the driver and control panel),
+  - `OA-BeBoB-MAFW-0.8.1.dmg` (the driver and control panel),
   - `OpenAudio-Riddle-0.3.1.dmg` (the keyboard editor).
 
 ## Why SIP must be off
@@ -73,14 +73,14 @@ Each line starts with **OK**, **WARN** or **STOP**. Fix every STOP line before g
 
 ### Step 4 — Install the driver (the Ozonic still off)
 
-1. In Finder, double-click **`OA-BeBoB-MAFW-0.8.0.dmg`** in Downloads. A window opens showing **Install OA BeBoB MAFW.pkg**. Do not double-click it.
+1. In Finder, double-click **`OA-BeBoB-MAFW-0.8.1.dmg`** in Downloads. A window opens showing **Install OA BeBoB MAFW.pkg**. Do not double-click it.
 2. Back in Terminal (still in the kit's folder), type this **with a space at the end, and do not press Return yet**:
    ```
    ./ozonic-volunteer.sh install 
    ```
 3. **Drag "Install OA BeBoB MAFW.pkg" from the disk window into the Terminal window.** Terminal adds its full path to the line, for example:
    ```
-   ./ozonic-volunteer.sh install /Volumes/OA\ BeBoB\ MAFW\ 0.8.0/Install\ OA\ BeBoB\ MAFW.pkg
+   ./ozonic-volunteer.sh install /Volumes/OA\ BeBoB\ MAFW\ 0.8.1/Install\ OA\ BeBoB\ MAFW.pkg
    ```
    Now press **Return**.
 4. It runs the check again, then asks **Password:**. Type your Mac password and press Return. **Nothing appears while you type** (no dots, no stars): that is normal.

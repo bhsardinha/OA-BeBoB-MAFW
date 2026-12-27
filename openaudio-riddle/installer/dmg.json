@@ -1,0 +1,3 @@
+{ "name": "OpenAudio Riddle", "subtitle": "The editor for the M-Audio Ozonic's keyboard",
+  "step": "Drag it to Applications: there is nothing else to install",
+  "requirements": [["macOS", "10.13 to 15"], ["Mac", "Intel"], ["Driver", "OA BeBoB MAFW"]] }

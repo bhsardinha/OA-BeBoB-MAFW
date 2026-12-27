@@ -12,6 +12,10 @@ The M-Audio CoreMIDI plug-in is shipped unmodified (1.11.2). Each entry lists th
 
 ---
 
+## Package 0.8.1 — 2026-12-27 (release v0.8.1; OpenAudio Glue 2.0.0; OpenAudio Riddle 0.3.1)
+- **Disk image:** the look shared by all OpenAudio projects (`installer/oakit`, texts in `installer/dmg.json`): no pictures of interfaces, one line of requirements, icons for the package and the uninstaller. OpenAudio Glue 2.0.0 and Riddle 0.3.1 get the same, with unchanged software.
+- **Installer and uninstaller:** only this project's own files leave `/Library/Application Support/OpenAudio`; the folder itself goes when it is empty. Before, an update or an uninstall deleted the whole folder, with the files of OpenAudio DICE MAFW (the ProFire driver) in it.
+
 ## Package 0.8.0 — 2026-12-25 (release v0.8.0; OpenAudio Glue 2.0.0; OpenAudio Riddle 0.3.1)
 
 | Driver | Panel | MIDI plug-in |

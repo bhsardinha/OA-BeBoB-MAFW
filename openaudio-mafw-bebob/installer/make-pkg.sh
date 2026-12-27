@@ -6,7 +6,7 @@ HOST=${BUILDPC:-bernardosardinha@192.168.100.20}
 cd "$(dirname "$0")/.."
 REPO=$(cd .. && pwd)
 scripts/sync-to-buildpc.sh
-rsync -a installer "$HOST":Programming/OpenAudio/oa-build-mafw/
+rsync -a --exclude .venv --exclude build installer "$HOST":Programming/OpenAudio/oa-build-mafw/
 ssh "$HOST" 'mkdir -p ~/Programming/OpenAudio/oa-build-mafw/installer/assets'
 # M-Audio's CoreMIDI plug-in is NOT part of the public repository: copy it from the official M-Audio FireWire 1.11.2 installer into installer/assets/
 # (the device icons ship in installer/assets/DeviceIcons). The private tree keeps them under _extracted/.

@@ -1,0 +1,3 @@
+{ "name": "OpenAudio Glue", "subtitle": "An analog-style input device for the M-Audio FireWire 1814",
+  "step": "Core Audio restarts during the install: audio stops for a moment",
+  "requirements": [["macOS", "10.13 to 15"], ["Mac", "Intel"], ["Driver", "OA BeBoB MAFW 0.6.0 or later"], ["Interface", "FireWire 1814"]] }
